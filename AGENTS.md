@@ -36,4 +36,4 @@ Additionner les points correspondant aux changements réellement effectués dans
 
 ## 3. Invariants de build & distribution
 - **Signature constante obligatoire :** Signer chaque build release avec le keystore fixe `app/keystore/litera_release.jks` via `keystore.properties` (ne jamais modifier l'alias ni la clé pour préserver les mises à jour OTA sans perte de données).
-- **Export & Google Drive :** Exporter l'APK sous `dist/Litera_v<versionName>.apk` (`exportVersionedApk`), le téléverser dans le dossier Google Drive `1BtKQyuKXY66yQ7wLlNcNlMl9c9D6Zf9v` (`gdrive mutate upload`) et supprimer automatiquement les anciens fichiers `Litera_v*.apk` dans ce dossier afin de ne conserver que la dernière version.
+- **Export, Git & GitHub Releases :** Exporter l'APK sous `dist/Litera_v<versionName>.apk` (`exportVersionedApk`), committer et pousser les sources sur `origin main`, puis publier l'APK signé sur le dépôt **`Meresis/Litera`** via `gh release create v<versionName> dist/Litera_v<versionName>.apk --title "Litera v<versionName>" --notes "<changelog>"` (sans téléversement redondant sur Google Drive).
