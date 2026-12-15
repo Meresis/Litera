@@ -105,7 +105,7 @@ object LibraryAnalytics {
             }
 
             if (book.genres.isEmpty()) {
-                genreCounts["Non classé"] = (genreCounts["Non classé"] ?: 0) + 1
+                genreCounts[UNCLASSIFIED_GENRE_LABEL] = (genreCounts[UNCLASSIFIED_GENRE_LABEL] ?: 0) + 1
             } else {
                 var addedForBook = 0
                 val seenInBook = HashSet<String>(4)
@@ -119,7 +119,7 @@ object LibraryAnalytics {
                     }
                 }
                 if (addedForBook == 0) {
-                    genreCounts["Non classé"] = (genreCounts["Non classé"] ?: 0) + 1
+                    genreCounts[UNCLASSIFIED_GENRE_LABEL] = (genreCounts[UNCLASSIFIED_GENRE_LABEL] ?: 0) + 1
                 }
             }
 
@@ -158,7 +158,7 @@ object LibraryAnalytics {
         val monthlyPace = (11 downTo 0).map { offset ->
             val ym = currentYm.minusMonths(offset.toLong())
             val label = frenchMonths.getOrElse(ym.monthValue - 1) { "${ym.monthValue}" }
-            MonthlyReadStat(monthLabel = label, count = monthBuckets[ym] ?: 0)
+            MonthlyReadStat(monthLabel = label, count = monthBuckets[ym] ?: 0, yearMonthIso = ym.toString())
         }
 
         val mediaCategoryDistribution = buildList {
@@ -294,6 +294,7 @@ object LibraryAnalytics {
     }
 
     const val UNASSIGNED_SHELF_LABEL = "Sans étagère"
+    const val UNCLASSIFIED_GENRE_LABEL = "Non classé"
 
     /**
      * Regroupe les livres (physiques ET numériques) par étagère paramétrée (`location`).

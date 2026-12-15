@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.data.remote.CoverDownloadManager
 import com.litera.app.data.remote.CoverProposal
 import com.litera.app.data.remote.CoverResolver
@@ -25,11 +26,13 @@ import com.litera.app.domain.repository.SagaRepository
 import com.litera.app.domain.util.DescriptionSanitizer
 import com.litera.app.domain.util.GenreShelfCatalog
 import com.litera.app.domain.util.IsbnUtils
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.domain.util.MediaCategoryClassifier
 import com.litera.app.domain.util.RetailPriceDefaults
 import com.litera.app.domain.util.SagaNameNormalizer
 import com.litera.app.domain.util.SeriesNameGuard
 import com.litera.app.domain.util.TitleSubtitleNormalizer
+import com.litera.app.domain.util.localizedContext
 import com.litera.app.ui.components.PendingBookCandidateHolder
 import com.litera.app.ui.components.QuickAddChoice
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -176,7 +179,14 @@ class BookEditViewModel @Inject constructor(
             val pending = pendingCandidateHolder.consume()
             if (pending != null) {
                 applyCandidate(pending)
-                _uiState.update { it.copy(lookupMessage = "Fiche pré-remplie (${pending.source})") }
+                _uiState.update {
+                    it.copy(
+                        lookupMessage = context.localizedContext().getString(
+                            R.string.edit_vm_prefilled,
+                            pending.source
+                        )
+                    )
+                }
                 return@launch
             }
             if (!initialIsbn.isNullOrBlank()) {
@@ -376,7 +386,7 @@ class BookEditViewModel @Inject constructor(
                 digitalFormat = if (autoDigital) DigitalFormat.KINDLE_AZW else state.digitalFormat,
                 platform = if (autoDigital && state.platform.isBlank()) "Kindle" else state.platform,
                 lookupMessage = if (parsed.isAmazonUrl && extractedDisplay != null) {
-                    "Identifiant Amazon extrait automatiquement : $extractedDisplay"
+                    context.localizedContext().getString(R.string.edit_vm_amazon_extracted, extractedDisplay)
                 } else {
                     state.lookupMessage
                 }
@@ -405,19 +415,20 @@ class BookEditViewModel @Inject constructor(
                 rawIsbn = rawIsbn,
                 preferredCategory = _uiState.value.bookCategory
             )
+            val lCtx = context.localizedContext()
             if (candidate != null) {
                 applyCandidate(candidate)
                 _uiState.update {
                     it.copy(
                         isLookingUp = false,
-                        lookupMessage = "Métadonnées récupérées (${candidate.source})"
+                        lookupMessage = lCtx.getString(R.string.edit_vm_metadata_fetched, candidate.source)
                     )
                 }
             } else {
                 val hint = if (parsed.asin != null) {
-                    "Aucune fiche trouvée automatiquement pour ${parsed.asin} (ou protection anti-bot). Utilisez « Importer depuis Amazon »."
+                    lCtx.getString(R.string.edit_vm_not_found_asin, parsed.asin)
                 } else {
-                    "Aucune fiche trouvée pour cet ISBN/ASIN. Saisie manuelle ou « Importer depuis Amazon » disponibles."
+                    lCtx.getString(R.string.edit_vm_not_found_generic)
                 }
                 _uiState.update {
                     it.copy(
@@ -859,7 +870,7 @@ class BookEditViewModel @Inject constructor(
         publisher = publisher.orEmpty(),
         publishedYear = publishedYear?.toString().orEmpty(),
         pageCount = pageCount?.toString().orEmpty(),
-        language = language ?: "fr",
+        language = language ?: LocaleFormatter.activeLocale(context).language.ifBlank { "en" },
         description = description.orEmpty(),
         coverUrl = coverUrl,
         localCoverPath = localCoverPath,

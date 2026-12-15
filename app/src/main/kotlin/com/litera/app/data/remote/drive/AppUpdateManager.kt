@@ -8,8 +8,10 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import com.litera.app.BuildConfig
+import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.domain.util.GitHubReleaseParser
+import com.litera.app.domain.util.localizedContext
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -90,9 +92,10 @@ class AppUpdateManager @Inject constructor(
     fun checkForUpdates(isManual: Boolean) {
         if (_updateState.value is UpdateUiState.Downloading) return
         scope.launch {
+            val ctx = context.localizedContext()
             if (!hasNetworkConnection()) {
                 if (isManual) {
-                    _updateState.value = UpdateUiState.Error("Aucune connexion Internet pour vérifier les mises à jour.")
+                    _updateState.value = UpdateUiState.Error(ctx.getString(R.string.update_no_internet))
                 }
                 return@launch
             }
@@ -145,7 +148,10 @@ class AppUpdateManager @Inject constructor(
                     if (err is CancellationException) throw err
                     if (isManual) {
                         _updateState.value = UpdateUiState.Error(
-                            "Impossible de vérifier les mises à jour sur GitHub : ${err.localizedMessage ?: "erreur réseau"}"
+                            ctx.getString(
+                                R.string.update_check_failed,
+                                err.localizedMessage ?: ctx.getString(R.string.update_network_error)
+                            )
                         )
                     }
                 }
@@ -177,6 +183,7 @@ class AppUpdateManager @Inject constructor(
             if (partFile.exists()) partFile.delete()
             if (finalFile.exists()) finalFile.delete()
 
+            val ctx = context.localizedContext()
             val result = runCatching {
                 val request = Request.Builder()
                     .url(available.downloadUrl)
@@ -185,9 +192,9 @@ class AppUpdateManager @Inject constructor(
 
                 downloadClient.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) {
-                        error("Téléchargement impossible (HTTP ${response.code})")
+                        error(ctx.getString(R.string.update_download_http_error, response.code))
                     }
-                    val body = response.body ?: error("Réponse vide depuis GitHub Releases")
+                    val body = response.body ?: error(ctx.getString(R.string.update_download_empty_body))
                     val total = body.contentLength().takeIf { it > 0L } ?: available.sizeBytes
 
                     body.byteStream().use { input ->
@@ -234,7 +241,7 @@ class AppUpdateManager @Inject constructor(
                     partFile.delete()
                     if (err !is CancellationException) {
                         _updateState.value = UpdateUiState.Error(
-                            err.localizedMessage ?: "Échec du téléchargement de la mise à jour."
+                            err.localizedMessage ?: ctx.getString(R.string.update_download_failed)
                         )
                     }
                 }

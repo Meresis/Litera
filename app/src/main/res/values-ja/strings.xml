@@ -1,0 +1,1050 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">ライブラリ</string>
+    <string name="nav_pal">積読</string>
+    <string name="nav_series">シリーズ</string>
+    <string name="nav_stats">統計</string>
+    <string name="nav_settings">設定</string>
+    <string name="action_add">追加</string>
+    <string name="action_save">保存</string>
+    <string name="action_save_changes">変更を保存</string>
+    <string name="action_save_book">本を保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_back">戻る</string>
+    <string name="action_delete">削除</string>
+    <string name="action_edit">編集</string>
+    <string name="action_search">検索</string>
+    <string name="action_clear">クリア</string>
+    <string name="action_clear_all">すべてクリア</string>
+    <string name="action_reset">リセット</string>
+    <string name="action_reset_filters">フィルターをリセット</string>
+    <string name="action_apply">適用</string>
+    <string name="action_ok">OK</string>
+    <string name="action_create">作成</string>
+    <string name="action_allow">許可</string>
+    <string name="action_install">インストール</string>
+    <string name="action_later">あとで</string>
+    <string name="action_update_now">アップデート</string>
+    <string name="action_view">表示</string>
+    <string name="action_refresh">更新</string>
+    <string name="action_scan">スキャン</string>
+    <string name="action_recalculate">再計算</string>
+    <string name="action_validate">確定</string>
+    <string name="action_export">エクスポート</string>
+    <string name="action_import">インポート</string>
+    <string name="action_see_more">もっと見る</string>
+    <string name="action_see_less">折りたたむ</string>
+    <string name="action_open_browser">ブラウザで開く</string>
+    <string name="label_unknown_author">著者不明</string>
+    <string name="label_untitled_book">タイトル未設定</string>
+    <string name="label_optional">任意</string>
+    <string name="label_selected">選択済み</string>
+    <string name="label_pages_short">%1$d ページ</string>
+    <string name="label_pages_long">%1$d ページ</string>
+    <string name="label_volume_int">第%1$d巻</string>
+    <string name="label_volume_str">第%1$s巻</string>
+    <string name="label_volume_short_field">巻数</string>
+    <string name="label_rating_value">%1$s/5</string>
+    <string name="label_star_rating_cd">5点満点中 %1$d で評価</string>
+    <string name="label_asin_badge">ASIN %1$s</string>
+    <string name="label_duration_hours_mins">%1$d時間%2$02d分</string>
+    <string name="label_duration_hours_only">%1$d時間</string>
+    <string name="label_duration_mins_only">%1$d分</string>
+    <string name="label_audio_with_duration">音声 • %1$s</string>
+    <string name="label_audiobook_progress_remaining">%1$d%% • 残り %2$s</string>
+    <string name="label_audiobook_progress_pct">%1$d%%</string>
+    <string name="unit_bytes">%1$d B</string>
+    <string name="unit_kb">%1$s KB</string>
+    <string name="unit_mb">%1$s MB</string>
+    <string name="unit_unknown_size">サイズ不明</string>
+    <plurals name="book_count">
+        <item quantity="other">%1$d 冊</item>
+    </plurals>
+    <plurals name="rated_book_count">
+        <item quantity="other">評価済み %1$d 冊</item>
+    </plurals>
+    <plurals name="volume_count">
+        <item quantity="other">%1$d 巻</item>
+    </plurals>
+    <plurals name="read_volume_count">
+        <item quantity="other">読了 %1$d 巻</item>
+    </plurals>
+    <plurals name="saga_count">
+        <item quantity="other">%1$d シリーズ</item>
+    </plurals>
+    <plurals name="active_shelf_count">
+        <item quantity="other">%1$d 個の本棚</item>
+    </plurals>
+    <plurals name="result_count">
+        <item quantity="other">%1$d 件</item>
+    </plurals>
+    <plurals name="result_count_of_total">
+        <item quantity="other">%2$d 件中 %1$d 件</item>
+    </plurals>
+    <plurals name="kindle_delete_confirm_title">
+        <item quantity="other">Litera から %1$d 冊を削除しますか？</item>
+    </plurals>
+    <plurals name="kindle_displayed_count">
+        <item quantity="other">%1$d 件表示</item>
+    </plurals>
+    <plurals name="kindle_excluded_count">
+        <item quantity="other">%1$d 件除外</item>
+    </plurals>
+    <plurals name="resale_listings_median">
+        <item quantity="other">中古出品 %1$d 件の中央値</item>
+    </plurals>
+    <plurals name="recalculate_resale_done">
+        <item quantity="other">%1$d 冊の売却推定価格を再計算しました。</item>
+    </plurals>
+    <plurals name="restore_drive_success">
+        <item quantity="other">Google Drive から %1$d 冊を復元しました。</item>
+    </plurals>
+    <plurals name="import_json_success">
+        <item quantity="other">JSON から %1$d 冊をインポートしました。</item>
+    </plurals>
+    <plurals name="import_csv_success">
+        <item quantity="other">CSV から %1$d 冊をインポートしました。</item>
+    </plurals>
+    <plurals name="import_zip_success">
+        <item quantity="other">ZIP から %1$d 冊と表紙画像を復元しました。</item>
+    </plurals>
+    <plurals name="attached_books_to_saga">
+        <item quantity="other">%1$d 冊をシリーズに追加しました。</item>
+    </plurals>
+    <plurals name="abs_libraries_count">
+        <item quantity="other">%1$d 個の音声ライブラリ</item>
+    </plurals>
+    <plurals name="kindle_title_count">
+        <item quantity="other">%1$d タイトル</item>
+    </plurals>
+    <plurals name="deleted_covers_suffix">
+        <item quantity="other">、表紙 %1$d 枚を削除</item>
+    </plurals>
+    <plurals name="abs_syncing_books">
+        <item quantity="other">%1$d 冊のオーディオブックを同期中…</item>
+    </plurals>
+    <string name="media_type_physical">紙の本</string>
+    <string name="media_type_digital">電子書籍</string>
+    <string name="category_all">すべて</string>
+    <string name="category_book">小説 / 書籍</string>
+    <string name="category_book_short">書籍</string>
+    <string name="category_comic">コミック／マンガ</string>
+    <string name="category_comic_short">コミック</string>
+    <string name="category_audiobook">オーディオブック</string>
+    <string name="category_audiobook_short">音声</string>
+    <string name="format_poche">文庫本</string>
+    <string name="format_broche">ソフトカバー</string>
+    <string name="format_relie">ハードカバー</string>
+    <string name="format_grand_format">大判本</string>
+    <string name="format_bd_manga">コミック／マンガ</string>
+    <string name="format_collector">愛蔵版</string>
+    <string name="format_autre">その他</string>
+    <string name="format_paper">紙版</string>
+    <string name="condition_new">ほぼ新品</string>
+    <string name="condition_very_good">非常に良い</string>
+    <string name="condition_good">良い</string>
+    <string name="condition_fair">可</string>
+    <string name="digital_audiobook">オーディオブック</string>
+    <string name="digital_other">その他</string>
+    <string name="status_to_read">積読（読書リスト）</string>
+    <string name="status_to_read_short">積読</string>
+    <string name="status_reading">読書中</string>
+    <string name="status_read">読了</string>
+    <string name="status_read_plural">読了</string>
+    <string name="status_abandoned">中断</string>
+    <string name="status_wishlist">ほしい物リスト</string>
+    <string name="purchase_new">新品購入</string>
+    <string name="purchase_used">中古購入</string>
+    <string name="purchase_gift">プレゼント</string>
+    <string name="purchase_borrowed">借りた本</string>
+    <string name="sort_date_added_desc">追加が新しい順</string>
+    <string name="sort_title_asc">タイトル順（A–Z）</string>
+    <string name="sort_author_asc">著者順（A–Z）</string>
+    <string name="sort_year_desc">出版年（新しい順）</string>
+    <string name="sort_rating_desc">評価（高い順）</string>
+    <string name="sort_purchase_price_desc">購入価格</string>
+    <string name="sort_resale_value_desc">買取・中古相場</string>
+    <string name="pal_sort_manual_priority">手動の優先順</string>
+    <string name="pal_sort_page_count">ボリューム / ページ数</string>
+    <string name="pal_sort_genre">ジャンル</string>
+    <string name="pal_sort_support">フォーマット</string>
+    <string name="pal_filter_status_default">積読（読書リスト）</string>
+    <string name="pal_filter_status_available">手元にある（貸出中を除く）</string>
+    <string name="pal_filter_status_include_reading">積読 + 読書中</string>
+    <string name="pal_filter_status_reading_only">読書中</string>
+    <string name="pal_filter_status_lent_only">貸出中</string>
+    <string name="pal_filter_format_all">すべての形式</string>
+    <string name="pal_filter_format_physical">紙の本</string>
+    <string name="pal_filter_format_epub">EPUB / Kindle</string>
+    <string name="pal_filter_format_audio">音声</string>
+    <string name="pal_filter_length_all">すべて</string>
+    <string name="pal_filter_length_all_detail">長さ指定なし</string>
+    <string name="pal_filter_length_short">短め</string>
+    <string name="pal_filter_length_short_detail">250ページ未満 / 5時間未満</string>
+    <string name="pal_filter_length_medium">標準</string>
+    <string name="pal_filter_length_medium_detail">250–500ページ / 5–12時間</string>
+    <string name="pal_filter_length_long">長め</string>
+    <string name="pal_filter_length_long_detail">500ページ超 / 12時間超</string>
+    <string name="series_sort_name_asc">名前（A–Z）</string>
+    <string name="series_sort_name_desc">名前（Z–A）</string>
+    <string name="series_sort_book_count">冊数</string>
+    <string name="series_sort_progress">読書進捗</string>
+    <string name="theme_mode_system">システム設定</string>
+    <string name="theme_mode_light">ライト</string>
+    <string name="theme_mode_dark">ダーク</string>
+    <string name="color_theme_default">デフォルト</string>
+    <string name="color_theme_default_sub">ダスティローズ &amp; エディトリアルセージ</string>
+    <string name="color_theme_neutral">ニュートラル</string>
+    <string name="color_theme_neutral_sub">ソフトスレート &amp; ミネラルリネン</string>
+    <string name="color_theme_masculine">ミッドナイトブルー</string>
+    <string name="color_theme_masculine_sub">ネイビー、スチール &amp; コニャック</string>
+    <string name="color_theme_anthracite">アンスラサイト</string>
+    <string name="color_theme_anthracite_sub">チャコールダーク &amp; ウォームアンバー</string>
+    <string name="font_style_default">デフォルト</string>
+    <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
+    <string name="font_style_modern">モダン</string>
+    <string name="font_style_modern_sub">Plus Jakarta Sans 統一</string>
+    <string name="font_style_classic">クラシック</string>
+    <string name="font_style_classic_sub">Playfair 見出し + Serif 本文</string>
+    <string name="font_style_studio">スタジオ</string>
+    <string name="font_style_studio_sub">等幅見出し + Jakarta 本文</string>
+    <string name="genre_romance">ロマンス</string>
+    <string name="genre_dark_romance">ダークロマンス</string>
+    <string name="genre_new_romance">ニューロマンス</string>
+    <string name="genre_romance_noel">クリスマス・ロマンス</string>
+    <string name="genre_romantasy">ロマンタジー</string>
+    <string name="genre_fantasy">ファンタジー</string>
+    <string name="genre_fantastique">ホラー / 超常現象</string>
+    <string name="genre_sf">SF</string>
+    <string name="genre_thriller">スリラー / ミステリー</string>
+    <string name="genre_contemporain">現代文学</string>
+    <string name="genre_historique">歴史・時代小説</string>
+    <string name="genre_ya">ヤングアダルト</string>
+    <string name="genre_biographie">伝記 / 回想録</string>
+    <string name="genre_dev_perso">自己啓発</string>
+    <string name="genre_bd_manga">コミック／マンガ</string>
+    <string name="genre_jeunesse">児童書</string>
+    <string name="genre_classique">古典・名作</string>
+    <string name="genre_autre">その他</string>
+    <string name="genre_unclassified">未分類</string>
+    <string name="shelf_fantasy_romantasy">ファンタジー / ロマンタジー</string>
+    <string name="shelf_classiques">古典・名作</string>
+    <string name="shelf_divers">その他</string>
+    <string name="shelf_unassigned">本棚未設定</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_language_sheet_desc">アプリの表示言語を選択してください。「システム設定に従う」を選ぶと端末の設定が自動的に反映されます。</string>
+    <string name="language_system">システム設定に従う</string>
+    <string name="onboarding_logo_cd">Litera ロゴ</string>
+    <string name="onboarding_tagline">あなたの蔵書をスマートに、プライベートに管理。</string>
+    <string name="onboarding_formats_title">普段どの形式で読みますか？</string>
+    <string name="onboarding_theme_title">テーマを選択</string>
+    <string name="onboarding_drive_backup_found">Google Drive のバックアップが見つかりました！</string>
+    <string name="onboarding_restoring">復元中…</string>
+    <string name="onboarding_restore_cta">ライブラリと表紙を復元</string>
+    <string name="onboarding_start_empty">空のライブラリから始める</string>
+    <string name="onboarding_start_library">ライブラリを作成しましょう</string>
+    <string name="onboarding_scan_isbn">ISBN をスキャン</string>
+    <string name="onboarding_import_csv">CSV をインポート</string>
+    <string name="onboarding_importing">インポート中…</string>
+    <string name="onboarding_connecting">接続中…</string>
+    <string name="onboarding_connect_drive">Google Drive に接続（バックアップ）</string>
+    <string name="onboarding_skip_to_library">ライブラリへ進む</string>
+    <string name="onboarding_csv_in_progress">CSV / Goodreads をインポート中…</string>
+    <string name="onboarding_csv_read_error">CSV ファイルを読み込めません</string>
+    <string name="onboarding_csv_failed">CSV のインポートに失敗しました。</string>
+    <string name="onboarding_google_connecting">Google に接続中…</string>
+    <string name="onboarding_google_select_account">Google アカウントを選択してください…</string>
+    <string name="onboarding_google_finalizing">認証を完了しています…</string>
+    <string name="onboarding_google_incomplete">Google 認証が完了しませんでした。</string>
+    <string name="onboarding_drive_checking">Drive フォルダと表紙を確認中…</string>
+    <string name="onboarding_drive_found_named">Google Drive 上にバックアップが見つかりました（%1$s）。</string>
+    <string name="onboarding_drive_inaccessible">接続されましたが、Drive フォルダにアクセスできません：%1$s</string>
+    <string name="onboarding_restoring_books">書籍と表紙を復元中…</string>
+    <string name="onboarding_restore_failed">復元に失敗しました。</string>
+    <string name="library_subtitle">%1$s • %2$s</string>
+    <string name="library_toggle_view_cd">表示切り替え</string>
+    <string name="library_advanced_filters_cd">詳細フィルター</string>
+    <string name="library_search_placeholder">タイトル、著者、シリーズ、ISBN…</string>
+    <string name="library_scan_barcode_cd">バーコードをスキャン</string>
+    <string name="library_chip_type">メディア：%1$s</string>
+    <string name="library_chip_support">形式：%1$s</string>
+    <string name="library_type_sheet_title">メディア種別</string>
+    <string name="library_type_all">すべて</string>
+    <string name="library_type_comics">コミック／マンガ</string>
+    <string name="library_type_audiobooks">オーディオブック</string>
+    <string name="library_support_sheet_title">フォーマット種別</string>
+    <string name="library_support_all">すべての形式</string>
+    <string name="library_empty_filtered_title">条件に一致する本が見つかりません</string>
+    <string name="library_empty_title">最初の1冊を登録しましょう</string>
+    <string name="library_empty_filtered_body">検索条件を広げるか、フィルターをリセットしてみてください。</string>
+    <string name="library_empty_body">「追加」をタップするか、検索バーから ISBN バーコードをスキャンしてください。</string>
+    <string name="library_add_first_book">本を追加</string>
+    <string name="library_filters_sheet_title">並び替えと詳細フィルター</string>
+    <string name="library_sort_by">並び替え</string>
+    <string name="library_support_section">フォーマット種別</string>
+    <string name="library_lent_only">貸出中のみ表示</string>
+    <string name="library_physical_format">紙の判型</string>
+    <string name="library_digital_format">電子形式</string>
+    <string name="library_reading_status">読書ステータス</string>
+    <string name="library_min_rating">最低評価</string>
+    <string name="library_rating_at_least">★ %1$s 以上</string>
+    <string name="library_genre">ジャンル</string>
+    <string name="library_shelf">本棚</string>
+    <string name="library_published_year">出版年</string>
+    <string name="pal_title">積読（読書リスト）</string>
+    <string name="pal_subtitle">積読 %1$d 冊 • 購入予定 %2$d 冊</string>
+    <string name="pal_filters_cd">積読フィルター</string>
+    <string name="pal_sort_cd">積読を並び替え</string>
+    <string name="pal_tab_to_read">積読（%1$d）</string>
+    <string name="pal_tab_wishlist">ほしい物（%1$d）</string>
+    <string name="pal_results_status">%1$s（%2$s）</string>
+    <string name="pal_empty_filtered_title">条件に一致する本がありません</string>
+    <string name="pal_empty_title">積読リストは空です</string>
+    <string name="pal_empty_filtered_body">フィルターを変更またはリセットすると、すべての読書リストが表示されます。</string>
+    <string name="pal_empty_body">紙の本、電子書籍、またはオーディオブックを追加して読書リストを始めましょう。</string>
+    <string name="pal_wishlist_empty_filtered_title">条件に一致するほしい物はありません</string>
+    <string name="pal_wishlist_empty_title">ほしい物リストは空です</string>
+    <string name="pal_wishlist_empty_filtered_body">フィルターをリセットしてすべて表示します。</string>
+    <string name="pal_wishlist_empty_body">気になる本を追加したり、書店でバーコードをスキャンして登録できます。</string>
+    <string name="pal_wishlist_add_cta">ほしい物リストに追加</string>
+    <string name="pal_chip_author">著者</string>
+    <string name="pal_chip_status">ステータス</string>
+    <string name="pal_chip_format">形式</string>
+    <string name="pal_chip_length">長さ</string>
+    <string name="pal_sheet_status_title">ステータス / 貸出状況</string>
+    <string name="pal_sheet_format_title">形式</string>
+    <string name="pal_sheet_length_title">おおよそのボリューム</string>
+    <string name="pal_sheet_author_title">著者で絞り込む</string>
+    <string name="pal_sheet_author_search">著者、タイトル、シリーズを検索…</string>
+    <string name="pal_sheet_author_all">すべての著者</string>
+    <string name="pal_sheet_advanced_title">積読フィルター</string>
+    <string name="pal_sheet_advanced_search">著者、タイトル、シリーズを検索</string>
+    <string name="pal_sheet_advanced_status">ステータスと貸出状況</string>
+    <string name="pal_sheet_advanced_media_type">メディア種別</string>
+    <string name="pal_sheet_advanced_authors">著者</string>
+    <string name="pal_sheet_advanced_saga">シリーズ</string>
+    <string name="pal_sheet_advanced_shelf">本棚</string>
+    <string name="pal_swipe_start">読み始める</string>
+    <string name="pal_swipe_mark_read">読了にする</string>
+    <string name="pal_drag_reorder_cd">ドラッグして並び替え</string>
+    <string name="pal_actions_cd">操作</string>
+    <string name="pal_menu_move_top">先頭へ移動</string>
+    <string name="pal_menu_remove">積読から外す</string>
+    <string name="pal_btn_start">読み始める</string>
+    <string name="pal_btn_already_read">読了済み</string>
+    <string name="pal_btn_move_to_tbr">購入済み → 積読へ移動</string>
+    <string name="pal_mark_read_title">読了</string>
+    <string name="pal_mark_read_prompt">『%1$s』を評価：</string>
+    <string name="pal_purchase_title">『%1$s』をライブラリに追加</string>
+    <string name="pal_acquisition_mode">入手方法</string>
+    <string name="pal_price_paid_label">実際の購入価格 (€)</string>
+    <string name="pal_confirm_move_to_read">確定して「積読」へ移動</string>
+    <string name="series_title">シリーズ</string>
+    <string name="series_sort_cd">シリーズと本棚を並び替え</string>
+    <string name="series_tab_sagas">シリーズ（%1$d）</string>
+    <string name="series_tab_shelves">本棚（%1$d）</string>
+    <string name="series_new_saga">新規シリーズ</string>
+    <string name="series_new_shelf">新規本棚</string>
+    <string name="series_empty_shelves">本棚はまだ作成されていません。</string>
+    <string name="series_empty_sagas">手動でシリーズを作成するか各巻をスキャンすると、Litera が自動的にシリーズを検出してまとめます。</string>
+    <string name="series_progress_expected">%1$d / %2$d 巻 • %3$s</string>
+    <string name="series_progress_open">%1$s • %2$s</string>
+    <string name="series_view_saga_cd">シリーズを見る</string>
+    <string name="series_missing_volume">第%1$d巻が未所持</string>
+    <string name="series_more_missing">ほか %1$d 巻不足</string>
+    <string name="series_view_shelf_cd">本棚を見る</string>
+    <string name="series_shelf_empty">この本棚にはまだ本がありません。</string>
+    <string name="series_shelf_dialog_title">新規本棚</string>
+    <string name="series_shelf_name_label">本棚名 *</string>
+    <string name="series_shelf_books_to_place">配置する本（%1$d）</string>
+    <string name="series_search_book_placeholder">本を検索…</string>
+    <string name="series_saga_dialog_title">新規シリーズ</string>
+    <string name="series_saga_name_label">シリーズ名 *</string>
+    <string name="series_saga_expected_label">予定巻数</string>
+    <string name="series_saga_description_opt">説明（任意）</string>
+    <string name="series_saga_attach_label">既存の本を紐付ける（%1$d）</string>
+    <string name="series_filter_library_placeholder">ライブラリ内を検索…</string>
+    <string name="saga_detail_fallback_subtitle">シリーズ詳細</string>
+    <string name="saga_edit_cd">シリーズを編集</string>
+    <string name="saga_delete_cd">シリーズを削除</string>
+    <string name="saga_detail_progress_expected">%1$d / %2$d 巻所持 • %3$s</string>
+    <string name="saga_detail_progress_open">シリーズ内 %1$s • %2$s</string>
+    <string name="saga_add_existing_books">既存の本を追加</string>
+    <string name="saga_volumes_in_library">ライブラリ内の収録巻（%1$d）</string>
+    <string name="saga_missing_volumes_header">未所持の巻（%1$d）</string>
+    <string name="saga_delete_confirm_title">このシリーズを削除しますか？</string>
+    <string name="saga_delete_confirm_body">シリーズ「%1$s」を削除します。ライブラリ内の本自体は削除されません。</string>
+    <string name="saga_remove_book_cd">シリーズから外す</string>
+    <string name="saga_missing_vol_title">第%1$d巻が未所持</string>
+    <string name="saga_missing_in_wishlist">ほしい物リストに登録済み</string>
+    <string name="saga_missing_not_owned">未所持</string>
+    <string name="saga_in_wishlist_btn">登録済み</string>
+    <string name="saga_wishlist_btn">ほしい物へ</string>
+    <string name="saga_no_other_books">追加できるほかの本がライブラリにありません。</string>
+    <string name="saga_add_selected_count">追加（%1$d）</string>
+    <string name="saga_edit_dialog_title">シリーズを編集</string>
+    <string name="saga_expected_volumes_label">予定巻数</string>
+    <string name="saga_description_label">説明</string>
+    <string name="saga_merged_feedback">シリーズ「%1$s」に統合しました。</string>
+    <string name="saga_updated_feedback">シリーズを更新しました。</string>
+    <string name="saga_book_removed_feedback">シリーズから本を外しました。</string>
+    <string name="saga_missing_added_wishlist_feedback">『%1$s』をほしい物リストに追加しました。</string>
+    <string name="saga_missing_wishlist_title">%1$s — 第%2$d巻</string>
+    <string name="stats_title">統計</string>
+    <string name="stats_subtitle">読書と蔵書のサマリー</string>
+    <string name="stats_kpi_total_books">総蔵書数</string>
+    <string name="stats_kpi_phys_dig">紙 %1$d • 電子 %2$d</string>
+    <string name="stats_kpi_read_this_year">今年の読了数</string>
+    <string name="stats_kpi_read_total">累計 %1$d 冊読了</string>
+    <string name="stats_kpi_pal">積読（読書リスト）</string>
+    <string name="stats_kpi_pal_sub">読書中 %1$d • ほしい物 %2$d</string>
+    <string name="stats_kpi_avg_rating">平均評価</string>
+    <string name="stats_kpi_no_rating">評価なし</string>
+    <string name="stats_kpi_lent_books">貸出中の本</string>
+    <string name="stats_kpi_lent_sub">現在貸し出し中</string>
+    <string name="stats_finance_title">ライブラリ資産サマリー</string>
+    <string name="stats_finance_retail">定価総額</string>
+    <string name="stats_finance_spent">総支出額</string>
+    <string name="stats_finance_savings">節約額（中古・ギフト）</string>
+    <string name="stats_finance_resale">推定売却価値</string>
+    <string name="stats_monthly_pace">読書ペース（過去12か月）</string>
+    <string name="stats_media_types">メディア種別</string>
+    <string name="stats_listening_time">再生時間：%1$s</string>
+    <string name="stats_media_fallback_counts">書籍 %1$d • コミック %2$d • 音声 %3$d</string>
+    <string name="stats_genre_breakdown">ジャンル別</string>
+    <string name="stats_format_breakdown">フォーマット別</string>
+    <string name="stats_source_breakdown">登録ソース</string>
+    <string name="stats_source_manual">手動入力</string>
+    <string name="add_media_subtitle">ライブラリに追加</string>
+    <string name="add_media_step1">1. メディア種別を選択</string>
+    <string name="add_media_novel_title">書籍</string>
+    <string name="add_media_novel_sub">文庫本、ソフトカバー、電子書籍</string>
+    <string name="add_media_comic_title">コミック</string>
+    <string name="add_media_comic_sub">コミック、グラフィックノベル、マンガ</string>
+    <string name="add_media_audio_title">オーディオ</string>
+    <string name="add_media_audio_sub">Audible、M4B、CD</string>
+    <string name="add_media_step2">2. タイトル検索、またはリンク／コードを貼り付け</string>
+    <string name="add_media_hint_book">タイトル、著者、ISBN、または Amazon リンク…</string>
+    <string name="add_media_hint_comic">コミック名、シリーズ、ISBN、または Amazon リンク…</string>
+    <string name="add_media_hint_audio">音声タイトル、著者、ASIN、または Audible リンク…</string>
+    <string name="add_media_include_amazon">Amazon.fr を含める</string>
+    <string name="add_media_search_amazon">Amazon.fr で検索</string>
+    <string name="add_media_amazon_link_detected">Amazon リンクを検出（%1$s）</string>
+    <string name="add_media_identifier_detected">ID を検出：%1$s</string>
+    <string name="add_media_auto_import">自動インポート</string>
+    <string name="add_media_open_amazon">Amazon で開く</string>
+    <string name="add_media_suggestions_header">一致する候補（%1$d）</string>
+    <string name="add_media_no_good_match">「%1$s」に一致する結果が見つかりませんか？</string>
+    <string name="add_media_see_on_amazon">Amazon.fr で見る</string>
+    <string name="add_media_manual_entry">手動入力</string>
+    <string name="add_media_step3_methods">その他の登録方法（%1$s）</string>
+    <string name="add_media_fetching_details">詳細を取得中…</string>
+    <string name="add_media_dup_title">登録済みの本です</string>
+    <string name="add_media_dup_body_cat">『%1$s』（%2$s）はすでにライブラリにあります。詳細を開きますか、それとも重複して追加しますか？</string>
+    <string name="add_media_dup_open">本を表示</string>
+    <string name="add_media_dup_add_anyway">そのまま追加</string>
+    <string name="add_media_import_amazon_cd">Amazon.fr からインポート</string>
+    <string name="add_media_open_amazon_ext_cd">外部ブラウザで Amazon リンクを開く</string>
+    <string name="add_media_book_scan_title">バーコード / ISBN をスキャン</string>
+    <string name="add_media_book_scan_sub">高速認識 + 連続スキャン・単発モード対応</string>
+    <string name="add_media_book_amazon_title">Amazon.fr を開く（書籍 &amp; Kindle）</string>
+    <string name="add_media_amazon_sub_query">「%1$s」を検索してインポート</string>
+    <string name="add_media_amazon_sub_default">閲覧してワンタップで書誌情報をインポート</string>
+    <string name="add_media_book_manual_title">手動入力（書籍 / Kindle）</string>
+    <string name="add_media_book_manual_sub">文庫本、ソフトカバー、ハードカバー、大判本、Kindle</string>
+    <string name="add_media_comic_scan_title">コミック／マンガをスキャン</string>
+    <string name="add_media_comic_scan_sub">シリーズ・巻数・原作・作画・着色を自動検出</string>
+    <string name="add_media_comic_amazon_title">Amazon.fr を開く（コミック／マンガ）</string>
+    <string name="add_media_comic_amazon_sub_query">Amazon でコミック「%1$s」を検索</string>
+    <string name="add_media_comic_amazon_sub_default">Amazon からコミック・マンガをインポート</string>
+    <string name="add_media_comic_manual_title">コミック／マンガを手動入力</string>
+    <string name="add_media_comic_manual_sub">シリーズ、巻数、原作、作画、着色を入力</string>
+    <string name="add_media_audio_amazon_title">Amazon.fr / Audible を開く</string>
+    <string name="add_media_audio_amazon_sub_query">Audible / Amazon で「%1$s」を検索</string>
+    <string name="add_media_audio_amazon_sub_default">オーディオブックをインポート（Audible ASIN またはリンク）</string>
+    <string name="add_media_audio_manual_title">オーディオブックを手動入力</string>
+    <string name="add_media_audio_manual_sub">ナレーター、再生時間、ソース（Audible、MP3/M4B、CD…）</string>
+    <string name="add_media_audio_scan_title">音声 CD / バーコードをスキャン</string>
+    <string name="add_media_audio_scan_sub">CD 版などの物理オーディオブック向け</string>
+    <string name="add_media_vm_no_auto_match">自動一致が見つかりませんでした。Amazon.fr を開いてワンタップでインポートしてください。</string>
+    <string name="add_media_vm_network_error">詳細の取得中にネットワークエラーが発生しました。</string>
+    <string name="add_media_vm_search_error">現在検索を利用できません。</string>
+    <string name="quick_add_illustrator">作画：%1$s</string>
+    <string name="quick_add_narrator">朗読：%1$s</string>
+    <string name="quick_add_saga_label">シリーズ：%1$s</string>
+    <string name="quick_add_audio_source">音声ソース</string>
+    <string name="quick_add_comic_paper">コミック／マンガ（紙版）</string>
+    <string name="quick_add_reading_status">読書ステータス</string>
+    <string name="quick_add_saving">保存中…</string>
+    <string name="quick_add_confirm">ライブラリに追加</string>
+    <string name="quick_add_edit_details">詳細を編集</string>
+    <string name="scanner_align_hint">EAN-13 バーコードまたは印字された ISBN に合わせてください</string>
+    <string name="scanner_permission_title">カメラ権限が必要です</string>
+    <string name="scanner_permission_body">バーコードや印字された ISBN を瞬時に読み取るため、カメラへのアクセスが必要です。</string>
+    <string name="scanner_permission_cta">カメラを許可</string>
+    <string name="scanner_recognizing">認識中…</string>
+    <string name="scanner_batch_mode">連続モード</string>
+    <string name="scanner_flash_cd">ライト</string>
+    <string name="scanner_batch_scanned">%1$d 冊スキャン済み</string>
+    <string name="scanner_batch_in_flight">%1$d 件処理中…</string>
+    <string name="scanner_shortcut_search">検索</string>
+    <string name="scanner_shortcut_manual">手動入力</string>
+    <string name="scanner_shortcut_ebook">電子書籍 / ASIN</string>
+    <string name="scanner_search_dialog_title">本を検索</string>
+    <string name="scanner_search_label">タイトル、著者、または ASIN</string>
+    <string name="scanner_include_amazon">Amazon を含める</string>
+    <string name="scanner_open_amazon">Amazon.fr を開く</string>
+    <string name="scanner_dup_body_media">『%1$s』（%2$s）はすでにライブラリにあります。詳細を開きますか、それとも重複して追加しますか？</string>
+    <string name="scanner_detected_code">%1$s を検出：%2$s</string>
+    <string name="scanner_batch_feedback">連続（%1$s）：%2$s</string>
+    <string name="scanner_batch_searching">%1$s を検索中…</string>
+    <string name="scanner_batch_duplicate">%1$s（登録済み）</string>
+    <string name="scanner_batch_fallback_title">書籍 ISBN %1$s</string>
+    <string name="scanner_source_ocr">ISBN OCR</string>
+    <string name="scanner_source_barcode">バーコード</string>
+    <string name="amazon_web_initial_hint">書籍の商品ページを開いてから「この本を取得」をタップしてください。</string>
+    <string name="amazon_web_fetch_btn">この本を取得</string>
+    <string name="amazon_web_title_not_found">このページでタイトルが見つかりません。書籍の商品ページを開いているかご確認ください。</string>
+    <string name="cover_picker_title">表紙を追加 / 変更</string>
+    <string name="cover_picker_searching">複数ソースを検索中…</string>
+    <string name="cover_picker_search_btn">別の表紙を検索</string>
+    <string name="cover_picker_proposals">見つかった候補（タップして選択）：</string>
+    <string name="cover_picker_none_found">オンラインでほかに有効な表紙が見つかりませんでした。</string>
+    <string name="cover_picker_take_photo">写真を撮る</string>
+    <string name="cover_picker_gallery">ギャラリーから選択</string>
+    <string name="cover_fullscreen_cd">『%1$s』の表紙</string>
+    <string name="cover_fullscreen_close_cd">プレビューを閉じる</string>
+    <string name="cover_fullscreen_zoom_hint">ピンチまたはダブルタップで拡大</string>
+    <string name="genre_selector_placeholder">ジャンルを選択または入力</string>
+    <string name="genre_selector_add_custom">「%1$s」を追加</string>
+    <string name="genre_selector_primary_chip">%1$s・メイン</string>
+    <string name="genre_selector_remove_cd">%1$s を削除</string>
+    <string name="genre_selector_help">ジャンルをタップするとメインに設定、× で削除します。</string>
+    <string name="shelf_selector_placeholder">本棚を選択または作成</string>
+    <string name="shelf_selector_create_custom">本棚「%1$s」を作成</string>
+    <string name="shelf_selector_none">本棚なし</string>
+    <string name="shelf_selector_suggested_suffix">%1$s（おすすめ）</string>
+    <string name="shelf_selector_current">配置中の本棚：%1$s</string>
+    <string name="shelf_selector_suggested_chip">おすすめの本棚：%1$s</string>
+    <string name="detail_refresh_prices_cd">価格を更新</string>
+    <string name="detail_refresh_info_cd">書誌情報を更新</string>
+    <string name="detail_reading_tracker">読書ステータス</string>
+    <string name="detail_my_rating">マイ評価</string>
+    <string name="detail_open_abs">Audiobookshelf で開く</string>
+    <string name="detail_genre_and_shelf">ジャンルと本棚</string>
+    <string name="detail_notes_quotes">メモ・引用</string>
+    <string name="detail_delete_title">この本を削除しますか？</string>
+    <string name="detail_delete_body">『%1$s』はライブラリから完全に削除されます。</string>
+    <string name="detail_lend_title">この本を貸し出す</string>
+    <string name="detail_lend_to_label">貸出先（名前）</string>
+    <string name="detail_lend_save">貸出を記録</string>
+    <string name="detail_lent_badge">%1$s に貸出中</string>
+    <string name="detail_change_cover_btn">表紙を追加 / 変更</string>
+    <string name="detail_synopsis_title">あらすじ</string>
+    <string name="detail_synopsis_empty">あらすじが登録されていません</string>
+    <string name="detail_synopsis_searching">検索中…</string>
+    <string name="detail_synopsis_fetch">あらすじを取得</string>
+    <string name="detail_synopsis_add">あらすじを追加</string>
+    <string name="detail_bib_card_title">書誌情報</string>
+    <string name="detail_writer">原作 / 脚本</string>
+    <string name="detail_artist">作画</string>
+    <string name="detail_colors">着色</string>
+    <string name="detail_narrator">ナレーター</string>
+    <string name="detail_duration">再生時間</string>
+    <string name="detail_publisher">出版社</string>
+    <string name="detail_year">出版年</string>
+    <string name="detail_pages">ページ数</string>
+    <string name="detail_asin">Amazon ASIN</string>
+    <string name="detail_language">言語</string>
+    <string name="detail_series">シリーズ</string>
+    <string name="detail_condition">状態</string>
+    <string name="detail_platform">プラットフォーム</string>
+    <string name="detail_valuation_title">価格・買取相場</string>
+    <string name="detail_calculating">計算中…</string>
+    <string name="detail_retail_price">定価（新品）</string>
+    <string name="detail_purchase_price">購入価格（%1$s）</string>
+    <string name="detail_resale_range">推定売却価格：%1$s（%2$s – %3$s）</string>
+    <string name="detail_resale_single">推定売却価格：%1$s</string>
+    <string name="detail_verify_on">ワンタップで確認：</string>
+    <string name="detail_observed_price_label">実勢価格を調整 (€)</string>
+    <string name="detail_digital_not_resalable">デジタル版：中古売却の対象外です。</string>
+    <string name="detail_resale_no_listings">有効な出品が見つかりませんでした</string>
+    <string name="detail_resale_market_discount">市場推定価格（定価の %1$d%%）</string>
+    <string name="detail_loan_title">貸出管理</string>
+    <string name="detail_loan_since">（%1$s〜）</string>
+    <string name="detail_loan_lent_text">現在 %1$s に貸出中です%2$s。</string>
+    <string name="detail_loan_mark_returned">返却済みにする</string>
+    <string name="detail_loan_in_library">この本は現在本棚にあります。</string>
+    <string name="detail_vm_prices_refreshed">価格を更新しました（手動／Amazon のメタデータは保持されます）。</string>
+    <string name="detail_vm_all_refreshed">書誌情報と価格を更新しました。</string>
+    <string name="edit_title_edit">本を編集</string>
+    <string name="edit_title_new">新しい本</string>
+    <string name="edit_duplicate_title">重複を検出しました</string>
+    <string name="edit_duplicate_body">『%1$s』（%2$s）</string>
+    <string name="edit_cover_fallback">表紙</string>
+    <string name="edit_cover_change">変更</string>
+    <string name="edit_cover_add">表紙を追加</string>
+    <string name="edit_cover_hint">複数ソース検索・カメラ・ギャラリー対応</string>
+    <string name="edit_isbn_or_link">ISBN / ASIN または Amazon リンク</string>
+    <string name="edit_fill_btn">自動取得</string>
+    <string name="edit_title_required">タイトル *</string>
+    <string name="edit_subtitle_opt">サブタイトル（任意）</string>
+    <string name="edit_swap_title_subtitle_cd">タイトルとサブタイトルを入れ替える</string>
+    <string name="edit_add_subtitle">サブタイトルを追加</string>
+    <string name="edit_writers_authors">原作 / 著者</string>
+    <string name="edit_authors">著者</string>
+    <string name="edit_narrator_reader">ナレーター / 朗読者</string>
+    <string name="edit_duration_min">再生時間（分）</string>
+    <string name="edit_duration_formatted">フォーマット済み時間：%1$s</string>
+    <string name="edit_audio_source_hint">音声ソース（Audible、MP3/M4B…）</string>
+    <string name="edit_volume">巻数</string>
+    <string name="edit_section_edition">版・エディション情報</string>
+    <string name="edit_digital_support">電子形式</string>
+    <string name="edit_kindle_default">Kindle（デフォルト）</string>
+    <string name="edit_digital_platform">電子プラットフォーム</string>
+    <string name="edit_custom_tags">カスタムタグ</string>
+    <string name="edit_paid_prefix">支払額 %1$s</string>
+    <string name="edit_retail_prefix">定価 %1$s</string>
+    <string name="edit_section_condition_price">状態・本棚・価格</string>
+    <string name="edit_retail_price_estimated">定価 (€)・推定</string>
+    <string name="edit_retail_price_label">定価 (€)</string>
+    <string name="edit_retail_warning">%1$s としては不自然な価格です（通常 %2$s – %3$s、参考 %4$s）</string>
+    <string name="edit_apply_format_price">この形式の標準定価を適用</string>
+    <string name="edit_resale_manual_label">推定売却価格 (€ - 空欄で自動計算)</string>
+    <string name="edit_is_lent_toggle">現在貸出中</string>
+    <string name="edit_lent_to">貸出先</string>
+    <string name="edit_synopsis_present">あらすじ保存済み</string>
+    <string name="edit_notes_short">メモ</string>
+    <string name="edit_notes_placeholder">評価、あらすじ、引用</string>
+    <string name="edit_section_notes">あらすじと個人メモ</string>
+    <string name="edit_rating">評価</string>
+    <string name="edit_personal_notes">感想・メモ・引用</string>
+    <string name="edit_search_title_author">タイトルまたは著者</string>
+    <string name="edit_vm_prefilled">フォームを自動入力しました（%1$s）</string>
+    <string name="edit_vm_amazon_extracted">Amazon ID を抽出しました：%1$s</string>
+    <string name="edit_vm_metadata_fetched">書誌情報を取得しました（%1$s）</string>
+    <string name="edit_vm_not_found_asin">%1$s の自動一致が見つかりません（またはボット対策による制限）。「Amazon からインポート」をお試しください。</string>
+    <string name="edit_vm_not_found_generic">この ISBN/ASIN の情報が見つかりません。手動入力または「Amazon からインポート」をご利用ください。</string>
+    <string name="kindle_title">Kindle (Amazon)</string>
+    <string name="kindle_portal_amazon_content">Amazon コンテンツ</string>
+    <string name="kindle_manual_selection">手動選択（%1$s）</string>
+    <string name="kindle_pdocs_domain">amazon.fr/hz/mycd（パーソナル・ドキュメント）</string>
+    <string name="kindle_no_source_error">設定で少なくとも1つの Kindle ソース（ストアまたはパーソナル・ドキュメント）を有効にしてください。</string>
+    <string name="kindle_scanning_pdocs">パーソナル・ドキュメント（Cloud）をスキャン中…</string>
+    <string name="kindle_scanning_cloud">Kindle Cloud（購入済みの本）をスキャン中…</string>
+    <string name="kindle_delete_confirm_body">除外チェックが入りライブラリに既存の本は Litera からローカル削除されます。Amazon アカウント側からは削除されません。</string>
+    <string name="kindle_options_cd">Amazon オプション</string>
+    <string name="kindle_menu_pdocs">Amazon コンテンツ — パーソナル・ドキュメント</string>
+    <string name="kindle_menu_disconnect">Amazon アカウントを切断 / Cookie を消去</string>
+    <string name="kindle_session_reset">Amazon セッションをリセットしました。</string>
+    <string name="kindle_syncing_short">同期中…</string>
+    <string name="kindle_sync_count">同期（%1$d）</string>
+    <string name="kindle_signin_banner">Kindle ライブラリを表示するには Amazon アカウントにサインインしてください</string>
+    <string name="kindle_scanning_btn">スキャン中…</string>
+    <string name="kindle_scan_list_btn">スキャン / 一覧取得</string>
+    <string name="kindle_active_both">Kindle Cloud（購入済み）• Amazon コンテンツ（個人ドキュメント）</string>
+    <string name="kindle_active_store">有効なソース：Kindle ストアのみ（Kindle Cloud）</string>
+    <string name="kindle_active_pdocs">有効なソース：パーソナル・ドキュメントのみ（Amazon コンテンツ）</string>
+    <string name="kindle_active_none">有効なソースがありません（設定で変更してください）</string>
+    <string name="kindle_review_banner_title">除外する項目にチェック（同期しない）</string>
+    <string name="kindle_review_banner_sub">同期対象 %1$d 件 • %2$s（自動記憶）</string>
+    <string name="kindle_filter_all">すべて（%1$d）</string>
+    <string name="kindle_filter_store">Kindle ストア（%1$d）</string>
+    <string name="kindle_filter_cloud">Cloud（Send to Kindle）（%1$d）</string>
+    <string name="kindle_filter_new">新規（%1$d）</string>
+    <string name="kindle_filter_imported">取り込み済み（%1$d）</string>
+    <string name="kindle_select_all">すべて選択</string>
+    <string name="kindle_deselect_all">すべて解除</string>
+    <string name="kindle_remove_existing_toggle">ライブラリからも削除する（%1$d 件が除外かつ登録済み）</string>
+    <string name="kindle_empty_new_only">このリストの項目はすべてライブラリに登録済みです。</string>
+    <string name="kindle_empty_imported_only">このリスト内で Litera に登録されている本はありません。</string>
+    <string name="kindle_empty_store">今回のスキャンでは Kindle ストアの本が見つかりませんでした。</string>
+    <string name="kindle_empty_pdocs">このアカウントにパーソナル・ドキュメント（Cloud / Send to Kindle）が見つかりません。</string>
+    <string name="kindle_empty_generic">本が検出されませんでした。</string>
+    <string name="kindle_status_excluded">除外済み • 同期しない</string>
+    <string name="kindle_status_in_library">ライブラリ登録済み</string>
+    <string name="kindle_error_none_detected">このページで Kindle 書籍やドキュメントが検出されませんでした。ライブラリが表示されているかご確認ください。</string>
+    <string name="kindle_error_none_to_sync">同期する Kindle 書籍がありません。</string>
+    <string name="kindle_preparing_sync">同期を準備中…</string>
+    <string name="kindle_error_generic">Kindle 同期中にエラーが発生しました。</string>
+    <string name="kindle_progress_enriching">インポートおよび書誌情報を取得中（%1$d/%2$d）…</string>
+    <string name="kindle_sync_summary_base">Kindle 同期完了：%1$d 件追加、%2$d 件更新</string>
+    <string name="kindle_sync_summary_excluded">、%1$d 件除外</string>
+    <string name="kindle_sync_summary_removed">、%1$d 件削除</string>
+    <string name="kindle_js_scan_source">%1$s をスキャン中（%2$d）…</string>
+    <string name="kindle_js_scan_store">Kindle ストアをスキャン中…</string>
+    <string name="kindle_js_scan_pdocs">パーソナル・ドキュメント（Cloud）をスキャン中…</string>
+    <string name="kindle_js_scan_mycd_source">Amazon コンテンツをスキャン中 — %1$s（%2$d）…</string>
+    <string name="kindle_js_scan_mycd_store">Amazon コンテンツをスキャン中 — Kindle ストア…</string>
+    <string name="kindle_js_scan_mycd_pdocs">Amazon コンテンツをスキャン中 — パーソナル・ドキュメント…</string>
+    <string name="kindle_js_extracting_dom">Amazon コンテンツから項目を抽出中…</string>
+    <string name="kindle_js_wrong_page_pdocs">このページは Kindle ストアの購入本を表示していますが、「パーソナル・ドキュメント（Cloud）」のみが有効になっています。「パーソナル・ドキュメント」に切り替えるか、設定で Kindle ストアを有効にしてください。</string>
+    <string name="kindle_js_wrong_page_store">このページはパーソナル・ドキュメントを表示していますが、「Kindle ストア」のみが有効になっています。「購入した本」に切り替えるか、設定でパーソナル・ドキュメントを有効にしてください。</string>
+    <string name="kindle_js_visual_scan">Kindle ライブラリのレイアウトを解析中…</string>
+    <string name="kindle_js_loading_titles">タイトルを読み込み中（%1$d 件検出）…</string>
+    <string name="kindle_js_session_expired">Amazon セッションの有効期限が切れました。再度サインインしてからスキャンしてください。</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_subtitle">アカウント、環境設定、アプリ情報</string>
+    <string name="settings_group_accounts">アカウントと同期</string>
+    <string name="settings_drive_title">Google Drive（自動バックアップ）</string>
+    <string name="settings_drive_connected_time">接続済み • 最終同期：%1$s</string>
+    <string name="settings_drive_connected_email">接続済み • %1$s</string>
+    <string name="settings_drive_disconnected">未接続 • ローカルバックアップのみ</string>
+    <string name="settings_kindle_sub_never">未同期 • %1$s</string>
+    <string name="settings_kindle_sources_both">ストア + Cloud</string>
+    <string name="settings_kindle_sources_none">ソースなし</string>
+    <string name="settings_group_data">ライブラリとデータ</string>
+    <string name="settings_import_export_title">手動インポート / エクスポート</string>
+    <string name="settings_import_export_sub">完全 JSON、CSV (Excel)、ZIP アーカイブ</string>
+    <string name="settings_recalc_title">中古売却相場を再計算</string>
+    <string name="settings_recalc_running">市場価格を再計算中…</string>
+    <string name="settings_recalc_sub">ライブラリ全体の中古参考価格を更新</string>
+    <string name="settings_group_appearance">外観と環境設定</string>
+    <string name="settings_display_mode">表示モード</string>
+    <string name="settings_color_theme">カラーテーマ</string>
+    <string name="settings_font_style">フォントスタイル</string>
+    <string name="settings_group_connectors">高度な連携（セルフホスト）</string>
+    <string name="settings_self_hosted_servers">セルフホストサーバー</string>
+    <string name="settings_abs_connected_short">Audiobookshelf 接続済み</string>
+    <string name="settings_abs_optional">任意（Audiobookshelf）</string>
+    <string name="settings_syncing_progress">同期中…</string>
+    <string name="settings_abs_connected_summary">接続済み • %1$s</string>
+    <string name="settings_abs_connected_user">接続済み（%1$s）</string>
+    <string name="settings_abs_configured">設定済み</string>
+    <string name="settings_abs_not_configured">未設定</string>
+    <string name="settings_group_about">アプリについて</string>
+    <string name="settings_privacy_title">プライバシーポリシー</string>
+    <string name="settings_privacy_sub">データの取り扱いと Google Drive アクセス</string>
+    <string name="settings_terms_title">利用規約</string>
+    <string name="settings_terms_sub">Litera 利用規約</string>
+    <string name="settings_support_title">サポートに連絡 / バグを報告</string>
+    <string name="settings_support_sub">端末情報を含めたメールを送信</string>
+    <string name="settings_support_email_body">Litera チーム御中\n\nご質問や不具合の内容をご記入ください：\n\n---\n端末：%1$s %2$s\nAndroid：%3$s (SDK %4$d)\nアプリ：Litera v%5$s (%6$d)</string>
+    <string name="settings_support_email_subject">[Litera v%1$s] サポート / フィードバック</string>
+    <string name="settings_no_email_app">メールアプリが見つかりませんでした。</string>
+    <string name="settings_rate_title">Play Store で Litera を評価</string>
+    <string name="settings_rate_sub">レビューで開発を応援</string>
+    <string name="settings_changelog_title">更新履歴（チェンジログ）</string>
+    <string name="settings_changelog_sub">Litera のアップデート履歴</string>
+    <string name="settings_updates_title">アップデート</string>
+    <string name="settings_version_update_avail">バージョン %1$s • v%2$s が利用可能</string>
+    <string name="settings_version_label">バージョン %1$s</string>
+    <string name="settings_checking_short">確認中…</string>
+    <string name="settings_check_btn">確認</string>
+    <string name="settings_already_up_to_date">Litera v%1$s は最新バージョンです。</string>
+    <string name="settings_open_link_failed">リンクを開けませんでした。</string>
+    <string name="drive_sheet_title">Google Drive &amp; 自動バックアップ</string>
+    <string name="backup_ready">バックアップ準備完了</string>
+    <string name="backup_none">まだバックアップがありません</string>
+    <string name="drive_last_local">最終ローカルバックアップ：%1$s</string>
+    <string name="drive_last_sync">最終 Drive 同期：%1$s</string>
+    <string name="drive_connect_btn">Google でサインイン</string>
+    <string name="drive_disconnect_btn">接続解除（%1$s）</string>
+    <string name="drive_backup_now_btn">今すぐバックアップ</string>
+    <string name="drive_searching_short">検索中…</string>
+    <string name="drive_restore_btn">Drive から復元</string>
+    <string name="drive_picker_title">Drive バックアップを選択</string>
+    <string name="drive_picker_master_empty">現在のメインバックアップは空です（0冊）。下のリストから書籍が含まれるスナップショットを選択して復元してください。</string>
+    <string name="drive_picker_empty_suffix"> • 空（0冊）</string>
+    <string name="drive_picker_latest_suffix"> • 最新状態</string>
+    <string name="drive_backup_master_dated">メインバックアップ（%1$s）</string>
+    <string name="drive_backup_master">メインバックアップ</string>
+    <string name="drive_backup_dated">%1$s のバックアップ</string>
+    <string name="drive_backup_at">バックアップ（%1$s）</string>
+    <string name="abs_sheet_connected_user">接続済み：%1$s</string>
+    <string name="abs_sheet_sub">オーディオブック同期を設定</string>
+    <string name="abs_server_url_label">サーバー URL</string>
+    <string name="abs_api_key_label">API キー (Bearer Token)</string>
+    <string name="abs_api_key_hint">Audiobookshelf のトークンを貼り付け</string>
+    <string name="abs_hide_key_cd">API キーを隠す</string>
+    <string name="abs_show_key_cd">API キーを表示</string>
+    <string name="abs_testing_short">テスト中…</string>
+    <string name="abs_test_connection">接続テスト</string>
+    <string name="abs_sync_now">今すぐ同期</string>
+    <string name="abs_libraries_title">同期する音声ライブラリ</string>
+    <string name="abs_auto_sync_title">起動時に自動同期</string>
+    <string name="abs_auto_sync_sub">オーディオブックと再生進捗をバックグラウンドで更新します</string>
+    <string name="abs_last_sync_at">最終 ABS 同期：%1$s</string>
+    <string name="abs_reset_btn">API キーを消去してリセット</string>
+    <string name="kindle_last_sync_at">最終 Kindle 同期：%1$s</string>
+    <string name="kindle_sheet_sub">Amazon Kindle セッションによる手動同期。</string>
+    <string name="kindle_store_books_title">購入した本（Kindle ストア）</string>
+    <string name="kindle_store_books_sub">Amazon で購入またはレンタルした電子書籍</string>
+    <string name="kindle_pdocs_title">パーソナル・ドキュメント（Cloud / Send to Kindle）</string>
+    <string name="kindle_pdocs_sub">@kindle.com メールや Send to Kindle で送信した EPUB</string>
+    <string name="kindle_enable_source_hint">同期を開始するには少なくとも1つのソースを有効にしてください。</string>
+    <string name="kindle_sync_cta">Kindle の本を同期</string>
+    <string name="import_export_sheet_title">手動インポート &amp; エクスポート</string>
+    <string name="import_export_json">完全 JSON</string>
+    <string name="import_export_csv">CSV（Excel / スプレッドシート）</string>
+    <string name="import_export_zip">ZIP アーカイブ（表紙画像含む）</string>
+    <string name="color_theme_sheet_desc">Litera のカラーパレットを変更します。「アンスラサイト」はチャコールダークの背景に温かみのあるアンバーを合わせています。</string>
+    <string name="font_style_sheet_desc">タイトルや読書カードに使用する書体を選択します。</string>
+    <string name="changelog_dialog_title">Litera の新機能</string>
+    <string name="changelog_entry_header">%1$s（%2$s）</string>
+    <string name="diag_dialog_title">診断と技術情報</string>
+    <string name="diag_drive_folder">個人 Drive フォルダ：/Litera（ID：%1$s）</string>
+    <string name="diag_drive_folder_pending">初回同期時に作成されます</string>
+    <string name="diag_update_source">更新ソース (APK)：GitHub Releases (Meresis/Litera)</string>
+    <string name="diag_package">Android パッケージ：%1$s</string>
+    <string name="diag_sha1">Release SHA-1 フィンガープリント：%1$s</string>
+    <string name="diag_build">ビルド：v%1$s（code %2$d）</string>
+    <string name="settings_vm_drive_connected">Google Drive に接続しました！</string>
+    <string name="settings_vm_drive_authorized">Google Drive が認証されました！</string>
+    <string name="settings_vm_drive_disconnected">Google Drive アカウントを切断しました。</string>
+    <string name="settings_vm_backup_started">バックアップを開始しました…</string>
+    <string name="settings_vm_no_drive_backup">Google Drive にバックアップが見つかりませんでした。</string>
+    <string name="settings_vm_list_backups_error">Google Drive のバックアップ一覧を取得できませんでした。</string>
+    <string name="settings_vm_restore_failed">Google Drive からの復元に失敗しました。</string>
+    <string name="settings_vm_open_target_error">保存先ファイルを開けませんでした</string>
+    <string name="settings_vm_read_file_error">ファイルを読み込めませんでした</string>
+    <string name="settings_vm_export_json_ok">JSON のエクスポートが完了しました。</string>
+    <string name="settings_vm_export_json_err">JSON エクスポートエラー：%1$s</string>
+    <string name="settings_vm_import_json_err">JSON インポートエラー：%1$s</string>
+    <string name="settings_vm_export_csv_ok">CSV のエクスポートが完了しました。</string>
+    <string name="settings_vm_export_csv_err">CSV エクスポートエラー：%1$s</string>
+    <string name="settings_vm_import_csv_err">CSV インポートエラー：%1$s</string>
+    <string name="settings_vm_open_zip_error">保存先アーカイブを開けませんでした</string>
+    <string name="settings_vm_read_zip_error">アーカイブを読み込めませんでした</string>
+    <string name="settings_vm_export_zip_ok">完全 ZIP アーカイブをエクスポートしました。</string>
+    <string name="settings_vm_export_zip_err">ZIP エクスポートエラー：%1$s</string>
+    <string name="settings_vm_import_zip_err">ZIP インポートエラー：%1$s</string>
+    <string name="settings_vm_abs_no_audio_lib">音声ライブラリが検出されませんでした</string>
+    <string name="settings_vm_abs_connected">%1$s として接続しました（%2$s）</string>
+    <string name="settings_vm_abs_connect_failed">Audiobookshelf への接続に失敗しました</string>
+    <string name="settings_vm_abs_error">Audiobookshelf エラー：%1$s</string>
+    <string name="settings_vm_abs_reset">Audiobookshelf の設定をリセットしました。</string>
+    <string name="settings_vm_kindle_error">Kindle エラー：%1$s</string>
+    <string name="settings_vm_kindle_cookies_cleared">Amazon セッション / Kindle Cookie を消去しました。</string>
+    <string name="settings_vm_recalc_error">価格再計算中にエラーが発生しました。</string>
+    <string name="error_unknown">不明</string>
+    <string name="worker_backup_running">バックアップ中…</string>
+    <string name="worker_backup_drive_ok">ローカル + Google Drive バックアップ完了（%1$d 冊%2$s）</string>
+    <string name="worker_backup_drive_error_fallback">Drive エラー</string>
+    <string name="worker_backup_drive_pending">ローカル完了（%1$d 冊）• Drive 待機中：%2$s</string>
+    <string name="worker_backup_local_only">ローカル完了（%1$d 冊）• Drive 未接続</string>
+    <string name="worker_backup_error">バックアップエラー：%1$s</string>
+    <string name="drive_not_authenticated">Google アカウント未ログイン</string>
+    <string name="drive_session_expired">Google セッションの有効期限が切れました。設定から Drive アカウントを再接続してください。</string>
+    <string name="drive_connect_first">先に設定画面で Google Drive アカウントを接続してください。</string>
+    <string name="drive_backup_empty_books">このバックアップには本が含まれていません。</string>
+    <string name="drive_backup_not_found">Google Drive フォルダに Litera のバックアップが見つかりません。</string>
+    <string name="drive_backup_no_valid_books">Google Drive 上に書籍を含むバックアップが見つかりませんでした。</string>
+    <string name="drive_restore_ok">Google Drive からの復元が完了しました（%1$d 冊）</string>
+    <string name="drive_auth_cancelled_detailed">サインインがキャンセルされたか Google Play Services により拒否されました（resultCode=%1$d）。アカウント選択画面が表示されない場合は、Google Cloud Console で %2$s の Android OAuth クライアント、SHA-1 %3$s、Google Drive API の有効化、およびテストユーザーの登録をご確認ください。</string>
+    <string name="drive_auth_consent_null">Google Drive 同意画面を利用できません（PendingIntent が null です）。</string>
+    <string name="drive_auth_default_account">認証済み Google アカウント</string>
+    <string name="drive_auth_empty_token">Google Play Services から空の Google Drive OAuth2 トークンが返されました。</string>
+    <string name="drive_auth_play_cancelled">Google Play Services のリクエストがキャンセルされました。</string>
+    <string name="auth_err_timeout">Google への接続がタイムアウトしました（15秒）。インターネット接続と Google Play Services をご確認ください。</string>
+    <string name="auth_err_generic">Google 接続エラー：%1$s</string>
+    <string name="auth_err_dev">Google サインインエラー（コード 10: DEVELOPER_ERROR）— Google Cloud Console でパッケージ名と SHA-1 をご確認ください%1$s。</string>
+    <string name="auth_err_network">Google ネットワークエラー（コード 7: NETWORK_ERROR）— インターネット接続をご確認ください。</string>
+    <string name="auth_err_canceled">サインインがキャンセルされました（コード %1$d：%2$s）。</string>
+    <string name="auth_err_sign_in_failed">Google サインイン失敗（コード 12500: SIGN_IN_FAILED）— Google Cloud Console で OAuth 同意画面とテストユーザーの設定をご確認ください%1$s。</string>
+    <string name="auth_err_sign_in_required">認証済みの Google アカウントがありません（コード 4: SIGN_IN_REQUIRED）— 端末に Google アカウントを追加するか Android OAuth クライアントをご確認ください。</string>
+    <string name="auth_err_other">Google サインインエラー（コード %1$d：%2$s）%3$s</string>
+    <string name="update_no_internet">アップデートを確認するためのインターネット接続がありません。</string>
+    <string name="update_check_failed">GitHub でアップデートを確認できませんでした：%1$s</string>
+    <string name="update_network_error">ネットワークエラー</string>
+    <string name="update_download_http_error">ダウンロードに失敗しました（HTTP %1$d）</string>
+    <string name="update_download_empty_body">GitHub Releases からの応答が空です</string>
+    <string name="update_download_failed">アップデートのダウンロードに失敗しました。</string>
+    <string name="update_dialog_title">アップデート v%1$s</string>
+    <string name="update_version_transition">現在：v%1$s → 最新：v%2$s</string>
+    <string name="update_default_notes">GitHub Releases (Meresis/Litera) で新しいバージョンが公開されています。ローカルのデータと表紙画像はすべて保持されます。</string>
+    <string name="update_whats_new_label">更新内容</string>
+    <string name="update_downloading_title">v%1$s をダウンロード中</string>
+    <string name="update_downloading_pct">%1$d%% • %2$s / %3$s</string>
+    <string name="update_downloading_bytes">%1$s ダウンロード済み…</string>
+    <string name="update_perm_title">権限が必要です</string>
+    <string name="update_ready_title">v%1$s のインストール準備完了</string>
+    <string name="update_perm_body">Android の設定で Litera による不明なアプリのインストールを許可してから、ここに戻ってアップデートを完了してください。</string>
+    <string name="update_ready_body">APK ファイル（%1$s）の準備ができました。システムインストーラーが自動で開かない場合は「インストール」をタップしてください。</string>
+    <string name="abs_err_missing_key">Audiobookshelf の API キーが入力されていません。</string>
+    <string name="abs_err_auth_rejected">API キーが拒否されました（HTTP %1$d）。Bearer トークンをご確認ください。</string>
+    <string name="abs_err_not_found">エンドポイントが見つかりません（HTTP 404）。Audiobookshelf サーバー URL をご確認ください。</string>
+    <string name="abs_err_server">Audiobookshelf サーバーエラー（HTTP %1$d）。</string>
+    <string name="abs_err_unexpected">Audiobookshelf から予期しない応答がありました（HTTP %1$d）。</string>
+    <string name="abs_err_invalid_url">無効な URL：http:// または https:// で始まる必要があります</string>
+    <string name="abs_err_unknown_host">サーバーが見つかりません：アドレスまたは接続をご確認ください。</string>
+    <string name="abs_err_timeout">Audiobookshelf への接続がタイムアウトしました。</string>
+    <string name="abs_err_ssl">安全な接続中に SSL/TLS 証明書エラーが発生しました。</string>
+    <string name="abs_default_library_name">音声ライブラリ</string>
+    <string name="abs_sync_enter_url">Audiobookshelf サーバーの URL を入力してください。</string>
+    <string name="abs_sync_enter_key">API キー (Bearer Token) を入力してください。</string>
+    <string name="abs_sync_already_running">同期はすでに実行中です</string>
+    <string name="abs_sync_not_configured">Audiobookshelf が未設定です</string>
+    <string name="abs_sync_configure_first">先に Audiobookshelf の URL と API キーを設定してください。</string>
+    <string name="abs_sync_auto_skipped">自動同期をスキップしました（無効またはオフライン）</string>
+    <string name="abs_sync_connecting">Audiobookshelf に接続中…</string>
+    <string name="abs_sync_no_book_libs">この Audiobookshelf サーバーにオーディオブックライブラリが見つかりません。</string>
+    <string name="abs_sync_importing_item">インポート中 %1$d/%2$d：%3$s</string>
+    <string name="abs_sync_failed">Audiobookshelf 同期中にエラーが発生しました。</string>
+    <string name="abs_sync_summary_text">%1$d 件同期 • %2$d 件追加 • %3$d 件更新</string>
+    <string-array name="changelog_v5_9">
+        <item>11言語への完全多言語対応 (i18n)：フランス語、英語、ドイツ語、スペイン語、ポルトガル語、イタリア語、ロシア語、簡体字中国語、日本語、トルコ語、アラビア語（ネイティブ RTL レイアウト対応）</item>
+        <item>「設定 → 外観と環境設定」に言語セレクターを新設（システム設定追従 + AppCompat アプリ別言語による即時切り替え）</item>
+        <item>日付、数値、グラフ、ユーロ表記、複数形処理、見切れ防止の柔軟な UI、アプリ内更新履歴を各言語向けにローカライズ</item>
+    </string-array>
+    <string-array name="changelog_v5_8">
+        <item>ほしい物リストの完全分離：「ほしい物リスト」に設定された書籍・コミック／マンガ・オーディオブックは、シリーズ・本棚・ライブラリ・積読（読書リスト）に表示されなくなりました</item>
+        <item>シリーズ詳細画面で、ほしい物リストに追加済みの未所持巻は「所持数」に含まれず、購入するまで「登録済み」バッジが表示されます</item>
+    </string-array>
+    <string-array name="changelog_v5_7">
+        <item>自動および手動アップデート機能を GitHub Releases (Meresis/Litera) へ移行</item>
+        <item>起動時のサイレント確認（2時間キャッシュ）、Material Design 3 のリリースノート画面、ダウンロード進捗表示、24時間の「あとで」スヌーズ（設定アイコンの控えめなバッジ付き）を搭載</item>
+    </string-array>
+    <string-array name="changelog_v5_6">
+        <item>Litera 公式 Android アプリアイコンを刷新（全解像度のアダプティブアイコン、丸型アイコン、Android 13 以降のモノクロアイコン、オンボーディングロゴに対応）</item>
+    </string-array>
+    <string-array name="changelog_v5_5">
+        <item>シリーズタブに並び替え機能を追加（シリーズ・本棚の両方に対応）：名前 A–Z / Z–A、追加日、冊数、著者、出版年、評価、購入価格、売却相場、読書進捗</item>
+    </string-array>
+    <string-array name="changelog_v5_4">
+        <item>積読タブにライブラリと同等のフル並び替えオプションを追加（積読・ほしい物リストの両方で、タイトル順、著者順、出版年、評価、購入価格、売却相場に加え、手動優先順、追加日、ページ数、ジャンル、形式に対応）</item>
+    </string-array>
+    <string-array name="changelog_v5_3">
+        <item>起動時の自動アップデート確認と設定画面の手動「確認」ボタンを復旧</item>
+    </string-array>
+    <string-array name="changelog_v5_2">
+        <item>「クリスマス・ロマンス」ジャンルおよび専用本棚を追加（カタログ選択、API 正規化、自動判定、統計、フィルターに対応）</item>
+    </string-array>
+    <string-array name="changelog_v5_1">
+        <item>ブランド表示の統一：ライブラリヘッダーに「Litera」タイトルを復活させ、書籍詳細とメイン画面からバージョンバッジを撤去</item>
+        <item>積読タブの高度な絞り込み：著者検索/選択、ステータス/貸出状況（積読・読書中・貸出中）、形式（紙の本・EPUB・音声）、長さ（短め・標準・長め）、シリーズ、本棚に対応し、件数表示とリセットを搭載</item>
+        <item>パフォーマンス最適化：統計集計と積読/シリーズのフィルタリングを Dispatchers.Default へオフロードし、キャッシュ・LazyColumn 仮想化・グラフのメモ化によりタブ切り替えの遅延を解消</item>
+    </string-array>
+    <string-array name="changelog_v5_0">
+        <item>Material Design 3 による全面刷新（アンスラサイトのチャコール &amp; アンバー配色、Plus Jakarta Sans 書体、折りたたみヘッダー、動的 FAB）</item>
+        <item>ライブラリ：ISBN スキャナー直結の検索バー、モーダル付きメディア/形式チップ、1:1（音声）と 2:3（書籍/コミック）の適応型表紙比率、視認性の高いステータスバッジ</item>
+        <item>積読（読書リスト）：スワイプ操作（読み始める / 読了にする）、ドラッグ＆ドロップ並び替え、ほしい物リストの空状態 UI を強化</item>
+        <item>シリーズと本棚：タブ順を積読と統一、コンテキストに応じた FAB（新規シリーズ / 新規本棚）、本棚カバー下のタイトル表示を修正</item>
+        <item>統計とデータ：DB マイグレーションによるジャンル正規化（Audio/EPUB 形式タグを除外）、形式とソースの厳密分離、カテゴリ別ドーナツグラフ配色と棒グラフ数値ラベル</item>
+        <item>Play Store 公開対応 &amp; オンボーディング：初回案内画面（読書形式・テーマ選択・スキャン/インポート）およびサポート・プライバシー・利用規約・ストア評価リンクを追加</item>
+    </string-array>
+    <string-array name="changelog_v4_18">
+        <item>設定に新カラーテーマを追加：デフォルト、ニュートラル（ソフトスレート &amp; リネン）、ミッドナイトブルー（ネイビー &amp; コニャック）、アンスラサイト（チャコールダーク &amp; アンバー）</item>
+        <item>外観設定で書体スタイルを選択可能に：デフォルト（Playfair + Plus Jakarta Sans）、モダン、クラシック、スタジオ</item>
+    </string-array>
+    <string-array name="changelog_v4_17">
+        <item>表紙検索エンジン (searchBookCovers) を共通化：パーソナル・ドキュメントの自動インポートでも「別の表紙を検索」と同じマルチソース検索（Goodreads → Apple Books → Google Books → Open Library → ISBN）を使用</item>
+        <item>自動インポートと手動検索で表紙の3段階プログレッシブ検索カスケードを共有</item>
+    </string-array>
+    <string-array name="changelog_v4_16">
+        <item>Kindle パーソナル・ドキュメント：表紙取得を修正（Google Books エンコーディング対応、高速な Apple Books / Google Books / Open Library 優先、汎用 MYCD サムネイルの除外）</item>
+        <item>Google Books、Apple Books FR、Open Library、BnF を横断するタイムアウト対策済み書誌マッチングパイプライン (findBestMatchForTitleAuthor)</item>
+        <item>cleanBookTitleAndAuthor を強化：ドット区切り・メールアドレス除去・「著者 - タイトル」分割・オフライン大文字小文字正規化に対応</item>
+    </string-array>
+    <string-array name="changelog_v4_15">
+        <item>Kindle タブの動作修正：デフォルトで「Kindle Cloud」を先頭に表示し、「Amazon コンテンツ」は常にパーソナル・ドキュメント (pdocs) を読み込み、単一ソース時はタブバーを非表示に</item>
+        <item>パーソナル・ドキュメントの自動メタデータ補完：タイトル/著者の高度なクリーニング、書誌検索、リアルタイム進捗付き HD 表紙ダウンロード</item>
+        <item>スキャン一覧に「すべて選択 / 解除」を追加し、「新規 / 取り込み済み」フィルターと一括ローカル削除確認に対応</item>
+    </string-array>
+    <string-array name="changelog_v4_14">
+        <item>Kindle 同期：「Amazon コンテンツ」タブが該当セクションを直接開くように改善（Cloud のみ有効時はパーソナル・ドキュメントへ直行）</item>
+        <item>GetContentOwnershipData、パッシブ通信監視、React DOM フォールバックに対応し抽出精度を向上</item>
+    </string-array>
+    <string-array name="changelog_v4_13">
+        <item>統合 Kindle 同期（ストア + Cloud / Send to Kindle）：1回の Amazon ログインで購入済み電子書籍 (EBOK) とパーソナル・ドキュメント (PDOC) を一括取得</item>
+        <item>Amazon 設定でのソース切り替え永続化、統合レビュー画面でのストア/Cloud フィルター・除外リスト・ローカル削除に対応</item>
+        <item>透過的な Room マイグレーション (v7 → v8) により EPUB ファイル名クリーニングと衝突しない PDOC ID 保存を実現</item>
+    </string-array>
+    <string-array name="changelog_v4_12">
+        <item>2ステップ手動 Kindle 同期：「スキャン / 一覧取得」で検出書籍の確認リストを開いてから同期可能に</item>
+        <item>永続化された Kindle 除外リスト：同期しない設定にした書籍を次回以降も記憶し、既存の除外対象をローカル削除するオプションも追加</item>
+        <item>Audiobookshelf 設定：インポート時のレイアウトずれを防ぐため同期ステータスを1行省略表示に変更</item>
+    </string-array>
+    <string-array name="changelog_v4_11">
+        <item>Kindle 同期をメインナビゲーション内の専用フルスクリーン画面へ移動し、操作ボタンの見切れを解消</item>
+        <item>フルハイトの Kindle WebView で「Kindle Cloud」と「Amazon コンテンツ」をワンタップ切り替え</item>
+    </string-array>
+    <string-array name="changelog_v4_10">
+        <item>Kindle WebView を修正：下部バーを Android ナビゲーションバーの上に配置、kindle-library でのデスクトップ User-Agent 対応、read.amazon.com 切り替えを追加</item>
+        <item>ページネーション対応 /kindle-library/search API と視覚的 DOM フォールバックによる2段階 Kindle 抽出</item>
+    </string-array>
+    <string-array name="changelog_v4_9">
+        <item>永続セッション &amp; 2FA 対応の内蔵 WebView による Kindle (Amazon) 同期（重複排除および評価・メモ・本棚・価格の保持に対応）</item>
+        <item>設定画面を Material 3 の4グループ構成と専用ボトムシートへ刷新</item>
+    </string-array>
+    <string-array name="changelog_v4_8">
+        <item>Audiobookshelf API 完全連携：AndroidKeyStore による API キー暗号化保存、/api/me 接続テスト、音声ライブラリ選択に対応</item>
+        <item>重複排除・個人データ保持・シリーズ紐付け・ローカル/Drive 表紙保存・起動時非ブロッキング同期を備えた Audiobookshelf 同期エンジン</item>
+        <item>音声の再生進捗自動トラッキング、Audiobookshelf バッジ、「Audiobookshelf で開く」ショートカットを追加</item>
+        <item>absItemId、progressPercent、lastAbsSyncAt を追加する透過的な Room マイグレーション (v6 → v7)</item>
+    </string-array>
+    <string-array name="changelog_v4_7">
+        <item>シリーズタブに「本棚」サブタブを追加（紙・電子を問わず設定済みの本棚を一覧表示、デフォルトはシリーズを先頭に表示）</item>
+        <item>修正：新しく追加したオーディオブックが「音声」タブに正しく表示されるように修正</item>
+    </string-array>
+    <string-array name="changelog_v4_6">
+        <item>シリーズタブをシリーズ管理専用に刷新（シリーズに属する電子書籍/Kindle 本もシリーズ内に直接表示）</item>
+        <item>本棚を紙・電子の両方で使えるライブラリの独立フィルターへ昇格</item>
+    </string-array>
+    <string-array name="changelog_v4_5">
+        <item>手動追加および Amazon インポート書籍のメタデータ保護：更新時に価格のみを再取得し、手動編集項目を上書きしないよう改善</item>
+        <item>metadataLocked フラグを追加する透過的な Room マイグレーション (v4 → v5)</item>
+    </string-array>
+    <string-array name="changelog_v4_4">
+        <item>タイトル／サブタイトル解析を修正し、汎用的な説明文がメインタイトルを上書きする問題を解消</item>
+        <item>編集画面に専用の「サブタイトル」欄とタイトル↔サブタイトルのワンタップ入れ替えを追加</item>
+        <item>選択した判型に対する厳密な定価整合性チェックとワンタップ標準価格補正を搭載</item>
+    </string-array>
+    <string-array name="changelog_v4_3">
+        <item>判型別の出版社標準定価テーブルを導入（「推定」ラベル表示と編集可能な購入価格の自動入力に対応）</item>
+        <item>売却相場推定を刷新：外れ値除外、中央値算出、定価75%上限（愛蔵版除く）、状態別のフォールバック計算</item>
+        <item>モバイル向け Amazon URL（/gp/aw/d/、/gp/product/、amzn.eu/d/）の WebView インポート検出を修正</item>
+    </string-array>
+    <string-array name="changelog_v4_2">
+        <item>詳細・編集画面で「ジャンル」項目を前面に配置し、主要ジャンルの候補と自由入力に対応</item>
+        <item>メインジャンルに応じた自動提案機能付きの本棚セレクターを追加</item>
+        <item>電子形式の選択を簡素化（Kindle をデフォルトに設定）し、出版社の誤認識による偽シリーズ生成を防ぐブラックリストを導入</item>
+    </string-array>
+    <string-array name="changelog_v4_1">
+        <item>メディア種別優先の新しい追加ハブ：書籍・コミック／マンガ・オーディオブックを選んでからスキャン・検索・手動入力が可能に</item>
+        <item>関連性とメディア種別に基づくリアルタイム検索候補と「Amazon で開く」直通ショートカット</item>
+        <item>メディア別専用メタデータ取得パイプライン（Google Books、BnF、Bedetheque、Audible/Audnexus、Apple Books、Amazon.fr）</item>
+    </string-array>
+    <string-array name="changelog_v4_0">
+        <item>シリーズ機能を全面刷新：専用 Room Saga テーブル、マルチソース自動判定、手動作成、詳細画面、未所持巻のほしい物登録に対応</item>
+        <item>コミック／マンガへのネイティブ対応：原作・作画・着色フィールドと Bedetheque 連携を追加</item>
+        <item>オーディオブックへのネイティブ対応：Audnexus、Apple Books Audio FR、Amazon.fr 経由でナレーター・再生時間・ソースを記録</item>
+        <item>ライブラリ・積読・シリーズ・統計の各画面にセグメント式のメディアフィルターバー（すべて / 書籍 / コミック / 音声）を搭載</item>
+    </string-array>
+    <string-array name="changelog_v3_8">
+        <item>削除同期を強化：削除した本の表紙画像をローカルおよび Google Drive から自動削除</item>
+        <item>バックアップ選択ダイアログ、自動リトライ、欠損表紙の再ダウンロードを備えた信頼性の高い Drive 復元</item>
+    </string-array>
+    <string-array name="changelog_v3_7">
+        <item>Google Drive の構成を整理：JSON バックアップを「Couvertures」と並ぶ専用の「Sauvegardes」サブフォルダへ集約</item>
+    </string-array>
+    <string-array name="changelog_v3_6">
+        <item>マルチユーザー Google Drive バックアップ：ログイン中のアカウントごとに専用の /Litera フォルダを自動検出・作成</item>
+    </string-array>
+    <string-array name="changelog_v3_5">
+        <item>スクロールで折りたたむ FAB、3つのショートカット付きクイックスキャナー、段階的開示フォームにより操作性を向上</item>
+    </string-array>
+    <string-array name="changelog_v3_4">
+        <item>コード検索、Kindle 自動検出、Room/FTS4、JSON/CSV バックアップ全体で Amazon ASIN (B0…) に完全対応</item>
+        <item>対話型 Amazon WebView インポートと拡張 ASIN 重複チェックを追加</item>
+    </string-array>
+    <string-array name="changelog_v3_3">
+        <item>6ソース構成のフランス語書籍メタデータ取得カスケード、HTML エンティティデコード、ピンチズーム対応の全画面表紙ビューアー、あらすじ常時表示を追加</item>
+    </string-array>
+    <string-array name="changelog_v3_2">
+        <item>厳格なプレースホルダー除外を備えたマルチソース CoverResolver とワンタップ表紙ピッカー（検索・カメラ・ギャラリー）を搭載</item>
+    </string-array>
+    <string-array name="changelog_v3_1">
+        <item>Activity コンテキストの適切な処理、15秒タイムアウト、詳細エラー診断により Google サインインのフリーズを解消</item>
+    </string-array>
+    <string-array name="changelog_v3_0">
+        <item>固定リリース署名キーと不明なアプリのインストール権限案内を備えたアプリ内 OTA アップデート機能を実装</item>
+    </string-array>
+    <string-array name="changelog_v2_0">
+        <item>Drive 復元対応のオンボーディング画面、積読/ほしい物の2タブリスト、古書売却相場推定を追加</item>
+    </string-array>
+    <string-array name="changelog_v1_0">
+        <item>オフラインファーストの Room + FTS4 + Paging 3 構成、CameraX + ML Kit ISBN スキャナー、メタデータ取得カスケード、Google Drive + JSON/CSV/ZIP バックアップを搭載</item>
+    </string-array>
+</resources>

@@ -1,9 +1,11 @@
 package com.litera.app.ui.screens.bookdetail
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.CoverProposal
 import com.litera.app.data.remote.CoverResolver
@@ -18,7 +20,9 @@ import com.litera.app.domain.repository.ResalePriceEstimator
 import com.litera.app.domain.util.GenreShelfCatalog
 import com.litera.app.domain.util.RetailPriceDefaults
 import com.litera.app.domain.util.SeriesNameGuard
+import com.litera.app.domain.util.localizedContext
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +33,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class BookDetailViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
     private val bookRepository: BookRepository,
     private val resalePriceEstimator: ResalePriceEstimator,
@@ -135,7 +140,7 @@ class BookDetailViewModel @Inject constructor(
                     val resaleEst = resalePriceEstimator.estimateResalePrice(provisional)
                     val updated = applyPriceOnlyRefresh(current, candidatePrice, resaleEst)
                     bookRepository.upsertBook(updated, triggerBackup = true)
-                    _refreshMessage.value = "Prix actualisés (métadonnées manuelles/Amazon conservées)."
+                    _refreshMessage.value = context.localizedContext().getString(R.string.detail_vm_prices_refreshed)
                     return@launch
                 }
 
@@ -193,7 +198,7 @@ class BookDetailViewModel @Inject constructor(
                 val resaleEst = resalePriceEstimator.estimateResalePrice(provisionalUpdated)
                 val updated = applyPriceOnlyRefresh(provisionalUpdated, candidate?.publisherPrice, resaleEst)
                 bookRepository.upsertBook(updated, triggerBackup = true)
-                _refreshMessage.value = "Fiche et prix actualisés."
+                _refreshMessage.value = context.localizedContext().getString(R.string.detail_vm_all_refreshed)
             } finally {
                 _isRefreshingMetadata.value = false
             }

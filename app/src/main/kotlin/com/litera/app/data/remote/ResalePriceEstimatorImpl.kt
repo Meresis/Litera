@@ -5,6 +5,7 @@ import com.litera.app.domain.model.BookCondition
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.PhysicalFormat
 import com.litera.app.domain.model.ResaleEstimate
+import com.litera.app.domain.model.ResaleEstimateSourceKind
 import com.litera.app.domain.repository.ResalePriceEstimator
 import com.litera.app.domain.util.RetailPriceDefaults
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +43,8 @@ class ResalePriceEstimatorImpl @Inject constructor(
                 maxPrice = 0.0,
                 sourceDescription = "Livre numérique non revendable",
                 sampleCount = 0,
-                isResalable = false
+                isResalable = false,
+                sourceKind = ResaleEstimateSourceKind.DIGITAL_NOT_RESALABLE
             )
         }
 
@@ -147,7 +149,8 @@ class ResalePriceEstimatorImpl @Inject constructor(
                     maxPrice = 0.0,
                     sourceDescription = "Aucune annonce valide",
                     sampleCount = 0,
-                    isResalable = false
+                    isResalable = false,
+                    sourceKind = ResaleEstimateSourceKind.NO_LISTINGS
                 )
             }
             val rawMedian = computeMedian(filteredPrices)
@@ -170,7 +173,8 @@ class ResalePriceEstimatorImpl @Inject constructor(
                 maxPrice = max,
                 sourceDescription = desc,
                 sampleCount = count,
-                isResalable = true
+                isResalable = true,
+                sourceKind = ResaleEstimateSourceKind.LISTING_MEDIAN
             )
         }
 
@@ -211,7 +215,9 @@ class ResalePriceEstimatorImpl @Inject constructor(
                 maxPrice = maxPrice,
                 sourceDescription = "Décote marché FR (${(conditionFactor * 100).roundToInt()} % du neuf)",
                 sampleCount = 0,
-                isResalable = true
+                isResalable = true,
+                sourceKind = ResaleEstimateSourceKind.MARKET_DISCOUNT,
+                conditionDiscountPercent = (conditionFactor * 100).roundToInt()
             )
         }
 

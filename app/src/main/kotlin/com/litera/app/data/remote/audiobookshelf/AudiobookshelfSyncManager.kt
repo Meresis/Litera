@@ -3,7 +3,9 @@ package com.litera.app.data.remote.audiobookshelf
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import com.litera.app.R
 import com.litera.app.data.backup.BackupScheduler
+import com.litera.app.domain.util.localizedContext
 import com.litera.app.data.local.AudiobookshelfSecretStore
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.domain.model.AudiobookshelfConfig
@@ -41,7 +43,8 @@ class AudiobookshelfSyncManager private constructor(
     private val readConfig: suspend () -> AudiobookshelfConfig,
     private val saveConnectionInfo: suspend (String, String?, List<AudiobookshelfLibrary>, Set<String>) -> Unit,
     private val saveLastSync: suspend (Long, String) -> Unit,
-    private val triggerDriveAndLocalBackup: () -> Unit
+    private val triggerDriveAndLocalBackup: () -> Unit,
+    private val appContext: Context? = null
 ) {
 
     @Inject
@@ -65,7 +68,8 @@ class AudiobookshelfSyncManager private constructor(
             preferencesManager.setAbsConnectionInfo(url, username, libs, selectedIds)
         },
         saveLastSync = { at, summary -> preferencesManager.updateAbsLastSync(at, summary) },
-        triggerDriveAndLocalBackup = { backupScheduler.scheduleIncrementalBackup() }
+        triggerDriveAndLocalBackup = { backupScheduler.scheduleIncrementalBackup() },
+        appContext = context
     )
 
     companion object {
@@ -114,6 +118,11 @@ class AudiobookshelfSyncManager private constructor(
         }
     }
 
+    private fun str(resId: Int, fallback: String, vararg args: Any): String {
+        val ctx = appContext?.localizedContext() ?: return fallback
+        return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+    }
+
     suspend fun testConnection(
         serverUrl: String,
         apiKey: String
@@ -121,8 +130,8 @@ class AudiobookshelfSyncManager private constructor(
         try {
             val cleanUrl = PreferencesManager.normalizeServerUrl(serverUrl)
             val effectiveKey = apiKey.trim().ifBlank { secretStore.getApiKey().orEmpty() }
-            if (cleanUrl.isBlank()) error("Renseignez l'URL du serveur Audiobookshelf.")
-            if (effectiveKey.isBlank()) error("Renseignez votre clé API (Token Bearer).")
+            if (cleanUrl.isBlank()) error(str(R.string.abs_sync_enter_url, "Renseignez l'URL du serveur Audiobookshelf."))
+            if (effectiveKey.isBlank()) error(str(R.string.abs_sync_enter_key, "Renseignez votre clé API (Token Bearer)."))
 
             val me = client.fetchMe(cleanUrl, effectiveKey)
             val libraries = client.fetchBookLibraries(cleanUrl, effectiveKey)
@@ -144,7 +153,7 @@ class AudiobookshelfSyncManager private constructor(
 
     suspend fun sync(isAutoLaunch: Boolean = false): Result<AudiobookshelfSyncResult> = withContext(Dispatchers.IO) {
         if (isAutoLaunch && syncMutex.isLocked) {
-            return@withContext Result.failure(IllegalStateException("Synchronisation déjà en cours"))
+            return@withContext Result.failure(IllegalStateException(str(R.string.abs_sync_already_running, "Synchronisation déjà en cours")))
         }
         syncMutex.withLock {
             try {
@@ -154,18 +163,18 @@ class AudiobookshelfSyncManager private constructor(
 
                 if (cleanUrl.isBlank() || apiKey.isEmpty()) {
                     if (isAutoLaunch) {
-                        return@withLock Result.failure(IllegalStateException("Audiobookshelf non configuré"))
+                        return@withLock Result.failure(IllegalStateException(str(R.string.abs_sync_not_configured, "Audiobookshelf non configuré")))
                     }
-                    error("Configurez d'abord l'URL et la clé API Audiobookshelf.")
+                    error(str(R.string.abs_sync_configure_first, "Configurez d'abord l'URL et la clé API Audiobookshelf."))
                 }
 
                 if (isAutoLaunch && (!config.autoSyncOnLaunch || !isNetworkAvailableProvider())) {
-                    return@withLock Result.failure(IllegalStateException("Synchro auto ignorée (désactivée ou hors-ligne)"))
+                    return@withLock Result.failure(IllegalStateException(str(R.string.abs_sync_auto_skipped, "Synchro auto ignorée (désactivée ou hors-ligne)")))
                 }
 
                 _syncState.value = AudiobookshelfSyncState(
                     isSyncing = true,
-                    progressMessage = "Connexion à Audiobookshelf..."
+                    progressMessage = str(R.string.abs_sync_connecting, "Connexion à Audiobookshelf...")
                 )
 
                 val me = client.fetchMe(cleanUrl, apiKey)
@@ -179,7 +188,7 @@ class AudiobookshelfSyncManager private constructor(
                     .ifEmpty { bookLibraries.map { it.id }.toSet() }
 
                 if (targetLibraryIds.isEmpty()) {
-                    error("Aucune bibliothèque de livres audio trouvée sur ce serveur Audiobookshelf.")
+                    error(str(R.string.abs_sync_no_book_libs, "Aucune bibliothèque de livres audio trouvée sur ce serveur Audiobookshelf."))
                 }
 
                 val collectedItems = linkedMapOf<String, AbsLibraryItem>()
@@ -206,9 +215,14 @@ class AudiobookshelfSyncManager private constructor(
 
                 val itemsList = collectedItems.values.toList()
                 val totalCount = itemsList.size
+                val syncingMsg = appContext?.localizedContext()?.resources?.getQuantityString(
+                    R.plurals.abs_syncing_books,
+                    totalCount,
+                    totalCount
+                ) ?: "Synchronisation de $totalCount livre(s) audio..."
                 _syncState.value = AudiobookshelfSyncState(
                     isSyncing = true,
-                    progressMessage = "Synchronisation de $totalCount livre(s) audio...",
+                    progressMessage = syncingMsg,
                     progressCurrent = 0,
                     progressTotal = totalCount
                 )
@@ -224,7 +238,13 @@ class AudiobookshelfSyncManager private constructor(
                 itemsList.forEachIndexed { index, item ->
                     _syncState.value = AudiobookshelfSyncState(
                         isSyncing = true,
-                        progressMessage = "Importation ${index + 1}/$totalCount : ${item.title}",
+                        progressMessage = str(
+                            R.string.abs_sync_importing_item,
+                            "Importation ${index + 1}/$totalCount : ${item.title}",
+                            index + 1,
+                            totalCount,
+                            item.title
+                        ),
                         progressCurrent = index + 1,
                         progressTotal = totalCount
                     )
@@ -317,7 +337,7 @@ class AudiobookshelfSyncManager private constructor(
                 _syncState.value = AudiobookshelfSyncState(isSyncing = false)
                 throw ce
             } catch (t: Throwable) {
-                val err = t.localizedMessage ?: "Erreur lors de la synchronisation Audiobookshelf."
+                val err = t.localizedMessage ?: str(R.string.abs_sync_failed, "Erreur lors de la synchronisation Audiobookshelf.")
                 _syncState.value = AudiobookshelfSyncState(
                     isSyncing = false,
                     lastError = if (isAutoLaunch) null else err
@@ -328,9 +348,13 @@ class AudiobookshelfSyncManager private constructor(
     }
 
     private fun buildSummaryText(total: Int, added: Int, updated: Int): String {
+        val ctx = appContext?.localizedContext()
+        if (ctx != null) {
+            return ctx.getString(R.string.abs_sync_summary_text, total, added, updated)
+        }
         val totalLabel = if (total > 1) "livres synchronisés" else "livre synchronisé"
         val addedLabel = if (added > 1) "ajoutés" else "ajouté"
-        val updatedLabel = if (updated > 1) "mis à jour" else "mis à jour"
+        val updatedLabel = "mis à jour"
         return "$total $totalLabel • $added $addedLabel • $updated $updatedLabel"
     }
 }

@@ -1,10 +1,51 @@
 package com.litera.app.domain.util
 
+import android.content.Context
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
+import com.litera.app.R
 import kotlinx.coroutines.TimeoutCancellationException
 
 object GoogleAuthErrorFormatter {
+
+    fun formatThrowable(
+        context: Context,
+        throwable: Throwable,
+        sha1Hint: String = ""
+    ): String {
+        val ctx = context.localizedContext()
+        if (throwable is TimeoutCancellationException) {
+            return ctx.getString(R.string.auth_err_timeout)
+        }
+        val apiEx = findApiException(throwable)
+        if (apiEx != null) {
+            return formatStatusCode(ctx, apiEx.statusCode, apiEx.localizedMessage, sha1Hint)
+        }
+        val msg = throwable.localizedMessage?.takeIf { it.isNotBlank() } ?: throwable.javaClass.simpleName
+        return ctx.getString(R.string.auth_err_generic, msg)
+    }
+
+    fun formatStatusCode(
+        context: Context,
+        statusCode: Int,
+        rawMessage: String? = null,
+        sha1Hint: String = ""
+    ): String {
+        val ctx = context.localizedContext()
+        val codeName = CommonStatusCodes.getStatusCodeString(statusCode)
+        val shaSuffix = if (sha1Hint.isNotBlank()) " (package com.litera.app • SHA-1 $sha1Hint)" else ""
+        return when (statusCode) {
+            CommonStatusCodes.DEVELOPER_ERROR -> ctx.getString(R.string.auth_err_dev, shaSuffix)
+            CommonStatusCodes.NETWORK_ERROR -> ctx.getString(R.string.auth_err_network)
+            CommonStatusCodes.CANCELED, 12501 -> ctx.getString(R.string.auth_err_canceled, statusCode, codeName)
+            12500 -> ctx.getString(R.string.auth_err_sign_in_failed, shaSuffix)
+            CommonStatusCodes.SIGN_IN_REQUIRED -> ctx.getString(R.string.auth_err_sign_in_required)
+            else -> {
+                val detail = rawMessage?.takeIf { it.isNotBlank() }?.let { " — $it" }.orEmpty()
+                ctx.getString(R.string.auth_err_other, statusCode, codeName, detail)
+            }
+        }
+    }
 
     fun formatThrowable(throwable: Throwable, sha1Hint: String = ""): String {
         if (throwable is TimeoutCancellationException) {

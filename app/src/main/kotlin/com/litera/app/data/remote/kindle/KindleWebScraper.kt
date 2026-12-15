@@ -1,5 +1,51 @@
 package com.litera.app.data.remote.kindle
 
+import android.content.Context
+import com.google.gson.Gson
+import com.litera.app.R
+import com.litera.app.domain.util.localizedContext
+
+data class KindleScraperMessages(
+    val noSource: String = "Activez au moins une source Kindle (Store ou Documents personnels) dans les Réglages.",
+    val scanSource: String = "Scan %1\$s (%2\$d)...",
+    val scanStore: String = "Scan Kindle Store...",
+    val scanPdocs: String = "Scan Documents personnels (Cloud)...",
+    val scanMycdSource: String = "Scan Contenu Amazon — %1\$s (%2\$d)...",
+    val scanMycdStore: String = "Scan Contenu Amazon — Kindle Store...",
+    val scanMycdPdocs: String = "Scan Contenu Amazon — Documents personnels...",
+    val extractingDom: String = "Extraction DOM depuis Contenu et appareils...",
+    val wrongPagePdocs: String = "Cette page affiche des achats Kindle Store alors que seul « Documents personnels (Cloud) » est activé. Ouvrez « Documents personnels » ou activez Kindle Store dans les Réglages.",
+    val wrongPageStore: String = "Cette page affiche des documents personnels alors que seul « Kindle Store » est activé. Basculez vers « Livres achetés » ou activez Documents personnels dans les Réglages.",
+    val visualScan: String = "Analyse visuelle de la bibliothèque Kindle...",
+    val loadingTitles: String = "Chargement des titres (%1\$d détectés)...",
+    val sessionExpired: String = "Session Amazon expirée. Veuillez vous reconnecter puis relancer le scan.",
+    val labelStore: String = "Kindle Store",
+    val labelPdocs: String = "Documents personnels"
+) {
+    companion object {
+        fun fromContext(context: Context): KindleScraperMessages {
+            val ctx = context.localizedContext()
+            return KindleScraperMessages(
+                noSource = ctx.getString(R.string.kindle_no_source_error),
+                scanSource = ctx.getString(R.string.kindle_js_scan_source),
+                scanStore = ctx.getString(R.string.kindle_js_scan_store),
+                scanPdocs = ctx.getString(R.string.kindle_js_scan_pdocs),
+                scanMycdSource = ctx.getString(R.string.kindle_js_scan_mycd_source),
+                scanMycdStore = ctx.getString(R.string.kindle_js_scan_mycd_store),
+                scanMycdPdocs = ctx.getString(R.string.kindle_js_scan_mycd_pdocs),
+                extractingDom = ctx.getString(R.string.kindle_js_extracting_dom),
+                wrongPagePdocs = ctx.getString(R.string.kindle_js_wrong_page_pdocs),
+                wrongPageStore = ctx.getString(R.string.kindle_js_wrong_page_store),
+                visualScan = ctx.getString(R.string.kindle_js_visual_scan),
+                loadingTitles = ctx.getString(R.string.kindle_js_loading_titles),
+                sessionExpired = ctx.getString(R.string.kindle_js_session_expired),
+                labelStore = "Kindle Store",
+                labelPdocs = ctx.getString(R.string.kindle_portal_amazon_content)
+            )
+        }
+    }
+}
+
 enum class KindlePortal(val label: String) {
     KINDLE_CLOUD("Kindle Cloud"),
     AMAZON_PDOCS("Contenu Amazon")
@@ -189,12 +235,22 @@ object KindleWebScraper {
      */
     fun buildExtractionJs(
         includeStore: Boolean = true,
-        includePdocs: Boolean = true
-    ): String = """
+        includePdocs: Boolean = true,
+        messages: KindleScraperMessages = KindleScraperMessages()
+    ): String {
+        val msgJson = Gson().toJson(messages)
+        return """
         (function() {
           if (!window.LiteraKindleBridge) { return; }
           var INCLUDE_STORE = $includeStore;
           var INCLUDE_PDOCS = $includePdocs;
+          var __L = $msgJson;
+          function fmt(tpl, a, b) {
+            var s = String(tpl || '');
+            if (a !== undefined) s = s.replace('%1${'$'}s', String(a)).replace('%1${'$'}d', String(a));
+            if (b !== undefined) s = s.replace('%2${'$'}s', String(b)).replace('%2${'$'}d', String(b));
+            return s;
+          }
 
           function reportProgress(msg) {
             try { window.LiteraKindleBridge.onProgress(msg); } catch(e) {}
@@ -207,7 +263,7 @@ object KindleWebScraper {
           }
 
           if (!INCLUDE_STORE && !INCLUDE_PDOCS) {
-            reportError("Activez au moins une source Kindle (Store ou Documents personnels) dans les Réglages.");
+            reportError(__L.noSource);
             return;
           }
 
@@ -313,7 +369,7 @@ object KindleWebScraper {
               });
               token = data.paginationToken || null;
               pageCount++;
-              reportProgress("Scan " + label + " (" + sourceCount + ")...");
+              reportProgress(fmt(__L.scanSource, label, sourceCount));
             } while (token && pageCount < maxPages);
           }
 
@@ -322,18 +378,18 @@ object KindleWebScraper {
             var authExpired = false;
 
             if (INCLUDE_STORE) {
-              reportProgress("Scan Kindle Store...");
+              reportProgress(__L.scanStore);
               try {
-                await fetchInternalLibraryType('BOOKS', 'kindle_store', 'Kindle Store', acc);
+                await fetchInternalLibraryType('BOOKS', 'kindle_store', __L.labelStore, acc);
               } catch (errStore) {
                 if (errStore && errStore.code === 'AUTH_EXPIRED') authExpired = true;
               }
             }
 
             if (INCLUDE_PDOCS && !authExpired) {
-              reportProgress("Scan Documents personnels (Cloud)...");
+              reportProgress(__L.scanPdocs);
               try {
-                await fetchInternalLibraryType('PDOC', 'kindle_pdoc', 'Documents personnels', acc);
+                await fetchInternalLibraryType('PDOC', 'kindle_pdoc', __L.labelPdocs, acc);
               } catch (errPdoc) {
                 if (errPdoc && errPdoc.code === 'AUTH_EXPIRED') authExpired = true;
               }
@@ -428,7 +484,7 @@ object KindleWebScraper {
               items.forEach(function(it) {
                 if (normalizeApiItem(it, acc, sourceTag)) sourceCount++;
               });
-              reportProgress("Scan Contenu Amazon — " + label + " (" + sourceCount + ")...");
+              reportProgress(fmt(__L.scanMycdSource, label, sourceCount));
               batchCount++;
               startIndex += items.length;
               var totalCount = (ownership && typeof ownership.totalContentCount === 'number') ? ownership.totalContentCount : -1;
@@ -482,7 +538,7 @@ object KindleWebScraper {
               items.forEach(function(it) {
                 if (normalizeApiItem(it, acc, sourceTag)) sourceCount++;
               });
-              reportProgress("Scan Contenu Amazon — " + label + " (" + sourceCount + ")...");
+              reportProgress(fmt(__L.scanMycdSource, label, sourceCount));
               batchCount++;
               startIndex += items.length;
               hasMore = !!(ownership && ownership.hasMoreItems && items.length > 0);
@@ -555,11 +611,11 @@ object KindleWebScraper {
             var endpoint = state.ajaxUrl || '/hz/mycd/digital-console/ajax';
 
             if (INCLUDE_STORE) {
-              reportProgress("Scan Contenu Amazon — Kindle Store...");
+              reportProgress(__L.scanMycdStore);
               try {
-                var storeCount = await fetchMycdSource('kindle_store', 'Kindle Store', csrfToken, clientId, endpoint, acc);
+                var storeCount = await fetchMycdSource('kindle_store', __L.labelStore, csrfToken, clientId, endpoint, acc);
                 if (storeCount === 0 && endpoint !== '/hz/mycd/ajax') {
-                  await fetchMycdSource('kindle_store', 'Kindle Store', csrfToken, clientId, '/hz/mycd/ajax', acc);
+                  await fetchMycdSource('kindle_store', __L.labelStore, csrfToken, clientId, '/hz/mycd/ajax', acc);
                 }
               } catch (eStore) {
                 if (eStore && eStore.code === 'AUTH_EXPIRED') authExpired = true;
@@ -567,11 +623,11 @@ object KindleWebScraper {
             }
 
             if (INCLUDE_PDOCS && !authExpired) {
-              reportProgress("Scan Contenu Amazon — Documents personnels...");
+              reportProgress(__L.scanMycdPdocs);
               try {
-                var pdocCount = await fetchMycdSource('kindle_pdoc', 'Documents personnels', csrfToken, clientId, endpoint, acc);
+                var pdocCount = await fetchMycdSource('kindle_pdoc', __L.labelPdocs, csrfToken, clientId, endpoint, acc);
                 if (pdocCount === 0 && endpoint !== '/hz/mycd/ajax') {
-                  await fetchMycdSource('kindle_pdoc', 'Documents personnels', csrfToken, clientId, '/hz/mycd/ajax', acc);
+                  await fetchMycdSource('kindle_pdoc', __L.labelPdocs, csrfToken, clientId, '/hz/mycd/ajax', acc);
                 }
               } catch (ePdoc) {
                 if (ePdoc && ePdoc.code === 'AUTH_EXPIRED') authExpired = true;
@@ -588,7 +644,7 @@ object KindleWebScraper {
           }
 
           function extractMycdBooks() {
-            reportProgress("Extraction DOM depuis Contenu et appareils...");
+            reportProgress(__L.extractingDom);
             var asinRegex = /\b(B0[A-Z0-9]{8}|[0-9]{9}[0-9X])\b/i;
             var idCleanRegex = /[^A-Z0-9_-]/gi;
             var pageSource = pathname.indexOf('/pdocs') !== -1
@@ -766,9 +822,9 @@ object KindleWebScraper {
             var results = Object.keys(acc).map(function(k) { return acc[k]; });
             if (results.length === 0 && skippedOtherSourceCount > 0) {
               if (!INCLUDE_STORE && INCLUDE_PDOCS) {
-                reportError("Cette page affiche des achats Kindle Store alors que seul « Documents personnels (Cloud) » est activé. Ouvrez « Documents personnels » ou activez Kindle Store dans les Réglages.");
+                reportError(__L.wrongPagePdocs);
               } else {
-                reportError("Cette page affiche des documents personnels alors que seul « Kindle Store » est activé. Basculez vers « Livres achetés » ou activez Documents personnels dans les Réglages.");
+                reportError(__L.wrongPageStore);
               }
               return;
             }
@@ -776,7 +832,7 @@ object KindleWebScraper {
           }
 
           function runDomFallback() {
-            reportProgress("Analyse visuelle de la bibliothèque Kindle...");
+            reportProgress(__L.visualScan);
             var asinRegex = /\b(B0[A-Z0-9]{8}|[0-9]{9}[0-9X])\b/i;
             var idCleanRegex = /[^A-Z0-9_-]/gi;
             var defaultDomSource = (!INCLUDE_STORE && INCLUDE_PDOCS) ? 'kindle_pdoc' : 'kindle_store';
@@ -941,7 +997,7 @@ object KindleWebScraper {
               var atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 20;
               if (step < maxSteps && !atBottom && stableTicks < 3) {
                 step++;
-                reportProgress("Chargement des titres (" + count + " détectés)...");
+                reportProgress(fmt(__L.loadingTitles, count));
                 scroller.scrollTop += Math.max(400, Math.floor(scroller.clientHeight * 0.8));
                 setTimeout(tick, 250);
               } else {
@@ -956,7 +1012,7 @@ object KindleWebScraper {
           if (isMycdPage) {
             tryMycdAjax().then(function(res) {
               if (res && res.authExpired) {
-                reportError("Session Amazon expirée. Veuillez vous reconnecter puis relancer le scan.");
+                reportError(__L.sessionExpired);
               } else if (res && res.books && res.books.length > 0) {
                 finishWith(res.books);
               } else {
@@ -968,7 +1024,7 @@ object KindleWebScraper {
           } else {
             tryInternalApi().then(function(res) {
               if (res && res.authExpired) {
-                reportError("Session Amazon expirée. Veuillez vous reconnecter puis relancer le scan.");
+                reportError(__L.sessionExpired);
               } else if (res && res.books && res.books.length > 0) {
                 finishWith(res.books);
               } else {
@@ -980,4 +1036,5 @@ object KindleWebScraper {
           }
         })();
     """.trimIndent()
+    }
 }

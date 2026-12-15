@@ -8,6 +8,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.litera.app.BuildConfig
+import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.drive.DriveAuthState
 import com.litera.app.data.remote.drive.DriveInitResult
@@ -17,6 +18,7 @@ import com.litera.app.domain.model.AppColorTheme
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.repository.BackupRepository
 import com.litera.app.domain.util.GoogleAuthErrorFormatter
+import com.litera.app.domain.util.localizedContext
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -73,15 +75,22 @@ class OnboardingViewModel @Inject constructor(
         viewModelScope.launch { preferencesManager.setPreferredMediaCategories(next) }
     }
 
+    private fun loc() = context.localizedContext()
+
     fun importCsvFromUri(uri: Uri, onFinished: () -> Unit) {
         viewModelScope.launch {
+            val lCtx = loc()
             _uiState.update {
-                it.copy(isRestoring = true, errorMessage = null, statusMessage = "Import CSV / Goodreads en cours...")
+                it.copy(
+                    isRestoring = true,
+                    errorMessage = null,
+                    statusMessage = lCtx.getString(R.string.onboarding_csv_in_progress)
+                )
             }
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     val csv = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                        ?: error("Impossible de lire le fichier CSV")
+                        ?: error(lCtx.getString(R.string.onboarding_csv_read_error))
                     backupRepository.importCsv(csv)
                 }
             }
@@ -89,7 +98,14 @@ class OnboardingViewModel @Inject constructor(
                 onSuccess = { importedCount ->
                     preferencesManager.setOnboardingCompleted(true)
                     _uiState.update {
-                        it.copy(isRestoring = false, statusMessage = "$importedCount livre(s) importé(s).")
+                        it.copy(
+                            isRestoring = false,
+                            statusMessage = lCtx.resources.getQuantityString(
+                                R.plurals.import_csv_success,
+                                importedCount,
+                                importedCount
+                            )
+                        )
                     }
                     onFinished()
                 },
@@ -98,7 +114,7 @@ class OnboardingViewModel @Inject constructor(
                         it.copy(
                             isRestoring = false,
                             statusMessage = null,
-                            errorMessage = err.localizedMessage ?: "Échec de l'import CSV."
+                            errorMessage = err.localizedMessage ?: lCtx.getString(R.string.onboarding_csv_failed)
                         )
                     }
                 }
@@ -109,11 +125,12 @@ class OnboardingViewModel @Inject constructor(
     fun signInWithGoogle(activity: Activity?, onCompleteWithoutRestore: () -> Unit) {
         if (_uiState.value.isConnecting) return
         viewModelScope.launch {
+            val lCtx = loc()
             _uiState.update {
                 it.copy(
                     isConnecting = true,
                     errorMessage = null,
-                    statusMessage = "Connexion à Google..."
+                    statusMessage = lCtx.getString(R.string.onboarding_google_connecting)
                 )
             }
             try {
@@ -125,7 +142,7 @@ class OnboardingViewModel @Inject constructor(
                         _uiState.update {
                             it.copy(
                                 isConnecting = false,
-                                statusMessage = "Sélection du compte Google...",
+                                statusMessage = lCtx.getString(R.string.onboarding_google_select_account),
                                 pendingConsentIntent = auth.pendingIntent
                             )
                         }
@@ -147,7 +164,7 @@ class OnboardingViewModel @Inject constructor(
                     it.copy(
                         isConnecting = false,
                         statusMessage = null,
-                        errorMessage = GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1)
+                        errorMessage = GoogleAuthErrorFormatter.formatThrowable(lCtx, t, BuildConfig.SIGNING_SHA1)
                     )
                 }
             }
@@ -159,12 +176,13 @@ class OnboardingViewModel @Inject constructor(
     }
 
     fun onConsentLaunchFailed(error: Throwable) {
+        val lCtx = loc()
         _uiState.update {
             it.copy(
                 isConnecting = false,
                 statusMessage = null,
                 pendingConsentIntent = null,
-                errorMessage = GoogleAuthErrorFormatter.formatThrowable(error, BuildConfig.SIGNING_SHA1)
+                errorMessage = GoogleAuthErrorFormatter.formatThrowable(lCtx, error, BuildConfig.SIGNING_SHA1)
             )
         }
     }
@@ -176,11 +194,12 @@ class OnboardingViewModel @Inject constructor(
         onCompleteWithoutRestore: () -> Unit
     ) {
         viewModelScope.launch {
+            val lCtx = loc()
             _uiState.update {
                 it.copy(
                     isConnecting = true,
                     errorMessage = null,
-                    statusMessage = "Finalisation de l'autorisation..."
+                    statusMessage = lCtx.getString(R.string.onboarding_google_finalizing)
                 )
             }
             try {
@@ -202,7 +221,7 @@ class OnboardingViewModel @Inject constructor(
                             it.copy(
                                 isConnecting = false,
                                 statusMessage = null,
-                                errorMessage = "Autorisation Google incomplète."
+                                errorMessage = lCtx.getString(R.string.onboarding_google_incomplete)
                             )
                         }
                     }
@@ -214,7 +233,7 @@ class OnboardingViewModel @Inject constructor(
                     it.copy(
                         isConnecting = false,
                         statusMessage = null,
-                        errorMessage = GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1)
+                        errorMessage = GoogleAuthErrorFormatter.formatThrowable(lCtx, t, BuildConfig.SIGNING_SHA1)
                     )
                 }
             }
@@ -222,7 +241,8 @@ class OnboardingViewModel @Inject constructor(
     }
 
     private suspend fun onGoogleAuthorized(onCompleteWithoutRestore: () -> Unit) {
-        _uiState.update { it.copy(statusMessage = "Vérification du dossier Drive & Couvertures...") }
+        val lCtx = loc()
+        _uiState.update { it.copy(statusMessage = lCtx.getString(R.string.onboarding_drive_checking)) }
         val initRes = try {
             withTimeout(15_000L) {
                 driveSyncService.initializeAndCheckBackup()
@@ -241,7 +261,10 @@ class OnboardingViewModel @Inject constructor(
                             isConnecting = false,
                             isConnected = true,
                             initResult = result,
-                            statusMessage = "Sauvegarde trouvée sur Google Drive (${result.existingBackupName ?: "Litera"})."
+                            statusMessage = lCtx.getString(
+                                R.string.onboarding_drive_found_named,
+                                result.existingBackupName ?: lCtx.getString(R.string.app_name)
+                            )
                         )
                     }
                 } else {
@@ -256,7 +279,10 @@ class OnboardingViewModel @Inject constructor(
                         isConnecting = false,
                         isConnected = true,
                         statusMessage = null,
-                        errorMessage = "Connecté, mais dossier Drive inaccessible : ${err.localizedMessage ?: err.javaClass.simpleName}"
+                        errorMessage = lCtx.getString(
+                            R.string.onboarding_drive_inaccessible,
+                            err.localizedMessage ?: err.javaClass.simpleName
+                        )
                     )
                 }
             }
@@ -265,7 +291,14 @@ class OnboardingViewModel @Inject constructor(
 
     fun restoreFromDrive(onFinished: () -> Unit) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isRestoring = true, errorMessage = null, statusMessage = "Restauration des livres et couvertures...") }
+            val lCtx = loc()
+            _uiState.update {
+                it.copy(
+                    isRestoring = true,
+                    errorMessage = null,
+                    statusMessage = lCtx.getString(R.string.onboarding_restoring_books)
+                )
+            }
             val result = driveSyncService.restoreLibraryAndCoversFromDrive()
             result.fold(
                 onSuccess = {
@@ -278,7 +311,7 @@ class OnboardingViewModel @Inject constructor(
                         it.copy(
                             isRestoring = false,
                             statusMessage = null,
-                            errorMessage = err.localizedMessage ?: "Échec de la restauration."
+                            errorMessage = err.localizedMessage ?: lCtx.getString(R.string.onboarding_restore_failed)
                         )
                     }
                 }

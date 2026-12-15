@@ -69,6 +69,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -77,12 +78,14 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.litera.app.R
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.ReadingStatus
 import com.litera.app.ui.components.AmazonWebImportDialog
 import com.litera.app.ui.components.BookCoverImage
 import com.litera.app.ui.components.QuickAddBookSheet
+import com.litera.app.ui.i18n.localizedLabel
 import java.util.concurrent.Executors
 
 @Composable
@@ -161,7 +164,7 @@ fun ScannerScreen(
                     )
             )
             Text(
-                text = "Alignez le code-barres EAN-13 ou le texte ISBN imprimé",
+                text = stringResource(R.string.scanner_align_hint),
                 style = MaterialTheme.typography.labelMedium,
                 color = Color.White,
                 textAlign = TextAlign.Center,
@@ -178,20 +181,20 @@ fun ScannerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Autorisation caméra requise",
+                    text = stringResource(R.string.scanner_permission_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = Color.White
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Litera utilise la caméra pour lire instantanément les codes-barres et les ISBN imprimés.",
+                    text = stringResource(R.string.scanner_permission_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White.copy(alpha = 0.8f),
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) {
-                    Text("Autoriser la caméra")
+                    Text(stringResource(R.string.scanner_permission_cta))
                 }
             }
         }
@@ -213,7 +216,7 @@ fun ScannerScreen(
                         color = Color.White
                     )
                     Text(
-                        text = state.lastFeedbackText ?: "Reconnaissance en cours...",
+                        text = state.lastFeedbackText ?: stringResource(R.string.scanner_recognizing),
                         color = Color.White,
                         style = MaterialTheme.typography.labelLarge
                     )
@@ -235,7 +238,11 @@ fun ScannerScreen(
                 shape = RoundedCornerShape(50)
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Retour", tint = Color.White)
+                    Icon(
+                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.action_back),
+                        tint = Color.White
+                    )
                 }
             }
 
@@ -249,7 +256,7 @@ fun ScannerScreen(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                 ) {
                     Icon(Icons.Rounded.Layers, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-                    Text("Mode Rafale", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.scanner_batch_mode), color = Color.White, style = MaterialTheme.typography.labelLarge)
                     Switch(
                         checked = state.isBatchMode,
                         onCheckedChange = viewModel::toggleBatchMode
@@ -264,7 +271,7 @@ fun ScannerScreen(
                 IconButton(onClick = viewModel::toggleFlash) {
                     Icon(
                         imageVector = if (state.isFlashOn) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
-                        contentDescription = "Flash",
+                        contentDescription = stringResource(R.string.scanner_flash_cd),
                         tint = if (state.isFlashOn) Color(0xFFFFD54F) else Color.White
                     )
                 }
@@ -310,8 +317,12 @@ fun ScannerScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "${state.batchEntries.size} scanné(s)" +
-                                    if (state.batchInFlightCount > 0) " • ${state.batchInFlightCount} en cours..." else "",
+                                text = stringResource(R.string.scanner_batch_scanned, state.batchEntries.size) +
+                                    if (state.batchInFlightCount > 0) {
+                                        " • " + stringResource(R.string.scanner_batch_in_flight, state.batchInFlightCount)
+                                    } else {
+                                        ""
+                                    },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -336,19 +347,19 @@ fun ScannerScreen(
                 ) {
                     ScannerShortcutButton(
                         icon = Icons.Rounded.Search,
-                        label = "Rechercher",
+                        label = stringResource(R.string.scanner_shortcut_search),
                         onClick = { showSearchDialog = true },
                         modifier = Modifier.weight(1f)
                     )
                     ScannerShortcutButton(
                         icon = Icons.Rounded.EditNote,
-                        label = "Saisie manuelle",
+                        label = stringResource(R.string.scanner_shortcut_manual),
                         onClick = { onOpenManualAdd(MediaType.PHYSICAL) },
                         modifier = Modifier.weight(1f)
                     )
                     ScannerShortcutButton(
                         icon = Icons.Rounded.TabletMac,
-                        label = "Ebook / ASIN",
+                        label = stringResource(R.string.scanner_shortcut_ebook),
                         onClick = { onOpenManualAdd(MediaType.DIGITAL) },
                         modifier = Modifier.weight(1f)
                     )
@@ -363,14 +374,14 @@ fun ScannerScreen(
                 showSearchDialog = false
                 viewModel.clearSearchResults()
             },
-            title = { Text("Rechercher un livre") },
+            title = { Text(stringResource(R.string.scanner_search_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            label = { Text("Titre, Auteur ou ASIN") },
+                            label = { Text(stringResource(R.string.scanner_search_label)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f)
                         )
@@ -378,7 +389,7 @@ fun ScannerScreen(
                             onClick = { viewModel.searchOnline(searchQuery) },
                             enabled = searchQuery.isNotBlank() && !state.isSearchingOnline
                         ) {
-                            Text("OK")
+                            Text(stringResource(R.string.action_ok))
                         }
                     }
                     Row(
@@ -388,7 +399,7 @@ fun ScannerScreen(
                         FilterChip(
                             selected = state.includeAmazonSearch,
                             onClick = { viewModel.toggleIncludeAmazonSearch(!state.includeAmazonSearch) },
-                            label = { Text("Inclure Amazon") }
+                            label = { Text(stringResource(R.string.scanner_include_amazon)) }
                         )
                         TextButton(
                             onClick = {
@@ -396,7 +407,7 @@ fun ScannerScreen(
                                 showAmazonWebImport = true
                             }
                         ) {
-                            Text("Ouvrir Amazon.fr")
+                            Text(stringResource(R.string.scanner_open_amazon))
                         }
                     }
                     if (state.isSearchingOnline) {
@@ -467,7 +478,7 @@ fun ScannerScreen(
                     showSearchDialog = false
                     viewModel.clearSearchResults()
                 }) {
-                    Text("Fermer")
+                    Text(stringResource(R.string.action_close))
                 }
             }
         )
@@ -504,9 +515,9 @@ fun ScannerScreen(
     state.duplicateAlertBook?.let { dup ->
         AlertDialog(
             onDismissRequest = viewModel::dismissDuplicateDialog,
-            title = { Text("Livre déjà dans la bibliothèque") },
+            title = { Text(stringResource(R.string.add_media_dup_title)) },
             text = {
-                Text("« ${dup.title} » (${dup.mediaType.label}) est déjà enregistré dans votre bibliothèque. Voulez-vous ouvrir sa fiche ou l'ajouter quand même ?")
+                Text(stringResource(R.string.scanner_dup_body_media, dup.title, dup.mediaType.localizedLabel()))
             },
             confirmButton = {
                 Button(onClick = {
@@ -514,7 +525,7 @@ fun ScannerScreen(
                     viewModel.dismissDuplicateDialog()
                     onOpenBookDetail(id)
                 }) {
-                    Text("Voir la fiche")
+                    Text(stringResource(R.string.add_media_dup_open))
                 }
             },
             dismissButton = {
@@ -527,7 +538,7 @@ fun ScannerScreen(
                         if (isbn != null) onOpenEditWithIsbn(isbn)
                     }
                 }) {
-                    Text("Ajouter quand même")
+                    Text(stringResource(R.string.add_media_dup_add_anyway))
                 }
             }
         )

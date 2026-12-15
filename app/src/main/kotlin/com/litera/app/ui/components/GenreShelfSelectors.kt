@@ -31,10 +31,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.litera.app.R
 import com.litera.app.domain.util.GenreShelfCatalog
 import com.litera.app.domain.util.SagaNameNormalizer
+import com.litera.app.ui.i18n.localizedGenre
+import com.litera.app.ui.i18n.localizedShelf
 
 /**
  * Sélecteur de genre : menu déroulant des genres courants + saisie libre d'un genre personnalisé.
@@ -52,11 +56,17 @@ fun GenreSelectorField(
 
     val queryKey = SagaNameNormalizer.normalizeKey(query)
     val selectedKeys = genres.map { SagaNameNormalizer.normalizeKey(it) }.toSet()
+    val translatedOptions = GenreShelfCatalog.DEFAULT_GENRES.associateWith { localizedGenre(it) }
     val options = GenreShelfCatalog.DEFAULT_GENRES.filter {
-        queryKey.isBlank() || SagaNameNormalizer.normalizeKey(it).contains(queryKey)
+        queryKey.isBlank() ||
+            SagaNameNormalizer.normalizeKey(it).contains(queryKey) ||
+            SagaNameNormalizer.normalizeKey(translatedOptions[it].orEmpty()).contains(queryKey)
     }
     val canAddCustom = query.isNotBlank() &&
-        GenreShelfCatalog.DEFAULT_GENRES.none { SagaNameNormalizer.normalizeKey(it) == queryKey }
+        GenreShelfCatalog.DEFAULT_GENRES.none {
+            SagaNameNormalizer.normalizeKey(it) == queryKey ||
+                SagaNameNormalizer.normalizeKey(translatedOptions[it].orEmpty()) == queryKey
+        }
 
     fun select(genre: String) {
         onGenresChange(GenreShelfCatalog.withPrimaryGenre(genres, genre))
@@ -75,9 +85,10 @@ fun GenreSelectorField(
                     query = it
                     expanded = true
                 },
-                label = { Text("Genre") },
+                label = { Text(stringResource(R.string.library_genre)) },
                 placeholder = {
-                    Text(genres.firstOrNull() ?: "Choisir ou saisir un genre")
+                    val primary = genres.firstOrNull()?.let { localizedGenre(it) }
+                    Text(primary ?: stringResource(R.string.genre_selector_placeholder))
                 },
                 singleLine = true,
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
@@ -91,15 +102,21 @@ fun GenreSelectorField(
             ) {
                 if (canAddCustom) {
                     DropdownMenuItem(
-                        text = { Text("Ajouter « ${query.trim()} »", fontWeight = FontWeight.SemiBold) },
+                        text = {
+                            Text(
+                                stringResource(R.string.genre_selector_add_custom, query.trim()),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        },
                         leadingIcon = { Icon(Icons.Rounded.Add, contentDescription = null) },
                         onClick = { select(query.trim()) }
                     )
                 }
                 options.forEach { genre ->
                     val isSelected = SagaNameNormalizer.normalizeKey(genre) in selectedKeys
+                    val displayGenre = localizedGenre(genre)
                     DropdownMenuItem(
-                        text = { Text(genre) },
+                        text = { Text(displayGenre) },
                         leadingIcon = if (isSelected) {
                             { Icon(Icons.Rounded.Check, contentDescription = null) }
                         } else null,
@@ -115,14 +132,23 @@ fun GenreSelectorField(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 genres.forEachIndexed { index, genre ->
+                    val displayGenre = localizedGenre(genre)
                     InputChip(
                         selected = index == 0,
                         onClick = { if (index != 0) select(genre) },
-                        label = { Text(if (index == 0) "$genre · principal" else genre) },
+                        label = {
+                            Text(
+                                if (index == 0) {
+                                    stringResource(R.string.genre_selector_primary_chip, displayGenre)
+                                } else {
+                                    displayGenre
+                                }
+                            )
+                        },
                         trailingIcon = {
                             Icon(
                                 Icons.Rounded.Close,
-                                contentDescription = "Retirer $genre",
+                                contentDescription = stringResource(R.string.genre_selector_remove_cd, displayGenre),
                                 modifier = Modifier
                                     .size(InputChipDefaults.IconSize)
                                     .clickable { onGenresChange(GenreShelfCatalog.removeGenre(genres, genre)) }
@@ -133,7 +159,7 @@ fun GenreSelectorField(
                 }
             }
             Text(
-                text = "Touchez un genre pour le définir comme principal, la croix pour le retirer.",
+                text = stringResource(R.string.genre_selector_help),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -158,11 +184,17 @@ fun ShelfSelectorField(
     var query by remember { mutableStateOf("") }
 
     val queryKey = SagaNameNormalizer.normalizeKey(query)
-    val options = availableShelves.filter {
-        queryKey.isBlank() || SagaNameNormalizer.normalizeKey(it).contains(queryKey)
+    val translatedShelves = availableShelves.associateWith { localizedShelf(it) }
+    val options = availableShelves.filter { shelf ->
+        queryKey.isBlank() ||
+            SagaNameNormalizer.normalizeKey(shelf).contains(queryKey) ||
+            SagaNameNormalizer.normalizeKey(translatedShelves[shelf].orEmpty()).contains(queryKey)
     }
     val canCreate = query.isNotBlank() &&
-        availableShelves.none { SagaNameNormalizer.normalizeKey(it) == queryKey }
+        availableShelves.none {
+            SagaNameNormalizer.normalizeKey(it) == queryKey ||
+                SagaNameNormalizer.normalizeKey(translatedShelves[it].orEmpty()) == queryKey
+        }
 
     fun select(shelf: String) {
         onShelfSelected(shelf)
@@ -181,8 +213,11 @@ fun ShelfSelectorField(
                     query = it
                     expanded = true
                 },
-                label = { Text("Étagère") },
-                placeholder = { Text(selectedShelf.ifBlank { "Choisir ou créer une étagère" }) },
+                label = { Text(stringResource(R.string.library_shelf)) },
+                placeholder = {
+                    val currentDisplay = selectedShelf.takeIf { it.isNotBlank() }?.let { localizedShelf(it) }
+                    Text(currentDisplay ?: stringResource(R.string.shelf_selector_placeholder))
+                },
                 leadingIcon = { Icon(Icons.Rounded.CollectionsBookmark, contentDescription = null) },
                 singleLine = true,
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
@@ -196,14 +231,19 @@ fun ShelfSelectorField(
             ) {
                 if (canCreate) {
                     DropdownMenuItem(
-                        text = { Text("Créer l'étagère « ${query.trim()} »", fontWeight = FontWeight.SemiBold) },
+                        text = {
+                            Text(
+                                stringResource(R.string.shelf_selector_create_custom, query.trim()),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        },
                         leadingIcon = { Icon(Icons.Rounded.Add, contentDescription = null) },
                         onClick = { select(query.trim()) }
                     )
                 }
                 if (selectedShelf.isNotBlank() && query.isBlank()) {
                     DropdownMenuItem(
-                        text = { Text("Aucune étagère") },
+                        text = { Text(stringResource(R.string.shelf_selector_none)) },
                         leadingIcon = { Icon(Icons.Rounded.Close, contentDescription = null) },
                         onClick = { select("") }
                     )
@@ -211,8 +251,17 @@ fun ShelfSelectorField(
                 options.forEach { shelf ->
                     val isSelected = shelf.equals(selectedShelf, ignoreCase = true)
                     val isSuggested = shelf.equals(suggestedShelf, ignoreCase = true)
+                    val displayShelf = localizedShelf(shelf)
                     DropdownMenuItem(
-                        text = { Text(if (isSuggested) "$shelf (suggérée)" else shelf) },
+                        text = {
+                            Text(
+                                if (isSuggested) {
+                                    stringResource(R.string.shelf_selector_suggested_suffix, displayShelf)
+                                } else {
+                                    displayShelf
+                                }
+                            )
+                        },
                         leadingIcon = when {
                             isSelected -> { { Icon(Icons.Rounded.Check, contentDescription = null) } }
                             isSuggested -> { { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) } }
@@ -226,7 +275,7 @@ fun ShelfSelectorField(
 
         if (selectedShelf.isNotBlank()) {
             Text(
-                text = "Rangé sur : $selectedShelf",
+                text = stringResource(R.string.shelf_selector_current, localizedShelf(selectedShelf)),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -234,7 +283,7 @@ fun ShelfSelectorField(
         if (!suggestedShelf.isNullOrBlank() && !suggestedShelf.equals(selectedShelf, ignoreCase = true)) {
             AssistChip(
                 onClick = { select(suggestedShelf) },
-                label = { Text("Étagère suggérée : $suggestedShelf") },
+                label = { Text(stringResource(R.string.shelf_selector_suggested_chip, localizedShelf(suggestedShelf))) },
                 leadingIcon = {
                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                 }

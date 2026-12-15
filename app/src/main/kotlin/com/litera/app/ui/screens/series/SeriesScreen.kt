@@ -70,6 +70,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -79,17 +81,23 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.SeriesSummary
 import com.litera.app.domain.repository.BookRepository
 import com.litera.app.domain.repository.SagaRepository
 import com.litera.app.domain.util.LibraryAnalytics
+import com.litera.app.domain.util.SagaNameNormalizer
 import com.litera.app.ui.components.AdaptiveCoverBox
 import com.litera.app.ui.components.BookCategoryBadge
 import com.litera.app.ui.components.FormatBadge
 import com.litera.app.ui.components.LiteraSectionTopBar
 import com.litera.app.ui.components.PillBadge
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedShelf
+import com.litera.app.ui.i18n.localizedShortLabel
+import com.litera.app.ui.i18n.localizedVolumeLabel
 import com.litera.app.ui.screens.pal.MediaFilterChipRow
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -384,11 +392,15 @@ fun SeriesScreen(
         topBar = {
             Column(modifier = Modifier.background(MaterialTheme.colorScheme.surface)) {
                 LiteraSectionTopBar(
-                    title = "Sagas",
+                    title = stringResource(R.string.series_title),
                     subtitle = if (selectedTab == 0) {
-                        "${series.size} saga${if (series.size > 1) "s" else ""}"
+                        pluralStringResource(R.plurals.saga_count, series.size, series.size)
                     } else {
-                        "$filledShelvesCount étagère${if (filledShelvesCount > 1) "s" else ""} active${if (filledShelvesCount > 1) "s" else ""}"
+                        pluralStringResource(
+                            R.plurals.active_shelf_count,
+                            filledShelvesCount,
+                            filledShelvesCount
+                        )
                     },
                     scrollBehavior = scrollBehavior,
                     actions = {
@@ -396,7 +408,7 @@ fun SeriesScreen(
                             IconButton(onClick = { showSortMenu = true }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.Sort,
-                                    contentDescription = "Trier les sagas et étagères"
+                                    contentDescription = stringResource(R.string.series_sort_cd)
                                 )
                             }
                             DropdownMenu(
@@ -407,7 +419,7 @@ fun SeriesScreen(
                                     DropdownMenuItem(
                                         text = {
                                             Text(
-                                                text = mode.label,
+                                                text = mode.localizedLabel(),
                                                 fontWeight = if (sortMode == mode) FontWeight.SemiBold else FontWeight.Normal
                                             )
                                         },
@@ -439,12 +451,24 @@ fun SeriesScreen(
                     Tab(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        text = { Text("Sagas (${series.size})", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        text = {
+                            Text(
+                                stringResource(R.string.series_tab_sagas, series.size),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     )
                     Tab(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
-                        text = { Text("Étagères ($filledShelvesCount)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        text = {
+                            Text(
+                                stringResource(R.string.series_tab_shelves, filledShelvesCount),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     )
                 }
 
@@ -461,7 +485,14 @@ fun SeriesScreen(
                 },
                 expanded = isFabExpanded,
                 icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
-                text = { Text(if (selectedTab == 0) "Nouvelle saga" else "Nouvelle étagère") },
+                text = {
+                    Text(
+                        stringResource(
+                            if (selectedTab == 0) R.string.series_new_saga else R.string.series_new_shelf
+                        ),
+                        maxLines = 1
+                    )
+                },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )
@@ -475,8 +506,8 @@ fun SeriesScreen(
             if (selectedTab == 1) {
                 if (shelves.isEmpty()) {
                     EmptySeriesHint(
-                        text = "Aucune étagère configurée pour le moment.",
-                        ctaLabel = "Nouvelle étagère",
+                        text = stringResource(R.string.series_empty_shelves),
+                        ctaLabel = stringResource(R.string.series_new_shelf),
                         onCtaClick = { showCreateShelfDialog = true }
                     )
                 } else {
@@ -500,8 +531,8 @@ fun SeriesScreen(
             } else {
                 if (series.isEmpty()) {
                     EmptySeriesHint(
-                        text = "Créez une saga manuellement ou scannez des tomes : Litera détecte et regroupe automatiquement vos séries.",
-                        ctaLabel = "Nouvelle saga",
+                        text = stringResource(R.string.series_empty_sagas),
+                        ctaLabel = stringResource(R.string.series_new_saga),
                         onCtaClick = { showCreateSagaDialog = true }
                     )
                 } else {
@@ -575,13 +606,15 @@ private fun SeriesCard(
     onOpenBook: (String) -> Unit
 ) {
     val totalExpected = summary.totalExpectedVolumes
-    val progressLabel = buildString {
-        if (totalExpected != null && totalExpected > 0) {
-            append("${summary.books.size} / $totalExpected tomes")
-        } else {
-            append("${summary.books.size} tome${if (summary.books.size > 1) "s" else ""}")
-        }
-        append(" • ${summary.readCount} lu${if (summary.readCount > 1) "s" else ""}")
+    val readPart = pluralStringResource(R.plurals.read_volume_count, summary.readCount, summary.readCount)
+    val progressLabel = if (totalExpected != null && totalExpected > 0) {
+        stringResource(R.string.series_progress_expected, summary.books.size, totalExpected, readPart)
+    } else {
+        stringResource(
+            R.string.series_progress_open,
+            pluralStringResource(R.plurals.volume_count, summary.books.size, summary.books.size),
+            readPart
+        )
     }
 
     Card(
@@ -623,7 +656,7 @@ private fun SeriesCard(
                 }
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = "Voir la saga",
+                    contentDescription = stringResource(R.string.series_view_saga_cd),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -641,10 +674,10 @@ private fun SeriesCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     summary.missingIntegerVolumes.take(6).forEach { missingVol ->
-                        FormatBadge(text = "Tome $missingVol manquant")
+                        FormatBadge(text = stringResource(R.string.series_missing_volume, missingVol))
                     }
                     if (summary.missingIntegerVolumes.size > 6) {
-                        FormatBadge(text = "+${summary.missingIntegerVolumes.size - 6} autres")
+                        FormatBadge(text = stringResource(R.string.series_more_missing, summary.missingIntegerVolumes.size - 6))
                     }
                 }
             }
@@ -664,9 +697,7 @@ private fun SeriesCard(
                                 cornerRadius = 8.dp
                             )
                             Spacer(modifier = Modifier.height(4.dp))
-                            val volLabel = book.seriesVolume?.let {
-                                if (it % 1.0 == 0.0) "Tome ${it.toInt()}" else "Tome $it"
-                            } ?: book.title
+                            val volLabel = localizedVolumeLabel(book.seriesVolume) ?: book.title
                             Text(
                                 text = volLabel,
                                 style = MaterialTheme.typography.labelSmall,
@@ -707,7 +738,7 @@ private fun ShelfCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = shelfName,
+                    text = localizedShelf(shelfName),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
@@ -720,13 +751,13 @@ private fun ShelfCard(
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = "Voir l'étagère",
+                    contentDescription = stringResource(R.string.series_view_shelf_cd),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             if (books.isEmpty()) {
                 Text(
-                    text = "Aucun livre sur cette étagère pour le moment.",
+                    text = stringResource(R.string.series_shelf_empty),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -782,19 +813,19 @@ private fun ShelfDetailBottomSheet(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = shelfName,
+                text = localizedShelf(shelfName),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
             )
             Text(
-                text = "${books.size} livre${if (books.size > 1) "s" else ""}",
+                text = pluralStringResource(R.plurals.book_count, books.size, books.size),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
             if (books.isEmpty()) {
                 Text(
-                    text = "Aucun livre sur cette étagère.",
+                    text = stringResource(R.string.series_shelf_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(4.dp)
@@ -811,7 +842,7 @@ private fun ShelfDetailBottomSheet(
                             },
                             supportingContent = {
                                 Text(
-                                    book.authors.joinToString(", ").ifBlank { "Auteur inconnu" },
+                                    book.authors.joinToString(", ").ifBlank { stringResource(R.string.label_unknown_author) },
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -850,7 +881,7 @@ private fun CreateShelfDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Nouvelle étagère") },
+        title = { Text(stringResource(R.string.series_shelf_dialog_title)) },
         text = {
             Column(
                 modifier = Modifier
@@ -862,18 +893,18 @@ private fun CreateShelfDialog(
                 OutlinedTextField(
                     value = shelfName,
                     onValueChange = { shelfName = it },
-                    label = { Text("Nom de l'étagère *") },
+                    label = { Text(stringResource(R.string.series_shelf_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text(
-                    text = "Livres à placer (${selectedIds.size})",
+                    text = stringResource(R.string.series_shelf_books_to_place, selectedIds.size),
                     style = MaterialTheme.typography.labelLarge
                 )
                 OutlinedTextField(
                     value = search,
                     onValueChange = { search = it },
-                    placeholder = { Text("Rechercher un livre...") },
+                    placeholder = { Text(stringResource(R.string.series_search_book_placeholder)) },
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -917,11 +948,11 @@ private fun CreateShelfDialog(
                 onClick = { onConfirm(shelfName.trim(), selectedIds.toList()) },
                 enabled = shelfName.isNotBlank() && selectedIds.isNotEmpty()
             ) {
-                Text("Créer")
+                Text(stringResource(R.string.action_create))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Annuler") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }
@@ -958,7 +989,7 @@ private fun CreateSagaDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Nouvelle saga") },
+        title = { Text(stringResource(R.string.series_saga_dialog_title)) },
         text = {
             Column(
                 modifier = Modifier
@@ -970,7 +1001,7 @@ private fun CreateSagaDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nom de la saga *") },
+                    label = { Text(stringResource(R.string.series_saga_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -978,38 +1009,38 @@ private fun CreateSagaDialog(
                     OutlinedTextField(
                         value = expectedText,
                         onValueChange = { expectedText = it.filter(Char::isDigit) },
-                        label = { Text("Tomes prévus") },
+                        label = { Text(stringResource(R.string.series_saga_expected_label)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f)
                     )
                 }
-                Text("Type de média", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.pal_sheet_advanced_media_type), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     BookCategory.entries.forEach { cat ->
                         FilterChip(
                             selected = mediaType == cat,
                             onClick = { mediaType = cat },
-                            label = { Text(cat.shortLabel) }
+                            label = { Text(cat.localizedShortLabel()) }
                         )
                     }
                 }
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Description (optionnel)") },
+                    label = { Text(stringResource(R.string.series_saga_description_opt)) },
                     maxLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
 
                 Text(
-                    text = "Associer des livres existants (${selectedBookVolumes.size})",
+                    text = stringResource(R.string.series_saga_attach_label, selectedBookVolumes.size),
                     style = MaterialTheme.typography.labelLarge
                 )
                 OutlinedTextField(
                     value = bookSearch,
                     onValueChange = { bookSearch = it },
-                    placeholder = { Text("Filtrer votre bibliothèque...") },
+                    placeholder = { Text(stringResource(R.string.series_filter_library_placeholder)) },
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -1067,7 +1098,7 @@ private fun CreateSagaDialog(
                                 OutlinedTextField(
                                     value = selectedBookVolumes[book.id].orEmpty(),
                                     onValueChange = { v -> selectedBookVolumes[book.id] = v },
-                                    label = { Text("T.") },
+                                    label = { Text(stringResource(R.string.label_volume_short_field)) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                     modifier = Modifier.width(64.dp)
@@ -1094,12 +1125,12 @@ private fun CreateSagaDialog(
                 },
                 enabled = name.isNotBlank()
             ) {
-                Text("Créer")
+                Text(stringResource(R.string.action_create))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Annuler")
+                Text(stringResource(R.string.action_cancel))
             }
         }
     )

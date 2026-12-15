@@ -1,5 +1,7 @@
 package com.litera.app.data.remote.kindle
 
+import android.content.Context
+import com.litera.app.R
 import com.litera.app.data.backup.BackupScheduler
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.CoverDownloadManager
@@ -19,6 +21,8 @@ import com.litera.app.domain.util.GenreShelfCatalog
 import com.litera.app.domain.util.SagaNameNormalizer
 import com.litera.app.domain.util.TitleRelevanceScorer
 import com.litera.app.domain.util.TitleSubtitleNormalizer
+import com.litera.app.domain.util.localizedContext
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,11 +42,13 @@ class KindleSyncManager private constructor(
     private val readExcludedKeys: suspend () -> Set<String>,
     private val saveExcludedKeys: suspend (Set<String>) -> Unit,
     private val saveLastSync: suspend (Long, Int, String) -> Unit,
-    private val triggerBackup: () -> Unit
+    private val triggerBackup: () -> Unit,
+    private val appContext: Context? = null
 ) {
 
     @Inject
     constructor(
+        @ApplicationContext context: Context,
         bookRepository: BookRepository,
         metadataRepository: MetadataRepository,
         coverResolver: CoverResolver,
@@ -56,8 +62,39 @@ class KindleSyncManager private constructor(
         readExcludedKeys = { preferencesManager.getKindleExcludedKeysOnce() },
         saveExcludedKeys = { keys -> preferencesManager.setKindleExcludedKeys(keys) },
         saveLastSync = { at, count, summary -> preferencesManager.updateKindleLastSync(at, count, summary) },
-        triggerBackup = { backupScheduler.scheduleIncrementalBackup() }
+        triggerBackup = { backupScheduler.scheduleIncrementalBackup() },
+        appContext = context
     )
+
+    private fun str(resId: Int, fallback: String, vararg args: Any): String {
+        val ctx = appContext?.localizedContext() ?: return fallback
+        return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+    }
+
+    private fun buildSyncSummary(addedCount: Int, updatedCount: Int, excludedCount: Int, removedCount: Int): String {
+        val ctx = appContext?.localizedContext()
+        if (ctx != null) {
+            val base = ctx.getString(R.string.kindle_sync_summary_base, addedCount, updatedCount)
+            val excludedSuffix = if (excludedCount > 0) ctx.getString(R.string.kindle_sync_summary_excluded, excludedCount) else ""
+            val removedSuffix = if (removedCount > 0) ctx.getString(R.string.kindle_sync_summary_removed, removedCount) else ""
+            return base + excludedSuffix + removedSuffix
+        }
+        val addedLabel = if (addedCount > 1) "ajoutés" else "ajouté"
+        val updatedLabel = "mis à jour"
+        val excludedSuffix = if (excludedCount > 0) {
+            val exLabel = if (excludedCount > 1) "exclus" else "exclu"
+            ", $excludedCount $exLabel"
+        } else {
+            ""
+        }
+        val removedSuffix = if (removedCount > 0) {
+            val remLabel = if (removedCount > 1) "retirés" else "retiré"
+            ", $removedCount $remLabel"
+        } else {
+            ""
+        }
+        return "Synchronisation Kindle terminée : $addedCount $addedLabel, $updatedCount $updatedLabel$excludedSuffix$removedSuffix"
+    }
 
     companion object {
         private const val METADATA_TIMEOUT_MS = 14_000L
@@ -108,7 +145,7 @@ class KindleSyncManager private constructor(
         try {
             val scrapedBooks = KindleJsonParser.parseScrapedBooks(rawJson)
             if (scrapedBooks.isEmpty()) {
-                error("Aucun livre Kindle ou document personnel détecté sur cette page. Vérifiez que votre bibliothèque est affichée.")
+                error(str(R.string.kindle_error_none_detected, "Aucun livre Kindle ou document personnel détecté sur cette page. Vérifiez que votre bibliothèque est affichée."))
             }
             val existingBooks = bookRepository.observeAllBooks().first()
             val excludedKeys = readExcludedKeys()
@@ -147,7 +184,7 @@ class KindleSyncManager private constructor(
     ): Result<KindleSyncResult> = withContext(Dispatchers.IO) {
         try {
             if (scrapedBooks.isEmpty()) {
-                error("Aucun livre Kindle à synchroniser.")
+                error(str(R.string.kindle_error_none_to_sync, "Aucun livre Kindle à synchroniser."))
             }
             saveExcludedKeys(excludedKeys)
 
@@ -218,21 +255,7 @@ class KindleSyncManager private constructor(
                 triggerBackup()
             }
 
-            val addedLabel = if (addedCount > 1) "ajoutés" else "ajouté"
-            val updatedLabel = "mis à jour"
-            val excludedSuffix = if (excludedCount > 0) {
-                val exLabel = if (excludedCount > 1) "exclus" else "exclu"
-                ", $excludedCount $exLabel"
-            } else {
-                ""
-            }
-            val removedSuffix = if (removedCount > 0) {
-                val remLabel = if (removedCount > 1) "retirés" else "retiré"
-                ", $removedCount $remLabel"
-            } else {
-                ""
-            }
-            val summary = "Synchronisation Kindle terminée : $addedCount $addedLabel, $updatedCount $updatedLabel$excludedSuffix$removedSuffix"
+            val summary = buildSyncSummary(addedCount, updatedCount, excludedCount, removedCount)
 
             saveLastSync(now, toSave.size, summary)
 
@@ -261,7 +284,7 @@ class KindleSyncManager private constructor(
         try {
             val scrapedBooks = KindleJsonParser.parseScrapedBooks(rawJson)
             if (scrapedBooks.isEmpty()) {
-                error("Aucun livre Kindle ou document personnel détecté sur cette page. Vérifiez que votre bibliothèque est affichée.")
+                error(str(R.string.kindle_error_none_detected, "Aucun livre Kindle ou document personnel détecté sur cette page. Vérifiez que votre bibliothèque est affichée."))
             }
             val excludedKeys = readExcludedKeys()
             syncSelectedBooks(
@@ -313,7 +336,14 @@ class KindleSyncManager private constructor(
         val pendingSave = mutableListOf<Book>()
 
         books.forEachIndexed { index, book ->
-            onProgress?.invoke("Import et récupération des métadonnées (${index + 1}/$total)…")
+            onProgress?.invoke(
+                str(
+                    R.string.kindle_progress_enriching,
+                    "Import et récupération des métadonnées (${index + 1}/$total)…",
+                    index + 1,
+                    total
+                )
+            )
             try {
                 val enriched = enrichSingleBook(book)
                 if (enriched != book) {

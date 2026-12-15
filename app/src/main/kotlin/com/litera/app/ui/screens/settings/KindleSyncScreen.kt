@@ -1,6 +1,7 @@
 package com.litera.app.ui.screens.settings
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.graphics.Bitmap
 import android.view.ViewGroup
 import android.webkit.CookieManager
@@ -77,6 +78,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,6 +90,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.AmazonHtmlParser
 import com.litera.app.data.remote.kindle.KindlePortal
@@ -95,8 +100,12 @@ import com.litera.app.data.remote.kindle.KindleWebScraper
 import com.litera.app.domain.model.KindleReviewItem
 import com.litera.app.domain.model.KindleSource
 import com.litera.app.domain.model.KindleSyncConfig
+import com.litera.app.domain.util.localizedContext
 import com.litera.app.ui.components.BookCoverImage
+import com.litera.app.ui.i18n.localizedBadgeLabel
+import com.litera.app.ui.i18n.localizedLabel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -119,6 +128,7 @@ private enum class KindleStatusFilter {
 
 @HiltViewModel
 class KindleSyncViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val kindleSyncManager: KindleSyncManager,
     private val preferencesManager: PreferencesManager
 ) : ViewModel() {
@@ -144,7 +154,10 @@ class KindleSyncViewModel @Inject constructor(
             result.fold(
                 onSuccess = { items -> _reviewItems.value = items },
                 onFailure = { err ->
-                    onError(err.localizedMessage ?: "Aucun livre Kindle ou document personnel détecté sur cette page.")
+                    onError(
+                        err.localizedMessage
+                            ?: context.localizedContext().getString(R.string.kindle_error_none_detected)
+                    )
                 }
             )
         }
@@ -211,9 +224,10 @@ class KindleSyncViewModel @Inject constructor(
     fun confirmSyncSelected(onDone: (String) -> Unit) {
         val currentItems = _reviewItems.value ?: return
         if (_isSyncing.value) return
+        val lCtx = context.localizedContext()
         viewModelScope.launch {
             _isSyncing.value = true
-            _syncProgressMessage.value = "Préparation de la synchronisation…"
+            _syncProgressMessage.value = lCtx.getString(R.string.kindle_preparing_sync)
             try {
                 val existingPersisted = preferencesManager.getKindleExcludedKeysOnce()
                 val allCandidateKeys = currentItems.flatMap {
@@ -235,7 +249,7 @@ class KindleSyncViewModel @Inject constructor(
                         onDone(it.summaryText)
                     },
                     onFailure = { err ->
-                        onDone(err.localizedMessage ?: "Erreur lors de la synchronisation Kindle.")
+                        onDone(err.localizedMessage ?: lCtx.getString(R.string.kindle_error_generic))
                     }
                 )
             } finally {
@@ -269,10 +283,10 @@ fun KindleSyncScreen(
                     ),
                     navigationIcon = {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Retour")
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back))
                         }
                     },
-                    title = { Text("Kindle (Amazon)", style = MaterialTheme.typography.titleMedium) }
+                    title = { Text(stringResource(R.string.kindle_title), style = MaterialTheme.typography.titleMedium) }
                 )
             }
         ) { innerPadding ->
@@ -337,17 +351,21 @@ private fun KindleSyncScreenContent(
     val isBusy = isExtractingJs || isSyncingRoom
     val isReviewMode = reviewItems != null
 
+    val context = LocalContext.current
+    val lCtx = remember(context) { context.localizedContext() }
     val startScanExtraction: () -> Unit = {
         val wv = webViewRef
         if (!hasActiveSource) {
-            statusText = "Activez au moins une source Kindle (Store ou Documents personnels) dans les Réglages."
+            statusText = lCtx.getString(R.string.kindle_no_source_error)
         } else if (wv != null && !isBusy) {
             isExtractingJs = true
-            statusText = if (activePortal == KindlePortal.AMAZON_PDOCS) {
-                "Scan des Documents personnels (Cloud)..."
-            } else {
-                "Scan Kindle Cloud (Livres achetés)..."
-            }
+            statusText = lCtx.getString(
+                if (activePortal == KindlePortal.AMAZON_PDOCS) {
+                    R.string.kindle_scanning_pdocs
+                } else {
+                    R.string.kindle_scanning_cloud
+                }
+            )
             val js = when (activePortal) {
                 KindlePortal.KINDLE_CLOUD -> KindleWebScraper.buildExtractionJs(
                     includeStore = true,
@@ -379,12 +397,10 @@ private fun KindleSyncScreenContent(
         AlertDialog(
             onDismissRequest = { showDeleteConfirmDialog = false },
             title = {
-                Text("Supprimer $toDeleteCount livre${if (toDeleteCount > 1) "s" else ""} de Litera ?")
+                Text(pluralStringResource(R.plurals.kindle_delete_confirm_title, toDeleteCount, toDeleteCount))
             },
             text = {
-                Text(
-                    "Les livres cochés comme exclus qui sont déjà présents dans votre bibliothèque seront retirés localement de Litera. Rien ne sera supprimé de votre compte Amazon."
-                )
+                Text(stringResource(R.string.kindle_delete_confirm_body))
             },
             confirmButton = {
                 Button(
@@ -399,12 +415,12 @@ private fun KindleSyncScreenContent(
                         contentColor = MaterialTheme.colorScheme.onError
                     )
                 ) {
-                    Text("Supprimer")
+                    Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirmDialog = false }) {
-                    Text("Annuler")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -422,18 +438,18 @@ private fun KindleSyncScreenContent(
                             if (isReviewMode) viewModel.dismissReviewList() else onBack()
                         }
                     ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Retour")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
                 title = {
                     val domainLabel = when {
-                        isReviewMode -> "Sélection manuelle (${activePortal.label})"
-                        activePortal == KindlePortal.AMAZON_PDOCS -> "amazon.fr/hz/mycd (Docs personnels)"
+                        isReviewMode -> stringResource(R.string.kindle_manual_selection, activePortal.localizedLabel())
+                        activePortal == KindlePortal.AMAZON_PDOCS -> stringResource(R.string.kindle_pdocs_domain)
                         isComDomain -> "read.amazon.com"
                         else -> "lire.amazon.fr"
                     }
                     Column {
-                        Text("Kindle (Amazon)", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.kindle_title), style = MaterialTheme.typography.titleMedium)
                         Text(
                             text = domainLabel,
                             style = MaterialTheme.typography.labelSmall,
@@ -453,15 +469,15 @@ private fun KindleSyncScreenContent(
                             ) {
                                 Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Scanner")
+                                Text(stringResource(R.string.action_scan))
                             }
                         }
                         IconButton(onClick = { webViewRef?.reload() }) {
-                            Icon(Icons.Rounded.Refresh, contentDescription = "Actualiser")
+                            Icon(Icons.Rounded.Refresh, contentDescription = stringResource(R.string.action_refresh))
                         }
                         Box {
                             IconButton(onClick = { showOverflowMenu = true }) {
-                                Icon(Icons.Rounded.MoreVert, contentDescription = "Options Amazon")
+                                Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.kindle_options_cd))
                             }
                             DropdownMenu(
                                 expanded = showOverflowMenu,
@@ -493,7 +509,7 @@ private fun KindleSyncScreenContent(
                                 }
                                 if (KindlePortal.AMAZON_PDOCS in visiblePortals) {
                                     DropdownMenuItem(
-                                        text = { Text("Contenu Amazon — Documents personnels") },
+                                        text = { Text(stringResource(R.string.kindle_menu_pdocs)) },
                                         onClick = {
                                             showOverflowMenu = false
                                             activePortal = KindlePortal.AMAZON_PDOCS
@@ -503,7 +519,7 @@ private fun KindleSyncScreenContent(
                                     )
                                 }
                                 DropdownMenuItem(
-                                    text = { Text("Déconnecter le compte Amazon / vider les cookies") },
+                                    text = { Text(stringResource(R.string.kindle_menu_disconnect)) },
                                     onClick = {
                                         showOverflowMenu = false
                                         val cm = CookieManager.getInstance()
@@ -514,7 +530,7 @@ private fun KindleSyncScreenContent(
                                             webViewRef?.post {
                                                 activePortal = resetPortal
                                                 currentUrl = resetUrl
-                                                statusText = "Session Amazon réinitialisée."
+                                                statusText = lCtx.getString(R.string.kindle_session_reset)
                                                 webViewRef?.loadUrl(resetUrl)
                                             }
                                             viewModel.clearSyncState()
@@ -566,7 +582,7 @@ private fun KindleSyncScreenContent(
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
                             ) {
-                                Text("Retour")
+                                Text(stringResource(R.string.action_back), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             Button(
                                 onClick = {
@@ -591,7 +607,7 @@ private fun KindleSyncScreenContent(
                                         color = MaterialTheme.colorScheme.onPrimary
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("Synchro...")
+                                    Text(stringResource(R.string.kindle_syncing_short), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 } else {
                                     Icon(
                                         imageVector = Icons.Rounded.Sync,
@@ -599,7 +615,11 @@ private fun KindleSyncScreenContent(
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("Synchroniser ($includedCount)")
+                                    Text(
+                                        stringResource(R.string.kindle_sync_count, includedCount),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                 }
                             }
                         }
@@ -621,7 +641,7 @@ private fun KindleSyncScreenContent(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
-                                    text = "Connectez-vous à votre compte Amazon pour afficher votre bibliothèque Kindle",
+                                    text = stringResource(R.string.kindle_signin_banner),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
@@ -643,7 +663,7 @@ private fun KindleSyncScreenContent(
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Scan en cours...")
+                                Text(stringResource(R.string.kindle_scanning_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             } else {
                                 Icon(
                                     imageVector = Icons.Rounded.Search,
@@ -651,7 +671,7 @@ private fun KindleSyncScreenContent(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Scanner / Récupérer la liste")
+                                Text(stringResource(R.string.kindle_scan_list_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -686,22 +706,20 @@ private fun KindleSyncScreenContent(
                                 },
                                 shape = SegmentedButtonDefaults.itemShape(index = idx, count = visiblePortals.size)
                             ) {
-                                Text(portal.label, maxLines = 1)
+                                Text(portal.localizedLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
                 }
 
-                val activeSourcesLabel = when {
-                    kindleConfig.syncStoreBooks && kindleConfig.syncPersonalDocs ->
-                        "Kindle Cloud (livres achetés) • Contenu Amazon (documents personnels)"
-                    kindleConfig.syncStoreBooks ->
-                        "Source active : Kindle Store uniquement (Kindle Cloud)"
-                    kindleConfig.syncPersonalDocs ->
-                        "Source active : Documents personnels uniquement (Contenu Amazon)"
-                    else ->
-                        "Aucune source activée (modifiable dans les Réglages)"
-                }
+                val activeSourcesLabel = stringResource(
+                    when {
+                        kindleConfig.syncStoreBooks && kindleConfig.syncPersonalDocs -> R.string.kindle_active_both
+                        kindleConfig.syncStoreBooks -> R.string.kindle_active_store
+                        kindleConfig.syncPersonalDocs -> R.string.kindle_active_pdocs
+                        else -> R.string.kindle_active_none
+                    }
+                )
                 Text(
                     text = activeSourcesLabel,
                     style = MaterialTheme.typography.labelSmall,
@@ -887,12 +905,16 @@ private fun KindleExclusionReviewList(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Cochez les éléments à exclure (Ne pas synchroniser)",
+                        text = stringResource(R.string.kindle_review_banner_title),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                     Text(
-                        text = "$includedCount à synchroniser • $excludedCount exclu${if (excludedCount > 1) "s" else ""} (mémorisé automatiquement)",
+                        text = stringResource(
+                            R.string.kindle_review_banner_sub,
+                            includedCount,
+                            pluralStringResource(R.plurals.kindle_excluded_count, excludedCount, excludedCount)
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
@@ -910,21 +932,21 @@ private fun KindleExclusionReviewList(
                     FilterChip(
                         selected = selectedSourceFilter == KindleReviewFilter.ALL,
                         onClick = { selectedSourceFilter = KindleReviewFilter.ALL },
-                        label = { Text("Tous ($totalCount)", maxLines = 1) }
+                        label = { Text(stringResource(R.string.kindle_filter_all, totalCount), maxLines = 1) }
                     )
                 }
                 item {
                     FilterChip(
                         selected = selectedSourceFilter == KindleReviewFilter.STORE,
                         onClick = { selectedSourceFilter = KindleReviewFilter.STORE },
-                        label = { Text("Kindle Store ($storeCount)", maxLines = 1) }
+                        label = { Text(stringResource(R.string.kindle_filter_store, storeCount), maxLines = 1) }
                     )
                 }
                 item {
                     FilterChip(
                         selected = selectedSourceFilter == KindleReviewFilter.PDOC,
                         onClick = { selectedSourceFilter = KindleReviewFilter.PDOC },
-                        label = { Text("Cloud (Send to Kindle) ($pdocCount)", maxLines = 1) }
+                        label = { Text(stringResource(R.string.kindle_filter_cloud, pdocCount), maxLines = 1) }
                     )
                 }
             }
@@ -940,21 +962,21 @@ private fun KindleExclusionReviewList(
                 FilterChip(
                     selected = selectedStatusFilter == KindleStatusFilter.ALL,
                     onClick = { selectedStatusFilter = KindleStatusFilter.ALL },
-                    label = { Text("Tous (${sourceFiltered.size})", maxLines = 1) }
+                    label = { Text(stringResource(R.string.kindle_filter_all, sourceFiltered.size), maxLines = 1) }
                 )
             }
             item {
                 FilterChip(
                     selected = selectedStatusFilter == KindleStatusFilter.NEW_ONLY,
                     onClick = { selectedStatusFilter = KindleStatusFilter.NEW_ONLY },
-                    label = { Text("Nouveaux ($newInSourceCount)", maxLines = 1) }
+                    label = { Text(stringResource(R.string.kindle_filter_new, newInSourceCount), maxLines = 1) }
                 )
             }
             item {
                 FilterChip(
                     selected = selectedStatusFilter == KindleStatusFilter.IMPORTED_ONLY,
                     onClick = { selectedStatusFilter = KindleStatusFilter.IMPORTED_ONLY },
-                    label = { Text("Déjà importés ($importedInSourceCount)", maxLines = 1) }
+                    label = { Text(stringResource(R.string.kindle_filter_imported, importedInSourceCount), maxLines = 1) }
                 )
             }
         }
@@ -967,7 +989,7 @@ private fun KindleExclusionReviewList(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "${filteredItems.size} affiché${if (filteredItems.size > 1) "s" else ""}",
+                text = pluralStringResource(R.plurals.kindle_displayed_count, filteredItems.size, filteredItems.size),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -981,7 +1003,7 @@ private fun KindleExclusionReviewList(
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (allVisibleSelected) "Tout désélectionner" else "Tout sélectionner")
+                Text(stringResource(if (allVisibleSelected) R.string.kindle_deselect_all else R.string.kindle_select_all))
             }
         }
 
@@ -996,7 +1018,7 @@ private fun KindleExclusionReviewList(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Retirer aussi de ma bibliothèque ($excludedExistingCount exclu${if (excludedExistingCount > 1) "s" else ""} déjà présent${if (excludedExistingCount > 1) "s" else ""})",
+                    text = stringResource(R.string.kindle_remove_existing_toggle, excludedExistingCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.weight(1f).padding(end = 8.dp)
@@ -1016,17 +1038,15 @@ private fun KindleExclusionReviewList(
                     .padding(24.dp),
                 contentAlignment = Alignment.Center
             ) {
-                val emptyMessage = when {
-                    selectedStatusFilter == KindleStatusFilter.NEW_ONLY ->
-                        "Tous les éléments de cette liste sont déjà dans votre bibliothèque."
-                    selectedStatusFilter == KindleStatusFilter.IMPORTED_ONLY ->
-                        "Aucun livre de cette liste n'est encore présent dans Litera."
-                    selectedSourceFilter == KindleReviewFilter.STORE ->
-                        "Aucun livre Kindle Store trouvé dans cette extraction."
-                    selectedSourceFilter == KindleReviewFilter.PDOC ->
-                        "Aucun document personnel (Cloud / Send to Kindle) trouvé sur ce compte."
-                    else -> "Aucun livre détecté."
-                }
+                val emptyMessage = stringResource(
+                    when {
+                        selectedStatusFilter == KindleStatusFilter.NEW_ONLY -> R.string.kindle_empty_new_only
+                        selectedStatusFilter == KindleStatusFilter.IMPORTED_ONLY -> R.string.kindle_empty_imported_only
+                        selectedSourceFilter == KindleReviewFilter.STORE -> R.string.kindle_empty_store
+                        selectedSourceFilter == KindleReviewFilter.PDOC -> R.string.kindle_empty_pdocs
+                        else -> R.string.kindle_empty_generic
+                    }
+                )
                 Text(
                     text = emptyMessage,
                     style = MaterialTheme.typography.bodyMedium,
@@ -1111,7 +1131,7 @@ private fun KindleExclusionReviewList(
                                         }
                                     ) {
                                         Text(
-                                            text = item.book.source.badgeLabel,
+                                            text = item.book.source.localizedBadgeLabel(),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.SemiBold,
                                             color = if (isCloud) {
@@ -1124,7 +1144,7 @@ private fun KindleExclusionReviewList(
                                     }
                                     if (isExcluded) {
                                         Text(
-                                            text = "Exclu • Ne pas synchroniser",
+                                            text = stringResource(R.string.kindle_status_excluded),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.error,
                                             maxLines = 1,
@@ -1132,7 +1152,7 @@ private fun KindleExclusionReviewList(
                                         )
                                     } else if (item.existsInLibrary) {
                                         Text(
-                                            text = "Déjà dans la bibliothèque",
+                                            text = stringResource(R.string.kindle_status_in_library),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.secondary,
                                             maxLines = 1,

@@ -144,7 +144,7 @@ class PreferencesManager @Inject constructor(
             userDriveFolderId = prefs[Keys.USER_DRIVE_FOLDER_ID],
             lastLocalBackupAt = prefs[Keys.LAST_LOCAL_BACKUP_AT],
             lastDriveBackupAt = prefs[Keys.LAST_DRIVE_BACKUP_AT],
-            lastStatusMessage = prefs[Keys.BACKUP_STATUS_MSG] ?: "Prête pour la sauvegarde",
+            lastStatusMessage = prefs[Keys.BACKUP_STATUS_MSG] ?: "",
             isSyncing = prefs[Keys.IS_SYNCING] ?: false
         )
     }

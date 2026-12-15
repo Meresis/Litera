@@ -1,0 +1,1072 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Kitaplık</string>
+    <string name="nav_pal">Okunacaklar</string>
+    <string name="nav_series">Seriler</string>
+    <string name="nav_stats">İstatistikler</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_save_changes">Değişiklikleri kaydet</string>
+    <string name="action_save_book">Kitabı kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_back">Geri</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_search">Ara</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_clear_all">Tümünü temizle</string>
+    <string name="action_reset">Sıfırla</string>
+    <string name="action_reset_filters">Filtreleri sıfırla</string>
+    <string name="action_apply">Uygula</string>
+    <string name="action_ok">Tamam</string>
+    <string name="action_create">Oluştur</string>
+    <string name="action_allow">İzin ver</string>
+    <string name="action_install">Yükle</string>
+    <string name="action_later">Daha sonra</string>
+    <string name="action_update_now">Güncelle</string>
+    <string name="action_view">Görüntüle</string>
+    <string name="action_refresh">Yenile</string>
+    <string name="action_scan">Tara</string>
+    <string name="action_recalculate">Yeniden hesapla</string>
+    <string name="action_validate">Onayla</string>
+    <string name="action_export">Dışa aktar</string>
+    <string name="action_import">İçe aktar</string>
+    <string name="action_see_more">Daha fazla göster</string>
+    <string name="action_see_less">Daha az göster</string>
+    <string name="action_open_browser">Tarayıcıda aç</string>
+    <string name="label_unknown_author">Bilinmeyen yazar</string>
+    <string name="label_untitled_book">Adsız kitap</string>
+    <string name="label_optional">İsteğe bağlı</string>
+    <string name="label_selected">Seçili</string>
+    <string name="label_pages_short">%1$d s.</string>
+    <string name="label_pages_long">%1$d sayfa</string>
+    <string name="label_volume_int">Cilt %1$d</string>
+    <string name="label_volume_str">Cilt %1$s</string>
+    <string name="label_volume_short_field">Cilt</string>
+    <string name="label_rating_value">%1$s/5</string>
+    <string name="label_star_rating_cd">5 üzerinden %1$d puan ver</string>
+    <string name="label_asin_badge">ASIN %1$s</string>
+    <string name="label_duration_hours_mins">%1$d sa %2$02d dk</string>
+    <string name="label_duration_hours_only">%1$d sa</string>
+    <string name="label_duration_mins_only">%1$d dk</string>
+    <string name="label_audio_with_duration">Sesli • %1$s</string>
+    <string name="label_audiobook_progress_remaining">%%%1$d • %2$s kaldı</string>
+    <string name="label_audiobook_progress_pct">%%%1$d</string>
+    <string name="unit_bytes">%1$d B</string>
+    <string name="unit_kb">%1$s KB</string>
+    <string name="unit_mb">%1$s MB</string>
+    <string name="unit_unknown_size">Bilinmeyen boyut</string>
+    <plurals name="book_count">
+        <item quantity="one">%1$d kitap</item>
+        <item quantity="other">%1$d kitap</item>
+    </plurals>
+    <plurals name="rated_book_count">
+        <item quantity="one">%1$d puanlanan kitap</item>
+        <item quantity="other">%1$d puanlanan kitap</item>
+    </plurals>
+    <plurals name="volume_count">
+        <item quantity="one">%1$d cilt</item>
+        <item quantity="other">%1$d cilt</item>
+    </plurals>
+    <plurals name="read_volume_count">
+        <item quantity="one">%1$d okundu</item>
+        <item quantity="other">%1$d okundu</item>
+    </plurals>
+    <plurals name="saga_count">
+        <item quantity="one">%1$d seri</item>
+        <item quantity="other">%1$d seri</item>
+    </plurals>
+    <plurals name="active_shelf_count">
+        <item quantity="one">%1$d etkin raf</item>
+        <item quantity="other">%1$d etkin raf</item>
+    </plurals>
+    <plurals name="result_count">
+        <item quantity="one">%1$d sonuç</item>
+        <item quantity="other">%1$d sonuç</item>
+    </plurals>
+    <plurals name="result_count_of_total">
+        <item quantity="one">%2$d içinden %1$d sonuç</item>
+        <item quantity="other">%2$d içinden %1$d sonuç</item>
+    </plurals>
+    <plurals name="kindle_delete_confirm_title">
+        <item quantity="one">%1$d kitap Litera\'dan kaldırılsın mı?</item>
+        <item quantity="other">%1$d kitap Litera\'dan kaldırılsın mı?</item>
+    </plurals>
+    <plurals name="kindle_displayed_count">
+        <item quantity="one">%1$d gösterilen</item>
+        <item quantity="other">%1$d gösterilen</item>
+    </plurals>
+    <plurals name="kindle_excluded_count">
+        <item quantity="one">%1$d hariç tutulan</item>
+        <item quantity="other">%1$d hariç tutulan</item>
+    </plurals>
+    <plurals name="resale_listings_median">
+        <item quantity="one">%1$d ikinci el ilanı medyanı</item>
+        <item quantity="other">%1$d ikinci el ilanı medyanı</item>
+    </plurals>
+    <plurals name="recalculate_resale_done">
+        <item quantity="one">%1$d ikinci el tahmini yeniden hesaplandı.</item>
+        <item quantity="other">%1$d ikinci el tahmini yeniden hesaplandı.</item>
+    </plurals>
+    <plurals name="restore_drive_success">
+        <item quantity="one">%1$d kitap Google Drive\'dan geri yüklendi.</item>
+        <item quantity="other">%1$d kitap Google Drive\'dan geri yüklendi.</item>
+    </plurals>
+    <plurals name="import_json_success">
+        <item quantity="one">%1$d kitap JSON\'dan içe aktarıldı.</item>
+        <item quantity="other">%1$d kitap JSON\'dan içe aktarıldı.</item>
+    </plurals>
+    <plurals name="import_csv_success">
+        <item quantity="one">%1$d kitap CSV\'den içe aktarıldı.</item>
+        <item quantity="other">%1$d kitap CSV\'den içe aktarıldı.</item>
+    </plurals>
+    <plurals name="import_zip_success">
+        <item quantity="one">%1$d kitap ve kapak ZIP\'ten geri yüklendi.</item>
+        <item quantity="other">%1$d kitap ve kapak ZIP\'ten geri yüklendi.</item>
+    </plurals>
+    <plurals name="attached_books_to_saga">
+        <item quantity="one">%1$d kitap seriye eklendi.</item>
+        <item quantity="other">%1$d kitap seriye eklendi.</item>
+    </plurals>
+    <plurals name="abs_libraries_count">
+        <item quantity="one">%1$d sesli kitaplık</item>
+        <item quantity="other">%1$d sesli kitaplık</item>
+    </plurals>
+    <plurals name="kindle_title_count">
+        <item quantity="one">%1$d başlık</item>
+        <item quantity="other">%1$d başlık</item>
+    </plurals>
+    <plurals name="deleted_covers_suffix">
+        <item quantity="one">, %1$d kapak silindi</item>
+        <item quantity="other">, %1$d kapak silindi</item>
+    </plurals>
+    <plurals name="abs_syncing_books">
+        <item quantity="one">%1$d sesli kitap eşitleniyor…</item>
+        <item quantity="other">%1$d sesli kitap eşitleniyor…</item>
+    </plurals>
+    <string name="media_type_physical">Basılı</string>
+    <string name="media_type_digital">Dijital</string>
+    <string name="category_all">Tümü</string>
+    <string name="category_book">Roman / Kitap</string>
+    <string name="category_book_short">Kitaplar</string>
+    <string name="category_comic">Çizgi roman / Manga</string>
+    <string name="category_comic_short">Çizgi roman</string>
+    <string name="category_audiobook">Sesli kitap</string>
+    <string name="category_audiobook_short">Sesli</string>
+    <string name="format_poche">Cep boy</string>
+    <string name="format_broche">Karton kapak</string>
+    <string name="format_relie">Ciltli</string>
+    <string name="format_grand_format">Büyük boy</string>
+    <string name="format_bd_manga">Çizgi roman / Manga</string>
+    <string name="format_collector">Koleksiyon</string>
+    <string name="format_autre">Diğer</string>
+    <string name="format_paper">Basılı</string>
+    <string name="condition_new">Yeni gibi</string>
+    <string name="condition_very_good">Çok iyi</string>
+    <string name="condition_good">İyi</string>
+    <string name="condition_fair">Orta</string>
+    <string name="digital_audiobook">Sesli kitap</string>
+    <string name="digital_other">Diğer</string>
+    <string name="status_to_read">Okunacaklar (Okuma Listesi)</string>
+    <string name="status_to_read_short">Okunacak</string>
+    <string name="status_reading">Okunuyor</string>
+    <string name="status_read">Okundu</string>
+    <string name="status_read_plural">Okunanlar</string>
+    <string name="status_abandoned">Yarıda bırakıldı</string>
+    <string name="status_wishlist">İstek listesi</string>
+    <string name="purchase_new">Sıfır</string>
+    <string name="purchase_used">İkinci el</string>
+    <string name="purchase_gift">Hediye</string>
+    <string name="purchase_borrowed">Ödünç alındı</string>
+    <string name="sort_date_added_desc">Son eklenenler</string>
+    <string name="sort_title_asc">Başlık (A–Z)</string>
+    <string name="sort_author_asc">Yazar (A–Z)</string>
+    <string name="sort_year_desc">Yıl (en yeni)</string>
+    <string name="sort_rating_desc">Puan (en yüksek)</string>
+    <string name="sort_purchase_price_desc">Alış fiyatı</string>
+    <string name="sort_resale_value_desc">İkinci el değeri</string>
+    <string name="pal_sort_manual_priority">Manuel öncelik</string>
+    <string name="pal_sort_page_count">Uzunluk / Sayfa</string>
+    <string name="pal_sort_genre">Tür</string>
+    <string name="pal_sort_support">Format türü</string>
+    <string name="pal_filter_status_default">Okunacaklar (Okuma Listesi)</string>
+    <string name="pal_filter_status_available">Mevcut (ödünç verilmemiş)</string>
+    <string name="pal_filter_status_include_reading">Okunacaklar + Okunuyor</string>
+    <string name="pal_filter_status_reading_only">Okunuyor</string>
+    <string name="pal_filter_status_lent_only">Ödünç verilenler</string>
+    <string name="pal_filter_format_all">Tüm formatlar</string>
+    <string name="pal_filter_format_physical">Basılı</string>
+    <string name="pal_filter_format_epub">EPUB / Kindle</string>
+    <string name="pal_filter_format_audio">Sesli</string>
+    <string name="pal_filter_length_all">Tümü</string>
+    <string name="pal_filter_length_all_detail">Herhangi bir uzunluk</string>
+    <string name="pal_filter_length_short">Kısa</string>
+    <string name="pal_filter_length_short_detail">&lt; 250 s. veya &lt; 5 sa</string>
+    <string name="pal_filter_length_medium">Orta</string>
+    <string name="pal_filter_length_medium_detail">250–500 s. veya 5–12 sa</string>
+    <string name="pal_filter_length_long">Uzun</string>
+    <string name="pal_filter_length_long_detail">&gt; 500 s. veya &gt; 12 sa</string>
+    <string name="series_sort_name_asc">Ad (A–Z)</string>
+    <string name="series_sort_name_desc">Ad (Z–A)</string>
+    <string name="series_sort_book_count">Kitap sayısı</string>
+    <string name="series_sort_progress">Okuma ilerlemesi</string>
+    <string name="theme_mode_system">Sistem</string>
+    <string name="theme_mode_light">Açık</string>
+    <string name="theme_mode_dark">Koyu</string>
+    <string name="color_theme_default">Varsayılan</string>
+    <string name="color_theme_default_sub">Kuru gül ve editoryal adaçayı</string>
+    <string name="color_theme_neutral">Nötr</string>
+    <string name="color_theme_neutral_sub">Yumuşak arduvaz ve mineral keten</string>
+    <string name="color_theme_masculine">Gece Mavisi</string>
+    <string name="color_theme_masculine_sub">Lacivert, çelik ve konyak</string>
+    <string name="color_theme_anthracite">Antrasit</string>
+    <string name="color_theme_anthracite_sub">Kömür koyusu ve sıcak kehribar</string>
+    <string name="font_style_default">Varsayılan</string>
+    <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
+    <string name="font_style_modern">Modern</string>
+    <string name="font_style_modern_sub">Tam Plus Jakarta Sans</string>
+    <string name="font_style_classic">Klasik</string>
+    <string name="font_style_classic_sub">Playfair başlıklar + Serif gövde</string>
+    <string name="font_style_studio">Stüdyo</string>
+    <string name="font_style_studio_sub">Monospace başlıklar + Jakarta gövde</string>
+    <string name="genre_romance">Aşk Romanı</string>
+    <string name="genre_dark_romance">Dark Romance</string>
+    <string name="genre_new_romance">New Romance</string>
+    <string name="genre_romance_noel">Noel Aşk Romanı</string>
+    <string name="genre_romantasy">Romantasy</string>
+    <string name="genre_fantasy">Fantastik</string>
+    <string name="genre_fantastique">Doğaüstü / Korku</string>
+    <string name="genre_sf">Bilim Kurgu</string>
+    <string name="genre_thriller">Gerilim / Polisiye</string>
+    <string name="genre_contemporain">Çağdaş</string>
+    <string name="genre_historique">Tarihi</string>
+    <string name="genre_ya">Genç Yetişkin</string>
+    <string name="genre_biographie">Biyografi / Anı</string>
+    <string name="genre_dev_perso">Kişisel Gelişim</string>
+    <string name="genre_bd_manga">Çizgi roman / Manga</string>
+    <string name="genre_jeunesse">Çocuk / Gençlik</string>
+    <string name="genre_classique">Klasik</string>
+    <string name="genre_autre">Diğer</string>
+    <string name="genre_unclassified">Sınıflandırılmamış</string>
+    <string name="shelf_fantasy_romantasy">Fantastik / Romantasy</string>
+    <string name="shelf_classiques">Klasikler</string>
+    <string name="shelf_divers">Çeşitli</string>
+    <string name="shelf_unassigned">Rafsız</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_sheet_desc">Tercih ettiğiniz uygulama dilini seçin. Sistem varsayılanı cihaz ayarlarınızı otomatik olarak takip eder.</string>
+    <string name="language_system">Sistem varsayılanı</string>
+    <string name="onboarding_logo_cd">Litera logosu</string>
+    <string name="onboarding_tagline">Kişisel kitaplığınız, düzenli ve gizli.</string>
+    <string name="onboarding_formats_title">Hangi formatlarda okuyorsunuz?</string>
+    <string name="onboarding_theme_title">Temanızı seçin</string>
+    <string name="onboarding_drive_backup_found">Google Drive yedeği bulundu!</string>
+    <string name="onboarding_restoring">Geri yükleniyor…</string>
+    <string name="onboarding_restore_cta">Kitaplığı ve kapakları geri yükle</string>
+    <string name="onboarding_start_empty">Boş bir kitaplıkla başla</string>
+    <string name="onboarding_start_library">Kitaplığınızı oluşturmaya başlayın</string>
+    <string name="onboarding_scan_isbn">ISBN Tara</string>
+    <string name="onboarding_import_csv">CSV İçe Aktar</string>
+    <string name="onboarding_importing">İçe aktarılıyor…</string>
+    <string name="onboarding_connecting">Bağlanıyor…</string>
+    <string name="onboarding_connect_drive">Google Drive\'a Bağlan (Yedekleme)</string>
+    <string name="onboarding_skip_to_library">Doğrudan kitaplığıma git</string>
+    <string name="onboarding_csv_in_progress">CSV / Goodreads içe aktarılıyor…</string>
+    <string name="onboarding_csv_read_error">CSV dosyası okunamadı</string>
+    <string name="onboarding_csv_failed">CSV içe aktarma başarısız oldu.</string>
+    <string name="onboarding_google_connecting">Google\'a bağlanılıyor…</string>
+    <string name="onboarding_google_select_account">Google hesabınızı seçin…</string>
+    <string name="onboarding_google_finalizing">Yetkilendirme tamamlanıyor…</string>
+    <string name="onboarding_google_incomplete">Google yetkilendirmesi tamamlanmadı.</string>
+    <string name="onboarding_drive_checking">Drive klasörü ve kapaklar kontrol ediliyor…</string>
+    <string name="onboarding_drive_found_named">Google Drive\'da yedek bulundu (%1$s).</string>
+    <string name="onboarding_drive_inaccessible">Bağlanıldı, ancak Drive klasörüne ulaşılamıyor: %1$s</string>
+    <string name="onboarding_restoring_books">Kitaplar ve kapaklar geri yükleniyor…</string>
+    <string name="onboarding_restore_failed">Geri yükleme başarısız oldu.</string>
+    <string name="library_subtitle">%1$s • %2$s</string>
+    <string name="library_toggle_view_cd">Görünümü değiştir</string>
+    <string name="library_advanced_filters_cd">Gelişmiş filtreler</string>
+    <string name="library_search_placeholder">Başlık, yazar, seri, ISBN…</string>
+    <string name="library_scan_barcode_cd">Barkod tara</string>
+    <string name="library_chip_type">Tür: %1$s</string>
+    <string name="library_chip_support">Format: %1$s</string>
+    <string name="library_type_sheet_title">Medya türü</string>
+    <string name="library_type_all">Tüm türler</string>
+    <string name="library_type_comics">Çizgi roman / Manga</string>
+    <string name="library_type_audiobooks">Sesli kitaplar</string>
+    <string name="library_support_sheet_title">Format kategorisi</string>
+    <string name="library_support_all">Tüm formatlar</string>
+    <string name="library_empty_filtered_title">Filtrelerle eşleşen kitap yok</string>
+    <string name="library_empty_title">Kitaplığınız ilk kitabını bekliyor</string>
+    <string name="library_empty_filtered_body">Aramanızı genişletmeyi veya filtreleri temizlemeyi deneyin.</string>
+    <string name="library_empty_body">Ekle\'ye dokunun veya arama çubuğundan bir ISBN barkodu tarayın.</string>
+    <string name="library_add_first_book">Kitap ekle</string>
+    <string name="library_filters_sheet_title">Sıralama ve Gelişmiş Filtreler</string>
+    <string name="library_sort_by">Sıralama ölçütü</string>
+    <string name="library_support_section">Format kategorisi</string>
+    <string name="library_lent_only">Yalnızca ödünç verilenler</string>
+    <string name="library_physical_format">Basılı format</string>
+    <string name="library_digital_format">Dijital format</string>
+    <string name="library_reading_status">Okuma durumu</string>
+    <string name="library_min_rating">En düşük puan</string>
+    <string name="library_rating_at_least">≥ %1$s ★</string>
+    <string name="library_genre">Tür</string>
+    <string name="library_shelf">Raf</string>
+    <string name="library_published_year">Yayın yılı</string>
+    <string name="pal_title">Okunacaklar</string>
+    <string name="pal_subtitle">%1$d okunacak • %2$d alınacak</string>
+    <string name="pal_filters_cd">Okuma listesi filtreleri</string>
+    <string name="pal_sort_cd">Okuma listesini sırala</string>
+    <string name="pal_tab_to_read">Okunacak (%1$d)</string>
+    <string name="pal_tab_wishlist">Alınacak (%1$d)</string>
+    <string name="pal_results_status">%1$s (%2$s)</string>
+    <string name="pal_empty_filtered_title">Filtrelerle eşleşen kitap yok</string>
+    <string name="pal_empty_title">Okuma listeniz boş</string>
+    <string name="pal_empty_filtered_body">Tüm okuma listenizi görmek için etkin filtreleri değiştirin veya sıfırlayın.</string>
+    <string name="pal_empty_body">Okuma sıranızı başlatmak için basılı, dijital veya sesli bir kitap ekleyin.</string>
+    <string name="pal_wishlist_empty_filtered_title">Filtrelerle eşleşen istek yok</string>
+    <string name="pal_wishlist_empty_title">İstek listeniz boş</string>
+    <string name="pal_wishlist_empty_filtered_body">Tüm istek listenizi görmek için filtreleri sıfırlayın.</string>
+    <string name="pal_wishlist_empty_body">Okumak istediğiniz kitapları ekleyin veya kitapçıda bir barkod tarayın.</string>
+    <string name="pal_wishlist_add_cta">İstek listesine ekle</string>
+    <string name="pal_chip_author">Yazar</string>
+    <string name="pal_chip_status">Durum</string>
+    <string name="pal_chip_format">Format</string>
+    <string name="pal_chip_length">Uzunluk</string>
+    <string name="pal_sheet_status_title">Durum / uygunluk</string>
+    <string name="pal_sheet_format_title">Format</string>
+    <string name="pal_sheet_length_title">Tahmini uzunluk</string>
+    <string name="pal_sheet_author_title">Yazara göre filtrele</string>
+    <string name="pal_sheet_author_search">Yazar, başlık veya seri ara…</string>
+    <string name="pal_sheet_author_all">Tüm yazarlar</string>
+    <string name="pal_sheet_advanced_title">Okuma Listesi Filtreleri</string>
+    <string name="pal_sheet_advanced_search">Yazar, başlık veya seri ara</string>
+    <string name="pal_sheet_advanced_status">Durum ve uygunluk</string>
+    <string name="pal_sheet_advanced_media_type">Medya türü</string>
+    <string name="pal_sheet_advanced_authors">Yazarlar</string>
+    <string name="pal_sheet_advanced_saga">Seriler</string>
+    <string name="pal_sheet_advanced_shelf">Raf</string>
+    <string name="pal_swipe_start">Okumaya başla</string>
+    <string name="pal_swipe_mark_read">Okundu işaretle</string>
+    <string name="pal_drag_reorder_cd">Sıralamak için sürükle</string>
+    <string name="pal_actions_cd">İşlemler</string>
+    <string name="pal_menu_move_top">En üste taşı</string>
+    <string name="pal_menu_remove">Okunacaklardan çıkar</string>
+    <string name="pal_btn_start">Başla</string>
+    <string name="pal_btn_already_read">Zaten okundu</string>
+    <string name="pal_btn_move_to_tbr">Satın alındı → Okunacaklara taşı</string>
+    <string name="pal_mark_read_title">Kitap bitti</string>
+    <string name="pal_mark_read_prompt">“%1$s” puanla:</string>
+    <string name="pal_purchase_title">“%1$s” kitabını kitaplığa ekle</string>
+    <string name="pal_acquisition_mode">Edinme şekli</string>
+    <string name="pal_price_paid_label">Ödenen gerçek fiyat (€)</string>
+    <string name="pal_confirm_move_to_read">Onayla ve “Okunacak” listesine taşı</string>
+    <string name="series_title">Seriler</string>
+    <string name="series_sort_cd">Serileri ve rafları sırala</string>
+    <string name="series_tab_sagas">Seriler (%1$d)</string>
+    <string name="series_tab_shelves">Raflar (%1$d)</string>
+    <string name="series_new_saga">Yeni seri</string>
+    <string name="series_new_shelf">Yeni raf</string>
+    <string name="series_empty_shelves">Henüz yapılandırılmış raf yok.</string>
+    <string name="series_empty_sagas">Manuel olarak bir seri oluşturun veya ciltleri tarayın: Litera kitap serilerinizi otomatik olarak algılar ve gruplar.</string>
+    <string name="series_progress_expected">%1$d / %2$d cilt • %3$s</string>
+    <string name="series_progress_open">%1$s • %2$s</string>
+    <string name="series_view_saga_cd">Seriyi görüntüle</string>
+    <string name="series_missing_volume">Cilt %1$d eksik</string>
+    <string name="series_more_missing">+%1$d daha</string>
+    <string name="series_view_shelf_cd">Rafı görüntüle</string>
+    <string name="series_shelf_empty">Bu rafta henüz kitap yok.</string>
+    <string name="series_shelf_dialog_title">Yeni raf</string>
+    <string name="series_shelf_name_label">Raf adı *</string>
+    <string name="series_shelf_books_to_place">Yerleştirilecek kitaplar (%1$d)</string>
+    <string name="series_search_book_placeholder">Bir kitap ara…</string>
+    <string name="series_saga_dialog_title">Yeni seri</string>
+    <string name="series_saga_name_label">Seri adı *</string>
+    <string name="series_saga_expected_label">Planlanan cilt sayısı</string>
+    <string name="series_saga_description_opt">Açıklama (isteğe bağlı)</string>
+    <string name="series_saga_attach_label">Mevcut kitapları bağla (%1$d)</string>
+    <string name="series_filter_library_placeholder">Kitaplığınızda filtreleyin…</string>
+    <string name="saga_detail_fallback_subtitle">Seri ayrıntıları</string>
+    <string name="saga_edit_cd">Seriyi düzenle</string>
+    <string name="saga_delete_cd">Seriyi sil</string>
+    <string name="saga_detail_progress_expected">%1$d / %2$d cilt sahip olunan • %3$s</string>
+    <string name="saga_detail_progress_open">Seride %1$s • %2$s</string>
+    <string name="saga_add_existing_books">Mevcut kitapları ekle</string>
+    <string name="saga_volumes_in_library">Kitaplığınızdaki ciltler (%1$d)</string>
+    <string name="saga_missing_volumes_header">Eksik ciltler tespit edildi (%1$d)</string>
+    <string name="saga_delete_confirm_title">Bu seri silinsin mi?</string>
+    <string name="saga_delete_confirm_body">“%1$s” serisi silinecek, ancak tüm kitaplarınız kitaplığınızda kalacaktır.</string>
+    <string name="saga_remove_book_cd">Seriden çıkar</string>
+    <string name="saga_missing_vol_title">Cilt %1$d eksik</string>
+    <string name="saga_missing_in_wishlist">Zaten İstek listenizde (Alınacak)</string>
+    <string name="saga_missing_not_owned">Kitaplığınızda yok</string>
+    <string name="saga_in_wishlist_btn">İstek listesinde</string>
+    <string name="saga_wishlist_btn">İstek listesi</string>
+    <string name="saga_no_other_books">Kitaplığınızda başka uygun kitap yok.</string>
+    <string name="saga_add_selected_count">Ekle (%1$d)</string>
+    <string name="saga_edit_dialog_title">Seriyi düzenle</string>
+    <string name="saga_expected_volumes_label">Planlanan cilt sayısı</string>
+    <string name="saga_description_label">Açıklama</string>
+    <string name="saga_merged_feedback">Seri “%1$s” ile birleştirildi.</string>
+    <string name="saga_updated_feedback">Seri güncellendi.</string>
+    <string name="saga_book_removed_feedback">Kitap seriden çıkarıldı.</string>
+    <string name="saga_missing_added_wishlist_feedback">“%1$s” İstek listenize eklendi.</string>
+    <string name="saga_missing_wishlist_title">%1$s — Cilt %2$d</string>
+    <string name="stats_title">İstatistikler</string>
+    <string name="stats_subtitle">Okuma ve koleksiyon özeti</string>
+    <string name="stats_kpi_total_books">Toplam kitap</string>
+    <string name="stats_kpi_phys_dig">%1$d basılı • %2$d dij.</string>
+    <string name="stats_kpi_read_this_year">Bu yıl okunan</string>
+    <string name="stats_kpi_read_total">Toplam %1$d okundu</string>
+    <string name="stats_kpi_pal">Okunacaklar (Okuma Listesi)</string>
+    <string name="stats_kpi_pal_sub">%1$d okunuyor • %2$d istek</string>
+    <string name="stats_kpi_avg_rating">Ortalama puan</string>
+    <string name="stats_kpi_no_rating">Henüz puan yok</string>
+    <string name="stats_kpi_lent_books">Ödünç verilen kitaplar</string>
+    <string name="stats_kpi_lent_sub">Şu anda ödünç verilmiş</string>
+    <string name="stats_finance_title">Kitaplık finansal özeti</string>
+    <string name="stats_finance_retail">Toplam liste değeri</string>
+    <string name="stats_finance_spent">Toplam harcama</string>
+    <string name="stats_finance_savings">Tasarruf (ikinci el ve hediye)</string>
+    <string name="stats_finance_resale">Tahmini ikinci el değeri</string>
+    <string name="stats_monthly_pace">Okuma hızı (son 12 ay)</string>
+    <string name="stats_media_types">Medya türleri</string>
+    <string name="stats_listening_time">Dinleme: %1$s</string>
+    <string name="stats_media_fallback_counts">%1$d kitap • %2$d çizgi roman • %3$d sesli</string>
+    <string name="stats_genre_breakdown">Türe göre</string>
+    <string name="stats_format_breakdown">Formata göre</string>
+    <string name="stats_source_breakdown">Kaynaklar</string>
+    <string name="stats_source_manual">Manuel giriş</string>
+    <string name="add_media_subtitle">Kitaplığınıza ekleyin</string>
+    <string name="add_media_step1">1. Medya türünü seçin</string>
+    <string name="add_media_novel_title">Kitap</string>
+    <string name="add_media_novel_sub">Cep boy, karton kapak, e-kitap</string>
+    <string name="add_media_comic_title">Çizgi roman</string>
+    <string name="add_media_comic_sub">Çizgi roman, Grafik roman, Manga</string>
+    <string name="add_media_audio_title">Sesli</string>
+    <string name="add_media_audio_sub">Audible, M4B, CD</string>
+    <string name="add_media_step2">2. Başlık arayın veya bağlantı / kod yapıştırın</string>
+    <string name="add_media_hint_book">Başlık, yazar, ISBN veya Amazon bağlantısı…</string>
+    <string name="add_media_hint_comic">Çizgi roman / manga başlığı, seri, ISBN veya Amazon bağlantısı…</string>
+    <string name="add_media_hint_audio">Sesli kitap başlığı, yazar, ASIN veya Audible bağlantısı…</string>
+    <string name="add_media_include_amazon">Amazon.fr dahil et</string>
+    <string name="add_media_search_amazon">Amazon.fr\'de ara</string>
+    <string name="add_media_amazon_link_detected">Amazon bağlantısı algılandı (%1$s)</string>
+    <string name="add_media_identifier_detected">Tanımlayıcı algılandı: %1$s</string>
+    <string name="add_media_auto_import">Otomatik aktar</string>
+    <string name="add_media_open_amazon">Amazon\'da aç</string>
+    <string name="add_media_suggestions_header">Eşleşen öneriler (%1$d)</string>
+    <string name="add_media_no_good_match">“%1$s” için uygun eşleşme yok mu?</string>
+    <string name="add_media_see_on_amazon">Amazon.fr\'de görüntüle</string>
+    <string name="add_media_manual_entry">Manuel giriş</string>
+    <string name="add_media_step3_methods">Özel seçenekler (%1$s)</string>
+    <string name="add_media_fetching_details">Ayrıntılar alınıyor…</string>
+    <string name="add_media_dup_title">Kitap zaten kitaplıkta</string>
+    <string name="add_media_dup_body_cat">“%1$s” (%2$s) zaten kitaplığınızda. Ayrıntıları açılsın mı yoksa yine de eklensin mi?</string>
+    <string name="add_media_dup_open">Kitabı görüntüle</string>
+    <string name="add_media_dup_add_anyway">Yine de ekle</string>
+    <string name="add_media_import_amazon_cd">Amazon.fr\'den içe aktar</string>
+    <string name="add_media_open_amazon_ext_cd">Amazon bağlantısını harici aç</string>
+    <string name="add_media_book_scan_title">Barkod veya ISBN tara</string>
+    <string name="add_media_book_scan_sub">Hızlı tanıma + Toplu ve Tekli modlar</string>
+    <string name="add_media_book_amazon_title">Amazon.fr\'yi aç (Kitaplar ve Kindle)</string>
+    <string name="add_media_amazon_sub_query">“%1$s” ara ve içe aktar</string>
+    <string name="add_media_amazon_sub_default">Tek dokunuşla göz atın ve ayrıntıları içe aktarın</string>
+    <string name="add_media_book_manual_title">Manuel giriş (Kitap / Kindle)</string>
+    <string name="add_media_book_manual_sub">Cep boy, Karton kapak, Ciltli, Büyük boy, Kindle</string>
+    <string name="add_media_comic_scan_title">Çizgi roman / Manga tara</string>
+    <string name="add_media_comic_scan_sub">Seri, cilt, yazar, çizer ve renklendiriciyi otomatik algıla</string>
+    <string name="add_media_comic_amazon_title">Amazon.fr\'yi aç (Çizgi roman ve Manga)</string>
+    <string name="add_media_comic_amazon_sub_query">Amazon\'da “%1$s” çizgi romanını ara</string>
+    <string name="add_media_comic_amazon_sub_default">Amazon\'dan bir çizgi roman veya manga içe aktar</string>
+    <string name="add_media_comic_manual_title">Manuel giriş Çizgi roman / Manga</string>
+    <string name="add_media_comic_manual_sub">Seri, Cilt, Yazar, Çizer ve Renk bilgilerini girin</string>
+    <string name="add_media_audio_amazon_title">Amazon.fr / Audible\'ı aç</string>
+    <string name="add_media_audio_amazon_sub_query">Audible / Amazon\'da “%1$s” ara</string>
+    <string name="add_media_audio_amazon_sub_default">Bir sesli kitap içe aktar (Audible ASIN veya bağlantı)</string>
+    <string name="add_media_audio_manual_title">Manuel giriş Sesli kitap</string>
+    <string name="add_media_audio_manual_sub">Seslendiren, süre ve kaynak (Audible, MP3/M4B, CD…)</string>
+    <string name="add_media_audio_scan_title">Sesli CD / Barkod tara</string>
+    <string name="add_media_audio_scan_sub">Fiziksel sesli kitap baskıları için</string>
+    <string name="add_media_vm_no_auto_match">Otomatik eşleşme bulunamadı. Tek dokunuşla içe aktarmak için Amazon.fr\'yi açın.</string>
+    <string name="add_media_vm_network_error">Ayrıntılar alınırken ağ hatası oluştu.</string>
+    <string name="add_media_vm_search_error">Arama şu anda kullanılamıyor.</string>
+    <string name="quick_add_illustrator">Çizim: %1$s</string>
+    <string name="quick_add_narrator">Seslendiren: %1$s</string>
+    <string name="quick_add_saga_label">Seri: %1$s</string>
+    <string name="quick_add_audio_source">Ses kaynağı</string>
+    <string name="quick_add_comic_paper">Çizgi roman / Manga (Basılı)</string>
+    <string name="quick_add_reading_status">Okuma durumu</string>
+    <string name="quick_add_saving">Kaydediliyor…</string>
+    <string name="quick_add_confirm">Kitaplığıma ekle</string>
+    <string name="quick_add_edit_details">Ayrıntıları düzenle</string>
+    <string name="scanner_align_hint">EAN-13 barkodunu veya basılı ISBN metnini hizalayın</string>
+    <string name="scanner_permission_title">Kamera izni gerekli</string>
+    <string name="scanner_permission_body">Litera, barkodları ve basılı ISBN numaralarını anında okumak için kamerayı kullanır.</string>
+    <string name="scanner_permission_cta">Kameraya izin ver</string>
+    <string name="scanner_recognizing">Tanınıyor…</string>
+    <string name="scanner_batch_mode">Toplu mod</string>
+    <string name="scanner_flash_cd">Flaş</string>
+    <string name="scanner_batch_scanned">%1$d tarandı</string>
+    <string name="scanner_batch_in_flight">%1$d işleniyor…</string>
+    <string name="scanner_shortcut_search">Ara</string>
+    <string name="scanner_shortcut_manual">Manuel giriş</string>
+    <string name="scanner_shortcut_ebook">E-kitap / ASIN</string>
+    <string name="scanner_search_dialog_title">Bir kitap ara</string>
+    <string name="scanner_search_label">Başlık, Yazar veya ASIN</string>
+    <string name="scanner_include_amazon">Amazon\'u dahil et</string>
+    <string name="scanner_open_amazon">Amazon.fr\'yi aç</string>
+    <string name="scanner_dup_body_media">“%1$s” (%2$s) zaten kitaplığınızda. Ayrıntıları açılsın mı yoksa yine de eklensin mi?</string>
+    <string name="scanner_detected_code">%1$s algılandı: %2$s</string>
+    <string name="scanner_batch_feedback">Toplu (%1$s): %2$s</string>
+    <string name="scanner_batch_searching">%1$s aranıyor…</string>
+    <string name="scanner_batch_duplicate">%1$s (Zaten kitaplıkta)</string>
+    <string name="scanner_batch_fallback_title">Kitap ISBN %1$s</string>
+    <string name="scanner_source_ocr">ISBN OCR</string>
+    <string name="scanner_source_barcode">Barkod</string>
+    <string name="amazon_web_initial_hint">Kitap sayfasına gidin, ardından “Bu kitabı al” seçeneğine dokunun.</string>
+    <string name="amazon_web_fetch_btn">Bu kitabı al</string>
+    <string name="amazon_web_title_not_found">Bu sayfada başlık bulunamadı. Bir kitap ürün sayfasında olduğunuzdan emin olun.</string>
+    <string name="cover_picker_title">Kapak ekle veya değiştir</string>
+    <string name="cover_picker_searching">Birden fazla kaynakta aranıyor…</string>
+    <string name="cover_picker_search_btn">Başka bir kapak ara</string>
+    <string name="cover_picker_proposals">Bulunan öneriler (seçmek için dokunun):</string>
+    <string name="cover_picker_none_found">Bu başlık için çevrimiçi başka geçerli kapak bulunamadı.</string>
+    <string name="cover_picker_take_photo">Fotoğraf çek</string>
+    <string name="cover_picker_gallery">Galeriden seç</string>
+    <string name="cover_fullscreen_cd">%1$s kapağı</string>
+    <string name="cover_fullscreen_close_cd">Önizlemeyi kapat</string>
+    <string name="cover_fullscreen_zoom_hint">Yakınlaştırmak için parmaklarınızı açın veya çift dokunun</string>
+    <string name="genre_selector_placeholder">Bir tür seçin veya yazın</string>
+    <string name="genre_selector_add_custom">“%1$s” ekle</string>
+    <string name="genre_selector_primary_chip">%1$s · birincil</string>
+    <string name="genre_selector_remove_cd">%1$s türünü kaldır</string>
+    <string name="genre_selector_help">Birincil olarak ayarlamak için bir türe dokunun veya kaldırmak için × işaretine dokunun.</string>
+    <string name="shelf_selector_placeholder">Bir raf seçin veya oluşturun</string>
+    <string name="shelf_selector_create_custom">“%1$s” rafını oluştur</string>
+    <string name="shelf_selector_none">Raf yok</string>
+    <string name="shelf_selector_suggested_suffix">%1$s (önerilen)</string>
+    <string name="shelf_selector_current">Yerleştirildiği raf: %1$s</string>
+    <string name="shelf_selector_suggested_chip">Önerilen raf: %1$s</string>
+    <string name="detail_refresh_prices_cd">Fiyatları yenile</string>
+    <string name="detail_refresh_info_cd">Ayrıntıları yenile</string>
+    <string name="detail_reading_tracker">Okuma takibi</string>
+    <string name="detail_my_rating">Puanım</string>
+    <string name="detail_open_abs">Audiobookshelf\'te aç</string>
+    <string name="detail_genre_and_shelf">Tür ve Raf</string>
+    <string name="detail_notes_quotes">Notlar ve Alıntılar</string>
+    <string name="detail_delete_title">Bu kitap silinsin mi?</string>
+    <string name="detail_delete_body">“%1$s” kitaplığınızdan kalıcı olarak silinecek.</string>
+    <string name="detail_lend_title">Bu kitabı ödünç ver</string>
+    <string name="detail_lend_to_label">Ödünç alan (isim)</string>
+    <string name="detail_lend_save">Ödüncü kaydet</string>
+    <string name="detail_lent_badge">%1$s kişisine ödünç verildi</string>
+    <string name="detail_change_cover_btn">Kapak ekle / değiştir</string>
+    <string name="detail_synopsis_title">Özet</string>
+    <string name="detail_synopsis_empty">Kayıtlı özet yok</string>
+    <string name="detail_synopsis_searching">Aranıyor…</string>
+    <string name="detail_synopsis_fetch">Özet bul</string>
+    <string name="detail_synopsis_add">Özet ekle</string>
+    <string name="detail_bib_card_title">Bibliyografik bilgiler</string>
+    <string name="detail_writer">Yazar / Senarist</string>
+    <string name="detail_artist">Çizer</string>
+    <string name="detail_colors">Renklendirici</string>
+    <string name="detail_narrator">Seslendiren</string>
+    <string name="detail_duration">Süre</string>
+    <string name="detail_publisher">Yayınevi</string>
+    <string name="detail_year">Yıl</string>
+    <string name="detail_pages">Sayfa</string>
+    <string name="detail_asin">Amazon ASIN</string>
+    <string name="detail_language">Dil</string>
+    <string name="detail_series">Seri</string>
+    <string name="detail_condition">Durum</string>
+    <string name="detail_platform">Platform</string>
+    <string name="detail_valuation_title">Değerleme ve İkinci El</string>
+    <string name="detail_calculating">Hesaplanıyor…</string>
+    <string name="detail_retail_price">Liste fiyatı (sıfır)</string>
+    <string name="detail_purchase_price">Alış fiyatı (%1$s)</string>
+    <string name="detail_resale_range">Tahm. ikinci el: %1$s (%2$s – %3$s)</string>
+    <string name="detail_resale_single">Tahmini ikinci el fiyatı: %1$s</string>
+    <string name="detail_verify_on">Tek dokunuşla kontrol et:</string>
+    <string name="detail_observed_price_label">Gözlemlenen fiyatı ayarla (€)</string>
+    <string name="detail_digital_not_resalable">Dijital baskı: ikinci el satış için uygun değil.</string>
+    <string name="detail_resale_no_listings">Geçerli ilan bulunamadı</string>
+    <string name="detail_resale_market_discount">Piyasa tahmini (liste fiyatının %%%1$d oranı)</string>
+    <string name="detail_loan_title">Ödünç takibi</string>
+    <string name="detail_loan_since">%1$s tarihinden beri</string>
+    <string name="detail_loan_lent_text">Şu anda %1$s kişisinde ödünç (%2$s).</string>
+    <string name="detail_loan_mark_returned">İade edildi olarak işaretle</string>
+    <string name="detail_loan_in_library">Bu kitap şu anda rafınızda.</string>
+    <string name="detail_vm_prices_refreshed">Fiyatlar güncellendi (manuel/Amazon meta verileri korundu).</string>
+    <string name="detail_vm_all_refreshed">Ayrıntılar ve fiyatlar güncellendi.</string>
+    <string name="edit_title_edit">Kitabı düzenle</string>
+    <string name="edit_title_new">Yeni kitap</string>
+    <string name="edit_duplicate_title">Yinelenen kayıt algılandı</string>
+    <string name="edit_duplicate_body">“%1$s” (%2$s)</string>
+    <string name="edit_cover_fallback">Kapak</string>
+    <string name="edit_cover_change">Değiştir</string>
+    <string name="edit_cover_add">Kapak ekle</string>
+    <string name="edit_cover_hint">Çok kaynaklı arama, kamera veya galeri</string>
+    <string name="edit_isbn_or_link">ISBN / ASIN veya Amazon bağlantısı</string>
+    <string name="edit_fill_btn">Getir</string>
+    <string name="edit_title_required">Başlık *</string>
+    <string name="edit_subtitle_opt">Alt başlık (isteğe bağlı)</string>
+    <string name="edit_swap_title_subtitle_cd">Başlık ve alt başlığı değiştir</string>
+    <string name="edit_add_subtitle">Alt başlık ekle</string>
+    <string name="edit_writers_authors">Senarist(ler) / Yazar(lar)</string>
+    <string name="edit_authors">Yazar(lar)</string>
+    <string name="edit_narrator_reader">Seslendiren / Okuyucu</string>
+    <string name="edit_duration_min">Süre (dk)</string>
+    <string name="edit_duration_formatted">Biçimlendirilmiş süre: %1$s</string>
+    <string name="edit_audio_source_hint">Ses kaynağı (Audible, MP3/M4B…)</string>
+    <string name="edit_volume">Cilt</string>
+    <string name="edit_section_edition">Baskı ayrıntıları</string>
+    <string name="edit_digital_support">Dijital format</string>
+    <string name="edit_kindle_default">Kindle (varsayılan)</string>
+    <string name="edit_digital_platform">Dijital platform</string>
+    <string name="edit_custom_tags">Kişisel etiketler</string>
+    <string name="edit_paid_prefix">Ödenen %1$s</string>
+    <string name="edit_retail_prefix">Liste %1$s</string>
+    <string name="edit_section_condition_price">Durum, Raf ve Fiyatlandırma</string>
+    <string name="edit_retail_price_estimated">Liste fiyatı (€) · tahm.</string>
+    <string name="edit_retail_price_label">Liste fiyatı (€)</string>
+    <string name="edit_retail_warning">%1$s için olağan dışı fiyat (genellikle %2$s – %3$s, ref. %4$s)</string>
+    <string name="edit_apply_format_price">Varsayılan format fiyatını uygula</string>
+    <string name="edit_resale_manual_label">Tahm. ikinci el (€ - boşsa otomatik)</string>
+    <string name="edit_is_lent_toggle">Şu anda ödünç verilmiş</string>
+    <string name="edit_lent_to">Ödünç verilen kişi</string>
+    <string name="edit_synopsis_present">Özet kaydedildi</string>
+    <string name="edit_notes_short">Notlar</string>
+    <string name="edit_notes_placeholder">Puan, özet, alıntılar</string>
+    <string name="edit_section_notes">Özet ve Kişisel Notlar</string>
+    <string name="edit_rating">Puan</string>
+    <string name="edit_personal_notes">Kişisel inceleme ve Alıntılar</string>
+    <string name="edit_search_title_author">Başlık veya Yazar</string>
+    <string name="edit_vm_prefilled">Form önceden dolduruldu (%1$s)</string>
+    <string name="edit_vm_amazon_extracted">Amazon tanımlayıcısı çıkarıldı: %1$s</string>
+    <string name="edit_vm_metadata_fetched">Meta veriler alındı (%1$s)</string>
+    <string name="edit_vm_not_found_asin">%1$s için otomatik eşleşme bulunamadı (veya bot koruması). “Amazon\'dan içe aktar”ı kullanın.</string>
+    <string name="edit_vm_not_found_generic">Bu ISBN/ASIN için kayıt bulunamadı. Manuel girişi veya “Amazon\'dan içe aktar”ı kullanın.</string>
+    <string name="kindle_title">Kindle (Amazon)</string>
+    <string name="kindle_portal_amazon_content">Amazon İçeriği</string>
+    <string name="kindle_manual_selection">Manuel seçim (%1$s)</string>
+    <string name="kindle_pdocs_domain">amazon.fr/hz/mycd (Kişisel Belgeler)</string>
+    <string name="kindle_no_source_error">Ayarlar\'da en az bir Kindle kaynağını (Store veya Kişisel Belgeler) etkinleştirin.</string>
+    <string name="kindle_scanning_pdocs">Kişisel Belgeler taranıyor (Cloud)…</string>
+    <string name="kindle_scanning_cloud">Kindle Cloud taranıyor (Satın alınan kitaplar)…</string>
+    <string name="kindle_delete_confirm_body">Hariç tutulan ve zaten kitaplığınızda bulunan kitaplar Litera\'dan yerel olarak kaldırılacaktır. Amazon hesabınızdan hiçbir şey silinmez.</string>
+    <string name="kindle_options_cd">Amazon seçenekleri</string>
+    <string name="kindle_menu_pdocs">Amazon İçeriği — Kişisel Belgeler</string>
+    <string name="kindle_menu_disconnect">Amazon hesabının bağlantısını kes / çerezleri temizle</string>
+    <string name="kindle_session_reset">Amazon oturumu sıfırlandı.</string>
+    <string name="kindle_syncing_short">Eşitleniyor…</string>
+    <string name="kindle_sync_count">Eşitle (%1$d)</string>
+    <string name="kindle_signin_banner">Kindle kitaplığınızı görmek için Amazon hesabınıza giriş yapın</string>
+    <string name="kindle_scanning_btn">Taranıyor…</string>
+    <string name="kindle_scan_list_btn">Tara / Listeyi getir</string>
+    <string name="kindle_active_both">Kindle Cloud (satın alınan) • Amazon İçeriği (kişisel belgeler)</string>
+    <string name="kindle_active_store">Etkin kaynak: yalnızca Kindle Store (Kindle Cloud)</string>
+    <string name="kindle_active_pdocs">Etkin kaynak: yalnızca Kişisel Belgeler (Amazon İçeriği)</string>
+    <string name="kindle_active_none">Etkin kaynak yok (Ayarlar\'dan değiştirin)</string>
+    <string name="kindle_review_banner_title">Hariç tutulacak öğeleri işaretleyin (Eşitleme)</string>
+    <string name="kindle_review_banner_sub">%1$d eşitlenecek • %2$s (otomatik hatırlanır)</string>
+    <string name="kindle_filter_all">Tümü (%1$d)</string>
+    <string name="kindle_filter_store">Kindle Store (%1$d)</string>
+    <string name="kindle_filter_cloud">Cloud (Send to Kindle) (%1$d)</string>
+    <string name="kindle_filter_new">Yeni (%1$d)</string>
+    <string name="kindle_filter_imported">Zaten içe aktarıldı (%1$d)</string>
+    <string name="kindle_select_all">Tümünü seç</string>
+    <string name="kindle_deselect_all">Seçimi kaldır</string>
+    <string name="kindle_remove_existing_toggle">Kitaplıktan da kaldır (%1$d hariç tutulan ve zaten mevcut)</string>
+    <string name="kindle_empty_new_only">Bu listedeki tüm öğeler zaten kitaplığınızda.</string>
+    <string name="kindle_empty_imported_only">Bu listedeki hiçbir kitap şu anda Litera\'da değil.</string>
+    <string name="kindle_empty_store">Bu taramada Kindle Store kitabı bulunamadı.</string>
+    <string name="kindle_empty_pdocs">Bu hesapta kişisel belge (Cloud / Send to Kindle) bulunamadı.</string>
+    <string name="kindle_empty_generic">Kitap algılanmadı.</string>
+    <string name="kindle_status_excluded">Hariç tutuldu • Eşitleme</string>
+    <string name="kindle_status_in_library">Zaten kitaplıkta</string>
+    <string name="kindle_error_none_detected">Bu sayfada Kindle kitabı veya kişisel belge algılanmadı. Kitaplığınızın görünür olduğundan emin olun.</string>
+    <string name="kindle_error_none_to_sync">Eşitlenecek Kindle kitabı yok.</string>
+    <string name="kindle_preparing_sync">Eşitleme hazırlanıyor…</string>
+    <string name="kindle_error_generic">Kindle eşitlemesi sırasında hata oluştu.</string>
+    <string name="kindle_progress_enriching">İçe aktarılıyor ve meta veriler alınıyor (%1$d/%2$d)…</string>
+    <string name="kindle_sync_summary_base">Kindle eşitlemesi tamamlandı: %1$d eklendi, %2$d güncellendi</string>
+    <string name="kindle_sync_summary_excluded">, %1$d hariç tutuldu</string>
+    <string name="kindle_sync_summary_removed">, %1$d kaldırıldı</string>
+    <string name="kindle_js_scan_source">%1$s taranıyor (%2$d)…</string>
+    <string name="kindle_js_scan_store">Kindle Store taranıyor…</string>
+    <string name="kindle_js_scan_pdocs">Kişisel Belgeler (Cloud) taranıyor…</string>
+    <string name="kindle_js_scan_mycd_source">Amazon İçeriği taranıyor — %1$s (%2$d)…</string>
+    <string name="kindle_js_scan_mycd_store">Amazon İçeriği taranıyor — Kindle Store…</string>
+    <string name="kindle_js_scan_mycd_pdocs">Amazon İçeriği taranıyor — Kişisel Belgeler…</string>
+    <string name="kindle_js_extracting_dom">Amazon İçeriğinden öğeler çıkarılıyor…</string>
+    <string name="kindle_js_wrong_page_pdocs">Bu sayfada yalnızca “Kişisel Belgeler (Cloud)” etkinken Kindle Store satın alımları gösteriliyor. “Kişisel Belgeler”e geçin veya Ayarlar\'dan Kindle Store\'u etkinleştirin.</string>
+    <string name="kindle_js_wrong_page_store">Bu sayfada yalnızca “Kindle Store” etkinken Kişisel Belgeler gösteriliyor. “Satın Alınan Kitaplar”a geçin veya Ayarlar\'dan Kişisel Belgeler\'i etkinleştirin.</string>
+    <string name="kindle_js_visual_scan">Kindle kitaplık düzeni taranıyor…</string>
+    <string name="kindle_js_loading_titles">Başlıklar yükleniyor (%1$d algılandı)…</string>
+    <string name="kindle_js_session_expired">Amazon oturumu sona erdi. Lütfen tekrar giriş yapın ve taramayı yeniden deneyin.</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_subtitle">Hesaplar, tercihler ve hakkında</string>
+    <string name="settings_group_accounts">Hesaplar ve Eşitleme</string>
+    <string name="settings_drive_title">Google Drive (Otomatik yedekleme)</string>
+    <string name="settings_drive_connected_time">Bağlı • Son eşitleme: %1$s</string>
+    <string name="settings_drive_connected_email">Bağlı • %1$s</string>
+    <string name="settings_drive_disconnected">Bağlı değil • Yalnızca yerel yedekleme</string>
+    <string name="settings_kindle_sub_never">Hiç eşitlenmedi • %1$s</string>
+    <string name="settings_kindle_sources_both">Store + Cloud</string>
+    <string name="settings_kindle_sources_none">Kaynak yok</string>
+    <string name="settings_group_data">Kitaplık ve Veriler</string>
+    <string name="settings_import_export_title">Manuel İçe / Dışa Aktarma</string>
+    <string name="settings_import_export_sub">Tam JSON, CSV (Excel) ve ZIP arşivi</string>
+    <string name="settings_recalc_title">İkinci el tahminlerini yeniden hesapla</string>
+    <string name="settings_recalc_running">Piyasa değerleri yeniden hesaplanıyor…</string>
+    <string name="settings_recalc_sub">Kitaplığınızdaki ikinci el değerini güncelleyin</string>
+    <string name="settings_group_appearance">Görünüm ve Tercihler</string>
+    <string name="settings_display_mode">Görünüm modu</string>
+    <string name="settings_color_theme">Renk teması</string>
+    <string name="settings_font_style">Yazı tipi stili</string>
+    <string name="settings_group_connectors">Gelişmiş Bağlayıcılar (Kendi sunucunuz)</string>
+    <string name="settings_self_hosted_servers">Kendi barındırılan sunucular</string>
+    <string name="settings_abs_connected_short">Audiobookshelf bağlı</string>
+    <string name="settings_abs_optional">İsteğe bağlı (Audiobookshelf)</string>
+    <string name="settings_syncing_progress">Eşitleniyor…</string>
+    <string name="settings_abs_connected_summary">Bağlı • %1$s</string>
+    <string name="settings_abs_connected_user">Bağlı (%1$s)</string>
+    <string name="settings_abs_configured">Yapılandırıldı</string>
+    <string name="settings_abs_not_configured">Yapılandırılmadı</string>
+    <string name="settings_group_about">Uygulama ve Hakkında</string>
+    <string name="settings_privacy_title">Gizlilik Politikası</string>
+    <string name="settings_privacy_sub">Veri işleme ve Google Drive erişimi</string>
+    <string name="settings_terms_title">Kullanım Koşulları</string>
+    <string name="settings_terms_sub">Litera hüküm ve koşulları</string>
+    <string name="settings_support_title">Destek ile iletişime geç / Hata bildir</string>
+    <string name="settings_support_sub">Cihaz bilgilerini içeren bir e-posta gönderin</string>
+    <string name="settings_support_email_body">Merhaba Litera ekibi,\n\nSorunuzu veya sorununuzu açıklayın:\n\n---\nCihaz: %1$s %2$s\nAndroid: %3$s (SDK %4$d)\nUygulama: Litera v%5$s (%6$d)</string>
+    <string name="settings_support_email_subject">[Litera v%1$s] Destek / Geri Bildirim</string>
+    <string name="settings_no_email_app">E-posta uygulaması bulunamadı.</string>
+    <string name="settings_rate_title">Play Store\'da Litera\'yı değerlendir</string>
+    <string name="settings_rate_sub">Bir yorumla geliştirmeyi destekleyin</string>
+    <string name="settings_changelog_title">Yenilikler (Sürüm Notları)</string>
+    <string name="settings_changelog_sub">Litera güncelleme geçmişi</string>
+    <string name="settings_updates_title">Güncellemeler</string>
+    <string name="settings_version_update_avail">Sürüm %1$s • v%2$s kullanılabilir</string>
+    <string name="settings_version_label">Sürüm %1$s</string>
+    <string name="settings_checking_short">Kontrol…</string>
+    <string name="settings_check_btn">Kontrol et</string>
+    <string name="settings_already_up_to_date">Litera v%1$s zaten güncel.</string>
+    <string name="settings_open_link_failed">Bağlantı açılamadı.</string>
+    <string name="drive_sheet_title">Google Drive ve Otomatik Yedekleme</string>
+    <string name="backup_ready">Yedeklemeye hazır</string>
+    <string name="backup_none">Henüz yedekleme yapılmadı</string>
+    <string name="drive_last_local">Son yerel yedekleme: %1$s</string>
+    <string name="drive_last_sync">Son Drive eşitlemesi: %1$s</string>
+    <string name="drive_connect_btn">Google ile oturum aç</string>
+    <string name="drive_disconnect_btn">Bağlantıyı kes (%1$s)</string>
+    <string name="drive_backup_now_btn">Şimdi yedekle</string>
+    <string name="drive_searching_short">Aranıyor…</string>
+    <string name="drive_restore_btn">Drive\'dan geri yükle</string>
+    <string name="drive_picker_title">Bir Drive yedeği seçin</string>
+    <string name="drive_picker_master_empty">Mevcut ana yedek boş (0 kitap). Kitaplarınızı geri yüklemek için aşağıdan boş olmayan bir anlık görüntü seçin.</string>
+    <string name="drive_picker_empty_suffix"> • Boş (0 kitap)</string>
+    <string name="drive_picker_latest_suffix"> • En son durum</string>
+    <string name="drive_backup_master_dated">Ana yedek (%1$s)</string>
+    <string name="drive_backup_master">Ana yedek</string>
+    <string name="drive_backup_dated">%1$s tarihli yedek</string>
+    <string name="drive_backup_at">Yedek (%1$s)</string>
+    <string name="abs_sheet_connected_user">Bağlı: %1$s</string>
+    <string name="abs_sheet_sub">Sesli kitap eşitlemesini yapılandırın</string>
+    <string name="abs_server_url_label">Sunucu URL\'si</string>
+    <string name="abs_api_key_label">API Anahtarı (Bearer Token)</string>
+    <string name="abs_api_key_hint">Audiobookshelf belirtecinizi yapıştırın</string>
+    <string name="abs_hide_key_cd">API anahtarını gizle</string>
+    <string name="abs_show_key_cd">API anahtarını göster</string>
+    <string name="abs_testing_short">Test ediliyor…</string>
+    <string name="abs_test_connection">Bağlantıyı test et</string>
+    <string name="abs_sync_now">Şimdi eşitle</string>
+    <string name="abs_libraries_title">Eşitlenecek sesli kitaplıklar</string>
+    <string name="abs_auto_sync_title">Açılışta otomatik eşitle</string>
+    <string name="abs_auto_sync_sub">Sesli kitaplarınızı ve dinleme ilerlemenizi arka planda günceller</string>
+    <string name="abs_last_sync_at">Son ABS eşitlemesi: %1$s</string>
+    <string name="abs_reset_btn">API anahtarını temizle ve sıfırla</string>
+    <string name="kindle_last_sync_at">Son Kindle eşitlemesi: %1$s</string>
+    <string name="kindle_sheet_sub">Amazon Kindle oturumunuz üzerinden manuel eşitleme.</string>
+    <string name="kindle_store_books_title">Satın alınan kitaplar (Kindle Store)</string>
+    <string name="kindle_store_books_sub">Amazon\'dan satın alınan veya ödünç alınan e-kitaplar</string>
+    <string name="kindle_pdocs_title">Kişisel belgeler (Cloud / Send to Kindle)</string>
+    <string name="kindle_pdocs_sub">@kindle.com e-postası veya Send to Kindle ile gönderilen EPUB\'lar</string>
+    <string name="kindle_enable_source_hint">Eşitlemeyi başlatmak için en az bir kaynağı etkinleştirin.</string>
+    <string name="kindle_sync_cta">Kindle kitaplarımı eşitle</string>
+    <string name="import_export_sheet_title">Manuel İçe ve Dışa Aktarma</string>
+    <string name="import_export_json">Tam JSON</string>
+    <string name="import_export_csv">CSV (Excel / Sheets)</string>
+    <string name="import_export_zip">ZIP Arşivi (+ kapaklar)</string>
+    <string name="color_theme_sheet_desc">Litera\'nın renk paletini özelleştirin. Antrasit, koyu kömür zeminle sıcak kehribar vurguları birleştirir.</string>
+    <string name="font_style_sheet_desc">Başlıklar ve okuma kartları için kullanılan yazı tipini seçin.</string>
+    <string name="changelog_dialog_title">Litera\'daki Yenilikler</string>
+    <string name="changelog_entry_header">%1$s (%2$s)</string>
+    <string name="diag_dialog_title">Tanılama ve Teknik Bilgiler</string>
+    <string name="diag_drive_folder">Kişisel Drive klasörü: /Litera (ID: %1$s)</string>
+    <string name="diag_drive_folder_pending">1. eşitlemede oluşturulur</string>
+    <string name="diag_update_source">Güncelleme kaynağı (APK): GitHub Releases (Meresis/Litera)</string>
+    <string name="diag_package">Android Paketi: %1$s</string>
+    <string name="diag_sha1">Sürüm SHA-1 parmak izi: %1$s</string>
+    <string name="diag_build">Derleme: v%1$s (kod %2$d)</string>
+    <string name="settings_vm_drive_connected">Google Drive bağlandı!</string>
+    <string name="settings_vm_drive_authorized">Google Drive yetkilendirildi!</string>
+    <string name="settings_vm_drive_disconnected">Google Drive hesabının bağlantısı kesildi.</string>
+    <string name="settings_vm_backup_started">Yedekleme başlatıldı…</string>
+    <string name="settings_vm_no_drive_backup">Google Drive\'da yedek bulunamadı.</string>
+    <string name="settings_vm_list_backups_error">Google Drive yedekleri listelenemedi.</string>
+    <string name="settings_vm_restore_failed">Google Drive geri yüklemesi başarısız oldu.</string>
+    <string name="settings_vm_open_target_error">Hedef dosya açılamadı</string>
+    <string name="settings_vm_read_file_error">Dosya okunamadı</string>
+    <string name="settings_vm_export_json_ok">JSON dışa aktarma tamamlandı.</string>
+    <string name="settings_vm_export_json_err">JSON dışa aktarma hatası: %1$s</string>
+    <string name="settings_vm_import_json_err">JSON içe aktarma hatası: %1$s</string>
+    <string name="settings_vm_export_csv_ok">CSV dışa aktarma tamamlandı.</string>
+    <string name="settings_vm_export_csv_err">CSV dışa aktarma hatası: %1$s</string>
+    <string name="settings_vm_import_csv_err">CSV içe aktarma hatası: %1$s</string>
+    <string name="settings_vm_open_zip_error">Hedef arşiv açılamadı</string>
+    <string name="settings_vm_read_zip_error">Arşiv okunamadı</string>
+    <string name="settings_vm_export_zip_ok">Tam ZIP arşivi dışa aktarıldı.</string>
+    <string name="settings_vm_export_zip_err">ZIP dışa aktarma hatası: %1$s</string>
+    <string name="settings_vm_import_zip_err">ZIP içe aktarma hatası: %1$s</string>
+    <string name="settings_vm_abs_no_audio_lib">sesli kitaplık algılanmadı</string>
+    <string name="settings_vm_abs_connected">%1$s olarak bağlandı (%2$s)</string>
+    <string name="settings_vm_abs_connect_failed">Audiobookshelf\'e bağlanılamadı</string>
+    <string name="settings_vm_abs_error">Audiobookshelf hatası: %1$s</string>
+    <string name="settings_vm_abs_reset">Audiobookshelf yapılandırması sıfırlandı.</string>
+    <string name="settings_vm_kindle_error">Kindle hatası: %1$s</string>
+    <string name="settings_vm_kindle_cookies_cleared">Amazon oturumu / Kindle çerezleri temizlendi.</string>
+    <string name="settings_vm_recalc_error">Tahminler yeniden hesaplanırken hata oluştu.</string>
+    <string name="error_unknown">bilinmeyen</string>
+    <string name="worker_backup_running">Yedekleme sürüyor…</string>
+    <string name="worker_backup_drive_ok">Yerel + Google Drive yedeği TAMAM (%1$d kitap%2$s)</string>
+    <string name="worker_backup_drive_error_fallback">Drive hatası</string>
+    <string name="worker_backup_drive_pending">Yerel TAMAM (%1$d kitap) • Drive bekliyor: %2$s</string>
+    <string name="worker_backup_local_only">Yerel yedekleme TAMAM (%1$d kitap) • Drive bağlı değil</string>
+    <string name="worker_backup_error">Yedekleme hatası: %1$s</string>
+    <string name="drive_not_authenticated">Google hesabıyla oturum açılmadı</string>
+    <string name="drive_session_expired">Google oturumu sona erdi. Ayarlar\'dan Drive hesabınızı yeniden bağlayın.</string>
+    <string name="drive_connect_first">Önce Ayarlar\'dan Google Drive hesabınızı bağlayın.</string>
+    <string name="drive_backup_empty_books">Bu yedek hiç kitap içermiyor.</string>
+    <string name="drive_backup_not_found">Google Drive klasöründe Litera yedeği bulunamadı.</string>
+    <string name="drive_backup_no_valid_books">Google Drive\'da kitap içeren yedek bulunamadı.</string>
+    <string name="drive_restore_ok">Google Drive geri yüklemesi tamamlandı (%1$d kitap)</string>
+    <string name="drive_auth_cancelled_detailed">Oturum açma Google Play Services tarafından iptal edildi veya reddedildi (resultCode=%1$d). Hesap seçici görünmediyse Google Cloud Console\'u kontrol edin: %2$s için Android OAuth istemcisi, SHA-1 %3$s, Google Drive API etkin ve test kullanıcısı eklenmiş olmalı.</string>
+    <string name="drive_auth_consent_null">Google Drive onay ekranı kullanılamıyor (boş PendingIntent).</string>
+    <string name="drive_auth_default_account">Yetkili Google Hesabı</string>
+    <string name="drive_auth_empty_token">Google Play Services tarafından boş Google Drive OAuth2 belirteci döndürüldü.</string>
+    <string name="drive_auth_play_cancelled">Google Play Services isteği iptal edildi.</string>
+    <string name="auth_err_timeout">Google bağlantısı zaman aşımına uğradı (15 sn). İnternet bağlantınızı ve Google Play Services\'i kontrol edin.</string>
+    <string name="auth_err_generic">Google bağlantı hatası: %1$s</string>
+    <string name="auth_err_dev">Google Oturum Açma hatası (kod 10: DEVELOPER_ERROR) — Google Cloud Console\'da paket adını ve SHA-1\'i kontrol edin%1$s.</string>
+    <string name="auth_err_network">Google ağ hatası (kod 7: NETWORK_ERROR) — İnternet bağlantınızı kontrol edin.</string>
+    <string name="auth_err_canceled">Oturum açma iptal edildi (kod %1$d: %2$s).</string>
+    <string name="auth_err_sign_in_failed">Google Oturum Açma başarısız (kod 12500: SIGN_IN_FAILED) — OAuth onay ekranını doğrulayın ve hesabınızı Google Cloud Console\'da test kullanıcısı olarak ekleyin%1$s.</string>
+    <string name="auth_err_sign_in_required">Yetkili Google hesabı yok (kod 4: SIGN_IN_REQUIRED) — Cihaza bir Google hesabı ekleyin veya Android OAuth istemcisini kontrol edin.</string>
+    <string name="auth_err_other">Google Oturum Açma hatası (kod %1$d: %2$s)%3$s</string>
+    <string name="update_no_internet">Güncellemeleri kontrol etmek için İnternet bağlantısı yok.</string>
+    <string name="update_check_failed">GitHub\'da güncellemeler kontrol edilemedi: %1$s</string>
+    <string name="update_network_error">ağ hatası</string>
+    <string name="update_download_http_error">İndirme başarısız (HTTP %1$d)</string>
+    <string name="update_download_empty_body">GitHub Releases\'tan boş yanıt</string>
+    <string name="update_download_failed">Güncelleme indirilemedi.</string>
+    <string name="update_dialog_title">Güncelleme v%1$s</string>
+    <string name="update_version_transition">Yüklü: v%1$s → Mevcut: v%2$s</string>
+    <string name="update_default_notes">GitHub Releases\'ta (Meresis/Litera) yeni sürüm mevcut. Tüm yerel verileriniz ve kapaklarınız korunur.</string>
+    <string name="update_whats_new_label">Yenilikler</string>
+    <string name="update_downloading_title">v%1$s indiriliyor</string>
+    <string name="update_downloading_pct">%%%1$d • %2$s / %3$s</string>
+    <string name="update_downloading_bytes">%1$s indirildi…</string>
+    <string name="update_perm_title">İzin gerekli</string>
+    <string name="update_ready_title">v%1$s yüklemeye hazır</string>
+    <string name="update_perm_body">Android ayarlarında Litera için bilinmeyen uygulamaları yüklemeye izin verin, ardından güncellemeyi tamamlamak için buraya dönün.</string>
+    <string name="update_ready_body">APK dosyası (%1$s) hazır. Sistem yükleyicisi otomatik açılmadıysa Yükle\'ye dokunun.</string>
+    <string name="abs_err_missing_key">Audiobookshelf API anahtarı eksik.</string>
+    <string name="abs_err_auth_rejected">API anahtarı reddedildi (HTTP %1$d). Bearer belirtecinizi kontrol edin.</string>
+    <string name="abs_err_not_found">Uç nokta bulunamadı (HTTP 404). Audiobookshelf sunucu URL\'nizi kontrol edin.</string>
+    <string name="abs_err_server">Audiobookshelf sunucu hatası (HTTP %1$d).</string>
+    <string name="abs_err_unexpected">Audiobookshelf\'ten beklenmeyen yanıt (HTTP %1$d).</string>
+    <string name="abs_err_invalid_url">Geçersiz URL: http:// veya https:// ile başlamalıdır</string>
+    <string name="abs_err_unknown_host">Sunucu bulunamadı: adresi veya bağlantınızı kontrol edin.</string>
+    <string name="abs_err_timeout">Audiobookshelf bağlantısı zaman aşımına uğradı.</string>
+    <string name="abs_err_ssl">Güvenli bağlantı sırasında SSL/TLS sertifika hatası.</string>
+    <string name="abs_default_library_name">Sesli Kitaplık</string>
+    <string name="abs_sync_enter_url">Audiobookshelf sunucu URL\'nizi girin.</string>
+    <string name="abs_sync_enter_key">API anahtarınızı (Bearer Token) girin.</string>
+    <string name="abs_sync_already_running">Eşitleme zaten sürüyor</string>
+    <string name="abs_sync_not_configured">Audiobookshelf yapılandırılmadı</string>
+    <string name="abs_sync_configure_first">Önce Audiobookshelf URL\'nizi ve API anahtarınızı yapılandırın.</string>
+    <string name="abs_sync_auto_skipped">Otomatik eşitleme atlandı (devre dışı veya çevrimdışı)</string>
+    <string name="abs_sync_connecting">Audiobookshelf\'e bağlanılıyor…</string>
+    <string name="abs_sync_no_book_libs">Bu Audiobookshelf sunucusunda sesli kitaplık bulunamadı.</string>
+    <string name="abs_sync_importing_item">İçe aktarılıyor %1$d/%2$d: %3$s</string>
+    <string name="abs_sync_failed">Audiobookshelf eşitlemesi sırasında hata oluştu.</string>
+    <string name="abs_sync_summary_text">%1$d eşitlendi • %2$d eklendi • %3$d güncellendi</string>
+    <string-array name="changelog_v5_9">
+        <item>Litera\'nın 11 dilde tam uluslararasılaştırılması (i18n): Fransızca, İngilizce, Almanca, İspanyolca, Portekizce, İtalyanca, Rusça, Basitleştirilmiş Çince, Japonca, Türkçe ve Arapça (yerel RTL düzeniyle)</item>
+        <item>Ayarlar → Görünüm ve Tercihler bölümünde yeni “Dil” seçici (Sistem varsayılanı + AppCompat uygulama içi yerel ayarlarıyla anında değiştirme)</item>
+        <item>Tarihler, sayılar, grafikler, EUR fiyatları, çoğul biçimler, taşmayan esnek kontroller ve çevrilmiş uygulama içi sürüm notları için yerelleştirilmiş biçimlendirme</item>
+    </string-array>
+    <string-array name="changelog_v5_8">
+        <item>Katı İstek listesi izolasyonu: “İstek listesi (Alınacak)” olarak işaretlenen kitaplar, çizgi romanlar ve sesli kitaplar Seriler, Raflar, Kitaplık ve Okunacaklar sırasından hariç tutulur</item>
+        <item>Seri ayrıntılarında İstek listesine eklenen eksik ciltler artık sahip olunan olarak sayılmaz ve satın alınana kadar “İstek listesinde” göstergesi gösterir</item>
+    </string-array>
+    <string-array name="changelog_v5_7">
+        <item>Otomatik ve manuel güncellemeler GitHub Releases\'a (Meresis/Litera) taşındı</item>
+        <item>2 saatlik önbellekle açılışta sessiz kontrol, Material Design 3 sürüm notları penceresi, ilerlemeli indirme ve Ayarlar\'da zarif rozetle 24 saatlik “Daha sonra” ertelemesi</item>
+    </string-array>
+    <string-array name="changelog_v5_6">
+        <item>Yeni resmi Litera Android logosu (tüm yoğunluklar için uyarlanabilir simge, yuvarlak simge, Android 13+ tek renkli simge ve karşılama logosu)</item>
+    </string-array>
+    <string-array name="changelog_v5_5">
+        <item>Seriler sekmesine (hem Seriler hem Raflar için) sıralama eklendi: Ad A–Z/Z–A, Son eklenenler, Kitap sayısı, Yazar, Yıl, Puan, Alış fiyatı, İkinci el değeri ve İlerleme</item>
+    </string-array>
+    <string-array name="changelog_v5_4">
+        <item>Okunacaklar sekmesinde Kitaplık ile uyumlu tam sıralama seçenekleri (Okunacak ve İstek listesinde Manuel öncelik, Son eklenenler, Uzunluk/Sayfa, Tür ve Formatın yanı sıra Başlık A–Z, Yazar A–Z, Yıl, Puan, Alış fiyatı, İkinci el değeri)</item>
+    </string-array>
+    <string-array name="changelog_v5_3">
+        <item>Açılışta otomatik güncelleme kontrolü ve Ayarlar\'da manuel “Kontrol et” düğmesi geri getirildi</item>
+    </string-array>
+    <string-array name="changelog_v5_2">
+        <item>Katalog seçiciler, API normalizasyonu, otomatik algılama, istatistikler ve filtreler genelinde “Noel Aşk Romanı” edebi türü ve özel rafı eklendi</item>
+    </string-array>
+    <string-array name="changelog_v5_1">
+        <item>Marka kimliği: Kitaplık ana başlığında “Litera” geri getirildi ve kitap ayrıntısı ile ana arayüzden sürüm rozetleri kaldırıldı</item>
+        <item>Okunacaklar\'da yeni mantıksal filtreler: yazar arama/seçici, durum/uygunluk (Okunacak, Okunuyor, Ödünç verilen), format (Basılı, EPUB, Sesli), tahmini uzunluk (Kısa/Orta/Uzun), seri ve raf ile sonuç sayısı ve Sıfırla eylemi</item>
+        <item>Performans iyileştirmesi: sekme geçişindeki gecikmeleri ortadan kaldırmak için İstatistik analizleri ve Okunacaklar/Seriler filtrelemesi önbellekleme, LazyColumn sanallaştırma ve grafik belleğe alma ile Dispatchers.Default\'a taşındı</item>
+    </string-array>
+    <string-array name="changelog_v5_0">
+        <item>Tam Material Design 3 yenilemesi (Antrasit kömür ve kehribar paleti, Plus Jakarta Sans tipografisi, kaydırmada daralan başlıklar ve dinamik FAB)</item>
+        <item>Kitaplık: doğrudan ISBN tarayıcılı arama çubuğu, açılır panelli Tür/Format filtre çipleri, uyarlanabilir 1:1 (Sesli) ve 2:3 (Kitap/Çizgi roman) kapaklar ve anlamsal durum rozetleri</item>
+        <item>Okunacaklar: kaydırma hareketleri (Okumaya başla / Okundu işaretle), sürükle-bırak sıralama ve İstek listesinde zenginleştirilmiş boş durum</item>
+        <item>Seriler ve Raflar: Okunacaklar ile uyumlu sekme sırası, bağlamsal FAB (Yeni seri / Yeni raf) ve raf kapaklarının altında düzeltilmiş kitap başlıkları</item>
+        <item>İstatistikler ve Veriler: tür normalizasyonu (DB geçişiyle Sesli/EPUB formatlarının hariç tutulması), kesin Format ve Kaynak ayrımı, kategorik halka paleti ve çubuk değer etiketleri</item>
+        <item>Play Store hazırlığı ve İlk Kurulum: etkileşimli karşılama ekranı (okuma formatları, tema, tarama/içe aktarma) ile Destek, Gizlilik Politikası, Koşullar ve Mağaza Puanlama bağlantıları</item>
+    </string-array>
+    <string-array name="changelog_v4_18">
+        <item>Ayarlar\'da yeni renk temaları: Varsayılan (orijinal palet), Nötr (yumuşak arduvaz ve mineral keten), Gece Mavisi (lacivert, çelik ve konyak) ve Antrasit (sıcak kehribarlı koyu kömür)</item>
+        <item>Görünüm\'de özelleştirilebilir tipografi: Varsayılan (Playfair + Plus Jakarta Sans), Modern (tam Plus Jakarta Sans), Klasik (Playfair + Serif) ve Stüdyo (Monospace + Jakarta)</item>
+    </string-array>
+    <string-array name="changelog_v4_17">
+        <item>Paylaşılan kapak arama motoru (searchBookCovers): otomatik Kişisel Belgeler içe aktarması artık “Başka bir kapak ara” ile aynı çok kaynaklı motoru kullanır (Goodreads → Apple Books → Google Books → Open Library → ISBN)</item>
+        <item>Otomatik içe aktarma ve manuel kapak araması arasında paylaşılan 3 adımlı aşamalı sorgu zinciri</item>
+    </string-array>
+    <string-array name="changelog_v4_16">
+        <item>Kindle Kişisel Belgeler: kapak indirmeleri düzeltildi (Google Books kodlaması, hızlı Apple Books / Google Books / Open Library önceliği, genel MYCD küçük resimlerinin filtrelenmesi)</item>
+        <item>Google Books, Apple Books FR, Open Library ve BnF genelinde zaman aşımı önleyici aşamalı meta veri hattı (findBestMatchForTitleAuthor)</item>
+        <item>Geliştirilmiş cleanBookTitleAndAuthor: nokta ayırıcılar, e-posta temizleme, “Yazar - Başlık” bölme ve çevrimdışı başlık büyük/küçük harf normalizasyonu</item>
+    </string-array>
+    <string-array name="changelog_v4_15">
+        <item>Kindle sekmeleri düzeltildi: “Kindle Cloud” varsayılan olarak ilk sırada gösterilir ve “Amazon İçeriği” her zaman Kişisel Belgeler\'i (pdocs) yükler; yalnızca tek kaynak etkinken sekme çubuğu gizlenir</item>
+        <item>Kişisel Belgeler için otomatik zenginleştirme: gelişmiş başlık/yazar temizliği, tam meta veri araması ve canlı ilerlemeli yerel HD kapak indirme</item>
+        <item>Tarama listesinde Yeni / Zaten içe aktarıldı filtreleri ve toplu yerel kaldırma onayı ile “Tümünü seç / Seçimi kaldır” eylemi</item>
+    </string-array>
+    <string-array name="changelog_v4_14">
+        <item>Kindle eşitlemesi: “Amazon İçeriği” sekmesi artık doğrudan eşleşen bölüme açılır (yalnızca Cloud belgeleri etkinken Kişisel Belgeler)</item>
+        <item>GetContentOwnershipData, pasif ağ gözlemcisi ve React DOM yedeğini destekleyen daha güvenilir Amazon İçeriği çıkarımı</item>
+    </string-array>
+    <string-array name="changelog_v4_13">
+        <item>Birleşik Kindle eşitlemesi (Store + Cloud / Send to Kindle): tek Amazon oturumunda hem satın alınan kitapları (EBOK) hem de kişisel belgeleri (PDOC) alın</item>
+        <item>Amazon ayarlarında kalıcı kaynak anahtarları ve Store/Cloud filtreleri, hariç tutma listesi ve yerel kaldırma özellikli birleşik inceleme ekranı</item>
+        <item>Şeffaf Room geçişi (v7 → v8) aracılığıyla EPUB dosya adı temizliği ve çakışmasız PDOC kimlik depolaması</item>
+    </string-array>
+    <string-array name="changelog_v4_12">
+        <item>2 adımlı manuel Kindle eşitlemesi: “Tara / Listeyi getir” eşitlemeden önce algılanan e-kitaplar inceleme listesini açar</item>
+        <item>Kalıcı Kindle hariç tutma kara listesi: işaretlenen öğeler eşitlemeler arasında hatırlanır ve mevcut hariç tutulan kitaplar isteğe bağlı olarak kaldırılabilir</item>
+        <item>Audiobookshelf Ayarları: içe aktarma sırasında düzen kaymalarını önlemek için üç noktalı tek satır eşitleme durumu</item>
+    </string-array>
+    <string-array name="changelog_v4_11">
+        <item>Eylem düğmelerinin asla kesilmemesi için Kindle eşitlemesi ana gezinmede özel tam ekran hedefe taşındı</item>
+        <item>“Kindle Cloud” ve “Amazon İçeriği” arasında tek dokunuşla geçiş yapılabilen tam yükseklikte Kindle WebView</item>
+    </string-array>
+    <string-array name="changelog_v4_10">
+        <item>Kindle WebView düzeltmesi: Android gezinme çubuğunun üstünde temiz alt çubuk, kindle-library üzerinde masaüstü User-Agent yüklemesi ve read.amazon.com geçişi</item>
+        <item>Görsel DOM yedeğiyle sayfalanmış /kindle-library/search API\'sini kullanan 2 katmanlı Kindle çıkarımı</item>
+    </string-array>
+    <string-array name="changelog_v4_9">
+        <item>Kalıcı oturum ve 2FA, tekilleştirme ve puan, not, raf ve fiyat korumalı yerleşik WebView üzerinden Kindle (Amazon) eşitlemesi</item>
+        <item>Özel BottomSheet\'lerle 4 Material 3 grubuna ayrılmış ergonomik Ayarlar yeniden tasarımı</item>
+    </string-array>
+    <string-array name="changelog_v4_8">
+        <item>Tam Audiobookshelf API entegrasyonu: AndroidKeyStore ile şifrelenmiş API anahtarı, /api/me bağlantı testi ve sesli kitaplık seçimi</item>
+        <item>Tekilleştirme, kişisel alanları koruyan meta veri eşitlemesi, seri bağlama, yerel + Drive kapakları ve engelleyici olmayan açılış eşitlemesi ile Audiobookshelf eşitleme motoru</item>
+        <item>Otomatik sesli okuma ilerleme takibi, Audiobookshelf rozeti ve “Audiobookshelf\'te aç” kısayolu</item>
+        <item>absItemId, progressPercent ve lastAbsSyncAt ekleyen şeffaf Room geçişi (v6 → v7)</item>
+    </string-array>
+    <string-array name="changelog_v4_7">
+        <item>Seriler sekmesi: yapılandırılmış tüm rafları (basılı ve dijital) listeleyen yeni “Raflar” alt sekmesi, varsayılan olarak Seriler ilk sırada gösterilir</item>
+        <item>Düzeltme: yeni eklenen sesli kitaplar artık “Sesli” sekmesinde doğru şekilde görünür</item>
+    </string-array>
+    <string-array name="changelog_v4_6">
+        <item>Seriler sekmesi %100 kitap serilerine ayrıldı (bir serideki dijital/Kindle kitapları doğrudan Seriler altında görünür)</item>
+        <item>Raflar, Kitaplık\'ta hem basılı hem dijital kitaplar için kullanılabilen bağımsız bir filtre haline gelir</item>
+    </string-array>
+    <string-array name="changelog_v4_5">
+        <item>Manuel eklenen veya Amazon\'dan içe aktarılan kayıtlar için koruma: yenileme, özel meta verilerin üzerine yazmadan yalnızca fiyatları günceller</item>
+        <item>metadataLocked bayrağını ekleyen şeffaf Room geçişi (v4 → v5)</item>
+    </string-array>
+    <string-array name="changelog_v4_4">
+        <item>Genel tanımlayıcıların ana başlığın yerini almasını önlemek için Başlık / Alt başlık ayrıştırması düzeltildi</item>
+        <item>Tek dokunuşla Başlık ↔ Alt başlık değişimi sunan özel “Alt başlık” alanı</item>
+        <item>Tek dokunuşla varsayılan fiyat düzeltmesiyle seçilen formata göre sıkı liste fiyatı tutarlılık kontrolü</item>
+    </string-array>
+    <string-array name="changelog_v4_3">
+        <item>“Tahmini” etiketli formata göre varsayılan yayıncı liste fiyatı tablosu ve düzenlenebilir ödenen fiyat ön doldurması</item>
+        <item>Yenilenen ikinci el tahmincisi: aykırı değer filtreleme, medyan fiyatlandırma, %75 liste fiyatı sınırı (Koleksiyon hariç) ve duruma dayalı yedek tahmin</item>
+        <item>Mobil URL\'lerde (/gp/aw/d/, /gp/product/, amzn.eu/d/) Amazon WebView içe aktarma algılaması düzeltildi</item>
+    </string-array>
+    <string-array name="changelog_v4_2">
+        <item>Yaygın türler açılır menüsü ve özel girişle ayrıntı ve düzenleme görünümlerinde öne çıkarılan Tür alanı</item>
+        <item>Birincil türe göre otomatik öneri sunan türle uyumlu raf seçici</item>
+        <item>Varsayılan olarak Kindle seçili basitleştirilmiş dijital destek ve yanlış pozitif Serileri önleyen yayınevi kara listesi</item>
+    </string-array>
+    <string-array name="changelog_v4_1">
+        <item>Yeni medya öncelikli Ekleme Merkezi: taramadan, aramadan veya manuel girmeden önce Kitap, Çizgi roman/Manga veya Sesli kitap seçin</item>
+        <item>Doğrudan “Amazon\'da aç” kısayoluyla ilgi düzeyine ve medya kategorisine göre sıralanmış canlı başlık önerileri</item>
+        <item>Medyaya özel meta veri hattı (Google Books, BnF, Bedetheque, Audible/Audnexus, Apple Books, Amazon.fr)</item>
+    </string-array>
+    <string-array name="changelog_v4_0">
+        <item>Tam Seri yenilemesi: özel Room Saga tablosu, çok kaynaklı otomatik algılama, manuel oluşturma, ayrıntı görünümü ve İstek listesinde eksik ciltler</item>
+        <item>Yazar, Çizer, Renklendirici alanları ve Bedetheque bağlayıcısıyla yerel Çizgi roman / Manga yönetimi</item>
+        <item>Seslendiren, Süre ve Kaynak bilgileriyle Audnexus, Apple Books Audio FR ve Amazon.fr üzerinden yerel Sesli kitap desteği</item>
+        <item>Kitaplık, Okunacaklar, Seriler ve İstatistikler genelinde parçalı medya filtre çubuğu (Tümü / Kitaplar / Çizgi roman / Sesli)</item>
+    </string-array>
+    <string-array name="changelog_v3_8">
+        <item>Gerçek silme eşitlemesi: silinen kitap kapakları hem yerel olarak hem de Google Drive\'da otomatik olarak kaldırılır</item>
+        <item>Yedek seçici, otomatik yeniden deneme ve eksik kapakları yeniden indirme özellikli güvenilir Drive geri yüklemesi</item>
+    </string-array>
+    <string-array name="changelog_v3_7">
+        <item>Daha düzenli Google Drive yapısı: JSON yedekleri “Couvertures” yanında özel “Sauvegardes” alt klasöründe gruplanır</item>
+    </string-array>
+    <string-array name="changelog_v3_6">
+        <item>Çok kullanıcılı Google Drive yedeklemesi: oturum açan her hesap için kişisel /Litera klasörünün otomatik algılanması ve oluşturulması</item>
+    </string-array>
+    <string-array name="changelog_v3_5">
+        <item>Kaydırmada daralan FAB, 3 kısayollu hızlı tarayıcı ve aşamalı kitap formuyla akıcı gezinme</item>
+    </string-array>
+    <string-array name="changelog_v3_4">
+        <item>Kod arama, Kindle otomatik algılama, Room/FTS4 ve JSON/CSV yedeklemesinde tam Amazon ASIN (B0…) desteği</item>
+        <item>Etkileşimli Amazon WebView içe aktarma ve genişletilmiş ASIN yinelenen kayıt algılama</item>
+    </string-array>
+    <string-array name="changelog_v3_3">
+        <item>6 kaynaklı Fransızca kitap meta veri zinciri, HTML varlık çözme, parmakla yakınlaştırmalı tam ekran kapak görüntüleyici ve her zaman görünür Özet bölümü</item>
+    </string-array>
+    <string-array name="changelog_v3_2">
+        <item>Katı yer tutucu önleme doğrulamalı çok kaynaklı CoverResolver ve tek dokunuşla kapak seçici (arama, kamera, galeri)</item>
+    </string-array>
+    <string-array name="changelog_v3_1">
+        <item>Activity bağlamı yönetimi, 15 sn zaman aşımı ve ayrıntılı hata tanılamasıyla Google Oturum Açma takılması düzeltildi</item>
+    </string-array>
+    <string-array name="changelog_v3_0">
+        <item>Sabit sürüm keystore imzalamalı ve bilinmeyen kaynaklar izin yönetimli uygulama içi OTA güncelleme sistemi</item>
+    </string-array>
+    <string-array name="changelog_v2_0">
+        <item>Drive geri yüklemeli karşılama ekranı, Okunacaklar (Okunacak / İstek listesi) ikili listesi ve ikinci el kitap değer tahmini</item>
+    </string-array>
+    <string-array name="changelog_v1_0">
+        <item>Çevrimdışı öncelikli Room + FTS4 + Paging 3 mimarisi, CameraX + ML Kit ISBN tarayıcı, meta veri zinciri ve Google Drive + JSON/CSV/ZIP yedekleme</item>
+    </string-array>
+</resources>

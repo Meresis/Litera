@@ -8,6 +8,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.litera.app.BuildConfig
+import com.litera.app.R
 import com.litera.app.data.local.AudiobookshelfSecretStore
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.audiobookshelf.AudiobookshelfSyncManager
@@ -32,6 +33,7 @@ import com.litera.app.domain.repository.BookRepository
 import com.litera.app.domain.repository.ResalePriceEstimator
 import com.litera.app.domain.util.GoogleAuthErrorFormatter
 import com.litera.app.domain.util.RetailPriceDefaults
+import com.litera.app.domain.util.localizedContext
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -132,6 +134,8 @@ class SettingsViewModel @Inject constructor(
 
     private val _feedbackMessage = MutableSharedFlow<String>()
     val feedbackMessage: SharedFlow<String> = _feedbackMessage
+
+    private fun loc(): Context = context.localizedContext()
 
     val changelog = listOf(
         VersionChangelogEntry(
@@ -505,11 +509,12 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             _isConnectingDrive.value = true
             _driveAuthError.value = null
+            val lCtx = loc()
             try {
                 when (val auth = driveAuthManager.requestAuthorization(activity)) {
                     is DriveAuthState.Authorized -> {
                         _isConnectingDrive.value = false
-                        _feedbackMessage.emit("Google Drive connecté !")
+                        _feedbackMessage.emit(lCtx.getString(R.string.settings_vm_drive_connected))
                         backupRepository.scheduleAppOpenBackup()
                     }
                     is DriveAuthState.NeedsResolution -> {
@@ -526,7 +531,7 @@ class SettingsViewModel @Inject constructor(
                 throw ce
             } catch (t: Throwable) {
                 _isConnectingDrive.value = false
-                val msg = GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1)
+                val msg = GoogleAuthErrorFormatter.formatThrowable(lCtx, t, BuildConfig.SIGNING_SHA1)
                 _driveAuthError.value = msg
                 _feedbackMessage.emit(msg)
             }
@@ -540,7 +545,7 @@ class SettingsViewModel @Inject constructor(
     fun onConsentLaunchFailed(error: Throwable) {
         _isConnectingDrive.value = false
         _pendingConsentIntent.value = null
-        val msg = GoogleAuthErrorFormatter.formatThrowable(error, BuildConfig.SIGNING_SHA1)
+        val msg = GoogleAuthErrorFormatter.formatThrowable(loc(), error, BuildConfig.SIGNING_SHA1)
         _driveAuthError.value = msg
         viewModelScope.launch { _feedbackMessage.emit(msg) }
     }
@@ -549,11 +554,12 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             _isConnectingDrive.value = true
             _driveAuthError.value = null
+            val lCtx = loc()
             try {
                 when (val auth = driveAuthManager.handleIntentResult(activity, resultCode, data)) {
                     is DriveAuthState.Authorized -> {
                         _isConnectingDrive.value = false
-                        _feedbackMessage.emit("Google Drive autorisé !")
+                        _feedbackMessage.emit(lCtx.getString(R.string.settings_vm_drive_authorized))
                         backupRepository.scheduleAppOpenBackup()
                     }
                     is DriveAuthState.Error -> {
@@ -563,7 +569,7 @@ class SettingsViewModel @Inject constructor(
                     }
                     is DriveAuthState.NeedsResolution -> {
                         _isConnectingDrive.value = false
-                        val msg = "Autorisation Google incomplète."
+                        val msg = lCtx.getString(R.string.onboarding_google_incomplete)
                         _driveAuthError.value = msg
                         _feedbackMessage.emit(msg)
                     }
@@ -572,7 +578,7 @@ class SettingsViewModel @Inject constructor(
                 throw ce
             } catch (t: Throwable) {
                 _isConnectingDrive.value = false
-                val msg = GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1)
+                val msg = GoogleAuthErrorFormatter.formatThrowable(lCtx, t, BuildConfig.SIGNING_SHA1)
                 _driveAuthError.value = msg
                 _feedbackMessage.emit(msg)
             }
@@ -583,13 +589,13 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             driveAuthManager.disconnect()
             _driveAuthError.value = null
-            _feedbackMessage.emit("Compte Google Drive déconnecté.")
+            _feedbackMessage.emit(loc().getString(R.string.settings_vm_drive_disconnected))
         }
     }
 
     fun backupNow() {
         backupRepository.triggerManualBackupNow()
-        viewModelScope.launch { _feedbackMessage.emit("Sauvegarde lancée...") }
+        viewModelScope.launch { _feedbackMessage.emit(loc().getString(R.string.settings_vm_backup_started)) }
     }
 
     fun openDriveRestorePicker() {
@@ -598,16 +604,19 @@ class SettingsViewModel @Inject constructor(
             _isLoadingDriveBackups.value = true
             val result = backupRepository.listAvailableDriveBackups()
             _isLoadingDriveBackups.value = false
+            val lCtx = loc()
             result.fold(
                 onSuccess = { backups ->
                     if (backups.isEmpty()) {
-                        _feedbackMessage.emit("Aucune sauvegarde trouvée sur Google Drive.")
+                        _feedbackMessage.emit(lCtx.getString(R.string.settings_vm_no_drive_backup))
                     } else {
                         _availableDriveBackups.value = backups
                     }
                 },
                 onFailure = { err ->
-                    _feedbackMessage.emit(err.localizedMessage ?: "Impossible de lister les sauvegardes Google Drive.")
+                    _feedbackMessage.emit(
+                        err.localizedMessage ?: lCtx.getString(R.string.settings_vm_list_backups_error)
+                    )
                 }
             )
         }
@@ -624,9 +633,12 @@ class SettingsViewModel @Inject constructor(
             _isRestoringFromDrive.value = true
             val result = backupRepository.restoreLatestFromDrive(backupFileId)
             _isRestoringFromDrive.value = false
+            val lCtx = loc()
             val msg = result.fold(
-                onSuccess = { "$it livre(s) restauré(s) depuis Google Drive." },
-                onFailure = { it.localizedMessage ?: "Échec restauration Google Drive." }
+                onSuccess = { count ->
+                    lCtx.resources.getQuantityString(R.plurals.restore_drive_success, count, count)
+                },
+                onFailure = { it.localizedMessage ?: lCtx.getString(R.string.settings_vm_restore_failed) }
             )
             _feedbackMessage.emit(msg)
         }
@@ -634,33 +646,49 @@ class SettingsViewModel @Inject constructor(
 
     fun exportJsonToUri(uri: Uri) {
         viewModelScope.launch {
+            val lCtx = loc()
             val res = withContext(Dispatchers.IO) {
                 runCatching {
                     val json = backupRepository.exportJson()
                     context.contentResolver.openOutputStream(uri)?.use { out ->
                         out.write(json.toByteArray(Charsets.UTF_8))
-                    } ?: error("Impossible d'ouvrir le fichier cible")
+                    } ?: error(lCtx.getString(R.string.settings_vm_open_target_error))
                 }
             }
             _feedbackMessage.emit(
-                if (res.isSuccess) "Export JSON réussi." else "Erreur export JSON : ${res.exceptionOrNull()?.localizedMessage}"
+                if (res.isSuccess) {
+                    lCtx.getString(R.string.settings_vm_export_json_ok)
+                } else {
+                    lCtx.getString(
+                        R.string.settings_vm_export_json_err,
+                        res.exceptionOrNull()?.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                    )
+                }
             )
         }
     }
 
     fun importJsonFromUri(uri: Uri) {
         viewModelScope.launch {
+            val lCtx = loc()
             val res = withContext(Dispatchers.IO) {
                 runCatching {
                     val json = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                        ?: error("Impossible de lire le fichier")
+                        ?: error(lCtx.getString(R.string.settings_vm_read_file_error))
                     backupRepository.importJson(json)
                 }
             }
             _feedbackMessage.emit(
                 res.fold(
-                    onSuccess = { "$it livre(s) importé(s) depuis JSON." },
-                    onFailure = { "Erreur import JSON : ${it.localizedMessage}" }
+                    onSuccess = { count ->
+                        lCtx.resources.getQuantityString(R.plurals.import_json_success, count, count)
+                    },
+                    onFailure = { err ->
+                        lCtx.getString(
+                            R.string.settings_vm_import_json_err,
+                            err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                        )
+                    }
                 )
             )
         }
@@ -668,33 +696,49 @@ class SettingsViewModel @Inject constructor(
 
     fun exportCsvToUri(uri: Uri) {
         viewModelScope.launch {
+            val lCtx = loc()
             val res = withContext(Dispatchers.IO) {
                 runCatching {
                     val csv = backupRepository.exportCsv()
                     context.contentResolver.openOutputStream(uri)?.use { out ->
                         out.write(csv.toByteArray(Charsets.UTF_8))
-                    } ?: error("Impossible d'ouvrir le fichier cible")
+                    } ?: error(lCtx.getString(R.string.settings_vm_open_target_error))
                 }
             }
             _feedbackMessage.emit(
-                if (res.isSuccess) "Export CSV réussi." else "Erreur export CSV : ${res.exceptionOrNull()?.localizedMessage}"
+                if (res.isSuccess) {
+                    lCtx.getString(R.string.settings_vm_export_csv_ok)
+                } else {
+                    lCtx.getString(
+                        R.string.settings_vm_export_csv_err,
+                        res.exceptionOrNull()?.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                    )
+                }
             )
         }
     }
 
     fun importCsvFromUri(uri: Uri) {
         viewModelScope.launch {
+            val lCtx = loc()
             val res = withContext(Dispatchers.IO) {
                 runCatching {
                     val csv = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                        ?: error("Impossible de lire le fichier")
+                        ?: error(lCtx.getString(R.string.settings_vm_read_file_error))
                     backupRepository.importCsv(csv)
                 }
             }
             _feedbackMessage.emit(
                 res.fold(
-                    onSuccess = { "$it livre(s) importé(s) depuis CSV." },
-                    onFailure = { "Erreur import CSV : ${it.localizedMessage}" }
+                    onSuccess = { count ->
+                        lCtx.resources.getQuantityString(R.plurals.import_csv_success, count, count)
+                    },
+                    onFailure = { err ->
+                        lCtx.getString(
+                            R.string.settings_vm_import_csv_err,
+                            err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                        )
+                    }
                 )
             )
         }
@@ -702,32 +746,48 @@ class SettingsViewModel @Inject constructor(
 
     fun exportZipToUri(uri: Uri) {
         viewModelScope.launch {
+            val lCtx = loc()
             val res = withContext(Dispatchers.IO) {
                 runCatching {
                     context.contentResolver.openOutputStream(uri)?.use { out ->
                         backupRepository.exportZipToStream(out)
-                    } ?: error("Impossible d'ouvrir l'archive cible")
+                    } ?: error(lCtx.getString(R.string.settings_vm_open_zip_error))
                 }
             }
             _feedbackMessage.emit(
-                if (res.isSuccess) "Archive ZIP complète exportée." else "Erreur export ZIP : ${res.exceptionOrNull()?.localizedMessage}"
+                if (res.isSuccess) {
+                    lCtx.getString(R.string.settings_vm_export_zip_ok)
+                } else {
+                    lCtx.getString(
+                        R.string.settings_vm_export_zip_err,
+                        res.exceptionOrNull()?.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                    )
+                }
             )
         }
     }
 
     fun importZipFromUri(uri: Uri) {
         viewModelScope.launch {
+            val lCtx = loc()
             val res = withContext(Dispatchers.IO) {
                 runCatching {
                     context.contentResolver.openInputStream(uri)?.use { input ->
                         backupRepository.importZipFromStream(input)
-                    } ?: error("Impossible de lire l'archive")
+                    } ?: error(lCtx.getString(R.string.settings_vm_read_zip_error))
                 }
             }
             _feedbackMessage.emit(
                 res.fold(
-                    onSuccess = { "$it livre(s) + couvertures restaurés depuis ZIP." },
-                    onFailure = { "Erreur import ZIP : ${it.localizedMessage}" }
+                    onSuccess = { count ->
+                        lCtx.resources.getQuantityString(R.plurals.import_zip_success, count, count)
+                    },
+                    onFailure = { err ->
+                        lCtx.getString(
+                            R.string.settings_vm_import_zip_err,
+                            err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                        )
+                    }
                 )
             )
         }
@@ -752,17 +812,28 @@ class SettingsViewModel @Inject constructor(
             _absConnectionFeedback.value = null
             val res = audiobookshelfSyncManager.testConnection(cleanUrl, rawKey)
             _isTestingAbsConnection.value = false
+            val lCtx = loc()
             res.fold(
                 onSuccess = { conn ->
                     val libsLabel = if (conn.libraries.isEmpty()) {
-                        "aucune bibliothèque audio détectée"
+                        lCtx.getString(R.string.settings_vm_abs_no_audio_lib)
                     } else {
-                        "${conn.libraries.size} bibliothèque(s) audio"
+                        lCtx.resources.getQuantityString(
+                            R.plurals.abs_libraries_count,
+                            conn.libraries.size,
+                            conn.libraries.size
+                        )
                     }
-                    _absConnectionFeedback.value = true to "Connecté en tant que ${conn.username} ($libsLabel)"
+                    _absConnectionFeedback.value = true to lCtx.getString(
+                        R.string.settings_vm_abs_connected,
+                        conn.username,
+                        libsLabel
+                    )
                 },
                 onFailure = { err ->
-                    _absConnectionFeedback.value = false to (err.localizedMessage ?: "Échec de connexion à Audiobookshelf")
+                    _absConnectionFeedback.value = false to (
+                        err.localizedMessage ?: lCtx.getString(R.string.settings_vm_abs_connect_failed)
+                    )
                 }
             )
         }
@@ -793,11 +864,17 @@ class SettingsViewModel @Inject constructor(
                 absSecretStore.setApiKey(rawKey)
                 preferencesManager.setAbsHasApiKey(true)
             }
+            val lCtx = loc()
             val res = audiobookshelfSyncManager.sync(isAutoLaunch = false)
             _feedbackMessage.emit(
                 res.fold(
                     onSuccess = { it.summaryText },
-                    onFailure = { err -> "Erreur Audiobookshelf : ${err.localizedMessage ?: "inconnue"}" }
+                    onFailure = { err ->
+                        lCtx.getString(
+                            R.string.settings_vm_abs_error,
+                            err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                        )
+                    }
                 )
             )
         }
@@ -809,7 +886,7 @@ class SettingsViewModel @Inject constructor(
             preferencesManager.clearAbsConnection()
             _absApiKeyInput.value = ""
             _absConnectionFeedback.value = null
-            _feedbackMessage.emit("Configuration Audiobookshelf réinitialisée.")
+            _feedbackMessage.emit(loc().getString(R.string.settings_vm_abs_reset))
         }
     }
 
@@ -822,10 +899,16 @@ class SettingsViewModel @Inject constructor(
                 enrichmentScope = viewModelScope
             )
             _isSyncingKindle.value = false
+            val lCtx = loc()
             result.fold(
                 onSuccess = { _feedbackMessage.emit(it.summaryText) },
                 onFailure = { err ->
-                    _feedbackMessage.emit("Erreur Kindle : ${err.localizedMessage ?: "inconnue"}")
+                    _feedbackMessage.emit(
+                        lCtx.getString(
+                            R.string.settings_vm_kindle_error,
+                            err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                        )
+                    )
                 }
             )
             onCompleted(result)
@@ -835,7 +918,7 @@ class SettingsViewModel @Inject constructor(
     fun onKindleCookiesCleared() {
         viewModelScope.launch {
             preferencesManager.clearKindleSyncState()
-            _feedbackMessage.emit("Session Amazon / cookies Kindle réinitialisés.")
+            _feedbackMessage.emit(loc().getString(R.string.settings_vm_kindle_cookies_cleared))
         }
     }
 
@@ -855,6 +938,7 @@ class SettingsViewModel @Inject constructor(
         if (_isRecalculatingResale.value) return
         viewModelScope.launch {
             _isRecalculatingResale.value = true
+            val lCtx = loc()
             try {
                 val updated = withContext(Dispatchers.IO) {
                     val allBooks = bookRepository.observeAllBooks().first()
@@ -887,9 +971,11 @@ class SettingsViewModel @Inject constructor(
                 if (updated.isNotEmpty()) {
                     bookRepository.upsertBooks(updated, triggerBackup = true)
                 }
-                _feedbackMessage.emit("${updated.size} estimation(s) de revente recalculée(s).")
+                _feedbackMessage.emit(
+                    lCtx.resources.getQuantityString(R.plurals.recalculate_resale_done, updated.size, updated.size)
+                )
             } catch (_: Throwable) {
-                _feedbackMessage.emit("Erreur pendant le recalcul des estimations.")
+                _feedbackMessage.emit(lCtx.getString(R.string.settings_vm_recalc_error))
             } finally {
                 _isRecalculatingResale.value = false
             }

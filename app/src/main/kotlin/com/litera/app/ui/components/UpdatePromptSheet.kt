@@ -35,12 +35,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.litera.app.BuildConfig
+import com.litera.app.R
 import com.litera.app.data.remote.drive.AppUpdateManager
 import com.litera.app.data.remote.drive.UpdateUiState
+import com.litera.app.ui.i18n.formatFileSizeLocalized
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 import java.io.File
 import java.util.Locale
@@ -101,22 +104,25 @@ fun UpdatePromptSheet(
                 },
                 title = {
                     Text(
-                        text = "Mise à jour v${s.version}",
+                        text = stringResource(R.string.update_dialog_title, s.version),
                         style = MaterialTheme.typography.headlineSmall,
                         fontFamily = LocalLiteraDisplayFont.current
                     )
                 },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val sizeText = formatFileSize(s.sizeBytes)
+                        val sizeText = formatFileSizeLocalized(s.sizeBytes, context)
                         Text(
-                            text = "Installée : v${BuildConfig.VERSION_NAME} → Disponible : v${s.version}" +
-                                if (sizeText.isNotEmpty()) " ($sizeText)" else "",
+                            text = stringResource(
+                                R.string.update_version_transition,
+                                BuildConfig.VERSION_NAME,
+                                s.version
+                            ) + if (sizeText.isNotEmpty()) " ($sizeText)" else "",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         val notes = s.changelog.ifBlank {
-                            "Nouvelle version disponible sur GitHub Releases (Meresis/Litera). Vos données locales et couvertures sont conservées."
+                            stringResource(R.string.update_default_notes)
                         }
                         Column(
                             modifier = Modifier
@@ -128,7 +134,7 @@ fun UpdatePromptSheet(
                                 .padding(12.dp)
                         ) {
                             Text(
-                                text = "Nouveautés",
+                                text = stringResource(R.string.update_whats_new_label),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold
@@ -147,12 +153,12 @@ fun UpdatePromptSheet(
                         onClick = { appUpdateManager.startDownload(s) },
                         shape = RoundedCornerShape(50)
                     ) {
-                        Text("Mettre à jour")
+                        Text(stringResource(R.string.action_update_now))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { appUpdateManager.postponeUpdate(s.version) }) {
-                        Text("Plus tard")
+                        Text(stringResource(R.string.action_later))
                     }
                 }
             )
@@ -164,7 +170,7 @@ fun UpdatePromptSheet(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
                 title = {
                     Text(
-                        text = "Téléchargement v${s.version}",
+                        text = stringResource(R.string.update_downloading_title, s.version),
                         style = MaterialTheme.typography.titleLarge,
                         fontFamily = LocalLiteraDisplayFont.current
                     )
@@ -181,7 +187,12 @@ fun UpdatePromptSheet(
                             )
                             val pct = (s.progress * 100).toInt()
                             Text(
-                                text = "$pct % • ${formatFileSize(s.downloadedBytes)} / ${formatFileSize(s.totalBytes)}",
+                                text = stringResource(
+                                    R.string.update_downloading_pct,
+                                    pct,
+                                    formatFileSizeLocalized(s.downloadedBytes, context),
+                                    formatFileSizeLocalized(s.totalBytes, context)
+                                ),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold
@@ -194,7 +205,10 @@ fun UpdatePromptSheet(
                                     .clip(RoundedCornerShape(50))
                             )
                             Text(
-                                text = "${formatFileSize(s.downloadedBytes)} téléchargés...",
+                                text = stringResource(
+                                    R.string.update_downloading_bytes,
+                                    formatFileSizeLocalized(s.downloadedBytes, context)
+                                ),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -207,7 +221,7 @@ fun UpdatePromptSheet(
                         onClick = appUpdateManager::cancelDownload,
                         shape = RoundedCornerShape(50)
                     ) {
-                        Text("Annuler")
+                        Text(stringResource(R.string.action_cancel))
                     }
                 }
             )
@@ -228,9 +242,9 @@ fun UpdatePromptSheet(
                 title = {
                     Text(
                         text = if (needsUnknownSourcePermission) {
-                            "Autorisation requise"
+                            stringResource(R.string.update_perm_title)
                         } else {
-                            "Prêt à installer v${s.version}"
+                            stringResource(R.string.update_ready_title, s.version)
                         },
                         style = MaterialTheme.typography.titleLarge,
                         fontFamily = LocalLiteraDisplayFont.current
@@ -239,9 +253,12 @@ fun UpdatePromptSheet(
                 text = {
                     Text(
                         text = if (needsUnknownSourcePermission) {
-                            "Autorisez l'installation d'applications inconnues pour Litera dans les paramètres Android, puis revenez ici pour finaliser la mise à jour."
+                            stringResource(R.string.update_perm_body)
                         } else {
-                            "Le fichier APK (${formatFileSize(s.apkFile.length())}) est prêt. Appuyez sur Installer si le panneau système ne s'est pas ouvert automatiquement."
+                            stringResource(
+                                R.string.update_ready_body,
+                                formatFileSizeLocalized(s.apkFile.length(), context)
+                            )
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -258,12 +275,16 @@ fun UpdatePromptSheet(
                         },
                         shape = RoundedCornerShape(50)
                     ) {
-                        Text(if (needsUnknownSourcePermission) "Autoriser" else "Installer")
+                        Text(
+                            stringResource(
+                                if (needsUnknownSourcePermission) R.string.action_allow else R.string.action_install
+                            )
+                        )
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = appUpdateManager::dismiss) {
-                        Text("Fermer")
+                        Text(stringResource(R.string.action_close))
                     }
                 }
             )
@@ -271,10 +292,4 @@ fun UpdatePromptSheet(
 
         else -> Unit
     }
-}
-
-private fun formatFileSize(bytes: Long): String {
-    if (bytes <= 0L) return ""
-    val mb = bytes / (1024.0 * 1024.0)
-    return if (mb >= 1.0) String.format(Locale.FRANCE, "%.1f Mo", mb) else "${bytes / 1024} Ko"
 }

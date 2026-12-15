@@ -37,10 +37,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import com.litera.app.R
 import com.litera.app.data.remote.CoverProposal
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 import java.io.File
@@ -94,7 +96,7 @@ fun CoverPickerSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Ajouter ou changer la couverture",
+                text = stringResource(R.string.cover_picker_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontFamily = LocalLiteraDisplayFont.current
             )
@@ -109,17 +111,17 @@ fun CoverPickerSheet(
                 if (isSearchingProposals) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Recherche multi-sources en cours...")
+                    Text(stringResource(R.string.cover_picker_searching))
                 } else {
                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Rechercher une autre couverture")
+                    Text(stringResource(R.string.cover_picker_search_btn))
                 }
             }
 
             if (proposals.isNotEmpty()) {
                 Text(
-                    text = "Propositions trouvées (appuyez pour choisir) :",
+                    text = stringResource(R.string.cover_picker_proposals),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -165,7 +167,7 @@ fun CoverPickerSheet(
                 }
             } else if (hasSearchedOnce && !isSearchingProposals) {
                 Text(
-                    text = "Aucune autre couverture valide trouvée en ligne pour ce titre.",
+                    text = stringResource(R.string.cover_picker_none_found),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -189,7 +191,7 @@ fun CoverPickerSheet(
             ) {
                 Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Prendre en photo")
+                Text(stringResource(R.string.cover_picker_take_photo))
             }
 
             // Option 3 : Choisir dans la galerie (Android Photo Picker)
@@ -204,7 +206,7 @@ fun CoverPickerSheet(
             ) {
                 Icon(Icons.Rounded.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Choisir dans la galerie")
+                Text(stringResource(R.string.cover_picker_gallery))
             }
 
             Spacer(modifier = Modifier.height(14.dp))

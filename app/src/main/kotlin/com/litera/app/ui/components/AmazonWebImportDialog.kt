@@ -43,6 +43,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.litera.app.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -102,8 +104,10 @@ fun AmazonWebImportDialog(
     var currentWebUrl by remember(startUrl) { mutableStateOf(startUrl) }
     var isLoading by remember { mutableStateOf(true) }
     var isExtracting by remember { mutableStateOf(false) }
+    val initialHint = stringResource(R.string.amazon_web_initial_hint)
+    val titleNotFoundMsg = stringResource(R.string.amazon_web_title_not_found)
     var statusMessage by remember {
-        mutableStateOf<String?>("Naviguez jusqu'à la page du livre puis appuyez sur « Récupérer cette fiche ».")
+        mutableStateOf<String?>(initialHint)
     }
 
     Dialog(
@@ -124,12 +128,18 @@ fun AmazonWebImportDialog(
                     ),
                     navigationIcon = {
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Rounded.Close, contentDescription = "Fermer")
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_close))
                         }
                     },
                     title = {
                         Text(
-                            text = if (preferredCategory == BookCategory.AUDIOBOOK) "Amazon / Audible" else "Amazon.fr",
+                            text = stringResource(
+                                if (preferredCategory == BookCategory.AUDIOBOOK) {
+                                    R.string.amazon_web_title_audio
+                                } else {
+                                    R.string.amazon_web_title
+                                }
+                            ),
                             style = MaterialTheme.typography.titleMedium
                         )
                     },
@@ -142,7 +152,7 @@ fun AmazonWebImportDialog(
                                 }
                             }
                         ) {
-                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "Ouvrir dans le navigateur")
+                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = stringResource(R.string.action_open_browser))
                         }
                         Button(
                             onClick = {
@@ -174,7 +184,7 @@ fun AmazonWebImportDialog(
                                         }
                                         onCandidateImported(adjusted)
                                     } else {
-                                        statusMessage = "Titre introuvable sur cette page, vérifiez que vous êtes bien sur la fiche du livre."
+                                        statusMessage = titleNotFoundMsg
                                     }
                                 }
                             },
@@ -192,7 +202,7 @@ fun AmazonWebImportDialog(
                                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                             }
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Récupérer cette fiche")
+                            Text(stringResource(R.string.amazon_web_fetch_btn), maxLines = 1)
                         }
                     }
                 )

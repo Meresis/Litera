@@ -1,5 +1,7 @@
 package com.litera.app.data.repository
 
+import android.content.Context
+import com.litera.app.R
 import com.litera.app.data.backup.BackupScheduler
 import com.litera.app.data.local.BookDao
 import com.litera.app.data.local.BookMappers.toDomain
@@ -14,6 +16,8 @@ import com.litera.app.domain.model.ReadingStatus
 import com.litera.app.domain.model.Saga
 import com.litera.app.domain.repository.SagaRepository
 import com.litera.app.domain.util.SagaNameNormalizer
+import com.litera.app.domain.util.localizedContext
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -23,15 +27,17 @@ import javax.inject.Singleton
 class SagaRepositoryImpl private constructor(
     private val sagaDao: SagaDao,
     private val bookDao: BookDao,
-    private val scheduleBackup: () -> Unit
+    private val scheduleBackup: () -> Unit,
+    private val appContext: Context? = null
 ) : SagaRepository {
 
     @Inject
     constructor(
+        @ApplicationContext context: Context,
         sagaDao: SagaDao,
         bookDao: BookDao,
         backupScheduler: BackupScheduler
-    ) : this(sagaDao, bookDao, { backupScheduler.scheduleIncrementalBackup() })
+    ) : this(sagaDao, bookDao, { backupScheduler.scheduleIncrementalBackup() }, context)
 
     companion object {
         fun forTesting(
@@ -191,7 +197,9 @@ class SagaRepositoryImpl private constructor(
         val template = existingBooks.firstOrNull()
 
         val newBook = Book(
-            title = "${saga.name} — Tome $volumeNumber",
+            title = appContext?.localizedContext()
+                ?.getString(R.string.saga_missing_wishlist_title, saga.name, volumeNumber)
+                ?: "${saga.name} — Tome $volumeNumber",
             authors = template?.authors.orEmpty(),
             publisher = template?.publisher,
             genres = template?.genres.orEmpty(),

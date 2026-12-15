@@ -1,8 +1,10 @@
 package com.litera.app.ui.screens.addmedia
 
+import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.data.remote.CoverDownloadManager
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
@@ -17,12 +19,15 @@ import com.litera.app.domain.repository.SagaRepository
 import com.litera.app.domain.util.DescriptionSanitizer
 import com.litera.app.domain.util.GenreShelfCatalog
 import com.litera.app.domain.util.IsbnUtils
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.domain.util.ParsedBookIdentifier
 import com.litera.app.domain.util.RetailPriceDefaults
 import com.litera.app.domain.util.SeriesNameGuard
+import com.litera.app.domain.util.localizedContext
 import com.litera.app.ui.components.PendingBookCandidateHolder
 import com.litera.app.ui.components.QuickAddChoice
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -54,6 +59,7 @@ data class AddMediaHubUiState(
 
 @HiltViewModel
 class AddMediaHubViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
     private val bookRepository: BookRepository,
     private val sagaRepository: SagaRepository,
@@ -137,7 +143,7 @@ class AddMediaHubViewModel @Inject constructor(
                     presentCandidateOrDuplicate(hit)
                 } else {
                     _uiState.update {
-                        it.copy(statusMessage = "Aucune fiche automatique trouvée. Ouvrez Amazon.fr pour l'importer en 1 clic.")
+                        it.copy(statusMessage = context.localizedContext().getString(R.string.add_media_vm_no_auto_match))
                     }
                 }
             } catch (ce: CancellationException) {
@@ -147,7 +153,7 @@ class AddMediaHubViewModel @Inject constructor(
                     it.copy(
                         isSearching = false,
                         hasSearchedOnce = true,
-                        statusMessage = "Erreur réseau lors de la récupération."
+                        statusMessage = context.localizedContext().getString(R.string.add_media_vm_network_error)
                     )
                 }
             }
@@ -181,7 +187,7 @@ class AddMediaHubViewModel @Inject constructor(
                     it.copy(
                         isSearching = false,
                         hasSearchedOnce = true,
-                        statusMessage = "Recherche impossible pour le moment."
+                        statusMessage = context.localizedContext().getString(R.string.add_media_vm_search_error)
                     )
                 }
             }
@@ -347,13 +353,13 @@ class AddMediaHubViewModel @Inject constructor(
                     isbn13 = isbn13,
                     isbn10 = isbn10,
                     asin = candidate.asin,
-                    title = candidate.title.ifBlank { "Livre sans titre" },
+                    title = candidate.title.ifBlank { context.localizedContext().getString(R.string.label_untitled_book) },
                     subtitle = candidate.subtitle,
                     authors = candidate.authors,
                     publisher = candidate.publisher,
                     publishedYear = candidate.publishedYear,
                     pageCount = candidate.pageCount,
-                    language = candidate.language ?: "fr",
+                    language = candidate.language ?: LocaleFormatter.activeLocale(context).language.ifBlank { "en" },
                     description = DescriptionSanitizer.sanitizeOrNull(candidate.description)
                         ?: candidate.description?.trim()?.takeIf { it.isNotEmpty() },
                     coverUrl = finalCoverUrl,

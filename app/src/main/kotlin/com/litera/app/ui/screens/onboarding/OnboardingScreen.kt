@@ -57,9 +57,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.litera.app.BuildConfig
 import com.litera.app.R
 import com.litera.app.domain.model.AppColorTheme
 import com.litera.app.domain.model.BookCategory
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedShortLabel
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.litera.app.ui.components.findActivity
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 import com.litera.app.ui.theme.previewSwatchesFor
@@ -123,19 +128,19 @@ fun OnboardingScreen(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.litera_logo),
-                    contentDescription = "Logo Litera",
+                    contentDescription = stringResource(R.string.onboarding_logo_cd),
                     modifier = Modifier
                         .size(96.dp)
                         .clip(RoundedCornerShape(24.dp))
                 )
                 Text(
-                    text = "Litera",
+                    text = stringResource(R.string.app_name),
                     fontFamily = LocalLiteraDisplayFont.current,
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.headlineLarge
                 )
                 Text(
-                    text = "Votre bibliothèque personnelle, organisée et privée.",
+                    text = stringResource(R.string.onboarding_tagline),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -153,7 +158,7 @@ fun OnboardingScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("Quels formats lisez-vous ?", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.onboarding_formats_title), style = MaterialTheme.typography.titleSmall)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         BookCategory.entries.forEach { category ->
                             val selected = category.name in preferredCategories
@@ -169,7 +174,7 @@ fun OnboardingScreen(
                                         )
                                     }
                                 } else null,
-                                label = { Text(category.shortLabel) },
+                                label = { Text(category.localizedShortLabel()) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -179,7 +184,7 @@ fun OnboardingScreen(
                         }
                     }
 
-                    Text("Choisissez votre thème", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.onboarding_theme_title), style = MaterialTheme.typography.titleSmall)
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -216,7 +221,7 @@ fun OnboardingScreen(
                                         }
                                     }
                                     Text(
-                                        text = theme.label,
+                                        text = theme.localizedLabel(),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = if (isSelected) {
                                             MaterialTheme.colorScheme.onSecondaryContainer
@@ -273,7 +278,7 @@ fun OnboardingScreen(
                             modifier = Modifier.size(32.dp)
                         )
                         Text(
-                            text = "Sauvegarde Drive détectée !",
+                            text = stringResource(R.string.onboarding_drive_backup_found),
                             style = MaterialTheme.typography.titleMedium
                         )
                         Button(
@@ -290,11 +295,11 @@ fun OnboardingScreen(
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Restauration en cours...")
+                                Text(stringResource(R.string.onboarding_restoring))
                             } else {
                                 Icon(Icons.Rounded.CloudDownload, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Restaurer bibliothèque & couvertures")
+                                Text(stringResource(R.string.onboarding_restore_cta), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                         OutlinedButton(
@@ -302,7 +307,7 @@ fun OnboardingScreen(
                             enabled = !state.isRestoring,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Commencer avec une bibliothèque vide")
+                            Text(stringResource(R.string.onboarding_start_empty), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -318,7 +323,7 @@ fun OnboardingScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text("Démarrer votre bibliothèque", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.onboarding_start_library), style = MaterialTheme.typography.titleSmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(
                                 onClick = { viewModel.finishOnboarding(onScanFirstIsbn) },
@@ -327,7 +332,7 @@ fun OnboardingScreen(
                             ) {
                                 Icon(Icons.Rounded.QrCodeScanner, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Scanner ISBN", maxLines = 1)
+                                Text(stringResource(R.string.onboarding_scan_isbn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             OutlinedButton(
                                 onClick = { csvImportLauncher.launch(arrayOf("text/*", "application/*")) },
@@ -336,7 +341,7 @@ fun OnboardingScreen(
                             ) {
                                 Icon(Icons.Rounded.FileUpload, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Import CSV", maxLines = 1)
+                                Text(stringResource(R.string.onboarding_import_csv), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
 
@@ -355,9 +360,17 @@ fun OnboardingScreen(
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(if (state.isRestoring) "Import en cours..." else "Connexion...")
+                                Text(
+                                    stringResource(
+                                        if (state.isRestoring) R.string.onboarding_importing else R.string.onboarding_connecting
+                                    )
+                                )
                             } else {
-                                Text("Connecter Google Drive (Sauvegarde)")
+                                Text(
+                                    stringResource(R.string.onboarding_connect_drive),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }
@@ -368,7 +381,7 @@ fun OnboardingScreen(
                     enabled = !state.isConnecting && !state.isRestoring
                 ) {
                     Text(
-                        text = "Accéder directement à ma bibliothèque",
+                        text = stringResource(R.string.onboarding_skip_to_library),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

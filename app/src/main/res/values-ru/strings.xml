@@ -1,0 +1,1116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Библиотека</string>
+    <string name="nav_pal">К чтению</string>
+    <string name="nav_series">Циклы</string>
+    <string name="nav_stats">Статистика</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_save_changes">Сохранить изменения</string>
+    <string name="action_save_book">Сохранить книгу</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_back">Назад</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_search">Поиск</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_clear_all">Очистить всё</string>
+    <string name="action_reset">Сбросить</string>
+    <string name="action_reset_filters">Сбросить фильтры</string>
+    <string name="action_apply">Применить</string>
+    <string name="action_ok">ОК</string>
+    <string name="action_create">Создать</string>
+    <string name="action_allow">Разрешить</string>
+    <string name="action_install">Установить</string>
+    <string name="action_later">Позже</string>
+    <string name="action_update_now">Обновить</string>
+    <string name="action_view">Открыть</string>
+    <string name="action_refresh">Обновить</string>
+    <string name="action_scan">Сканировать</string>
+    <string name="action_recalculate">Пересчитать</string>
+    <string name="action_validate">Подтвердить</string>
+    <string name="action_export">Экспорт</string>
+    <string name="action_import">Импорт</string>
+    <string name="action_see_more">Показать ещё</string>
+    <string name="action_see_less">Свернуть</string>
+    <string name="action_open_browser">Открыть в браузере</string>
+    <string name="label_unknown_author">Неизвестный автор</string>
+    <string name="label_untitled_book">Книга без названия</string>
+    <string name="label_optional">Необязательно</string>
+    <string name="label_selected">Выбрано</string>
+    <string name="label_pages_short">%1$d с.</string>
+    <string name="label_pages_long">%1$d стр.</string>
+    <string name="label_volume_int">Т. %1$d</string>
+    <string name="label_volume_str">Т. %1$s</string>
+    <string name="label_volume_short_field">Том</string>
+    <string name="label_rating_value">%1$s/5</string>
+    <string name="label_star_rating_cd">Оценить на %1$d из 5</string>
+    <string name="label_asin_badge">ASIN %1$s</string>
+    <string name="label_duration_hours_mins">%1$d ч %2$02d мин</string>
+    <string name="label_duration_hours_only">%1$d ч</string>
+    <string name="label_duration_mins_only">%1$d мин</string>
+    <string name="label_audio_with_duration">Аудио • %1$s</string>
+    <string name="label_audiobook_progress_remaining">%1$d%% • осталось %2$s</string>
+    <string name="label_audiobook_progress_pct">%1$d%%</string>
+    <string name="unit_bytes">%1$d Б</string>
+    <string name="unit_kb">%1$s КБ</string>
+    <string name="unit_mb">%1$s МБ</string>
+    <string name="unit_unknown_size">Размер неизвестен</string>
+    <plurals name="book_count">
+        <item quantity="one">%1$d книга</item>
+        <item quantity="few">%1$d книги</item>
+        <item quantity="many">%1$d книг</item>
+        <item quantity="other">%1$d книг</item>
+    </plurals>
+    <plurals name="rated_book_count">
+        <item quantity="one">%1$d оценённая книга</item>
+        <item quantity="few">%1$d оценённые книги</item>
+        <item quantity="many">%1$d оценённых книг</item>
+        <item quantity="other">%1$d оценённых книг</item>
+    </plurals>
+    <plurals name="volume_count">
+        <item quantity="one">%1$d том</item>
+        <item quantity="few">%1$d тома</item>
+        <item quantity="many">%1$d томов</item>
+        <item quantity="other">%1$d томов</item>
+    </plurals>
+    <plurals name="read_volume_count">
+        <item quantity="one">%1$d прочитан</item>
+        <item quantity="few">%1$d прочитано</item>
+        <item quantity="many">%1$d прочитано</item>
+        <item quantity="other">%1$d прочитано</item>
+    </plurals>
+    <plurals name="saga_count">
+        <item quantity="one">%1$d цикл</item>
+        <item quantity="few">%1$d цикла</item>
+        <item quantity="many">%1$d циклов</item>
+        <item quantity="other">%1$d циклов</item>
+    </plurals>
+    <plurals name="active_shelf_count">
+        <item quantity="one">%1$d активная полка</item>
+        <item quantity="few">%1$d активные полки</item>
+        <item quantity="many">%1$d активных полок</item>
+        <item quantity="other">%1$d активных полок</item>
+    </plurals>
+    <plurals name="result_count">
+        <item quantity="one">%1$d результат</item>
+        <item quantity="few">%1$d результата</item>
+        <item quantity="many">%1$d результатов</item>
+        <item quantity="other">%1$d результатов</item>
+    </plurals>
+    <plurals name="result_count_of_total">
+        <item quantity="one">%1$d результат из %2$d</item>
+        <item quantity="few">%1$d результата из %2$d</item>
+        <item quantity="many">%1$d результатов из %2$d</item>
+        <item quantity="other">%1$d результатов из %2$d</item>
+    </plurals>
+    <plurals name="kindle_delete_confirm_title">
+        <item quantity="one">Удалить %1$d книгу из Litera?</item>
+        <item quantity="few">Удалить %1$d книги из Litera?</item>
+        <item quantity="many">Удалить %1$d книг из Litera?</item>
+        <item quantity="other">Удалить %1$d книг из Litera?</item>
+    </plurals>
+    <plurals name="kindle_displayed_count">
+        <item quantity="one">Показана %1$d</item>
+        <item quantity="few">Показаны %1$d</item>
+        <item quantity="many">Показано %1$d</item>
+        <item quantity="other">Показано %1$d</item>
+    </plurals>
+    <plurals name="kindle_excluded_count">
+        <item quantity="one">Исключена %1$d</item>
+        <item quantity="few">Исключены %1$d</item>
+        <item quantity="many">Исключено %1$d</item>
+        <item quantity="other">Исключено %1$d</item>
+    </plurals>
+    <plurals name="resale_listings_median">
+        <item quantity="one">Медиана по %1$d б/у объявлению</item>
+        <item quantity="few">Медиана по %1$d б/у объявлениям</item>
+        <item quantity="many">Медиана по %1$d б/у объявлениям</item>
+        <item quantity="other">Медиана по %1$d б/у объявлениям</item>
+    </plurals>
+    <plurals name="recalculate_resale_done">
+        <item quantity="one">Пересчитана %1$d оценка перепродажи.</item>
+        <item quantity="few">Пересчитаны %1$d оценки перепродажи.</item>
+        <item quantity="many">Пересчитано %1$d оценок перепродажи.</item>
+        <item quantity="other">Пересчитано %1$d оценок перепродажи.</item>
+    </plurals>
+    <plurals name="restore_drive_success">
+        <item quantity="one">%1$d книга восстановлена из Google Drive.</item>
+        <item quantity="few">%1$d книги восстановлены из Google Drive.</item>
+        <item quantity="many">%1$d книг восстановлено из Google Drive.</item>
+        <item quantity="other">%1$d книг восстановлено из Google Drive.</item>
+    </plurals>
+    <plurals name="import_json_success">
+        <item quantity="one">%1$d книга импортирована из JSON.</item>
+        <item quantity="few">%1$d книги импортированы из JSON.</item>
+        <item quantity="many">%1$d книг импортировано из JSON.</item>
+        <item quantity="other">%1$d книг импортировано из JSON.</item>
+    </plurals>
+    <plurals name="import_csv_success">
+        <item quantity="one">%1$d книга импортирована из CSV.</item>
+        <item quantity="few">%1$d книги импортированы из CSV.</item>
+        <item quantity="many">%1$d книг импортировано из CSV.</item>
+        <item quantity="other">%1$d книг импортировано из CSV.</item>
+    </plurals>
+    <plurals name="import_zip_success">
+        <item quantity="one">%1$d книга и обложки восстановлены из ZIP.</item>
+        <item quantity="few">%1$d книги и обложки восстановлены из ZIP.</item>
+        <item quantity="many">%1$d книг и обложки восстановлены из ZIP.</item>
+        <item quantity="other">%1$d книг и обложки восстановлены из ZIP.</item>
+    </plurals>
+    <plurals name="attached_books_to_saga">
+        <item quantity="one">%1$d книга добавлена в цикл.</item>
+        <item quantity="few">%1$d книги добавлены в цикл.</item>
+        <item quantity="many">%1$d книг добавлено в цикл.</item>
+        <item quantity="other">%1$d книг добавлено в цикл.</item>
+    </plurals>
+    <plurals name="abs_libraries_count">
+        <item quantity="one">%1$d аудиобиблиотека</item>
+        <item quantity="few">%1$d аудиобиблиотеки</item>
+        <item quantity="many">%1$d аудиобиблиотек</item>
+        <item quantity="other">%1$d аудиобиблиотек</item>
+    </plurals>
+    <plurals name="kindle_title_count">
+        <item quantity="one">%1$d книга</item>
+        <item quantity="few">%1$d книги</item>
+        <item quantity="many">%1$d книг</item>
+        <item quantity="other">%1$d книг</item>
+    </plurals>
+    <plurals name="deleted_covers_suffix">
+        <item quantity="one">, удалена %1$d обложка</item>
+        <item quantity="few">, удалены %1$d обложки</item>
+        <item quantity="many">, удалено %1$d обложек</item>
+        <item quantity="other">, удалено %1$d обложек</item>
+    </plurals>
+    <plurals name="abs_syncing_books">
+        <item quantity="one">Синхронизация %1$d аудиокниги…</item>
+        <item quantity="few">Синхронизация %1$d аудиокниг…</item>
+        <item quantity="many">Синхронизация %1$d аудиокниг…</item>
+        <item quantity="other">Синхронизация %1$d аудиокниг…</item>
+    </plurals>
+    <string name="media_type_physical">Бумажные</string>
+    <string name="media_type_digital">Цифровые</string>
+    <string name="category_all">Все</string>
+    <string name="category_book">Художественная литература / Книги</string>
+    <string name="category_book_short">Книги</string>
+    <string name="category_comic">Комиксы / Манга</string>
+    <string name="category_comic_short">Комиксы</string>
+    <string name="category_audiobook">Аудиокнига</string>
+    <string name="category_audiobook_short">Аудио</string>
+    <string name="format_poche">Покетбук</string>
+    <string name="format_broche">Мягкая обложка</string>
+    <string name="format_relie">Твёрдый переплёт</string>
+    <string name="format_grand_format">Крупный формат</string>
+    <string name="format_bd_manga">Комиксы / Манга</string>
+    <string name="format_collector">Коллекционное издание</string>
+    <string name="format_autre">Другое</string>
+    <string name="format_paper">Бумажное издание</string>
+    <string name="condition_new">Как новая</string>
+    <string name="condition_very_good">Очень хорошее</string>
+    <string name="condition_good">Хорошее</string>
+    <string name="condition_fair">Удовлетворительное</string>
+    <string name="digital_audiobook">Аудиокнига</string>
+    <string name="digital_other">Другое</string>
+    <string name="status_to_read">К чтению (в планах)</string>
+    <string name="status_to_read_short">К чтению</string>
+    <string name="status_reading">Читаю</string>
+    <string name="status_read">Прочитано</string>
+    <string name="status_read_plural">Прочитано</string>
+    <string name="status_abandoned">Брошено</string>
+    <string name="status_wishlist">Список желаний</string>
+    <string name="purchase_new">Новая</string>
+    <string name="purchase_used">Б/у</string>
+    <string name="purchase_gift">Подарок</string>
+    <string name="purchase_borrowed">Одолжена</string>
+    <string name="sort_date_added_desc">Недавно добавленные</string>
+    <string name="sort_title_asc">По названию (А–Я)</string>
+    <string name="sort_author_asc">По автору (А–Я)</string>
+    <string name="sort_year_desc">По году (сначала новые)</string>
+    <string name="sort_rating_desc">По оценке (сначала высокие)</string>
+    <string name="sort_purchase_price_desc">По цене покупки</string>
+    <string name="sort_resale_value_desc">По стоимости перепродажи</string>
+    <string name="pal_sort_manual_priority">Ручной приоритет</string>
+    <string name="pal_sort_page_count">Объём / Страницы</string>
+    <string name="pal_sort_genre">Жанр</string>
+    <string name="pal_sort_support">Тип издания</string>
+    <string name="pal_filter_status_default">К чтению (планы)</string>
+    <string name="pal_filter_status_available">Доступно (не одолжено)</string>
+    <string name="pal_filter_status_include_reading">К чтению + Читаю</string>
+    <string name="pal_filter_status_reading_only">Читаю</string>
+    <string name="pal_filter_status_lent_only">Одолжено</string>
+    <string name="pal_filter_format_all">Все форматы</string>
+    <string name="pal_filter_format_physical">Бумажные</string>
+    <string name="pal_filter_format_epub">EPUB / Kindle</string>
+    <string name="pal_filter_format_audio">Аудио</string>
+    <string name="pal_filter_length_all">Все</string>
+    <string name="pal_filter_length_all_detail">Любой объём</string>
+    <string name="pal_filter_length_short">Короткие</string>
+    <string name="pal_filter_length_short_detail">&lt; 250 с. или &lt; 5 ч</string>
+    <string name="pal_filter_length_medium">Средние</string>
+    <string name="pal_filter_length_medium_detail">250–500 с. или 5–12 ч</string>
+    <string name="pal_filter_length_long">Длинные</string>
+    <string name="pal_filter_length_long_detail">&gt; 500 с. или &gt; 12 ч</string>
+    <string name="series_sort_name_asc">По названию (А–Я)</string>
+    <string name="series_sort_name_desc">По названию (Я–А)</string>
+    <string name="series_sort_book_count">По числу книг</string>
+    <string name="series_sort_progress">По прогрессу чтения</string>
+    <string name="theme_mode_system">Системная</string>
+    <string name="theme_mode_light">Светлая</string>
+    <string name="theme_mode_dark">Тёмная</string>
+    <string name="color_theme_default">По умолчанию</string>
+    <string name="color_theme_default_sub">Пыльная роза и редакционный шалфей</string>
+    <string name="color_theme_neutral">Нейтральная</string>
+    <string name="color_theme_neutral_sub">Мягкий сланец и минеральный лён</string>
+    <string name="color_theme_masculine">Полуночный синий</string>
+    <string name="color_theme_masculine_sub">Тёмно-синий, стальной и коньячный</string>
+    <string name="color_theme_anthracite">Антрацит</string>
+    <string name="color_theme_anthracite_sub">Угольно-тёмная и тёплый янтарь</string>
+    <string name="font_style_default">По умолчанию</string>
+    <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
+    <string name="font_style_modern">Современный</string>
+    <string name="font_style_modern_sub">Полностью Plus Jakarta Sans</string>
+    <string name="font_style_classic">Классический</string>
+    <string name="font_style_classic_sub">Заголовки Playfair + основной с засечками</string>
+    <string name="font_style_studio">Студийный</string>
+    <string name="font_style_studio_sub">Моноширинные заголовки + Jakarta</string>
+    <string name="genre_romance">Романтика</string>
+    <string name="genre_dark_romance">Тёмный романс</string>
+    <string name="genre_new_romance">Современный любовный роман</string>
+    <string name="genre_romance_noel">Рождественский романс</string>
+    <string name="genre_romantasy">Романтическое фэнтези</string>
+    <string name="genre_fantasy">Фэнтези</string>
+    <string name="genre_fantastique">Мистика / Ужасы</string>
+    <string name="genre_sf">Научная фантастика</string>
+    <string name="genre_thriller">Триллер / Детектив</string>
+    <string name="genre_contemporain">Современная проза</string>
+    <string name="genre_historique">Исторический роман</string>
+    <string name="genre_ya">Young Adult</string>
+    <string name="genre_biographie">Биографии / Мемуары</string>
+    <string name="genre_dev_perso">Саморазвитие</string>
+    <string name="genre_bd_manga">Комиксы / Манга</string>
+    <string name="genre_jeunesse">Детская и подростковая литература</string>
+    <string name="genre_classique">Классика</string>
+    <string name="genre_autre">Другое</string>
+    <string name="genre_unclassified">Без категории</string>
+    <string name="shelf_fantasy_romantasy">Фэнтези / Ромэнтези</string>
+    <string name="shelf_classiques">Классика</string>
+    <string name="shelf_divers">Разное</string>
+    <string name="shelf_unassigned">Без полки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_sheet_desc">Выберите предпочитаемый язык приложения. Системный язык автоматически следует настройкам вашего устройства.</string>
+    <string name="language_system">Язык системы</string>
+    <string name="onboarding_logo_cd">Логотип Litera</string>
+    <string name="onboarding_tagline">Ваша личная библиотека — упорядоченная и приватная.</string>
+    <string name="onboarding_formats_title">Какие форматы вы читаете?</string>
+    <string name="onboarding_theme_title">Выберите тему оформления</string>
+    <string name="onboarding_drive_backup_found">Найдена резервная копия на Google Drive!</string>
+    <string name="onboarding_restoring">Восстановление…</string>
+    <string name="onboarding_restore_cta">Восстановить библиотеку и обложки</string>
+    <string name="onboarding_start_empty">Начать с пустой библиотеки</string>
+    <string name="onboarding_start_library">Начать собирать библиотеку</string>
+    <string name="onboarding_scan_isbn">Сканировать ISBN</string>
+    <string name="onboarding_import_csv">Импорт CSV</string>
+    <string name="onboarding_importing">Импортирование…</string>
+    <string name="onboarding_connecting">Подключение…</string>
+    <string name="onboarding_connect_drive">Подключить Google Drive (Резервная копия)</string>
+    <string name="onboarding_skip_to_library">Перейти сразу в библиотеку</string>
+    <string name="onboarding_csv_in_progress">Импорт CSV / Goodreads…</string>
+    <string name="onboarding_csv_read_error">Не удалось прочитать файл CSV</string>
+    <string name="onboarding_csv_failed">Ошибка импорта CSV.</string>
+    <string name="onboarding_google_connecting">Подключение к Google…</string>
+    <string name="onboarding_google_select_account">Выберите аккаунт Google…</string>
+    <string name="onboarding_google_finalizing">Завершение авторизации…</string>
+    <string name="onboarding_google_incomplete">Авторизация Google не завершена.</string>
+    <string name="onboarding_drive_checking">Проверка папки Drive и обложек…</string>
+    <string name="onboarding_drive_found_named">Найдена резервная копия на Google Drive (%1$s).</string>
+    <string name="onboarding_drive_inaccessible">Подключено, но папка Drive недоступна: %1$s</string>
+    <string name="onboarding_restoring_books">Восстановление книг и обложек…</string>
+    <string name="onboarding_restore_failed">Не удалось восстановить данные.</string>
+    <string name="library_subtitle">%1$s • %2$s</string>
+    <string name="library_toggle_view_cd">Переключить вид</string>
+    <string name="library_advanced_filters_cd">Расширенные фильтры</string>
+    <string name="library_search_placeholder">Название, автор, цикл, ISBN…</string>
+    <string name="library_scan_barcode_cd">Сканировать штрихкод</string>
+    <string name="library_chip_type">Тип: %1$s</string>
+    <string name="library_chip_support">Формат: %1$s</string>
+    <string name="library_type_sheet_title">Тип издания</string>
+    <string name="library_type_all">Все типы</string>
+    <string name="library_type_comics">Комиксы / Манга</string>
+    <string name="library_type_audiobooks">Аудиокниги</string>
+    <string name="library_support_sheet_title">Категория формата</string>
+    <string name="library_support_all">Все форматы</string>
+    <string name="library_empty_filtered_title">Нет книг по заданным фильтрам</string>
+    <string name="library_empty_title">Ваша библиотека ждёт первую книгу</string>
+    <string name="library_empty_filtered_body">Попробуйте расширить запрос или сбросить фильтры.</string>
+    <string name="library_empty_body">Нажмите «Добавить» или отсканируйте штрихкод ISBN из строки поиска.</string>
+    <string name="library_add_first_book">Добавить книгу</string>
+    <string name="library_filters_sheet_title">Сортировка и расширенные фильтры</string>
+    <string name="library_sort_by">Сортировка</string>
+    <string name="library_support_section">Категория формата</string>
+    <string name="library_lent_only">Только одолженные</string>
+    <string name="library_physical_format">Бумажный формат</string>
+    <string name="library_digital_format">Цифровой формат</string>
+    <string name="library_reading_status">Статус чтения</string>
+    <string name="library_min_rating">Минимальная оценка</string>
+    <string name="library_rating_at_least">≥ %1$s ★</string>
+    <string name="library_genre">Жанр</string>
+    <string name="library_shelf">Полка</string>
+    <string name="library_published_year">Год издания</string>
+    <string name="pal_title">К чтению</string>
+    <string name="pal_subtitle">%1$d к чтению • %2$d купить</string>
+    <string name="pal_filters_cd">Фильтры списка «К чтению»</string>
+    <string name="pal_sort_cd">Сортировка списка «К чтению»</string>
+    <string name="pal_tab_to_read">К чтению (%1$d)</string>
+    <string name="pal_tab_wishlist">Купить (%1$d)</string>
+    <string name="pal_results_status">%1$s (%2$s)</string>
+    <string name="pal_empty_filtered_title">Нет книг по фильтрам</string>
+    <string name="pal_empty_title">Список «К чтению» пуст</string>
+    <string name="pal_empty_filtered_body">Измените или сбросьте фильтры, чтобы увидеть весь список.</string>
+    <string name="pal_empty_body">Добавьте бумажную, электронную или аудиокнигу, чтобы составить очередь чтения.</string>
+    <string name="pal_wishlist_empty_filtered_title">В списке желаний нет совпадений</string>
+    <string name="pal_wishlist_empty_title">Список желаний пуст</string>
+    <string name="pal_wishlist_empty_filtered_body">Сбросьте фильтры, чтобы показать весь список желаний.</string>
+    <string name="pal_wishlist_empty_body">Добавляйте книги, которые хотите прочитать, или сканируйте штрихкод в книжном.</string>
+    <string name="pal_wishlist_add_cta">В список желаний</string>
+    <string name="pal_chip_author">Автор</string>
+    <string name="pal_chip_status">Статус</string>
+    <string name="pal_chip_format">Формат</string>
+    <string name="pal_chip_length">Объём</string>
+    <string name="pal_sheet_status_title">Статус / доступность</string>
+    <string name="pal_sheet_format_title">Формат</string>
+    <string name="pal_sheet_length_title">Оценочный объём</string>
+    <string name="pal_sheet_author_title">Фильтр по автору</string>
+    <string name="pal_sheet_author_search">Поиск автора, названия или цикла…</string>
+    <string name="pal_sheet_author_all">Все авторы</string>
+    <string name="pal_sheet_advanced_title">Фильтры «К чтению»</string>
+    <string name="pal_sheet_advanced_search">Поиск автора, названия или цикла</string>
+    <string name="pal_sheet_advanced_status">Статус и доступность</string>
+    <string name="pal_sheet_advanced_media_type">Тип издания</string>
+    <string name="pal_sheet_advanced_authors">Авторы</string>
+    <string name="pal_sheet_advanced_saga">Циклы</string>
+    <string name="pal_sheet_advanced_shelf">Полка</string>
+    <string name="pal_swipe_start">Начать читать</string>
+    <string name="pal_swipe_mark_read">Прочитано</string>
+    <string name="pal_drag_reorder_cd">Перетащите для сортировки</string>
+    <string name="pal_actions_cd">Действия</string>
+    <string name="pal_menu_move_top">Переместить наверх</string>
+    <string name="pal_menu_remove">Убрать из списка</string>
+    <string name="pal_btn_start">Начать</string>
+    <string name="pal_btn_already_read">Уже прочитано</string>
+    <string name="pal_btn_move_to_tbr">Куплено → В планы</string>
+    <string name="pal_mark_read_title">Книга прочитана</string>
+    <string name="pal_mark_read_prompt">Оцените «%1$s»:</string>
+    <string name="pal_purchase_title">Добавить «%1$s» в библиотеку</string>
+    <string name="pal_acquisition_mode">Способ приобретения</string>
+    <string name="pal_price_paid_label">Фактическая цена покупки (€)</string>
+    <string name="pal_confirm_move_to_read">Подтвердить и перенести в «К чтению»</string>
+    <string name="series_title">Циклы</string>
+    <string name="series_sort_cd">Сортировать циклы и полки</string>
+    <string name="series_tab_sagas">Циклы (%1$d)</string>
+    <string name="series_tab_shelves">Полки (%1$d)</string>
+    <string name="series_new_saga">Новый цикл</string>
+    <string name="series_new_shelf">Новая полка</string>
+    <string name="series_empty_shelves">Полки пока не настроены.</string>
+    <string name="series_empty_sagas">Создайте цикл вручную или отсканируйте тома: Litera автоматически распознаёт и объединяет книжные серии.</string>
+    <string name="series_progress_expected">%1$d / %2$d т. • %3$s</string>
+    <string name="series_progress_open">%1$s • %2$s</string>
+    <string name="series_view_saga_cd">Открыть цикл</string>
+    <string name="series_missing_volume">Нет т. %1$d</string>
+    <string name="series_more_missing">+%1$d ещё</string>
+    <string name="series_view_shelf_cd">Открыть полку</string>
+    <string name="series_shelf_empty">На этой полке пока нет книг.</string>
+    <string name="series_shelf_dialog_title">Новая полка</string>
+    <string name="series_shelf_name_label">Название полки *</string>
+    <string name="series_shelf_books_to_place">Книги для размещения (%1$d)</string>
+    <string name="series_search_book_placeholder">Найти книгу…</string>
+    <string name="series_saga_dialog_title">Новый цикл</string>
+    <string name="series_saga_name_label">Название цикла *</string>
+    <string name="series_saga_expected_label">Планируемое число томов</string>
+    <string name="series_saga_description_opt">Описание (необязательно)</string>
+    <string name="series_saga_attach_label">Привязать существующие книги (%1$d)</string>
+    <string name="series_filter_library_placeholder">Фильтр по библиотеке…</string>
+    <string name="saga_detail_fallback_subtitle">О цикле</string>
+    <string name="saga_edit_cd">Редактировать цикл</string>
+    <string name="saga_delete_cd">Удалить цикл</string>
+    <string name="saga_detail_progress_expected">%1$d из %2$d томов в наличии • %3$s</string>
+    <string name="saga_detail_progress_open">%1$s в цикле • %2$s</string>
+    <string name="saga_add_existing_books">Добавить имеющиеся книги</string>
+    <string name="saga_volumes_in_library">Тома в вашей библиотеке (%1$d)</string>
+    <string name="saga_missing_volumes_header">Обнаружены недостающие тома (%1$d)</string>
+    <string name="saga_delete_confirm_title">Удалить этот цикл?</string>
+    <string name="saga_delete_confirm_body">Цикл «%1$s» будет удалён, но все книги останутся в вашей библиотеке.</string>
+    <string name="saga_remove_book_cd">Убрать из цикла</string>
+    <string name="saga_missing_vol_title">Не хватает тома %1$d</string>
+    <string name="saga_missing_in_wishlist">Уже в списке желаний (Купить)</string>
+    <string name="saga_missing_not_owned">Нет в вашей библиотеке</string>
+    <string name="saga_in_wishlist_btn">В списке желаний</string>
+    <string name="saga_wishlist_btn">В желания</string>
+    <string name="saga_no_other_books">В библиотеке больше нет доступных книг.</string>
+    <string name="saga_add_selected_count">Добавить (%1$d)</string>
+    <string name="saga_edit_dialog_title">Редактировать цикл</string>
+    <string name="saga_expected_volumes_label">Ожидаемое количество томов</string>
+    <string name="saga_description_label">Описание</string>
+    <string name="saga_merged_feedback">Цикл объединён с «%1$s».</string>
+    <string name="saga_updated_feedback">Цикл обновлён.</string>
+    <string name="saga_book_removed_feedback">Книга убрана из цикла.</string>
+    <string name="saga_missing_added_wishlist_feedback">«%1$s» добавлена в список желаний.</string>
+    <string name="saga_missing_wishlist_title">%1$s — Т. %2$d</string>
+    <string name="stats_title">Статистика</string>
+    <string name="stats_subtitle">Обзор чтения и коллекции</string>
+    <string name="stats_kpi_total_books">Всего книг</string>
+    <string name="stats_kpi_phys_dig">%1$d бум. • %2$d цифр.</string>
+    <string name="stats_kpi_read_this_year">Прочитано за год</string>
+    <string name="stats_kpi_read_total">Всего прочитано: %1$d</string>
+    <string name="stats_kpi_pal">К чтению (планы)</string>
+    <string name="stats_kpi_pal_sub">%1$d читаю • %2$d в желаниях</string>
+    <string name="stats_kpi_avg_rating">Средняя оценка</string>
+    <string name="stats_kpi_no_rating">Оценок пока нет</string>
+    <string name="stats_kpi_lent_books">Одолженные книги</string>
+    <string name="stats_kpi_lent_sub">Сейчас у читателей</string>
+    <string name="stats_finance_title">Финансовая сводка библиотеки</string>
+    <string name="stats_finance_retail">Общая издательская цена</string>
+    <string name="stats_finance_spent">Всего потрачено</string>
+    <string name="stats_finance_savings">Сэкономлено (б/у и подарки)</string>
+    <string name="stats_finance_resale">Оценочная стоимость перепродажи</string>
+    <string name="stats_monthly_pace">Темп чтения (последние 12 месяцев)</string>
+    <string name="stats_media_types">Типы изданий</string>
+    <string name="stats_listening_time">Прослушивание: %1$s</string>
+    <string name="stats_media_fallback_counts">%1$d книг • %2$d комиксов • %3$d аудио</string>
+    <string name="stats_genre_breakdown">По жанрам</string>
+    <string name="stats_format_breakdown">По форматам</string>
+    <string name="stats_source_breakdown">Источники</string>
+    <string name="stats_source_manual">Ручной ввод</string>
+    <string name="add_media_subtitle">Добавить в библиотеку</string>
+    <string name="add_media_step1">1. Выберите тип издания</string>
+    <string name="add_media_novel_title">Книга</string>
+    <string name="add_media_novel_sub">Покетбук, мягкая обложка, электронная книга</string>
+    <string name="add_media_comic_title">Комиксы</string>
+    <string name="add_media_comic_sub">Комиксы, графические романы, манга</string>
+    <string name="add_media_audio_title">Аудио</string>
+    <string name="add_media_audio_sub">Audible, M4B, CD</string>
+    <string name="add_media_step2">2. Введите название или вставьте ссылку / код</string>
+    <string name="add_media_hint_book">Название, автор, ISBN или ссылка Amazon…</string>
+    <string name="add_media_hint_comic">Название комикса / манги, цикл, ISBN или ссылка Amazon…</string>
+    <string name="add_media_hint_audio">Название аудиокниги, автор, ASIN или ссылка Audible…</string>
+    <string name="add_media_include_amazon">Искать на Amazon.fr</string>
+    <string name="add_media_search_amazon">Найти на Amazon.fr</string>
+    <string name="add_media_amazon_link_detected">Обнаружена ссылка Amazon (%1$s)</string>
+    <string name="add_media_identifier_detected">Обнаружен код: %1$s</string>
+    <string name="add_media_auto_import">Автоимпорт</string>
+    <string name="add_media_open_amazon">Открыть на Amazon</string>
+    <string name="add_media_suggestions_header">Подходящие варианты (%1$d)</string>
+    <string name="add_media_no_good_match">Нет подходящего совпадения для «%1$s»?</string>
+    <string name="add_media_see_on_amazon">Открыть на Amazon.fr</string>
+    <string name="add_media_manual_entry">Ввести вручную</string>
+    <string name="add_media_step3_methods">Доступные способы (%1$s)</string>
+    <string name="add_media_fetching_details">Загрузка сведений…</string>
+    <string name="add_media_dup_title">Книга уже в библиотеке</string>
+    <string name="add_media_dup_body_cat">«%1$s» (%2$s) уже есть в вашей библиотеке. Открыть её карточку или всё равно добавить?</string>
+    <string name="add_media_dup_open">Открыть книгу</string>
+    <string name="add_media_dup_add_anyway">Добавить всё равно</string>
+    <string name="add_media_import_amazon_cd">Импорт с Amazon.fr</string>
+    <string name="add_media_open_amazon_ext_cd">Открыть ссылку Amazon во внешнем браузере</string>
+    <string name="add_media_book_scan_title">Сканировать штрихкод или ISBN</string>
+    <string name="add_media_book_scan_sub">Быстрое распознавание + пакетный и одиночный режимы</string>
+    <string name="add_media_book_amazon_title">Открыть Amazon.fr (Книги и Kindle)</string>
+    <string name="add_media_amazon_sub_query">Найти «%1$s» и импортировать</string>
+    <string name="add_media_amazon_sub_default">Найдите и импортируйте данные в 1 касание</string>
+    <string name="add_media_book_manual_title">Ручной ввод (Книга / Kindle)</string>
+    <string name="add_media_book_manual_sub">Покетбук, мягкая обложка, твёрдый переплёт, крупный формат, Kindle</string>
+    <string name="add_media_comic_scan_title">Сканировать комикс / мангу</string>
+    <string name="add_media_comic_scan_sub">Автоопределение цикла, тома, сценариста, художника и колориста</string>
+    <string name="add_media_comic_amazon_title">Открыть Amazon.fr (Комиксы и манга)</string>
+    <string name="add_media_comic_amazon_sub_query">Найти комикс «%1$s» на Amazon</string>
+    <string name="add_media_comic_amazon_sub_default">Импортировать комикс или мангу с Amazon</string>
+    <string name="add_media_comic_manual_title">Ручной ввод: Комиксы / Манга</string>
+    <string name="add_media_comic_manual_sub">Укажите цикл, том, сценариста, художника и цвет</string>
+    <string name="add_media_audio_amazon_title">Открыть Amazon.fr / Audible</string>
+    <string name="add_media_audio_amazon_sub_query">Найти «%1$s» на Audible / Amazon</string>
+    <string name="add_media_audio_amazon_sub_default">Импортировать аудиокнигу (ASIN Audible или ссылка)</string>
+    <string name="add_media_audio_manual_title">Ручной ввод: Аудиокнига</string>
+    <string name="add_media_audio_manual_sub">Чтец, длительность и источник (Audible, MP3/M4B, CD…)</string>
+    <string name="add_media_audio_scan_title">Сканировать аудио-CD / штрихкод</string>
+    <string name="add_media_audio_scan_sub">Для физических изданий аудиокниг</string>
+    <string name="add_media_vm_no_auto_match">Автоматическая запись не найдена. Откройте Amazon.fr для импорта в 1 касание.</string>
+    <string name="add_media_vm_network_error">Ошибка сети при загрузке данных.</string>
+    <string name="add_media_vm_search_error">Поиск сейчас недоступен.</string>
+    <string name="quick_add_illustrator">Рисунок: %1$s</string>
+    <string name="quick_add_narrator">Читает %1$s</string>
+    <string name="quick_add_saga_label">Цикл: %1$s</string>
+    <string name="quick_add_audio_source">Источник аудио</string>
+    <string name="quick_add_comic_paper">Комиксы / Манга (Бумага)</string>
+    <string name="quick_add_reading_status">Статус чтения</string>
+    <string name="quick_add_saving">Сохранение…</string>
+    <string name="quick_add_confirm">Добавить в библиотеку</string>
+    <string name="quick_add_edit_details">Редактировать данные</string>
+    <string name="scanner_align_hint">Наведите камеру на штрихкод EAN-13 или напечатанный ISBN</string>
+    <string name="scanner_permission_title">Требуется доступ к камере</string>
+    <string name="scanner_permission_body">Litera использует камеру для мгновенного чтения штрихкодов и напечатанных номеров ISBN.</string>
+    <string name="scanner_permission_cta">Разрешить камеру</string>
+    <string name="scanner_recognizing">Распознавание…</string>
+    <string name="scanner_batch_mode">Пакетный режим</string>
+    <string name="scanner_flash_cd">Вспышка</string>
+    <string name="scanner_batch_scanned">Отсканировано: %1$d</string>
+    <string name="scanner_batch_in_flight">В обработке: %1$d…</string>
+    <string name="scanner_shortcut_search">Поиск</string>
+    <string name="scanner_shortcut_manual">Вручную</string>
+    <string name="scanner_shortcut_ebook">Электронная / ASIN</string>
+    <string name="scanner_search_dialog_title">Найти книгу</string>
+    <string name="scanner_search_label">Название, автор или ASIN</string>
+    <string name="scanner_include_amazon">Включить Amazon</string>
+    <string name="scanner_open_amazon">Открыть Amazon.fr</string>
+    <string name="scanner_dup_body_media">«%1$s» (%2$s) уже есть в вашей библиотеке. Открыть её или добавить снова?</string>
+    <string name="scanner_detected_code">Распознано (%1$s): %2$s</string>
+    <string name="scanner_batch_feedback">Пакет (%1$s): %2$s</string>
+    <string name="scanner_batch_searching">Поиск %1$s…</string>
+    <string name="scanner_batch_duplicate">%1$s (Уже в библиотеке)</string>
+    <string name="scanner_batch_fallback_title">Книга ISBN %1$s</string>
+    <string name="scanner_source_ocr">OCR ISBN</string>
+    <string name="scanner_source_barcode">Штрихкод</string>
+    <string name="amazon_web_initial_hint">Откройте страницу книги и нажмите «Получить эту книгу».</string>
+    <string name="amazon_web_fetch_btn">Получить эту книгу</string>
+    <string name="amazon_web_title_not_found">Название не найдено на этой странице. Убедитесь, что открыта карточка книги.</string>
+    <string name="cover_picker_title">Добавить или изменить обложку</string>
+    <string name="cover_picker_searching">Поиск по нескольким источникам…</string>
+    <string name="cover_picker_search_btn">Найти другую обложку</string>
+    <string name="cover_picker_proposals">Найденные варианты (нажмите для выбора):</string>
+    <string name="cover_picker_none_found">Других подходящих обложек в сети для этого издания не найдено.</string>
+    <string name="cover_picker_take_photo">Сделать фото</string>
+    <string name="cover_picker_gallery">Выбрать из галереи</string>
+    <string name="cover_fullscreen_cd">Обложка: %1$s</string>
+    <string name="cover_fullscreen_close_cd">Закрыть просмотр</string>
+    <string name="cover_fullscreen_zoom_hint">Сведите пальцы или нажмите дважды для масштабирования</string>
+    <string name="genre_selector_placeholder">Выберите или введите жанр</string>
+    <string name="genre_selector_add_custom">Добавить «%1$s»</string>
+    <string name="genre_selector_primary_chip">%1$s · основной</string>
+    <string name="genre_selector_remove_cd">Удалить %1$s</string>
+    <string name="genre_selector_help">Нажмите на жанр, чтобы сделать его основным, или × для удаления.</string>
+    <string name="shelf_selector_placeholder">Выберите или создайте полку</string>
+    <string name="shelf_selector_create_custom">Создать полку «%1$s»</string>
+    <string name="shelf_selector_none">Без полки</string>
+    <string name="shelf_selector_suggested_suffix">%1$s (рекомендовано)</string>
+    <string name="shelf_selector_current">Полка: %1$s</string>
+    <string name="shelf_selector_suggested_chip">Рекомендуемая полка: %1$s</string>
+    <string name="detail_refresh_prices_cd">Обновить цены</string>
+    <string name="detail_refresh_info_cd">Обновить данные</string>
+    <string name="detail_reading_tracker">Статус чтения</string>
+    <string name="detail_my_rating">Моя оценка</string>
+    <string name="detail_open_abs">Открыть в Audiobookshelf</string>
+    <string name="detail_genre_and_shelf">Жанр и полка</string>
+    <string name="detail_notes_quotes">Заметки и цитаты</string>
+    <string name="detail_delete_title">Удалить эту книгу?</string>
+    <string name="detail_delete_body">«%1$s» будет безвозвратно удалена из вашей библиотеки.</string>
+    <string name="detail_lend_title">Одолжить книгу</string>
+    <string name="detail_lend_to_label">Кому одолжена (имя)</string>
+    <string name="detail_lend_save">Сохранить выдачу</string>
+    <string name="detail_lent_badge">У %1$s</string>
+    <string name="detail_change_cover_btn">Добавить / Изменить обложку</string>
+    <string name="detail_synopsis_title">Аннотация</string>
+    <string name="detail_synopsis_empty">Аннотация не сохранена</string>
+    <string name="detail_synopsis_searching">Поиск…</string>
+    <string name="detail_synopsis_fetch">Найти аннотацию</string>
+    <string name="detail_synopsis_add">Добавить аннотацию</string>
+    <string name="detail_bib_card_title">Библиографические сведения</string>
+    <string name="detail_writer">Сценарист</string>
+    <string name="detail_artist">Художник</string>
+    <string name="detail_colors">Колорист</string>
+    <string name="detail_narrator">Чтец</string>
+    <string name="detail_duration">Длительность</string>
+    <string name="detail_publisher">Издательство</string>
+    <string name="detail_year">Год</string>
+    <string name="detail_pages">Страницы</string>
+    <string name="detail_asin">Amazon ASIN</string>
+    <string name="detail_language">Язык</string>
+    <string name="detail_series">Цикл</string>
+    <string name="detail_condition">Состояние</string>
+    <string name="detail_platform">Платформа</string>
+    <string name="detail_valuation_title">Оценка и перепродажа</string>
+    <string name="detail_calculating">Вычисление…</string>
+    <string name="detail_retail_price">Розничная цена (новая)</string>
+    <string name="detail_purchase_price">Цена покупки (%1$s)</string>
+    <string name="detail_resale_range">Оценка перепродажи: %1$s (%2$s – %3$s)</string>
+    <string name="detail_resale_single">Оценочная цена перепродажи: %1$s</string>
+    <string name="detail_verify_on">Проверить в 1 касание на:</string>
+    <string name="detail_observed_price_label">Скорректировать наблюдаемую цену (€)</string>
+    <string name="detail_digital_not_resalable">Цифровое издание: не подлежит перепродаже.</string>
+    <string name="detail_resale_no_listings">Подходящих объявлений не найдено</string>
+    <string name="detail_resale_market_discount">Рыночная оценка (%1$d%% от новой цены)</string>
+    <string name="detail_loan_title">Учёт выдачи</string>
+    <string name="detail_loan_since">с %1$s</string>
+    <string name="detail_loan_lent_text">Сейчас одолжена: %1$s%2$s.</string>
+    <string name="detail_loan_mark_returned">Отметить возврат</string>
+    <string name="detail_loan_in_library">Эта книга сейчас на вашей полке.</string>
+    <string name="detail_vm_prices_refreshed">Цены обновлены (ручные и Amazon-метаданные сохранены).</string>
+    <string name="detail_vm_all_refreshed">Сведения и цены обновлены.</string>
+    <string name="edit_title_edit">Редактировать книгу</string>
+    <string name="edit_title_new">Новая книга</string>
+    <string name="edit_duplicate_title">Обнаружен дубликат</string>
+    <string name="edit_duplicate_body">«%1$s» (%2$s)</string>
+    <string name="edit_cover_fallback">Обложка</string>
+    <string name="edit_cover_change">Изменить</string>
+    <string name="edit_cover_add">Добавить обложку</string>
+    <string name="edit_cover_hint">Поиск по нескольким источникам, камера или галерея</string>
+    <string name="edit_isbn_or_link">ISBN / ASIN или ссылка Amazon</string>
+    <string name="edit_fill_btn">Заполнить</string>
+    <string name="edit_title_required">Название *</string>
+    <string name="edit_subtitle_opt">Подзаголовок (необязательно)</string>
+    <string name="edit_swap_title_subtitle_cd">Поменять название и подзаголовок местами</string>
+    <string name="edit_add_subtitle">Добавить подзаголовок</string>
+    <string name="edit_writers_authors">Сценарист(ы) / Автор(ы)</string>
+    <string name="edit_authors">Автор(ы)</string>
+    <string name="edit_narrator_reader">Чтец / Диктор</string>
+    <string name="edit_duration_min">Длительность (мин)</string>
+    <string name="edit_duration_formatted">Длительность: %1$s</string>
+    <string name="edit_audio_source_hint">Источник аудио (Audible, MP3/M4B…)</string>
+    <string name="edit_volume">Том</string>
+    <string name="edit_section_edition">Сведения об издании</string>
+    <string name="edit_digital_support">Цифровой формат</string>
+    <string name="edit_kindle_default">Kindle (по умолчанию)</string>
+    <string name="edit_digital_platform">Цифровая платформа</string>
+    <string name="edit_custom_tags">Личные теги</string>
+    <string name="edit_paid_prefix">Уплачено %1$s</string>
+    <string name="edit_retail_prefix">Изд. цена %1$s</string>
+    <string name="edit_section_condition_price">Состояние, полка и цены</string>
+    <string name="edit_retail_price_estimated">Издательская цена (€) · оц.</string>
+    <string name="edit_retail_price_label">Издательская цена (€)</string>
+    <string name="edit_retail_warning">Необычная цена для «%1$s» (обычно %2$s – %3$s, ориентир %4$s)</string>
+    <string name="edit_apply_format_price">Применить стандартную цену формата</string>
+    <string name="edit_resale_manual_label">Оценка перепродажи (€ — авто, если пусто)</string>
+    <string name="edit_is_lent_toggle">Сейчас одолжена</string>
+    <string name="edit_lent_to">Кому одолжена</string>
+    <string name="edit_synopsis_present">Аннотация сохранена</string>
+    <string name="edit_notes_short">Заметки</string>
+    <string name="edit_notes_placeholder">Отзыв, впечатления, цитаты</string>
+    <string name="edit_section_notes">Аннотация и личные заметки</string>
+    <string name="edit_rating">Оценка</string>
+    <string name="edit_personal_notes">Личный отзыв и цитаты</string>
+    <string name="edit_search_title_author">Название или автор</string>
+    <string name="edit_vm_prefilled">Форма заполнена (%1$s)</string>
+    <string name="edit_vm_amazon_extracted">Извлечён код Amazon: %1$s</string>
+    <string name="edit_vm_metadata_fetched">Метаданные загружены (%1$s)</string>
+    <string name="edit_vm_not_found_asin">Совпадение для %1$s не найдено (или сработала защита от ботов). Используйте «Импорт с Amazon».</string>
+    <string name="edit_vm_not_found_generic">Запись для этого ISBN/ASIN не найдена. Введите вручную или используйте «Импорт с Amazon».</string>
+    <string name="kindle_title">Kindle (Amazon)</string>
+    <string name="kindle_portal_amazon_content">Контент Amazon</string>
+    <string name="kindle_manual_selection">Ручной выбор (%1$s)</string>
+    <string name="kindle_pdocs_domain">amazon.fr/hz/mycd (Личные документы)</string>
+    <string name="kindle_no_source_error">Включите хотя бы один источник Kindle (Store или Личные документы) в настройках.</string>
+    <string name="kindle_scanning_pdocs">Сканирование личных документов (Cloud)…</string>
+    <string name="kindle_scanning_cloud">Сканирование Kindle Cloud (купленные книги)…</string>
+    <string name="kindle_delete_confirm_body">Книги, отмеченные как исключённые и уже находящиеся в вашей библиотеке, будут удалены локально из Litera. В вашем аккаунте Amazon ничего не удалится.</string>
+    <string name="kindle_options_cd">Параметры Amazon</string>
+    <string name="kindle_menu_pdocs">Контент Amazon — Личные документы</string>
+    <string name="kindle_menu_disconnect">Отключить аккаунт Amazon / очистить cookie</string>
+    <string name="kindle_session_reset">Сессия Amazon сброшена.</string>
+    <string name="kindle_syncing_short">Синхронизация…</string>
+    <string name="kindle_sync_count">Синхронизировать (%1$d)</string>
+    <string name="kindle_signin_banner">Войдите в аккаунт Amazon, чтобы увидеть библиотеку Kindle</string>
+    <string name="kindle_scanning_btn">Сканирование…</string>
+    <string name="kindle_scan_list_btn">Сканировать / Получить список</string>
+    <string name="kindle_active_both">Kindle Cloud (покупки) • Контент Amazon (личные документы)</string>
+    <string name="kindle_active_store">Активный источник: только Kindle Store (Kindle Cloud)</string>
+    <string name="kindle_active_pdocs">Активный источник: только личные документы (Контент Amazon)</string>
+    <string name="kindle_active_none">Нет активного источника (измените в настройках)</string>
+    <string name="kindle_review_banner_title">Отметьте элементы для исключения (Не синхронизировать)</string>
+    <string name="kindle_review_banner_sub">%1$d к синхр. • %2$s (запоминается автоматически)</string>
+    <string name="kindle_filter_all">Все (%1$d)</string>
+    <string name="kindle_filter_store">Kindle Store (%1$d)</string>
+    <string name="kindle_filter_cloud">Cloud (Send to Kindle) (%1$d)</string>
+    <string name="kindle_filter_new">Новые (%1$d)</string>
+    <string name="kindle_filter_imported">Уже импортированы (%1$d)</string>
+    <string name="kindle_select_all">Выбрать все</string>
+    <string name="kindle_deselect_all">Снять выделение</string>
+    <string name="kindle_remove_existing_toggle">Также удалить из библиотеки (%1$d искл. и уже в наличии)</string>
+    <string name="kindle_empty_new_only">Все позиции из этого списка уже есть в вашей библиотеке.</string>
+    <string name="kindle_empty_imported_only">В этом списке нет книг, добавленных в Litera.</string>
+    <string name="kindle_empty_store">При сканировании не найдено книг из Kindle Store.</string>
+    <string name="kindle_empty_pdocs">На этом аккаунте не найдено личных документов (Cloud / Send to Kindle).</string>
+    <string name="kindle_empty_generic">Книги не обнаружены.</string>
+    <string name="kindle_status_excluded">Исключено • Не синхронизировать</string>
+    <string name="kindle_status_in_library">Уже в библиотеке</string>
+    <string name="kindle_error_none_detected">На этой странице не обнаружено книг Kindle или личных документов. Убедитесь, что библиотека открыта.</string>
+    <string name="kindle_error_none_to_sync">Нет книг Kindle для синхронизации.</string>
+    <string name="kindle_preparing_sync">Подготовка синхронизации…</string>
+    <string name="kindle_error_generic">Ошибка при синхронизации Kindle.</string>
+    <string name="kindle_progress_enriching">Импорт и загрузка метаданных (%1$d/%2$d)…</string>
+    <string name="kindle_sync_summary_base">Синхронизация Kindle завершена: добавлено %1$d, обновлено %2$d</string>
+    <string name="kindle_sync_summary_excluded">, исключено %1$d</string>
+    <string name="kindle_sync_summary_removed">, удалено %1$d</string>
+    <string name="kindle_js_scan_source">Сканирование %1$s (%2$d)…</string>
+    <string name="kindle_js_scan_store">Сканирование Kindle Store…</string>
+    <string name="kindle_js_scan_pdocs">Сканирование личных документов (Cloud)…</string>
+    <string name="kindle_js_scan_mycd_source">Сканирование Контент Amazon — %1$s (%2$d)…</string>
+    <string name="kindle_js_scan_mycd_store">Сканирование Контент Amazon — Kindle Store…</string>
+    <string name="kindle_js_scan_mycd_pdocs">Сканирование Контент Amazon — Личные документы…</string>
+    <string name="kindle_js_extracting_dom">Извлечение списка из Контента Amazon…</string>
+    <string name="kindle_js_wrong_page_pdocs">На странице отображаются покупки Kindle Store, хотя включены только «Личные документы (Cloud)». Переключитесь на «Личные документы» или включите Kindle Store в настройках.</string>
+    <string name="kindle_js_wrong_page_store">На странице отображаются личные документы, хотя включён только «Kindle Store». Переключитесь на «Купленные книги» или включите личные документы в настройках.</string>
+    <string name="kindle_js_visual_scan">Сканирование разметки библиотеки Kindle…</string>
+    <string name="kindle_js_loading_titles">Загрузка названий (обнаружено %1$d)…</string>
+    <string name="kindle_js_session_expired">Сессия Amazon истекла. Войдите снова и повторите сканирование.</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_subtitle">Аккаунты, параметры и о приложении</string>
+    <string name="settings_group_accounts">Аккаунты и синхронизация</string>
+    <string name="settings_drive_title">Google Drive (Авторезервирование)</string>
+    <string name="settings_drive_connected_time">Подключено • Последняя синхр.: %1$s</string>
+    <string name="settings_drive_connected_email">Подключено • %1$s</string>
+    <string name="settings_drive_disconnected">Не подключено • Только локальная копия</string>
+    <string name="settings_kindle_sub_never">Не синхронизировалось • %1$s</string>
+    <string name="settings_kindle_sources_both">Store + Cloud</string>
+    <string name="settings_kindle_sources_none">Нет источника</string>
+    <string name="settings_group_data">Библиотека и данные</string>
+    <string name="settings_import_export_title">Ручной импорт / экспорт</string>
+    <string name="settings_import_export_sub">Полный JSON, CSV (Excel) и ZIP-архив</string>
+    <string name="settings_recalc_title">Пересчитать стоимость перепродажи</string>
+    <string name="settings_recalc_running">Пересчёт рыночной стоимости…</string>
+    <string name="settings_recalc_sub">Обновить б/у оценку для всей библиотеки</string>
+    <string name="settings_group_appearance">Оформление и настройки</string>
+    <string name="settings_display_mode">Режим отображения</string>
+    <string name="settings_color_theme">Цветовая тема</string>
+    <string name="settings_font_style">Стиль шрифта</string>
+    <string name="settings_group_connectors">Расширенные коннекторы (Self-hosted)</string>
+    <string name="settings_self_hosted_servers">Собственные серверы</string>
+    <string name="settings_abs_connected_short">Audiobookshelf подключён</string>
+    <string name="settings_abs_optional">Необязательно (Audiobookshelf)</string>
+    <string name="settings_syncing_progress">Синхронизация…</string>
+    <string name="settings_abs_connected_summary">Подключено • %1$s</string>
+    <string name="settings_abs_connected_user">Подключено (%1$s)</string>
+    <string name="settings_abs_configured">Настроено</string>
+    <string name="settings_abs_not_configured">Не настроено</string>
+    <string name="settings_group_about">О приложении</string>
+    <string name="settings_privacy_title">Политика конфиденциальности</string>
+    <string name="settings_privacy_sub">Обработка данных и доступ к Google Drive</string>
+    <string name="settings_terms_title">Условия использования</string>
+    <string name="settings_terms_sub">Условия и положения Litera</string>
+    <string name="settings_support_title">Поддержка / Сообщить об ошибке</string>
+    <string name="settings_support_sub">Отправить письмо с информацией об устройстве</string>
+    <string name="settings_support_email_body">Здравствуйте, команда Litera,\n\nОпишите ваш вопрос или проблему:\n\n---\nУстройство: %1$s %2$s\nAndroid: %3$s (SDK %4$d)\nПриложение: Litera v%5$s (%6$d)</string>
+    <string name="settings_support_email_subject">[Litera v%1$s] Поддержка / Отзыв</string>
+    <string name="settings_no_email_app">Почтовое приложение не найдено.</string>
+    <string name="settings_rate_title">Оценить Litera в Play Store</string>
+    <string name="settings_rate_sub">Поддержите разработку отзывом</string>
+    <string name="settings_changelog_title">Что нового (История версий)</string>
+    <string name="settings_changelog_sub">Журнал обновлений Litera</string>
+    <string name="settings_updates_title">Обновления</string>
+    <string name="settings_version_update_avail">Версия %1$s • доступна v%2$s</string>
+    <string name="settings_version_label">Версия %1$s</string>
+    <string name="settings_checking_short">Проверка…</string>
+    <string name="settings_check_btn">Проверить</string>
+    <string name="settings_already_up_to_date">У вас уже установлена последняя версия Litera v%1$s.</string>
+    <string name="settings_open_link_failed">Не удалось открыть ссылку.</string>
+    <string name="drive_sheet_title">Google Drive и авторезервирование</string>
+    <string name="backup_ready">Готово к резервному копированию</string>
+    <string name="backup_none">Резервная копия ещё не создавалась</string>
+    <string name="drive_last_local">Последняя локальная копия: %1$s</string>
+    <string name="drive_last_sync">Последняя синхр. с Drive: %1$s</string>
+    <string name="drive_connect_btn">Войти через Google</string>
+    <string name="drive_disconnect_btn">Отключить (%1$s)</string>
+    <string name="drive_backup_now_btn">Создать копию сейчас</string>
+    <string name="drive_searching_short">Поиск…</string>
+    <string name="drive_restore_btn">Восстановить из Drive</string>
+    <string name="drive_picker_title">Выберите резервную копию Drive</string>
+    <string name="drive_picker_master_empty">Текущая основная резервная копия пуста (0 книг). Выберите непустой снимок ниже, чтобы восстановить книги.</string>
+    <string name="drive_picker_empty_suffix"> • Пусто (0 книг)</string>
+    <string name="drive_picker_latest_suffix"> • Последнее состояние</string>
+    <string name="drive_backup_master_dated">Основная копия (%1$s)</string>
+    <string name="drive_backup_master">Основная копия</string>
+    <string name="drive_backup_dated">Копия от %1$s</string>
+    <string name="drive_backup_at">Копия (%1$s)</string>
+    <string name="abs_sheet_connected_user">Подключено: %1$s</string>
+    <string name="abs_sheet_sub">Настройка синхронизации аудиокниг</string>
+    <string name="abs_server_url_label">URL сервера</string>
+    <string name="abs_api_key_label">API-ключ (Bearer Token)</string>
+    <string name="abs_api_key_hint">Вставьте ваш токен Audiobookshelf</string>
+    <string name="abs_hide_key_cd">Скрыть API-ключ</string>
+    <string name="abs_show_key_cd">Показать API-ключ</string>
+    <string name="abs_testing_short">Проверка…</string>
+    <string name="abs_test_connection">Проверить соединение</string>
+    <string name="abs_sync_now">Синхронизировать</string>
+    <string name="abs_libraries_title">Аудиобиблиотеки для синхронизации</string>
+    <string name="abs_auto_sync_title">Автосинхронизация при запуске</string>
+    <string name="abs_auto_sync_sub">Обновляет аудиокниги и прогресс прослушивания в фоне</string>
+    <string name="abs_last_sync_at">Последняя синхр. ABS: %1$s</string>
+    <string name="abs_reset_btn">Удалить API-ключ и сбросить</string>
+    <string name="kindle_last_sync_at">Последняя синхр. Kindle: %1$s</string>
+    <string name="kindle_sheet_sub">Ручная синхронизация через вашу сессию Amazon Kindle.</string>
+    <string name="kindle_store_books_title">Купленные книги (Kindle Store)</string>
+    <string name="kindle_store_books_sub">Электронные книги, купленные или взятые на Amazon</string>
+    <string name="kindle_pdocs_title">Личные документы (Cloud / Send to Kindle)</string>
+    <string name="kindle_pdocs_sub">Файлы EPUB, отправленные на @kindle.com или через Send to Kindle</string>
+    <string name="kindle_enable_source_hint">Включите хотя бы один источник для запуска синхронизации.</string>
+    <string name="kindle_sync_cta">Синхронизировать книги Kindle</string>
+    <string name="import_export_sheet_title">Ручной импорт и экспорт</string>
+    <string name="import_export_json">Полный JSON</string>
+    <string name="import_export_csv">CSV (Excel / Таблицы)</string>
+    <string name="import_export_zip">ZIP-архив (+ обложки)</string>
+    <string name="color_theme_sheet_desc">Настройте палитру Litera. «Антрацит» сочетает угольно-тёмный фон с тёплыми янтарными акцентами.</string>
+    <string name="font_style_sheet_desc">Выберите типографику для заголовков и карточек книг.</string>
+    <string name="changelog_dialog_title">Что нового в Litera</string>
+    <string name="changelog_entry_header">%1$s (%2$s)</string>
+    <string name="diag_dialog_title">Диагностика и технические сведения</string>
+    <string name="diag_drive_folder">Личная папка Drive: /Litera (ID: %1$s)</string>
+    <string name="diag_drive_folder_pending">создаётся при 1-й синхр.</string>
+    <string name="diag_update_source">Источник обновлений (APK): GitHub Releases (Meresis/Litera)</string>
+    <string name="diag_package">Пакет Android: %1$s</string>
+    <string name="diag_sha1">Отпечаток SHA-1 релиза: %1$s</string>
+    <string name="diag_build">Сборка: v%1$s (код %2$d)</string>
+    <string name="settings_vm_drive_connected">Google Drive подключён!</string>
+    <string name="settings_vm_drive_authorized">Google Drive авторизован!</string>
+    <string name="settings_vm_drive_disconnected">Аккаунт Google Drive отключён.</string>
+    <string name="settings_vm_backup_started">Резервное копирование запущено…</string>
+    <string name="settings_vm_no_drive_backup">Резервная копия на Google Drive не найдена.</string>
+    <string name="settings_vm_list_backups_error">Не удалось получить список копий Google Drive.</string>
+    <string name="settings_vm_restore_failed">Ошибка восстановления из Google Drive.</string>
+    <string name="settings_vm_open_target_error">Не удалось открыть целевой файл</string>
+    <string name="settings_vm_read_file_error">Не удалось прочитать файл</string>
+    <string name="settings_vm_export_json_ok">Экспорт в JSON завершён.</string>
+    <string name="settings_vm_export_json_err">Ошибка экспорта JSON: %1$s</string>
+    <string name="settings_vm_import_json_err">Ошибка импорта JSON: %1$s</string>
+    <string name="settings_vm_export_csv_ok">Экспорт в CSV завершён.</string>
+    <string name="settings_vm_export_csv_err">Ошибка экспорта CSV: %1$s</string>
+    <string name="settings_vm_import_csv_err">Ошибка импорта CSV: %1$s</string>
+    <string name="settings_vm_open_zip_error">Не удалось открыть целевой архив</string>
+    <string name="settings_vm_read_zip_error">Не удалось прочитать архив</string>
+    <string name="settings_vm_export_zip_ok">Полный ZIP-архив экспортирован.</string>
+    <string name="settings_vm_export_zip_err">Ошибка экспорта ZIP: %1$s</string>
+    <string name="settings_vm_import_zip_err">Ошибка импорта ZIP: %1$s</string>
+    <string name="settings_vm_abs_no_audio_lib">аудиобиблиотеки не найдены</string>
+    <string name="settings_vm_abs_connected">Подключено как %1$s (%2$s)</string>
+    <string name="settings_vm_abs_connect_failed">Не удалось подключиться к Audiobookshelf</string>
+    <string name="settings_vm_abs_error">Ошибка Audiobookshelf: %1$s</string>
+    <string name="settings_vm_abs_reset">Конфигурация Audiobookshelf сброшена.</string>
+    <string name="settings_vm_kindle_error">Ошибка Kindle: %1$s</string>
+    <string name="settings_vm_kindle_cookies_cleared">Сессия Amazon и cookie Kindle очищены.</string>
+    <string name="settings_vm_recalc_error">Ошибка при пересчёте оценок.</string>
+    <string name="error_unknown">неизвестно</string>
+    <string name="worker_backup_running">Выполняется резервное копирование…</string>
+    <string name="worker_backup_drive_ok">Локальная + Google Drive копия ОК (%1$d книг%2$s)</string>
+    <string name="worker_backup_drive_error_fallback">Ошибка Drive</string>
+    <string name="worker_backup_drive_pending">Локальная копия ОК (%1$d книг) • Drive ожидает: %2$s</string>
+    <string name="worker_backup_local_only">Локальная копия ОК (%1$d книг) • Drive не подключён</string>
+    <string name="worker_backup_error">Ошибка резервного копирования: %1$s</string>
+    <string name="drive_not_authenticated">Вход в аккаунт Google не выполнен</string>
+    <string name="drive_session_expired">Сессия Google истекла. Подключите Drive снова в настройках.</string>
+    <string name="drive_connect_first">Сначала подключите аккаунт Google Drive в настройках.</string>
+    <string name="drive_backup_empty_books">Эта резервная копия не содержит книг.</string>
+    <string name="drive_backup_not_found">Резервная копия Litera в папке Google Drive не найдена.</string>
+    <string name="drive_backup_no_valid_books">Резервная копия с книгами на Google Drive не найдена.</string>
+    <string name="drive_restore_ok">Восстановление из Google Drive завершено (%1$d книг)</string>
+    <string name="drive_auth_cancelled_detailed">Вход отменён или отклонён Google Play Services (resultCode=%1$d). Если окно выбора аккаунта не появилось, проверьте Google Cloud Console: клиент Android OAuth для %2$s, SHA-1 %3$s, включённый Google Drive API и добавленный тестовый пользователь.</string>
+    <string name="drive_auth_consent_null">Экран согласия Google Drive недоступен (пустой PendingIntent).</string>
+    <string name="drive_auth_default_account">Авторизованный аккаунт Google</string>
+    <string name="drive_auth_empty_token">Google Play Services вернул пустой токен OAuth2 для Google Drive.</string>
+    <string name="drive_auth_play_cancelled">Запрос Google Play Services отменён.</string>
+    <string name="auth_err_timeout">Время ожидания подключения к Google истекло (15 с). Проверьте интернет и Google Play Services.</string>
+    <string name="auth_err_generic">Ошибка подключения к Google: %1$s</string>
+    <string name="auth_err_dev">Ошибка Google Sign-In (код 10: DEVELOPER_ERROR) — проверьте имя пакета и SHA-1 в Google Cloud Console%1$s.</string>
+    <string name="auth_err_network">Сетевая ошибка Google (код 7: NETWORK_ERROR) — проверьте подключение к интернету.</string>
+    <string name="auth_err_canceled">Вход отменён (код %1$d: %2$s).</string>
+    <string name="auth_err_sign_in_failed">Сбой входа Google (код 12500: SIGN_IN_FAILED) — проверьте экран согласия OAuth и добавьте аккаунт в тестовые пользователи в Google Cloud Console%1$s.</string>
+    <string name="auth_err_sign_in_required">Нет авторизованного аккаунта Google (код 4: SIGN_IN_REQUIRED) — добавьте аккаунт Google на устройство или проверьте клиент Android OAuth.</string>
+    <string name="auth_err_other">Ошибка Google Sign-In (код %1$d: %2$s)%3$s</string>
+    <string name="update_no_internet">Нет подключения к интернету для проверки обновлений.</string>
+    <string name="update_check_failed">Не удалось проверить обновления на GitHub: %1$s</string>
+    <string name="update_network_error">ошибка сети</string>
+    <string name="update_download_http_error">Ошибка загрузки (HTTP %1$d)</string>
+    <string name="update_download_empty_body">Пустой ответ от GitHub Releases</string>
+    <string name="update_download_failed">Не удалось загрузить обновление.</string>
+    <string name="update_dialog_title">Обновление v%1$s</string>
+    <string name="update_version_transition">Установлено: v%1$s → Доступно: v%2$s</string>
+    <string name="update_default_notes">Доступна новая версия на GitHub Releases (Meresis/Litera). Все ваши локальные данные и обложки сохраняются.</string>
+    <string name="update_whats_new_label">Что нового</string>
+    <string name="update_downloading_title">Загрузка v%1$s</string>
+    <string name="update_downloading_pct">%1$d%% • %2$s / %3$s</string>
+    <string name="update_downloading_bytes">Загружено %1$s…</string>
+    <string name="update_perm_title">Требуется разрешение</string>
+    <string name="update_ready_title">Готово к установке v%1$s</string>
+    <string name="update_perm_body">Разрешите установку из неизвестных источников для Litera в настройках Android, затем вернитесь сюда для завершения обновления.</string>
+    <string name="update_ready_body">Файл APK (%1$s) готов. Нажмите «Установить», если системный установщик не открылся автоматически.</string>
+    <string name="abs_err_missing_key">Отсутствует API-ключ Audiobookshelf.</string>
+    <string name="abs_err_auth_rejected">API-ключ отклонён (HTTP %1$d). Проверьте ваш Bearer-токен.</string>
+    <string name="abs_err_not_found">Конечная точка не найдена (HTTP 404). Проверьте URL сервера Audiobookshelf.</string>
+    <string name="abs_err_server">Ошибка сервера Audiobookshelf (HTTP %1$d).</string>
+    <string name="abs_err_unexpected">Неожиданный ответ от Audiobookshelf (HTTP %1$d).</string>
+    <string name="abs_err_invalid_url">Недопустимый URL: должен начинаться с http:// или https://</string>
+    <string name="abs_err_unknown_host">Сервер не найден: проверьте адрес или подключение к сети.</string>
+    <string name="abs_err_timeout">Время ожидания подключения к Audiobookshelf истекло.</string>
+    <string name="abs_err_ssl">Ошибка сертификата SSL/TLS при защищённом соединении.</string>
+    <string name="abs_default_library_name">Аудиобиблиотека</string>
+    <string name="abs_sync_enter_url">Введите URL вашего сервера Audiobookshelf.</string>
+    <string name="abs_sync_enter_key">Введите ваш API-ключ (Bearer Token).</string>
+    <string name="abs_sync_already_running">Синхронизация уже выполняется</string>
+    <string name="abs_sync_not_configured">Audiobookshelf не настроен</string>
+    <string name="abs_sync_configure_first">Сначала укажите URL и API-ключ Audiobookshelf.</string>
+    <string name="abs_sync_auto_skipped">Автосинхронизация пропущена (отключена или нет сети)</string>
+    <string name="abs_sync_connecting">Подключение к Audiobookshelf…</string>
+    <string name="abs_sync_no_book_libs">На этом сервере Audiobookshelf не найдено библиотек аудиокниг.</string>
+    <string name="abs_sync_importing_item">Импорт %1$d/%2$d: %3$s</string>
+    <string name="abs_sync_failed">Ошибка при синхронизации с Audiobookshelf.</string>
+    <string name="abs_sync_summary_text">Синхронизировано: %1$d • добавлено: %2$d • обновлено: %3$d</string>
+    <string-array name="changelog_v5_9">
+        <item>Полная интернационализация (i18n) Litera на 11 языков: французский, английский, немецкий, испанский, португальский, итальянский, русский, упрощённый китайский, японский, турецкий и арабский (с нативной поддержкой RTL)</item>
+        <item>Новый переключатель «Язык» в Настройках → Оформление и настройки (Язык системы + мгновенное переключение через AppCompat)</item>
+        <item>Локализованное форматирование дат, чисел, графиков, цен в евро, форм множественного числа, гибких элементов интерфейса и переведённой истории версий</item>
+    </string-array>
+    <string-array name="changelog_v5_8">
+        <item>Строгая изоляция списка желаний: книги, комиксы и аудиокниги со статусом «Список желаний (Купить)» исключены из Циклов, Полок, Библиотеки и очереди «К чтению»</item>
+        <item>На экране цикла недостающие тома, добавленные в список желаний, больше не учитываются как имеющиеся и отображают метку «В списке желаний» до покупки</item>
+    </string-array>
+    <string-array name="changelog_v5_7">
+        <item>Автоматические и ручные обновления переведены на GitHub Releases (Meresis/Litera)</item>
+        <item>Фоновая проверка при запуске с кэшем на 2 ч, диалог заметок о выпуске в Material Design 3, загрузка с индикатором прогресса и отсрочка «Позже» на 24 ч с аккуратным бейджем в Настройках</item>
+    </string-array>
+    <string-array name="changelog_v5_6">
+        <item>Новый официальный логотип Litera для Android (адаптивная иконка для всех плотностей, круглая иконка, монохромная для Android 13+ и логотип онбординга)</item>
+    </string-array>
+    <string-array name="changelog_v5_5">
+        <item>Добавлена сортировка во вкладке «Циклы» (как для Циклов, так и для Полок): по названию А–Я / Я–А, недавно добавленные, по числу книг, автору, году, оценке, цене покупки, стоимости перепродажи и прогрессу</item>
+    </string-array>
+    <string-array name="changelog_v5_4">
+        <item>Полный набор сортировок на вкладке «К чтению», как в Библиотеке (название А–Я, автор А–Я, год, оценка, цена покупки, стоимость перепродажи, а также ручной приоритет, недавно добавленные, объём/страницы, жанр и формат для вкладок «К чтению» и «Купить»)</item>
+    </string-array>
+    <string-array name="changelog_v5_3">
+        <item>Восстановлена автоматическая проверка обновлений при запуске и кнопка ручной проверки в Настройках</item>
+    </string-array>
+    <string-array name="changelog_v5_2">
+        <item>Добавлен литературный жанр «Рождественский романс» и соответствующая полка в селекторах каталога, нормализации API, автоопределении, статистике и фильтрах</item>
+    </string-array>
+    <string-array name="changelog_v5_1">
+        <item>Фирменный стиль: возвращён заголовок «Litera» в шапке Библиотеки и убраны бейджи версии из карточки книги и основного интерфейса</item>
+        <item>Новые логические фильтры в «К чтению»: поиск/выбор автора, статус/доступность (К чтению, Читаю, Одолжено), формат (Бумажные, EPUB, Аудио), объём (Короткие/Средние/Длинные), цикл и полка со счётчиком результатов и кнопкой сброса</item>
+        <item>Оптимизация производительности: аналитика статистики и фильтрация «К чтению» / «Циклов» вынесены в Dispatchers.Default с кэшированием, виртуализацией LazyColumn и мемоизацией графиков для плавного переключения вкладок</item>
+    </string-array>
+    <string-array name="changelog_v5_0">
+        <item>Полный редизайн на Material Design 3 (палитра «Антрацит» с тёплым янтарём, типографика Plus Jakarta Sans, сворачиваемые заголовки при прокрутке и динамическая кнопка FAB)</item>
+        <item>Библиотека: строка поиска с прямым сканером ISBN, фильтры по типу и формату с модальными шторками, адаптивные обложки 1:1 (Аудио) и 2:3 (Книги/Комиксы) и смысловые бейджи статуса</item>
+        <item>К чтению: жесты смахивания (Начать читать / Прочитано), сортировка перетаскиванием и обновлённый пустой экран для Списка желаний</item>
+        <item>Циклы и Полки: согласованный с «К чтению» порядок вкладок, контекстная кнопка FAB (Новый цикл / Новая полка) и исправленные подписи книг под обложками на полках</item>
+        <item>Статистика и данные: нормализация жанров (исключение форматов Audio/EPUB через миграцию БД), строгое разделение Формата и Источников, категориальная палитра кольцевых диаграмм и подписи значений на столбцах</item>
+        <item>Готовность к Play Store и онбординг: интерактивный экран приветствия (форматы чтения, тема, сканирование/импорт) и ссылки на Поддержку, Политику конфиденциальности, Условия и оценку в магазине</item>
+    </string-array>
+    <string-array name="changelog_v4_18">
+        <item>Новые цветовые темы в Настройках: По умолчанию, Нейтральная (мягкий сланец и минеральный лён), Полуночный синий (тёмно-синий, стальной и коньячный) и Антрацит (угольно-тёмная с тёплым янтарём)</item>
+        <item>Настраиваемая типографика в Оформлении: По умолчанию (Playfair + Plus Jakarta Sans), Современный (Plus Jakarta Sans), Классический (Playfair + с засечками) и Студийный (Моноширинный + Jakarta)</item>
+    </string-array>
+    <string-array name="changelog_v4_17">
+        <item>Единый движок поиска обложек (searchBookCovers): автоматический импорт Personal Docs теперь использует тот же поиск по нескольким источникам, что и «Найти другую обложку» (Goodreads → Apple Books → Google Books → Open Library → ISBN)</item>
+        <item>3-ступенчатый прогрессивный каскад запросов для автоимпорта и ручного поиска обложек</item>
+    </string-array>
+    <string-array name="changelog_v4_16">
+        <item>Kindle Personal Docs: исправлена загрузка обложек (кодировка Google Books, быстрый приоритет Apple Books / Google Books / Open Library, отсев стандартных миниатюр MYCD)</item>
+        <item>Прогрессивный конвейер метаданных с защитой от таймаутов (findBestMatchForTitleAuthor) через Google Books, Apple Books FR, Open Library и BnF</item>
+        <item>Улучшенный cleanBookTitleAndAuthor: разделители точками, удаление email, разделение «Автор - Название» и офлайн-нормализация регистра заголовков</item>
+    </string-array>
+    <string-array name="changelog_v4_15">
+        <item>Исправлены вкладки Kindle: «Kindle Cloud» отображается первой по умолчанию, а «Контент Amazon» всегда загружает Personal Docs (pdocs), скрывая панель вкладок при одном активном источнике</item>
+        <item>Автоматическое обогащение для Personal Docs: продвинутая очистка названия/автора, полный поиск метаданных и загрузка HD-обложек локально с отображением прогресса</item>
+        <item>Действия «Выбрать все / Снять выделение» в списке сканирования с фильтрами Новые / Уже импортированы и подтверждением массового локального удаления</item>
+    </string-array>
+    <string-array name="changelog_v4_14">
+        <item>Синхронизация Kindle: вкладка «Контент Amazon» теперь открывает нужный раздел напрямую (Personal Docs, если включены только облачные документы)</item>
+        <item>Более надёжное извлечение контента Amazon с поддержкой GetContentOwnershipData, пассивного наблюдателя сети и резервного разбора React DOM</item>
+    </string-array>
+    <string-array name="changelog_v4_13">
+        <item>Единая синхронизация Kindle (Store + Cloud / Send to Kindle): получение как купленных книг (EBOK), так и личных документов (PDOC) за одну сессию Amazon</item>
+        <item>Сохраняемые переключатели источников в настройках Amazon и единый экран проверки с фильтрами Store/Cloud, списком исключений и локальным удалением</item>
+        <item>Очистка имён файлов EPUB и бесконфликтное хранение идентификаторов PDOC через прозрачную миграцию Room (v7 → v8)</item>
+    </string-array>
+    <string-array name="changelog_v4_12">
+        <item>Двухэтапная ручная синхронизация Kindle: «Сканировать / Получить список» открывает список найденных книг перед синхронизацией</item>
+        <item>Постоянный список исключений Kindle: отмеченные элементы запоминаются между синхронизациями с возможностью удаления уже добавленных исключённых книг</item>
+        <item>Настройки Audiobookshelf: статус синхронизации в одну строку с многоточием для предотвращения скачков интерфейса во время импорта</item>
+    </string-array>
+    <string-array name="changelog_v4_11">
+        <item>Синхронизация Kindle перенесена на отдельный полноэкранный раздел в основной навигации, чтобы кнопки действий никогда не обрезались</item>
+        <item>Полноразмерный WebView Kindle с переключением в 1 касание между «Kindle Cloud» и «Контент Amazon»</item>
+    </string-array>
+    <string-array name="changelog_v4_10">
+        <item>Исправление WebView Kindle: отступ нижней панели над навигационной панелью Android, загрузка с десктопным User-Agent на kindle-library и переключатель read.amazon.com</item>
+        <item>Двухуровневое извлечение Kindle через постраничный API /kindle-library/search с визуальным резервным разбором DOM</item>
+    </string-array>
+    <string-array name="changelog_v4_9">
+        <item>Синхронизация Kindle (Amazon) через встроенный WebView с сохранением сессии и 2FA, дедупликацией и сохранением оценок, заметок, полки и цен</item>
+        <item>Эргономичный редизайн Настроек в 4 группы Material 3 с отдельными нижними шторками</item>
+    </string-array>
+    <string-array name="changelog_v4_8">
+        <item>Полная интеграция API Audiobookshelf: шифрование API-ключа через AndroidKeyStore, тест соединения /api/me и выбор аудиобиблиотек</item>
+        <item>Движок синхронизации Audiobookshelf с дедупликацией, обновлением метаданных с сохранением личных полей, привязкой циклов, локальными и Drive-обложками и неблокирующей синхронизацией при запуске</item>
+        <item>Автоматическое отслеживание прогресса прослушивания, бейдж Audiobookshelf и ярлык «Открыть в Audiobookshelf»</item>
+        <item>Прозрачная миграция Room (v6 → v7) с добавлением absItemId, progressPercent и lastAbsSyncAt</item>
+    </string-array>
+    <string-array name="changelog_v4_7">
+        <item>Вкладка «Циклы»: новая подвкладка «Полки» со списком всех настроенных полок (бумажных и цифровых); по умолчанию первыми открываются Циклы</item>
+        <item>Исправление: недавно добавленные аудиокниги теперь корректно отображаются во вкладке «Аудио»</item>
+    </string-array>
+    <string-array name="changelog_v4_6">
+        <item>Вкладка «Циклы» полностью посвящена книжным циклам (цифровые и Kindle-книги из серии отображаются прямо в Циклах)</item>
+        <item>Полки стали независимым фильтром в Библиотеке как для бумажных, так и для цифровых книг</item>
+    </string-array>
+    <string-array name="changelog_v4_5">
+        <item>Защита вручную добавленных или импортированных с Amazon записей: обновление пересчитывает только цены без перезаписи пользовательских метаданных</item>
+        <item>Прозрачная миграция Room (v4 → v5) с добавлением флага metadataLocked</item>
+    </string-array>
+    <string-array name="changelog_v4_4">
+        <item>Исправлен разбор названия и подзаголовка, чтобы общие описания не заменяли основное название</item>
+        <item>Отдельное поле «Подзаголовок» в редакторе с мгновенным обменом Название ↔ Подзаголовок</item>
+        <item>Строгая проверка соответствия розничной цены выбранному формату с исправлением по умолчанию в 1 касание</item>
+    </string-array>
+    <string-array name="changelog_v4_3">
+        <item>Таблица стандартных издательских цен по форматам с пометкой «оц.» и редактируемым предзаполнением цены покупки</item>
+        <item>Обновлённый оценщик перепродажи: отсев выбросов, расчёт медианы, ограничение 75% от розничной цены (кроме коллекционных) и запасная оценка по состоянию</item>
+        <item>Исправлено распознавание импорта в Amazon WebView для мобильных ссылок (/gp/aw/d/, /gp/product/, amzn.eu/d/)</item>
+    </string-array>
+    <string-array name="changelog_v4_2">
+        <item>Поле «Жанр» вынесено на видное место в просмотре и редактировании с выпадающим списком популярных жанров и свободным вводом</item>
+        <item>Селектор полок по жанрам с автоподсказкой на основе основного жанра</item>
+        <item>Упрощённый выбор цифрового формата с Kindle по умолчанию и чёрным списком издательств против ложных срабатываний Циклов</item>
+    </string-array>
+    <string-array name="changelog_v4_1">
+        <item>Новый центр добавления по типу издания: выберите Книгу, Комикс/Мангу или Аудиокнигу перед сканированием, поиском или ручным вводом</item>
+        <item>Живые подсказки названий с ранжированием по релевантности и категории и прямым ярлыком «Открыть на Amazon»</item>
+        <item>Специализированный по типам конвейер метаданных (Google Books, BnF, Bedetheque, Audible/Audnexus, Apple Books, Amazon.fr)</item>
+    </string-array>
+    <string-array name="changelog_v4_0">
+        <item>Полное обновление Циклов: отдельная таблица Saga в Room, автоопределение из разных источников, ручное создание, экран деталей и добавление недостающих томов в Список желаний</item>
+        <item>Нативная поддержка Комиксов / Манги с полями Сценарист, Художник, Колорист и коннектором Bedetheque</item>
+        <item>Нативная поддержка Аудиокниг через Audnexus, Apple Books Audio FR и Amazon.fr с полями Чтец, Длительность и Источник</item>
+        <item>Сегментированная панель фильтрации по типам (Все / Книги / Комиксы / Аудио) в Библиотеке, «К чтению», Циклах и Статистике</item>
+    </string-array>
+    <string-array name="changelog_v3_8">
+        <item>Настоящая синхронизация удаления: обложки удалённых книг автоматически удаляются локально и на Google Drive</item>
+        <item>Надёжное восстановление с Drive: выбор резервной копии, автоматический повтор и повторная загрузка отсутствующих обложек</item>
+    </string-array>
+    <string-array name="changelog_v3_7">
+        <item>Более аккуратная структура на Google Drive: резервные копии JSON сгруппированы в подпапку «Sauvegardes» рядом с «Couvertures»</item>
+    </string-array>
+    <string-array name="changelog_v3_6">
+        <item>Многопользовательское резервирование на Google Drive: автоматическое обнаружение и создание личной папки /Litera для каждого аккаунта</item>
+    </string-array>
+    <string-array name="changelog_v3_5">
+        <item>Упрощённая навигация со сворачивающейся при прокрутке кнопкой FAB, быстрым сканером с 3 ярлыками и формой книги с поэтапным раскрытием</item>
+    </string-array>
+    <string-array name="changelog_v3_4">
+        <item>Полная поддержка Amazon ASIN (B0…) в поиске по коду, автоопределении Kindle, Room/FTS4 и резервных копиях JSON/CSV</item>
+        <item>Интерактивный импорт через Amazon WebView и расширенная проверка дубликатов по ASIN</item>
+    </string-array>
+    <string-array name="changelog_v3_3">
+        <item>6-источниковый каскад метаданных для французских книг, декодирование HTML-сущностей, полноэкранный просмотр обложки с масштабированием жестом и всегда видимый раздел «Аннотация»</item>
+    </string-array>
+    <string-array name="changelog_v3_2">
+        <item>Многоисточниковый CoverResolver со строгой фильтрацией заглушек и выбором обложки в 1 касание (поиск, камера, галерея)</item>
+    </string-array>
+    <string-array name="changelog_v3_1">
+        <item>Исправлено зависание Google Sign-In благодаря корректному контексту Activity, таймауту 15 с и подробной диагностике ошибок</item>
+    </string-array>
+    <string-array name="changelog_v3_0">
+        <item>Встроенная система OTA-обновлений с постоянной подписью релизным ключом и обработкой разрешения на установку из неизвестных источников</item>
+    </string-array>
+    <string-array name="changelog_v2_0">
+        <item>Экран приветствия с восстановлением из Drive, двойным списком «К чтению / Список желаний» и оценкой перепродажи б/у книг</item>
+    </string-array>
+    <string-array name="changelog_v1_0">
+        <item>Архитектура Offline-First на Room + FTS4 + Paging 3, сканер ISBN на CameraX + ML Kit, каскад метаданных и резервирование в Google Drive + JSON/CSV/ZIP</item>
+    </string-array>
+</resources>

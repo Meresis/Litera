@@ -36,6 +36,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,13 +47,19 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.domain.model.CategoryStat
 import com.litera.app.domain.model.LibraryStats
 import com.litera.app.domain.model.MonthlyReadStat
 import com.litera.app.domain.repository.BookRepository
 import com.litera.app.domain.util.LibraryAnalytics
-import com.litera.app.domain.util.SagaNameNormalizer
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.ui.components.LiteraSectionTopBar
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedGenre
+import com.litera.app.ui.i18n.localizedStatFormat
+import com.litera.app.ui.i18n.localizedStatMediaCategory
+import com.litera.app.ui.i18n.localizedStatSource
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 import com.litera.app.ui.theme.LocalLiteraExtraColors
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -61,7 +70,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import java.text.NumberFormat
+import java.time.YearMonth
 import java.util.Locale
 import javax.inject.Inject
 
@@ -95,7 +104,8 @@ fun StatsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val stats = uiState.stats
-    val currency = remember { NumberFormat.getCurrencyInstance(Locale.FRANCE) }
+    val context = LocalContext.current
+    val activeLocale = LocaleFormatter.activeLocale(context)
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val listState = rememberLazyListState()
 
@@ -103,27 +113,26 @@ fun StatsScreen(
         stats.totalPublisherValue,
         stats.totalPurchaseSpent,
         stats.totalSavings,
-        stats.totalEstimatedResale
+        stats.totalEstimatedResale,
+        activeLocale
     ) {
         FinanceFormattedValues(
-            publisher = currency.format(stats.totalPublisherValue),
-            spent = currency.format(stats.totalPurchaseSpent),
-            savings = currency.format(stats.totalSavings),
-            resale = currency.format(stats.totalEstimatedResale)
+            publisher = LocaleFormatter.formatCurrency(stats.totalPublisherValue, activeLocale),
+            spent = LocaleFormatter.formatCurrency(stats.totalPurchaseSpent, activeLocale),
+            savings = LocaleFormatter.formatCurrency(stats.totalSavings, activeLocale),
+            resale = LocaleFormatter.formatCurrency(stats.totalEstimatedResale, activeLocale)
         )
     }
 
-    val listeningLabel = remember(stats.totalListeningMinutes) {
-        SagaNameNormalizer.formatDurationMinutes(stats.totalListeningMinutes)
-    }
+    val listeningLabel = localizedDuration(stats.totalListeningMinutes)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             LiteraSectionTopBar(
-                title = "Statistiques",
-                subtitle = "Tableau de bord lecture & patrimoine",
+                title = stringResource(R.string.stats_title),
+                subtitle = stringResource(R.string.stats_subtitle),
                 scrollBehavior = scrollBehavior
             )
         }
@@ -138,6 +147,19 @@ fun StatsScreen(
                 CircularProgressIndicator()
             }
         } else {
+            val localizedMediaDist = stats.mediaCategoryDistribution.map {
+                it.copy(label = localizedStatMediaCategory(it.label))
+            }
+            val localizedGenreDist = stats.genreDistribution.map {
+                it.copy(label = localizedGenre(it.label))
+            }
+            val localizedFormatDist = stats.formatDistribution.map {
+                it.copy(label = localizedStatFormat(it.label))
+            }
+            val localizedSourceDist = stats.sourceDistribution.map {
+                it.copy(label = localizedStatSource(it.label))
+            }
+
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 88.dp),
@@ -149,15 +171,19 @@ fun StatsScreen(
                 item(key = "kpi_row_1") {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         KpiCard(
-                            title = "Total livres",
-                            value = "${stats.totalBooks}",
-                            subtitle = "${stats.physicalCount} phys. • ${stats.digitalCount} num.",
+                            title = stringResource(R.string.stats_kpi_total_books),
+                            value = LocaleFormatter.formatInteger(stats.totalBooks, activeLocale),
+                            subtitle = stringResource(
+                                R.string.stats_kpi_phys_dig,
+                                stats.physicalCount,
+                                stats.digitalCount
+                            ),
                             modifier = Modifier.weight(1f)
                         )
                         KpiCard(
-                            title = "Lus cette année",
-                            value = "${stats.readThisYearCount}",
-                            subtitle = "${stats.readCount} lus au total",
+                            title = stringResource(R.string.stats_kpi_read_this_year),
+                            value = LocaleFormatter.formatInteger(stats.readThisYearCount, activeLocale),
+                            subtitle = stringResource(R.string.stats_kpi_read_total, stats.readCount),
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -166,22 +192,26 @@ fun StatsScreen(
                 item(key = "kpi_row_2") {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         KpiCard(
-                            title = "Pile à Lire (PAL)",
-                            value = "${stats.toReadCount}",
-                            subtitle = "${stats.readingCount} en cours • ${stats.wishlistCount} envies",
+                            title = stringResource(R.string.stats_kpi_pal),
+                            value = LocaleFormatter.formatInteger(stats.toReadCount, activeLocale),
+                            subtitle = stringResource(
+                                R.string.stats_kpi_pal_sub,
+                                stats.readingCount,
+                                stats.wishlistCount
+                            ),
                             modifier = Modifier.weight(1f)
                         )
                         KpiCard(
-                            title = "Note moyenne",
+                            title = stringResource(R.string.stats_kpi_avg_rating),
                             value = if (stats.averageRating > 0f) {
-                                String.format(Locale.FRANCE, "%.1f ★", stats.averageRating)
+                                "${LocaleFormatter.formatDecimal(stats.averageRating.toDouble(), 1, activeLocale)} ★"
                             } else {
                                 "—"
                             },
                             subtitle = if (stats.ratedCount > 0) {
-                                "${stats.ratedCount} livre${if (stats.ratedCount > 1) "s" else ""} noté${if (stats.ratedCount > 1) "s" else ""}"
+                                pluralStringResource(R.plurals.rated_book_count, stats.ratedCount, stats.ratedCount)
                             } else {
-                                "Aucune note"
+                                stringResource(R.string.stats_kpi_no_rating)
                             },
                             modifier = Modifier.weight(1f)
                         )
@@ -191,9 +221,9 @@ fun StatsScreen(
                 if (stats.lentCount > 0) {
                     item(key = "kpi_lent") {
                         KpiCard(
-                            title = "Livres prêtés",
-                            value = "${stats.lentCount}",
-                            subtitle = "Actuellement en prêt",
+                            title = stringResource(R.string.stats_kpi_lent_books),
+                            value = LocaleFormatter.formatInteger(stats.lentCount, activeLocale),
+                            subtitle = stringResource(R.string.stats_kpi_lent_sub),
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -210,19 +240,19 @@ fun StatsScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = "Bilan financier de la bibliothèque",
+                                text = stringResource(R.string.stats_finance_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontFamily = LocalLiteraDisplayFont.current
                             )
-                            FinanceRow("Valeur à neuf totale", formattedFinance.publisher)
-                            FinanceRow("Coût réel payé", formattedFinance.spent)
+                            FinanceRow(stringResource(R.string.stats_finance_retail), formattedFinance.publisher)
+                            FinanceRow(stringResource(R.string.stats_finance_spent), formattedFinance.spent)
                             FinanceRow(
-                                "Économies réalisées (occasion & cadeaux)",
+                                stringResource(R.string.stats_finance_savings),
                                 formattedFinance.savings,
                                 highlightColor = LocalLiteraExtraColors.current.readStatusFg
                             )
                             FinanceRow(
-                                "Valeur estimée à la revente",
+                                stringResource(R.string.stats_finance_resale),
                                 formattedFinance.resale,
                                 highlightColor = MaterialTheme.colorScheme.primary
                             )
@@ -240,13 +270,13 @@ fun StatsScreen(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Text("Rythme de lecture (12 derniers mois)", style = MaterialTheme.typography.titleMedium)
-                            MonthlyReadingBarChart(data = stats.monthlyReadingPace)
+                            Text(stringResource(R.string.stats_monthly_pace), style = MaterialTheme.typography.titleMedium)
+                            MonthlyReadingBarChart(data = stats.monthlyReadingPace, locale = activeLocale)
                         }
                     }
                 }
 
-                if (stats.mediaCategoryDistribution.isNotEmpty() || stats.totalListeningMinutes > 0) {
+                if (localizedMediaDist.isNotEmpty() || stats.totalListeningMinutes > 0) {
                     item(key = "media_donut") {
                         Card(
                             shape = RoundedCornerShape(16.dp),
@@ -262,20 +292,31 @@ fun StatsScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text("Types de médias", style = MaterialTheme.typography.titleMedium)
+                                    Text(
+                                        stringResource(R.string.stats_media_types),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        modifier = Modifier.weight(1f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                     listeningLabel?.let { listenStr ->
                                         Text(
-                                            text = "Écoute : $listenStr",
+                                            text = stringResource(R.string.stats_listening_time, listenStr),
                                             style = MaterialTheme.typography.labelLarge,
                                             color = MaterialTheme.colorScheme.primary
                                         )
                                     }
                                 }
-                                if (stats.mediaCategoryDistribution.isNotEmpty()) {
-                                    DonutBreakdownChart(stats = stats.mediaCategoryDistribution)
+                                if (localizedMediaDist.isNotEmpty()) {
+                                    DonutBreakdownChart(stats = localizedMediaDist, locale = activeLocale)
                                 } else {
                                     Text(
-                                        text = "${stats.novelCount} romans • ${stats.comicCount} BD • ${stats.audiobookCount} audio",
+                                        text = stringResource(
+                                            R.string.stats_media_fallback_counts,
+                                            stats.novelCount,
+                                            stats.comicCount,
+                                            stats.audiobookCount
+                                        ),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -285,7 +326,7 @@ fun StatsScreen(
                     }
                 }
 
-                if (stats.genreDistribution.isNotEmpty()) {
+                if (localizedGenreDist.isNotEmpty()) {
                     item(key = "genre_donut") {
                         Card(
                             shape = RoundedCornerShape(16.dp),
@@ -296,27 +337,29 @@ fun StatsScreen(
                                 modifier = Modifier.padding(16.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Text("Répartition par genre", style = MaterialTheme.typography.titleMedium)
-                                DonutBreakdownChart(stats = stats.genreDistribution)
+                                Text(stringResource(R.string.stats_genre_breakdown), style = MaterialTheme.typography.titleMedium)
+                                DonutBreakdownChart(stats = localizedGenreDist, locale = activeLocale)
                             }
                         }
                     }
                 }
 
-                if (stats.formatDistribution.isNotEmpty()) {
+                if (localizedFormatDist.isNotEmpty()) {
                     item(key = "format_breakdown") {
                         HorizontalBreakdownCard(
-                            title = "Répartition par format",
-                            items = stats.formatDistribution
+                            title = stringResource(R.string.stats_format_breakdown),
+                            items = localizedFormatDist,
+                            locale = activeLocale
                         )
                     }
                 }
 
-                if (stats.sourceDistribution.isNotEmpty()) {
+                if (localizedSourceDist.isNotEmpty()) {
                     item(key = "source_breakdown") {
                         HorizontalBreakdownCard(
-                            title = "Sources",
-                            items = stats.sourceDistribution
+                            title = stringResource(R.string.stats_source_breakdown),
+                            items = localizedSourceDist,
+                            locale = activeLocale
                         )
                     }
                 }
@@ -344,7 +387,8 @@ private data class DonutSlice(
 @Composable
 private fun HorizontalBreakdownCard(
     title: String,
-    items: List<CategoryStat>
+    items: List<CategoryStat>,
+    locale: Locale
 ) {
     val palette = LocalLiteraExtraColors.current.chartPalette
     val maxCount = remember(items) { (items.maxOfOrNull { it.count } ?: 1).coerceAtLeast(1) }
@@ -368,7 +412,7 @@ private fun HorizontalBreakdownCard(
                     ) {
                         Text(item.label, style = MaterialTheme.typography.bodyMedium)
                         Text(
-                            text = "${item.count}",
+                            text = LocaleFormatter.formatInteger(item.count, locale),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -446,7 +490,7 @@ private fun FinanceRow(
 }
 
 @Composable
-private fun MonthlyReadingBarChart(data: List<MonthlyReadStat>) {
+private fun MonthlyReadingBarChart(data: List<MonthlyReadStat>, locale: Locale) {
     val barColor = MaterialTheme.colorScheme.primary
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val maxVal = remember(data) { (data.maxOfOrNull { it.count } ?: 1).coerceAtLeast(1) }
@@ -459,7 +503,7 @@ private fun MonthlyReadingBarChart(data: List<MonthlyReadStat>) {
         ) {
             data.forEach { item ->
                 Text(
-                    text = if (item.count > 0) "${item.count}" else "",
+                    text = if (item.count > 0) LocaleFormatter.formatInteger(item.count, locale) else "",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -502,12 +546,16 @@ private fun MonthlyReadingBarChart(data: List<MonthlyReadStat>) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             data.forEach { item ->
+                val monthText = item.yearMonthIso?.let {
+                    runCatching { LocaleFormatter.formatMonthShort(YearMonth.parse(it), locale) }.getOrNull()
+                } ?: item.monthLabel
                 Text(
-                    text = item.monthLabel,
+                    text = monthText,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
+                    overflow = TextOverflow.Clip,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -516,7 +564,7 @@ private fun MonthlyReadingBarChart(data: List<MonthlyReadStat>) {
 }
 
 @Composable
-private fun DonutBreakdownChart(stats: List<CategoryStat>) {
+private fun DonutBreakdownChart(stats: List<CategoryStat>, locale: Locale) {
     val palette = LocalLiteraExtraColors.current.chartPalette
     val computed = remember(stats, palette) {
         val total = stats.sumOf { it.count }.coerceAtLeast(1)
@@ -562,14 +610,14 @@ private fun DonutBreakdownChart(stats: List<CategoryStat>) {
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "$total",
+                    text = LocaleFormatter.formatInteger(total, locale),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 if (slices.size > 1) {
                     Text(
-                        text = "$dominantPct %",
+                        text = "$dominantPct%",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

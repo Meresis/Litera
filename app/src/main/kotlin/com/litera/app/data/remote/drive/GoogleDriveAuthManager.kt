@@ -10,8 +10,10 @@ import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.Scope
 import com.google.android.gms.tasks.Task
 import com.litera.app.BuildConfig
+import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.domain.util.GoogleAuthErrorFormatter
+import com.litera.app.domain.util.localizedContext
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
@@ -53,11 +55,11 @@ class GoogleDriveAuthManager @Inject constructor(
             }
             handleAuthorizationResult(result)
         } catch (t: TimeoutCancellationException) {
-            DriveAuthState.Error(GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1))
+            DriveAuthState.Error(GoogleAuthErrorFormatter.formatThrowable(context, t, BuildConfig.SIGNING_SHA1))
         } catch (ce: CancellationException) {
             throw ce
         } catch (t: Throwable) {
-            DriveAuthState.Error(GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1))
+            DriveAuthState.Error(GoogleAuthErrorFormatter.formatThrowable(context, t, BuildConfig.SIGNING_SHA1))
         }
     }
 
@@ -83,15 +85,17 @@ class GoogleDriveAuthManager @Inject constructor(
                     throw ce
                 } catch (t: Throwable) {
                     return DriveAuthState.Error(
-                        GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1)
+                        GoogleAuthErrorFormatter.formatThrowable(context, t, BuildConfig.SIGNING_SHA1)
                     )
                 }
             }
             return DriveAuthState.Error(
-                "Connexion annulée ou refusée par Google Play Services (resultCode=$resultCode). " +
-                    "Si aucune fenêtre de choix de compte ne s'est ouverte, vérifiez dans Google Cloud Console : " +
-                    "client OAuth Android pour ${BuildConfig.APPLICATION_ID}, SHA-1 ${BuildConfig.SIGNING_SHA1}, " +
-                    "API Google Drive activée et compte ajouté en utilisateur test."
+                context.localizedContext().getString(
+                    R.string.drive_auth_cancelled_detailed,
+                    resultCode,
+                    BuildConfig.APPLICATION_ID,
+                    BuildConfig.SIGNING_SHA1
+                )
             )
         }
 
@@ -101,7 +105,7 @@ class GoogleDriveAuthManager @Inject constructor(
         } catch (ce: CancellationException) {
             throw ce
         } catch (t: Throwable) {
-            DriveAuthState.Error(GoogleAuthErrorFormatter.formatThrowable(t, BuildConfig.SIGNING_SHA1))
+            DriveAuthState.Error(GoogleAuthErrorFormatter.formatThrowable(context, t, BuildConfig.SIGNING_SHA1))
         }
     }
 
@@ -123,22 +127,23 @@ class GoogleDriveAuthManager @Inject constructor(
     }
 
     private suspend fun handleAuthorizationResult(result: AuthorizationResult): DriveAuthState {
+        val ctx = context.localizedContext()
         if (result.hasResolution()) {
             val pendingIntent = result.pendingIntent
             return if (pendingIntent != null) {
                 DriveAuthState.NeedsResolution(pendingIntent)
             } else {
-                DriveAuthState.Error("Fenêtre de consentement Google Drive indisponible (PendingIntent null).")
+                DriveAuthState.Error(ctx.getString(R.string.drive_auth_consent_null))
             }
         }
         val token = result.accessToken
         return if (!token.isNullOrBlank()) {
             cachedToken = token
-            val email = result.toGoogleSignInAccount()?.email ?: "Compte Google autorisé"
+            val email = result.toGoogleSignInAccount()?.email ?: ctx.getString(R.string.drive_auth_default_account)
             preferencesManager.setDriveAccount(connected = true, email = email)
             DriveAuthState.Authorized(token)
         } else {
-            DriveAuthState.Error("Jeton OAuth2 Google Drive vide retourné par Google Play Services.")
+            DriveAuthState.Error(ctx.getString(R.string.drive_auth_empty_token))
         }
     }
 

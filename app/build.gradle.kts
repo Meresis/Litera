@@ -33,8 +33,8 @@ android {
         applicationId = "com.litera.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 66
-        versionName = "5.8"
+        versionCode = 67
+        versionName = "5.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DRIVE_FOLDER_ID", "\"$driveFolderId\"")
@@ -95,6 +95,7 @@ dependencies {
     androidTestImplementation(composeBom)
 
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

@@ -54,8 +54,11 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import android.content.Context
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -65,6 +68,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.ReadingStatus
@@ -73,13 +77,18 @@ import com.litera.app.domain.repository.BookRepository
 import com.litera.app.domain.repository.SagaRepository
 import com.litera.app.domain.util.LibraryAnalytics
 import com.litera.app.domain.util.SagaNameNormalizer
+import com.litera.app.domain.util.localizedContext
 import com.litera.app.ui.components.BookCategoryBadge
 import com.litera.app.ui.components.BookCoverImage
 import com.litera.app.ui.components.LiteraTopAppBar
 import com.litera.app.ui.components.PillBadge
 import com.litera.app.ui.components.ReadingStatusBadge
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedShortLabel
+import com.litera.app.ui.i18n.localizedVolumeLabel
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -102,6 +111,7 @@ data class SagaDetailUiState(
 
 @HiltViewModel
 class SagaDetailViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
     private val sagaRepository: SagaRepository,
     private val bookRepository: BookRepository
@@ -164,11 +174,12 @@ class SagaDetailViewModel @Inject constructor(
                     description = description?.trim()?.takeIf { it.isNotEmpty() }
                 )
             )
+            val lCtx = context.localizedContext()
             if (result.id != current.id) {
-                _feedback.emit("Sagas fusionnées dans « ${result.name} ».")
+                _feedback.emit(lCtx.getString(R.string.saga_merged_feedback, result.name))
                 onMerged()
             } else {
-                _feedback.emit("Saga mise à jour.")
+                _feedback.emit(lCtx.getString(R.string.saga_updated_feedback))
             }
         }
     }
@@ -177,21 +188,26 @@ class SagaDetailViewModel @Inject constructor(
         if (selected.isEmpty()) return
         viewModelScope.launch {
             sagaRepository.attachBooksToSaga(sagaId, selected)
-            _feedback.emit("${selected.size} livre(s) ajouté(s) à la saga.")
+            val lCtx = context.localizedContext()
+            _feedback.emit(
+                lCtx.resources.getQuantityString(R.plurals.attached_books_to_saga, selected.size, selected.size)
+            )
         }
     }
 
     fun removeBookFromSaga(bookId: String) {
         viewModelScope.launch {
             sagaRepository.removeBookFromSaga(bookId)
-            _feedback.emit("Livre retiré de la saga.")
+            _feedback.emit(context.localizedContext().getString(R.string.saga_book_removed_feedback))
         }
     }
 
     fun addMissingToWishlist(volumeNumber: Int) {
         viewModelScope.launch {
             val added = sagaRepository.addMissingVolumeToWishlist(sagaId, volumeNumber)
-            _feedback.emit("« ${added.title} » ajouté à votre Wishlist.")
+            _feedback.emit(
+                context.localizedContext().getString(R.string.saga_missing_added_wishlist_feedback, added.title)
+            )
         }
     }
 
@@ -226,15 +242,15 @@ fun SagaDetailScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             LiteraTopAppBar(
-                subtitle = saga?.name ?: "Détail de la saga",
+                subtitle = saga?.name ?: stringResource(R.string.saga_detail_fallback_subtitle),
                 onNavigateBack = onBack,
                 actions = {
                     if (saga != null) {
                         IconButton(onClick = { showEditDialog = true }) {
-                            Icon(Icons.Rounded.Edit, contentDescription = "Modifier la saga")
+                            Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.saga_edit_cd))
                         }
                         IconButton(onClick = { showDeleteDialog = true }) {
-                            Icon(Icons.Rounded.DeleteOutline, contentDescription = "Supprimer la saga")
+                            Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.saga_delete_cd))
                         }
                     }
                 }
@@ -254,13 +270,15 @@ fun SagaDetailScreen(
         }
 
         val totalExpected = saga.totalExpectedVolumes
-        val progressText = buildString {
-            if (totalExpected != null && totalExpected > 0) {
-                append("${state.books.size} / $totalExpected tomes possédés")
-            } else {
-                append("${state.books.size} tome${if (state.books.size > 1) "s" else ""} dans la saga")
-            }
-            append(" • ${state.readCount} lu${if (state.readCount > 1) "s" else ""}")
+        val readPart = pluralStringResource(R.plurals.read_volume_count, state.readCount, state.readCount)
+        val progressText = if (totalExpected != null && totalExpected > 0) {
+            stringResource(R.string.saga_detail_progress_expected, state.books.size, totalExpected, readPart)
+        } else {
+            stringResource(
+                R.string.saga_detail_progress_open,
+                pluralStringResource(R.plurals.volume_count, state.books.size, state.books.size),
+                readPart
+            )
         }
 
         LazyColumn(
@@ -317,7 +335,7 @@ fun SagaDetailScreen(
                         ) {
                             Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Ajouter des livres existants")
+                            Text(stringResource(R.string.saga_add_existing_books))
                         }
                     }
                 }
@@ -326,7 +344,7 @@ fun SagaDetailScreen(
             if (state.books.isNotEmpty()) {
                 item {
                     Text(
-                        text = "Tomes de votre bibliothèque (${state.books.size})",
+                        text = stringResource(R.string.saga_volumes_in_library, state.books.size),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -343,7 +361,7 @@ fun SagaDetailScreen(
                 item {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Tomes manquants détectés (${state.missingVolumes.size})",
+                        text = stringResource(R.string.saga_missing_volumes_header, state.missingVolumes.size),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -383,8 +401,8 @@ fun SagaDetailScreen(
     if (showDeleteDialog && saga != null) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Supprimer cette saga ?") },
-            text = { Text("La saga « ${saga.name} » sera supprimée, mais vos livres resteront conservés dans votre bibliothèque.") },
+            title = { Text(stringResource(R.string.saga_delete_confirm_title)) },
+            text = { Text(stringResource(R.string.saga_delete_confirm_body, saga.name)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -392,11 +410,11 @@ fun SagaDetailScreen(
                         viewModel.deleteSaga(onBack)
                     }
                 ) {
-                    Text("Supprimer", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) { Text("Annuler") }
+                TextButton(onClick = { showDeleteDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -435,7 +453,7 @@ private fun SagaVolumeCard(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                SagaNameNormalizer.formatVolumeLabel(book.seriesVolume)?.let { vol ->
+                localizedVolumeLabel(book.seriesVolume)?.let { vol ->
                     Text(
                         text = vol,
                         style = MaterialTheme.typography.labelMedium,
@@ -452,7 +470,7 @@ private fun SagaVolumeCard(
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     ReadingStatusBadge(status = book.readingStatus)
-                    book.formattedDuration?.let { dur ->
+                    localizedDuration(book.durationMinutes)?.let { dur ->
                         PillBadge(
                             text = dur,
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -464,7 +482,7 @@ private fun SagaVolumeCard(
             IconButton(onClick = onRemove) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
-                    contentDescription = "Retirer de la saga",
+                    contentDescription = stringResource(R.string.saga_remove_book_cd),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -493,17 +511,15 @@ private fun MissingVolumeCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Tome $volumeNumber manquant",
+                    text = stringResource(R.string.saga_missing_vol_title, volumeNumber),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (alreadyInWishlist) {
-                        "Déjà dans votre Wishlist (À acheter)"
-                    } else {
-                        "Non présent dans votre bibliothèque"
-                    },
+                    text = stringResource(
+                        if (alreadyInWishlist) R.string.saga_missing_in_wishlist else R.string.saga_missing_not_owned
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -515,7 +531,10 @@ private fun MissingVolumeCard(
             ) {
                 Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (alreadyInWishlist) "En Wishlist" else "Wishlist")
+                Text(
+                    stringResource(if (alreadyInWishlist) R.string.saga_in_wishlist_btn else R.string.saga_wishlist_btn),
+                    maxLines = 1
+                )
             }
         }
     }
@@ -539,7 +558,7 @@ private fun AttachExistingBooksDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Ajouter des livres existants") },
+        title = { Text(stringResource(R.string.saga_add_existing_books)) },
         text = {
             Column(
                 modifier = Modifier
@@ -551,14 +570,14 @@ private fun AttachExistingBooksDialog(
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    placeholder = { Text("Rechercher un livre...") },
+                    placeholder = { Text(stringResource(R.string.series_search_book_placeholder)) },
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 if (filtered.isEmpty()) {
                     Text(
-                        text = "Aucun autre livre disponible dans la bibliothèque.",
+                        text = stringResource(R.string.saga_no_other_books),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -605,7 +624,7 @@ private fun AttachExistingBooksDialog(
                                 OutlinedTextField(
                                     value = selectedVolumes[book.id].orEmpty(),
                                     onValueChange = { selectedVolumes[book.id] = it },
-                                    label = { Text("T.") },
+                                    label = { Text(stringResource(R.string.label_volume_short_field)) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                     modifier = Modifier.width(64.dp)
@@ -626,11 +645,11 @@ private fun AttachExistingBooksDialog(
                 },
                 enabled = selectedVolumes.isNotEmpty()
             ) {
-                Text("Ajouter (${selectedVolumes.size})")
+                Text(stringResource(R.string.saga_add_selected_count, selectedVolumes.size))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Annuler") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }
@@ -649,20 +668,20 @@ private fun EditSagaDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Modifier la saga") },
+        title = { Text(stringResource(R.string.saga_edit_dialog_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nom de la saga *") },
+                    label = { Text(stringResource(R.string.series_saga_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = expected,
                     onValueChange = { expected = it.filter(Char::isDigit) },
-                    label = { Text("Nombre de tomes prévus") },
+                    label = { Text(stringResource(R.string.saga_expected_volumes_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
@@ -672,14 +691,14 @@ private fun EditSagaDialog(
                         FilterChip(
                             selected = mediaType == cat,
                             onClick = { mediaType = cat },
-                            label = { Text(cat.shortLabel) }
+                            label = { Text(cat.localizedShortLabel()) }
                         )
                     }
                 }
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Description") },
+                    label = { Text(stringResource(R.string.saga_description_label)) },
                     maxLines = 3,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -697,11 +716,11 @@ private fun EditSagaDialog(
                 },
                 enabled = name.isNotBlank()
             ) {
-                Text("Enregistrer")
+                Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Annuler") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }

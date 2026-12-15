@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.litera.app.BuildConfig
+import com.litera.app.R
 import com.litera.app.data.local.BookDao
 import com.litera.app.data.local.BookMappers.toDomain
 import com.litera.app.data.local.PreferencesManager
@@ -14,6 +15,7 @@ import com.litera.app.data.remote.drive.DriveSyncService
 import com.litera.app.data.remote.drive.GoogleDriveApi
 import com.litera.app.data.remote.drive.GoogleDriveAuthManager
 import com.litera.app.domain.model.Book
+import com.litera.app.domain.util.localizedContext
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import okhttp3.MediaType.Companion.toMediaType
@@ -38,6 +40,7 @@ class BackupWorker @AssistedInject constructor(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
+        val ctx = applicationContext.localizedContext()
         return try {
             val isAppOpen = inputData.getBoolean(KEY_IS_APP_OPEN, false)
             val books = bookDao.getAllBooksOnce().map { it.toDomain() }
@@ -48,7 +51,7 @@ class BackupWorker @AssistedInject constructor(
 
             preferencesManager.updateBackupProgress(
                 isSyncing = true,
-                message = "Sauvegarde en cours..."
+                message = ctx.getString(R.string.worker_backup_running)
             )
 
             val json = BackupSerializer.toJson(books, pretty = false, sagas = sagas)
@@ -80,28 +83,33 @@ class BackupWorker @AssistedInject constructor(
                 if (syncResult.isSuccess) {
                     val coverSummary = syncResult.getOrNull() ?: DriveCoverSyncSummary()
                     val deletedSuffix = if (coverSummary.deletedCount > 0) {
-                        ", ${coverSummary.deletedCount} couverture(s) supprimée(s)"
+                        ctx.resources.getQuantityString(
+                            R.plurals.deleted_covers_suffix,
+                            coverSummary.deletedCount,
+                            coverSummary.deletedCount
+                        )
                     } else {
                         ""
                     }
                     preferencesManager.updateBackupProgress(
                         isSyncing = false,
-                        message = "Sauvegarde locale + Google Drive OK (${books.size} livres$deletedSuffix)",
+                        message = ctx.getString(R.string.worker_backup_drive_ok, books.size, deletedSuffix),
                         localAt = now,
                         driveAt = now
                     )
                 } else {
-                    val err = syncResult.exceptionOrNull()?.localizedMessage ?: "Erreur Drive"
+                    val err = syncResult.exceptionOrNull()?.localizedMessage
+                        ?: ctx.getString(R.string.worker_backup_drive_error_fallback)
                     preferencesManager.updateBackupProgress(
                         isSyncing = false,
-                        message = "Locale OK (${books.size} livres) • Drive en attente : $err",
+                        message = ctx.getString(R.string.worker_backup_drive_pending, books.size, err),
                         localAt = now
                     )
                 }
             } else {
                 preferencesManager.updateBackupProgress(
                     isSyncing = false,
-                    message = "Sauvegarde locale OK (${books.size} livres) • Drive non connecté",
+                    message = ctx.getString(R.string.worker_backup_local_only, books.size),
                     localAt = now
                 )
             }
@@ -109,7 +117,10 @@ class BackupWorker @AssistedInject constructor(
         } catch (t: Throwable) {
             preferencesManager.updateBackupProgress(
                 isSyncing = false,
-                message = "Erreur sauvegarde : ${t.localizedMessage ?: "inconnue"}"
+                message = ctx.getString(
+                    R.string.worker_backup_error,
+                    t.localizedMessage ?: ctx.getString(R.string.error_unknown)
+                )
             )
             Result.retry()
         }

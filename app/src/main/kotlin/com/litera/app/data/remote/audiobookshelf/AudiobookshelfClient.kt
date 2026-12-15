@@ -1,8 +1,12 @@
 package com.litera.app.data.remote.audiobookshelf
 
+import android.content.Context
+import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.CoverImageValidator
 import com.litera.app.domain.model.AudiobookshelfLibrary
+import com.litera.app.domain.util.localizedContext
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -30,6 +34,7 @@ interface AudiobookshelfClient {
 
 @Singleton
 class OkHttpAudiobookshelfClient @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val okHttpClient: OkHttpClient
 ) : AudiobookshelfClient {
 
@@ -80,10 +85,11 @@ class OkHttpAudiobookshelfClient @Inject constructor(
 
     private suspend fun executeGetText(serverUrl: String, apiKey: String, path: String): String =
         withContext(Dispatchers.IO) {
-            val base = validateServerUrl(serverUrl)
+            val ctx = context.localizedContext()
+            val base = validateServerUrl(serverUrl, ctx)
             val cleanKey = apiKey.trim()
             if (cleanKey.isEmpty()) {
-                throw IOException("Clé API Audiobookshelf manquante.")
+                throw IOException(ctx.getString(R.string.abs_err_missing_key))
             }
             val request = Request.Builder()
                 .url("$base$path")
@@ -95,32 +101,32 @@ class OkHttpAudiobookshelfClient @Inject constructor(
                     val body = response.body?.string().orEmpty()
                     if (!response.isSuccessful) {
                         val msg = when (response.code) {
-                            401, 403 -> "Clé API refusée (HTTP ${response.code}). Vérifiez votre token Bearer."
-                            404 -> "Endpoint introuvable (HTTP 404). Vérifiez l'URL du serveur Audiobookshelf."
-                            in 500..599 -> "Erreur serveur Audiobookshelf (HTTP ${response.code})."
-                            else -> "Réponse inattendue d'Audiobookshelf (HTTP ${response.code})."
+                            401, 403 -> ctx.getString(R.string.abs_err_auth_rejected, response.code)
+                            404 -> ctx.getString(R.string.abs_err_not_found)
+                            in 500..599 -> ctx.getString(R.string.abs_err_server, response.code)
+                            else -> ctx.getString(R.string.abs_err_unexpected, response.code)
                         }
                         throw IOException(msg)
                     }
                     body
                 }
             } catch (e: IOException) {
-                throw wrapIoException(e)
+                throw wrapIoException(e, ctx)
             }
         }
 
-    private fun validateServerUrl(raw: String): String {
+    private fun validateServerUrl(raw: String, ctx: Context = context.localizedContext()): String {
         val clean = PreferencesManager.normalizeServerUrl(raw)
         if (!clean.startsWith("http://", ignoreCase = true) && !clean.startsWith("https://", ignoreCase = true)) {
-            throw IOException("URL invalide : elle doit commencer par http:// ou https://")
+            throw IOException(ctx.getString(R.string.abs_err_invalid_url))
         }
         return clean
     }
 
-    private fun wrapIoException(e: IOException): IOException = when (e) {
-        is UnknownHostException -> IOException("Serveur introuvable : vérifiez l'adresse ou votre connexion.", e)
-        is SocketTimeoutException -> IOException("Délai d'attente dépassé lors de la connexion à Audiobookshelf.", e)
-        is SSLException -> IOException("Erreur de certificat SSL/TLS lors de la connexion sécurisée.", e)
+    private fun wrapIoException(e: IOException, ctx: Context): IOException = when (e) {
+        is UnknownHostException -> IOException(ctx.getString(R.string.abs_err_unknown_host), e)
+        is SocketTimeoutException -> IOException(ctx.getString(R.string.abs_err_timeout), e)
+        is SSLException -> IOException(ctx.getString(R.string.abs_err_ssl), e)
         else -> e
     }
 }

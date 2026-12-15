@@ -1,9 +1,10 @@
 package com.litera.app
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -32,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -70,18 +72,18 @@ import javax.inject.Inject
 
 private enum class TopTab(
     val route: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val icon: ImageVector
 ) {
-    LIBRARY("library", "Biblio", Icons.Rounded.AutoStories),
-    PAL("pal", "PAL", Icons.Rounded.Bookmarks),
-    SERIES("series", "Sagas", Icons.Rounded.CollectionsBookmark),
-    STATS("stats", "Stats", Icons.Rounded.BarChart),
-    SETTINGS("settings", "Réglages", Icons.Rounded.Settings)
+    LIBRARY("library", R.string.nav_library, Icons.Rounded.AutoStories),
+    PAL("pal", R.string.nav_pal, Icons.Rounded.Bookmarks),
+    SERIES("series", R.string.nav_series, Icons.Rounded.CollectionsBookmark),
+    STATS("stats", R.string.nav_stats, Icons.Rounded.BarChart),
+    SETTINGS("settings", R.string.nav_settings, Icons.Rounded.Settings)
 }
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var preferencesManager: PreferencesManager
@@ -153,6 +155,7 @@ private fun LiteraAppShell(
                 NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest) {
                     TopTab.entries.forEach { tab ->
                         val selected = currentRoute == tab.route
+                        val tabLabel = stringResource(tab.labelRes)
                         NavigationBarItem(
                             selected = selected,
                             onClick = {
@@ -167,13 +170,13 @@ private fun LiteraAppShell(
                             icon = {
                                 if (tab == TopTab.SETTINGS && hasPendingUpdateBadge) {
                                     BadgedBox(badge = { Badge() }) {
-                                        Icon(tab.icon, contentDescription = tab.label)
+                                        Icon(tab.icon, contentDescription = tabLabel)
                                     }
                                 } else {
-                                    Icon(tab.icon, contentDescription = tab.label)
+                                    Icon(tab.icon, contentDescription = tabLabel)
                                 }
                             },
-                            label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = { Text(tabLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
                                 selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -191,8 +194,8 @@ private fun LiteraAppShell(
                 ExtendedFloatingActionButton(
                     onClick = { navController.navigate("add_media?defaultStatus=${ReadingStatus.TO_READ.name}") },
                     expanded = isFabExpanded,
-                    icon = { Icon(Icons.Rounded.Add, contentDescription = "Ajouter") },
-                    text = { Text("Ajouter") },
+                    icon = { Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.action_add)) },
+                    text = { Text(stringResource(R.string.action_add), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 )

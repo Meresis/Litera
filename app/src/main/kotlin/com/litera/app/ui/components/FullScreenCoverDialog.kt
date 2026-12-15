@@ -33,12 +33,14 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.litera.app.R
 import java.io.File
 
 @Composable
@@ -124,7 +126,7 @@ fun FullScreenCoverDialog(
                         }
                         .crossfade(true)
                         .build(),
-                    contentDescription = "Couverture de $title",
+                    contentDescription = stringResource(R.string.cover_fullscreen_cd, title),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier
                         .fillMaxSize()
@@ -153,7 +155,7 @@ fun FullScreenCoverDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "Fermer l'aperçu",
+                        contentDescription = stringResource(R.string.cover_fullscreen_close_cd),
                         tint = Color.White
                     )
                 }
@@ -168,7 +170,7 @@ fun FullScreenCoverDialog(
                 color = Color.Black.copy(alpha = 0.55f)
             ) {
                 Text(
-                    text = "Pincez ou double-tapez pour zoomer",
+                    text = stringResource(R.string.cover_fullscreen_zoom_hint),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White.copy(alpha = 0.88f),
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)

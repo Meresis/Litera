@@ -75,7 +75,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -87,6 +90,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
+import com.litera.app.R
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.BookFilter
@@ -96,6 +100,7 @@ import com.litera.app.domain.model.LibraryViewMode
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.PhysicalFormat
 import com.litera.app.domain.model.ReadingStatus
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.ui.components.AdaptiveCoverBox
 import com.litera.app.ui.components.AudiobookProgressSection
 import com.litera.app.ui.components.BookCoverImage
@@ -103,6 +108,11 @@ import com.litera.app.ui.components.FormatBadge
 import com.litera.app.ui.components.LiteraSectionTopBar
 import com.litera.app.ui.components.ReadingStatusBadge
 import com.litera.app.ui.components.StarRatingBar
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedGenre
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedShelf
+import com.litera.app.ui.i18n.localizedShortLabel
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -164,8 +174,12 @@ fun LibraryScreen(
         topBar = {
             Column(modifier = Modifier.background(MaterialTheme.colorScheme.surface)) {
                 LiteraSectionTopBar(
-                    title = "Litera",
-                    subtitle = "Bibliothèque • $totalCount livre${if (totalCount > 1) "s" else ""}",
+                    title = stringResource(R.string.app_name),
+                    subtitle = stringResource(
+                        R.string.library_subtitle,
+                        stringResource(R.string.nav_library),
+                        pluralStringResource(R.plurals.book_count, totalCount, totalCount)
+                    ),
                     scrollBehavior = scrollBehavior,
                     actions = {
                         IconButton(onClick = viewModel::toggleViewMode) {
@@ -175,7 +189,7 @@ fun LibraryScreen(
                                 } else {
                                     Icons.Rounded.GridView
                                 },
-                                contentDescription = "Changer d'affichage"
+                                contentDescription = stringResource(R.string.library_toggle_view_cd)
                             )
                         }
                         IconButton(onClick = { showFilterSheet = true }) {
@@ -188,7 +202,7 @@ fun LibraryScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Tune,
-                                    contentDescription = "Filtres avancés"
+                                    contentDescription = stringResource(R.string.library_advanced_filters_cd)
                                 )
                             }
                         }
@@ -223,7 +237,7 @@ fun LibraryScreen(
                         ) {
                             if (filter.query.isEmpty()) {
                                 Text(
-                                    text = "Titre, auteur, saga, ISBN...",
+                                    text = stringResource(R.string.library_search_placeholder),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -250,7 +264,7 @@ fun LibraryScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Close,
-                                    contentDescription = "Effacer",
+                                    contentDescription = stringResource(R.string.action_clear),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -262,7 +276,7 @@ fun LibraryScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.QrCodeScanner,
-                                contentDescription = "Scanner un code-barres",
+                                contentDescription = stringResource(R.string.library_scan_barcode_cd),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -347,12 +361,12 @@ fun LibraryScreen(
 
     if (showTypeSheet) {
         OptionSelectorBottomSheet(
-            title = "Type de média",
+            title = stringResource(R.string.library_type_sheet_title),
             options = listOf(
-                null to "Tous les types",
-                BookCategory.BOOK to "Romans / Livres",
-                BookCategory.COMIC to "BD / Comics / Manga",
-                BookCategory.AUDIOBOOK to "Livres audio"
+                null to stringResource(R.string.library_type_all),
+                BookCategory.BOOK to BookCategory.BOOK.localizedLabel(),
+                BookCategory.COMIC to stringResource(R.string.library_type_comics),
+                BookCategory.AUDIOBOOK to stringResource(R.string.library_type_audiobooks)
             ),
             selected = filter.bookCategory,
             onSelect = {
@@ -365,11 +379,11 @@ fun LibraryScreen(
 
     if (showSupportSheet) {
         OptionSelectorBottomSheet(
-            title = "Support",
+            title = stringResource(R.string.library_support_sheet_title),
             options = listOf(
-                null to "Tous les supports",
-                MediaType.PHYSICAL to "Physique",
-                MediaType.DIGITAL to "Numérique"
+                null to stringResource(R.string.library_support_all),
+                MediaType.PHYSICAL to MediaType.PHYSICAL.localizedLabel(),
+                MediaType.DIGITAL to MediaType.DIGITAL.localizedLabel()
             ),
             selected = filter.mediaType,
             onSelect = {
@@ -425,12 +439,12 @@ private fun LibraryFilterChipRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         item {
-            val typeLabel = filter.bookCategory?.shortLabel ?: "Tous"
+            val typeLabel = filter.bookCategory?.localizedShortLabel() ?: stringResource(R.string.category_all)
             val selected = filter.bookCategory != null
             FilterChip(
                 selected = selected,
                 onClick = onOpenTypeSheet,
-                label = { Text("Type : $typeLabel") },
+                label = { Text(stringResource(R.string.library_chip_type, typeLabel), maxLines = 1) },
                 trailingIcon = {
                     Icon(
                         imageVector = Icons.Rounded.ArrowDropDown,
@@ -443,12 +457,12 @@ private fun LibraryFilterChipRow(
             )
         }
         item {
-            val supportLabel = filter.mediaType?.label ?: "Tous"
+            val supportLabel = filter.mediaType?.localizedLabel() ?: stringResource(R.string.category_all)
             val selected = filter.mediaType != null
             FilterChip(
                 selected = selected,
                 onClick = onOpenSupportSheet,
-                label = { Text("Support : $supportLabel") },
+                label = { Text(stringResource(R.string.library_chip_support, supportLabel), maxLines = 1) },
                 trailingIcon = {
                     Icon(
                         imageVector = Icons.Rounded.ArrowDropDown,
@@ -465,7 +479,7 @@ private fun LibraryFilterChipRow(
             FilterChip(
                 selected = selected,
                 onClick = { onSelectStatus(if (selected) null else ReadingStatus.READING) },
-                label = { Text("En cours") },
+                label = { Text(stringResource(R.string.status_reading), maxLines = 1) },
                 colors = chipColors,
                 border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             )
@@ -475,7 +489,7 @@ private fun LibraryFilterChipRow(
             FilterChip(
                 selected = selected,
                 onClick = { onSelectStatus(if (selected) null else ReadingStatus.TO_READ) },
-                label = { Text("À lire") },
+                label = { Text(stringResource(R.string.status_to_read_short), maxLines = 1) },
                 colors = chipColors,
                 border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             )
@@ -485,7 +499,7 @@ private fun LibraryFilterChipRow(
             FilterChip(
                 selected = selected,
                 onClick = { onSelectStatus(if (selected) null else ReadingStatus.READ) },
-                label = { Text("Terminés") },
+                label = { Text(stringResource(R.string.status_read_plural), maxLines = 1) },
                 colors = chipColors,
                 border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             )
@@ -544,16 +558,13 @@ private fun BookLibraryCard(
     book: Book,
     onClick: () -> Unit
 ) {
-    val formatLabel = remember(book) {
-        when {
-            book.category == BookCategory.AUDIOBOOK -> "Audio"
-            book.mediaType == MediaType.DIGITAL -> "EPUB"
-            else -> book.physicalFormat?.label ?: "Papier"
-        }
+    val formatLabel = when {
+        book.category == BookCategory.AUDIOBOOK -> stringResource(R.string.category_audiobook_short)
+        book.mediaType == MediaType.DIGITAL -> stringResource(R.string.digital_epub)
+        else -> book.physicalFormat?.localizedLabel() ?: stringResource(R.string.format_paper)
     }
-    val metricLabel = remember(book) {
-        book.formattedDuration ?: book.pageCount?.let { "$it p." }
-    }
+    val metricLabel = book.durationMinutes?.let { localizedDuration(it) }
+        ?: book.pageCount?.let { stringResource(R.string.label_pages_short, it) }
 
     Card(
         shape = RoundedCornerShape(16.dp),
@@ -585,7 +596,7 @@ private fun BookLibraryCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = book.authors.joinToString(", ").ifBlank { "Auteur inconnu" },
+                    text = book.authors.joinToString(", ").ifBlank { stringResource(R.string.label_unknown_author) },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -680,7 +691,7 @@ private fun BookGridItem(
             overflow = TextOverflow.Ellipsis
         )
         Text(
-            text = book.authors.firstOrNull().orEmpty().ifBlank { "Auteur inconnu" },
+            text = book.authors.firstOrNull().orEmpty().ifBlank { stringResource(R.string.label_unknown_author) },
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -710,17 +721,17 @@ private fun EmptyLibraryState(
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = if (hasQueryOrFilter) "Aucun livre ne correspond" else "Votre bibliothèque attend son premier livre",
+            text = stringResource(
+                if (hasQueryOrFilter) R.string.library_empty_filtered_title else R.string.library_empty_title
+            ),
             style = MaterialTheme.typography.headlineSmall,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = if (hasQueryOrFilter) {
-                "Essayez d'assouplir votre recherche ou vos filtres."
-            } else {
-                "Appuyez sur Ajouter ou scannez un code-barres ISBN depuis la barre de recherche."
-            },
+            text = stringResource(
+                if (hasQueryOrFilter) R.string.library_empty_filtered_body else R.string.library_empty_body
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -728,11 +739,11 @@ private fun EmptyLibraryState(
         Spacer(modifier = Modifier.height(20.dp))
         if (hasQueryOrFilter) {
             Button(onClick = onResetFilters) {
-                Text("Réinitialiser les filtres")
+                Text(stringResource(R.string.action_reset_filters))
             }
         } else {
             Button(onClick = onManualAdd) {
-                Text("Ajouter un livre")
+                Text(stringResource(R.string.library_add_first_book))
             }
         }
     }
@@ -760,6 +771,7 @@ private fun FilterAndSortSheet(
     onReset: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val activeLocale = LocaleFormatter.activeLocale(LocalContext.current)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -777,41 +789,41 @@ private fun FilterAndSortSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Tris & Filtres avancés", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.library_filters_sheet_title), style = MaterialTheme.typography.headlineSmall)
                 TextButton(onClick = onReset) {
-                    Text("Tout effacer")
+                    Text(stringResource(R.string.action_clear_all))
                 }
             }
 
-            Text("Trier par", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.library_sort_by), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BookSort.entries.forEach { item ->
                     FilterChip(
                         selected = sort == item,
                         onClick = { onSelectSort(item) },
-                        label = { Text(item.label) }
+                        label = { Text(item.localizedLabel()) }
                     )
                 }
             }
 
-            Text("Support", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.library_support_section), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MediaType.entries.forEach { type ->
                     FilterChip(
                         selected = filter.mediaType == type,
                         onClick = { onSelectMediaType(if (filter.mediaType == type) null else type) },
-                        label = { Text(type.label) }
+                        label = { Text(type.localizedLabel()) }
                     )
                 }
                 FilterChip(
                     selected = filter.isLentOnly,
                     onClick = { onToggleLent(!filter.isLentOnly) },
-                    label = { Text("Prêtés uniquement") }
+                    label = { Text(stringResource(R.string.library_lent_only)) }
                 )
             }
 
             if (filter.mediaType != MediaType.DIGITAL) {
-                Text("Format physique", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.library_physical_format), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PhysicalFormat.entries.forEach { fmt ->
                         FilterChip(
@@ -819,14 +831,14 @@ private fun FilterAndSortSheet(
                             onClick = {
                                 onSelectPhysicalFormat(if (filter.physicalFormat == fmt) null else fmt)
                             },
-                            label = { Text(fmt.label) }
+                            label = { Text(fmt.localizedLabel()) }
                         )
                     }
                 }
             }
 
             if (filter.mediaType != MediaType.PHYSICAL) {
-                Text("Format numérique", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.library_digital_format), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(DigitalFormat.KINDLE_AZW, DigitalFormat.AUDIOBOOK).forEach { fmt ->
                         FilterChip(
@@ -834,13 +846,13 @@ private fun FilterAndSortSheet(
                             onClick = {
                                 onSelectDigitalFormat(if (filter.digitalFormat == fmt) null else fmt)
                             },
-                            label = { Text(fmt.label) }
+                            label = { Text(fmt.localizedLabel()) }
                         )
                     }
                 }
             }
 
-            Text("Statut de lecture", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.library_reading_status), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ReadingStatus.entries
                     .filter { it != ReadingStatus.WISHLIST }
@@ -850,12 +862,12 @@ private fun FilterAndSortSheet(
                         onClick = {
                             onSelectStatus(if (filter.readingStatus == status) null else status)
                         },
-                        label = { Text(status.label) }
+                        label = { Text(status.localizedLabel()) }
                     )
                 }
             }
 
-            Text("Note minimale", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.library_min_rating), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(3f, 3.5f, 4f, 4.5f).forEach { threshold ->
                     FilterChip(
@@ -863,39 +875,46 @@ private fun FilterAndSortSheet(
                         onClick = {
                             onSelectMinRating(if (filter.minRating == threshold) null else threshold)
                         },
-                        label = { Text("≥ $threshold ★") }
+                        label = {
+                            Text(
+                                stringResource(
+                                    R.string.library_rating_at_least,
+                                    LocaleFormatter.formatDecimal(threshold.toDouble(), 1, activeLocale)
+                                )
+                            )
+                        }
                     )
                 }
             }
 
             if (availableGenres.isNotEmpty()) {
-                Text("Genre", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.library_genre), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     availableGenres.take(20).forEach { genre ->
                         FilterChip(
                             selected = filter.genre == genre,
                             onClick = { onSelectGenre(if (filter.genre == genre) null else genre) },
-                            label = { Text(genre) }
+                            label = { Text(localizedGenre(genre)) }
                         )
                     }
                 }
             }
 
             if (availableShelves.isNotEmpty()) {
-                Text("Étagère", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.library_shelf), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     availableShelves.forEach { shelf ->
                         FilterChip(
                             selected = filter.location == shelf,
                             onClick = { onSelectLocation(if (filter.location == shelf) null else shelf) },
-                            label = { Text(shelf) }
+                            label = { Text(localizedShelf(shelf)) }
                         )
                     }
                 }
             }
 
             if (availableYears.isNotEmpty()) {
-                Text("Année de publication", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.library_published_year), style = MaterialTheme.typography.titleSmall)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(availableYears.size) { index ->
                         val year = availableYears[index]
@@ -914,7 +933,7 @@ private fun FilterAndSortSheet(
                     .fillMaxWidth()
                     .padding(vertical = 8.dp)
             ) {
-                Text("Appliquer")
+                Text(stringResource(R.string.action_apply))
             }
             Spacer(modifier = Modifier.height(16.dp))
         }

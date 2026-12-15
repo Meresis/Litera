@@ -1,0 +1,1160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_pal">قائمة القراءة</string>
+    <string name="nav_series">السلاسل</string>
+    <string name="nav_stats">الإحصائيات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_save_changes">حفظ التغييرات</string>
+    <string name="action_save_book">حفظ الكتاب</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_search">بحث</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_clear_all">مسح الكل</string>
+    <string name="action_reset">إعادة تعيين</string>
+    <string name="action_reset_filters">إعادة تعيين الفلاتر</string>
+    <string name="action_apply">تطبيق</string>
+    <string name="action_ok">موافق</string>
+    <string name="action_create">إنشاء</string>
+    <string name="action_allow">سماح</string>
+    <string name="action_install">تثبيت</string>
+    <string name="action_later">لاحقًا</string>
+    <string name="action_update_now">تحديث</string>
+    <string name="action_view">عرض</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_scan">مسح ضوئي</string>
+    <string name="action_recalculate">إعادة الحساب</string>
+    <string name="action_validate">تأكيد</string>
+    <string name="action_export">تصدير</string>
+    <string name="action_import">استيراد</string>
+    <string name="action_see_more">عرض المزيد</string>
+    <string name="action_see_less">عرض أقل</string>
+    <string name="action_open_browser">فتح في المتصفح</string>
+    <string name="label_unknown_author">مؤلف مجهول</string>
+    <string name="label_untitled_book">كتاب بدون عنوان</string>
+    <string name="label_optional">اختياري</string>
+    <string name="label_selected">مُحدَّد</string>
+    <string name="label_pages_short">%1$d ص.</string>
+    <string name="label_pages_long">%1$d صفحة</string>
+    <string name="label_volume_int">مجلد %1$d</string>
+    <string name="label_volume_str">مجلد %1$s</string>
+    <string name="label_volume_short_field">المجلد</string>
+    <string name="label_rating_value">%1$s/5</string>
+    <string name="label_star_rating_cd">تقييم %1$d من 5</string>
+    <string name="label_asin_badge">ASIN %1$s</string>
+    <string name="label_duration_hours_mins">%1$d س %2$02d د</string>
+    <string name="label_duration_hours_only">%1$d س</string>
+    <string name="label_duration_mins_only">%1$d د</string>
+    <string name="label_audio_with_duration">صوتي • %1$s</string>
+    <string name="label_audiobook_progress_remaining">%1$d%% • متبقٍ %2$s</string>
+    <string name="label_audiobook_progress_pct">%1$d%%</string>
+    <string name="unit_bytes">%1$d بايت</string>
+    <string name="unit_kb">%1$s ك.ب</string>
+    <string name="unit_mb">%1$s م.ب</string>
+    <string name="unit_unknown_size">الحجم غير معروف</string>
+    <plurals name="book_count">
+        <item quantity="zero">لا توجد كتب (%1$d)</item>
+        <item quantity="one">كتاب واحد (%1$d)</item>
+        <item quantity="two">كتابان (%1$d)</item>
+        <item quantity="few">%1$d كتب</item>
+        <item quantity="many">%1$d كتابًا</item>
+        <item quantity="other">%1$d كتاب</item>
+    </plurals>
+    <plurals name="rated_book_count">
+        <item quantity="zero">لا توجد كتب مُقيَّمة (%1$d)</item>
+        <item quantity="one">كتاب واحد مُقيَّم (%1$d)</item>
+        <item quantity="two">كتابان مُقيَّمان (%1$d)</item>
+        <item quantity="few">%1$d كتب مُقيَّمة</item>
+        <item quantity="many">%1$d كتابًا مُقيَّمًا</item>
+        <item quantity="other">%1$d كتاب مُقيَّم</item>
+    </plurals>
+    <plurals name="volume_count">
+        <item quantity="zero">لا توجد مجلدات (%1$d)</item>
+        <item quantity="one">مجلد واحد (%1$d)</item>
+        <item quantity="two">مجلدان (%1$d)</item>
+        <item quantity="few">%1$d مجلدات</item>
+        <item quantity="many">%1$d مجلدًا</item>
+        <item quantity="other">%1$d مجلد</item>
+    </plurals>
+    <plurals name="read_volume_count">
+        <item quantity="zero">%1$d مقروء</item>
+        <item quantity="one">%1$d مقروء</item>
+        <item quantity="two">%1$d مقروءان</item>
+        <item quantity="few">%1$d مقروءة</item>
+        <item quantity="many">%1$d مقروءًا</item>
+        <item quantity="other">%1$d مقروء</item>
+    </plurals>
+    <plurals name="saga_count">
+        <item quantity="zero">لا توجد سلاسل (%1$d)</item>
+        <item quantity="one">سلسلة واحدة (%1$d)</item>
+        <item quantity="two">سلسلتان (%1$d)</item>
+        <item quantity="few">%1$d سلاسل</item>
+        <item quantity="many">%1$d سلسلة</item>
+        <item quantity="other">%1$d سلسلة</item>
+    </plurals>
+    <plurals name="active_shelf_count">
+        <item quantity="zero">لا توجد رفوف نشطة (%1$d)</item>
+        <item quantity="one">رف نشط واحد (%1$d)</item>
+        <item quantity="two">رفّان نشطان (%1$d)</item>
+        <item quantity="few">%1$d رفوف نشطة</item>
+        <item quantity="many">%1$d رفًا نشطًا</item>
+        <item quantity="other">%1$d رف نشط</item>
+    </plurals>
+    <plurals name="result_count">
+        <item quantity="zero">لا توجد نتائج (%1$d)</item>
+        <item quantity="one">نتيجة واحدة (%1$d)</item>
+        <item quantity="two">نتيجتان (%1$d)</item>
+        <item quantity="few">%1$d نتائج</item>
+        <item quantity="many">%1$d نتيجة</item>
+        <item quantity="other">%1$d نتيجة</item>
+    </plurals>
+    <plurals name="result_count_of_total">
+        <item quantity="zero">لا توجد نتائج (%1$d) من أصل %2$d</item>
+        <item quantity="one">نتيجة واحدة (%1$d) من أصل %2$d</item>
+        <item quantity="two">نتيجتان (%1$d) من أصل %2$d</item>
+        <item quantity="few">%1$d نتائج من أصل %2$d</item>
+        <item quantity="many">%1$d نتيجة من أصل %2$d</item>
+        <item quantity="other">%1$d نتيجة من أصل %2$d</item>
+    </plurals>
+    <plurals name="kindle_delete_confirm_title">
+        <item quantity="zero">إزالة %1$d كتاب من Litera؟</item>
+        <item quantity="one">إزالة كتاب واحد (%1$d) من Litera؟</item>
+        <item quantity="two">إزالة كتابين (%1$d) من Litera؟</item>
+        <item quantity="few">إزالة %1$d كتب من Litera؟</item>
+        <item quantity="many">إزالة %1$d كتابًا من Litera؟</item>
+        <item quantity="other">إزالة %1$d كتاب من Litera؟</item>
+    </plurals>
+    <plurals name="kindle_displayed_count">
+        <item quantity="zero">%1$d معروض</item>
+        <item quantity="one">%1$d معروض</item>
+        <item quantity="two">%1$d معروضان</item>
+        <item quantity="few">%1$d معروضة</item>
+        <item quantity="many">%1$d معروضًا</item>
+        <item quantity="other">%1$d معروض</item>
+    </plurals>
+    <plurals name="kindle_excluded_count">
+        <item quantity="zero">%1$d مستبعد</item>
+        <item quantity="one">%1$d مستبعد</item>
+        <item quantity="two">%1$d مستبعدان</item>
+        <item quantity="few">%1$d مستبعدة</item>
+        <item quantity="many">%1$d مستبعدًا</item>
+        <item quantity="other">%1$d مستبعد</item>
+    </plurals>
+    <plurals name="resale_listings_median">
+        <item quantity="zero">المتوسط الوسيط من %1$d عرض مستعمل</item>
+        <item quantity="one">المتوسط الوسيط من عرض مستعمل واحد (%1$d)</item>
+        <item quantity="two">المتوسط الوسيط من عرضين مستعملين (%1$d)</item>
+        <item quantity="few">المتوسط الوسيط من %1$d عروض مستعملة</item>
+        <item quantity="many">المتوسط الوسيط من %1$d عرضًا مستعملًا</item>
+        <item quantity="other">المتوسط الوسيط من %1$d عرض مستعمل</item>
+    </plurals>
+    <plurals name="recalculate_resale_done">
+        <item quantity="zero">تمت إعادة حساب %1$d تقدير لإعادة البيع.</item>
+        <item quantity="one">تمت إعادة حساب تقدير واحد (%1$d) لإعادة البيع.</item>
+        <item quantity="two">تمت إعادة حساب تقديرين (%1$d) لإعادة البيع.</item>
+        <item quantity="few">تمت إعادة حساب %1$d تقديرات لإعادة البيع.</item>
+        <item quantity="many">تمت إعادة حساب %1$d تقديرًا لإعادة البيع.</item>
+        <item quantity="other">تمت إعادة حساب %1$d تقدير لإعادة البيع.</item>
+    </plurals>
+    <plurals name="restore_drive_success">
+        <item quantity="zero">تمت استعادة %1$d كتاب من Google Drive.</item>
+        <item quantity="one">تمت استعادة كتاب واحد (%1$d) من Google Drive.</item>
+        <item quantity="two">تمت استعادة كتابين (%1$d) من Google Drive.</item>
+        <item quantity="few">تمت استعادة %1$d كتب من Google Drive.</item>
+        <item quantity="many">تمت استعادة %1$d كتابًا من Google Drive.</item>
+        <item quantity="other">تمت استعادة %1$d كتاب من Google Drive.</item>
+    </plurals>
+    <plurals name="import_json_success">
+        <item quantity="zero">تم استيراد %1$d كتاب من JSON.</item>
+        <item quantity="one">تم استيراد كتاب واحد (%1$d) من JSON.</item>
+        <item quantity="two">تم استيراد كتابين (%1$d) من JSON.</item>
+        <item quantity="few">تم استيراد %1$d كتب من JSON.</item>
+        <item quantity="many">تم استيراد %1$d كتابًا من JSON.</item>
+        <item quantity="other">تم استيراد %1$d كتاب من JSON.</item>
+    </plurals>
+    <plurals name="import_csv_success">
+        <item quantity="zero">تم استيراد %1$d كتاب من CSV.</item>
+        <item quantity="one">تم استيراد كتاب واحد (%1$d) من CSV.</item>
+        <item quantity="two">تم استيراد كتابين (%1$d) من CSV.</item>
+        <item quantity="few">تم استيراد %1$d كتب من CSV.</item>
+        <item quantity="many">تم استيراد %1$d كتابًا من CSV.</item>
+        <item quantity="other">تم استيراد %1$d كتاب من CSV.</item>
+    </plurals>
+    <plurals name="import_zip_success">
+        <item quantity="zero">تمت استعادة %1$d كتاب والأغلفة من ZIP.</item>
+        <item quantity="one">تمت استعادة كتاب واحد (%1$d) والأغلفة من ZIP.</item>
+        <item quantity="two">تمت استعادة كتابين (%1$d) والأغلفة من ZIP.</item>
+        <item quantity="few">تمت استعادة %1$d كتب والأغلفة من ZIP.</item>
+        <item quantity="many">تمت استعادة %1$d كتابًا والأغلفة من ZIP.</item>
+        <item quantity="other">تمت استعادة %1$d كتاب والأغلفة من ZIP.</item>
+    </plurals>
+    <plurals name="attached_books_to_saga">
+        <item quantity="zero">تمت إضافة %1$d كتاب إلى السلسلة.</item>
+        <item quantity="one">تمت إضافة كتاب واحد (%1$d) إلى السلسلة.</item>
+        <item quantity="two">تمت إضافة كتابين (%1$d) إلى السلسلة.</item>
+        <item quantity="few">تمت إضافة %1$d كتب إلى السلسلة.</item>
+        <item quantity="many">تمت إضافة %1$d كتابًا إلى السلسلة.</item>
+        <item quantity="other">تمت إضافة %1$d كتاب إلى السلسلة.</item>
+    </plurals>
+    <plurals name="abs_libraries_count">
+        <item quantity="zero">لا توجد مكتبات صوتية (%1$d)</item>
+        <item quantity="one">مكتبة صوتية واحدة (%1$d)</item>
+        <item quantity="two">مكتبتان صوتيتان (%1$d)</item>
+        <item quantity="few">%1$d مكتبات صوتية</item>
+        <item quantity="many">%1$d مكتبة صوتية</item>
+        <item quantity="other">%1$d مكتبة صوتية</item>
+    </plurals>
+    <plurals name="kindle_title_count">
+        <item quantity="zero">لا توجد عناوين (%1$d)</item>
+        <item quantity="one">عنوان واحد (%1$d)</item>
+        <item quantity="two">عنوانان (%1$d)</item>
+        <item quantity="few">%1$d عناوين</item>
+        <item quantity="many">%1$d عنوانًا</item>
+        <item quantity="other">%1$d عنوان</item>
+    </plurals>
+    <plurals name="deleted_covers_suffix">
+        <item quantity="zero">، تم حذف %1$d غلاف</item>
+        <item quantity="one">، تم حذف غلاف واحد (%1$d)</item>
+        <item quantity="two">، تم حذف غلافين (%1$d)</item>
+        <item quantity="few">، تم حذف %1$d أغلفة</item>
+        <item quantity="many">، تم حذف %1$d غلافًا</item>
+        <item quantity="other">، تم حذف %1$d غلاف</item>
+    </plurals>
+    <plurals name="abs_syncing_books">
+        <item quantity="zero">جارٍ مزامنة %1$d كتاب مسموع…</item>
+        <item quantity="one">جارٍ مزامنة كتاب مسموع واحد (%1$d)…</item>
+        <item quantity="two">جارٍ مزامنة كتابين مسموعين (%1$d)…</item>
+        <item quantity="few">جارٍ مزامنة %1$d كتب مسموعة…</item>
+        <item quantity="many">جارٍ مزامنة %1$d كتابًا مسموعًا…</item>
+        <item quantity="other">جارٍ مزامنة %1$d كتاب مسموع…</item>
+    </plurals>
+    <string name="media_type_physical">ورقي</string>
+    <string name="media_type_digital">رقمي</string>
+    <string name="category_all">الكل</string>
+    <string name="category_book">أدب / كتب</string>
+    <string name="category_book_short">الكتب</string>
+    <string name="category_comic">قصص مصورة / مانغا</string>
+    <string name="category_comic_short">قصص مصورة</string>
+    <string name="category_audiobook">كتاب مسموع</string>
+    <string name="category_audiobook_short">صوتي</string>
+    <string name="format_poche">كتاب جيب</string>
+    <string name="format_broche">غلاف ورقي</string>
+    <string name="format_relie">غلاف مقوّى</string>
+    <string name="format_grand_format">قطع كبير</string>
+    <string name="format_bd_manga">قصص مصورة / مانغا</string>
+    <string name="format_collector">طبعة خاصة لهواة الجمع</string>
+    <string name="format_autre">أخرى</string>
+    <string name="format_paper">ورقي</string>
+    <string name="condition_new">كالجديد</string>
+    <string name="condition_very_good">جيد جدًا</string>
+    <string name="condition_good">جيد</string>
+    <string name="condition_fair">مقبول</string>
+    <string name="digital_audiobook">كتاب مسموع</string>
+    <string name="digital_other">أخرى</string>
+    <string name="status_to_read">للقراءة (قائمة القراءة)</string>
+    <string name="status_to_read_short">للقراءة</string>
+    <string name="status_reading">قيد القراءة</string>
+    <string name="status_read">تمت قراءته</string>
+    <string name="status_read_plural">مقروءة</string>
+    <string name="status_abandoned">متوقفة</string>
+    <string name="status_wishlist">قائمة الأمنيات</string>
+    <string name="purchase_new">جديد</string>
+    <string name="purchase_used">مستعمل</string>
+    <string name="purchase_gift">هدية</string>
+    <string name="purchase_borrowed">مُستعار</string>
+    <string name="sort_date_added_desc">المضافة حديثًا</string>
+    <string name="sort_title_asc">العنوان (أ–ي)</string>
+    <string name="sort_author_asc">المؤلف (أ–ي)</string>
+    <string name="sort_year_desc">السنة (الأحدث أولًا)</string>
+    <string name="sort_rating_desc">التقييم (الأعلى أولًا)</string>
+    <string name="sort_purchase_price_desc">سعر الشراء</string>
+    <string name="sort_resale_value_desc">قيمة إعادة البيع</string>
+    <string name="pal_sort_manual_priority">الأولوية اليدوية</string>
+    <string name="pal_sort_page_count">الطول / عدد الصفحات</string>
+    <string name="pal_sort_genre">التصنيف الأدبي</string>
+    <string name="pal_sort_support">نوع الإصدار</string>
+    <string name="pal_filter_status_default">للقراءة (قائمة القراءة)</string>
+    <string name="pal_filter_status_available">متاح (غير مُعار)</string>
+    <string name="pal_filter_status_include_reading">للقراءة + قيد القراءة</string>
+    <string name="pal_filter_status_reading_only">قيد القراءة</string>
+    <string name="pal_filter_status_lent_only">مُعار</string>
+    <string name="pal_filter_format_all">كل الصيغ</string>
+    <string name="pal_filter_format_physical">ورقي</string>
+    <string name="pal_filter_format_epub">EPUB / Kindle</string>
+    <string name="pal_filter_format_audio">صوتي</string>
+    <string name="pal_filter_length_all">الكل</string>
+    <string name="pal_filter_length_all_detail">أي طول</string>
+    <string name="pal_filter_length_short">قصير</string>
+    <string name="pal_filter_length_short_detail">أقل من 250 ص. أو 5 س</string>
+    <string name="pal_filter_length_medium">متوسط</string>
+    <string name="pal_filter_length_medium_detail">250–500 ص. أو 5–12 س</string>
+    <string name="pal_filter_length_long">طويل</string>
+    <string name="pal_filter_length_long_detail">أكثر من 500 ص. أو 12 س</string>
+    <string name="series_sort_name_asc">الاسم (أ–ي)</string>
+    <string name="series_sort_name_desc">الاسم (ي–أ)</string>
+    <string name="series_sort_book_count">عدد الكتب</string>
+    <string name="series_sort_progress">تقدّم القراءة</string>
+    <string name="theme_mode_system">تلقائي (النظام)</string>
+    <string name="theme_mode_light">فاتح</string>
+    <string name="theme_mode_dark">داكن</string>
+    <string name="color_theme_default">الافتراضي</string>
+    <string name="color_theme_default_sub">وردي باهت وأخضر مريمي تحريري</string>
+    <string name="color_theme_neutral">محايد</string>
+    <string name="color_theme_neutral_sub">رمادي أردوازي ناعم وكتان معدني</string>
+    <string name="color_theme_masculine">أزرق منتصف الليل</string>
+    <string name="color_theme_masculine_sub">كحلي وفولاذي وكونياك</string>
+    <string name="color_theme_anthracite">أنثراسيت</string>
+    <string name="color_theme_anthracite_sub">فحمي داكن ولمسات كهرمانية دافئة</string>
+    <string name="font_style_default">الافتراضي</string>
+    <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
+    <string name="font_style_modern">عصري</string>
+    <string name="font_style_modern_sub">Plus Jakarta Sans بالكامل</string>
+    <string name="font_style_classic">كلاسيكي</string>
+    <string name="font_style_classic_sub">عناوين Playfair + متن Serif</string>
+    <string name="font_style_studio">استوديو</string>
+    <string name="font_style_studio_sub">عناوين أحادية العرض + Jakarta</string>
+    <string name="genre_romance">رومانسي</string>
+    <string name="genre_dark_romance">رومانسية مظلمة</string>
+    <string name="genre_new_romance">رومانسية معاصرة</string>
+    <string name="genre_romance_noel">رومانسية عيد الميلاد</string>
+    <string name="genre_romantasy">رومانتازي</string>
+    <string name="genre_fantasy">فانتازيا</string>
+    <string name="genre_fantastique">غموض خارق / رعب</string>
+    <string name="genre_sf">خيال علمي</string>
+    <string name="genre_thriller">إثارة / بوليسي</string>
+    <string name="genre_contemporain">أدب معاصر</string>
+    <string name="genre_historique">تاريخي</string>
+    <string name="genre_ya">أدب اليافعين</string>
+    <string name="genre_biographie">سيرة ذاتية / مذكرات</string>
+    <string name="genre_dev_perso">تطوير الذات</string>
+    <string name="genre_bd_manga">قصص مصورة / مانغا</string>
+    <string name="genre_jeunesse">أدب الأطفال والناشئة</string>
+    <string name="genre_classique">كلاسيكيات</string>
+    <string name="genre_autre">أخرى</string>
+    <string name="genre_unclassified">غير مصنّف</string>
+    <string name="shelf_fantasy_romantasy">فانتازيا / رومانتازي</string>
+    <string name="shelf_classiques">الكلاسيكيات</string>
+    <string name="shelf_divers">متنوعات</string>
+    <string name="shelf_unassigned">بدون رف</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_sheet_desc">اختر لغة التطبيق المفضلة لديك. يتبع الخيار الافتراضي للنظام إعدادات جهازك تلقائيًا.</string>
+    <string name="language_system">لغة النظام</string>
+    <string name="onboarding_logo_cd">شعار Litera</string>
+    <string name="onboarding_tagline">مكتبتك الشخصية، منظمة وبخصوصية تامة.</string>
+    <string name="onboarding_formats_title">ما الصيغ التي تقرؤها؟</string>
+    <string name="onboarding_theme_title">اختر مظهر التطبيق</string>
+    <string name="onboarding_drive_backup_found">تم العثور على نسخة احتياطية في Google Drive!</string>
+    <string name="onboarding_restoring">جارٍ الاستعادة…</string>
+    <string name="onboarding_restore_cta">استعادة المكتبة والأغلفة</string>
+    <string name="onboarding_start_empty">البدء بمكتبة فارغة</string>
+    <string name="onboarding_start_library">ابدأ بناء مكتبتك</string>
+    <string name="onboarding_scan_isbn">مسح ISBN</string>
+    <string name="onboarding_import_csv">استيراد CSV</string>
+    <string name="onboarding_importing">جارٍ الاستيراد…</string>
+    <string name="onboarding_connecting">جارٍ الاتصال…</string>
+    <string name="onboarding_connect_drive">ربط Google Drive (النسخ الاحتياطي)</string>
+    <string name="onboarding_skip_to_library">الانتقال مباشرة إلى مكتبتي</string>
+    <string name="onboarding_csv_in_progress">جارٍ استيراد CSV / Goodreads…</string>
+    <string name="onboarding_csv_read_error">تعذّرت قراءة ملف CSV</string>
+    <string name="onboarding_csv_failed">فشل استيراد ملف CSV.</string>
+    <string name="onboarding_google_connecting">جارٍ الاتصال بـ Google…</string>
+    <string name="onboarding_google_select_account">اختر حساب Google الخاص بك…</string>
+    <string name="onboarding_google_finalizing">جارٍ إكمال التفويض…</string>
+    <string name="onboarding_google_incomplete">لم يكتمل تفويض Google.</string>
+    <string name="onboarding_drive_checking">جارٍ فحص مجلد Drive والأغلفة…</string>
+    <string name="onboarding_drive_found_named">تم العثور على نسخة احتياطية في Google Drive (%1$s).</string>
+    <string name="onboarding_drive_inaccessible">تم الاتصال، لكن تعذّر الوصول إلى مجلد Drive: %1$s</string>
+    <string name="onboarding_restoring_books">جارٍ استعادة الكتب والأغلفة…</string>
+    <string name="onboarding_restore_failed">فشلت عملية الاستعادة.</string>
+    <string name="library_subtitle">%1$s • %2$s</string>
+    <string name="library_toggle_view_cd">تبديل طريقة العرض</string>
+    <string name="library_advanced_filters_cd">فلاتر متقدمة</string>
+    <string name="library_search_placeholder">العنوان، المؤلف، السلسلة، ISBN…</string>
+    <string name="library_scan_barcode_cd">مسح الباركود</string>
+    <string name="library_chip_type">النوع: %1$s</string>
+    <string name="library_chip_support">الصيغة: %1$s</string>
+    <string name="library_type_sheet_title">نوع الإصدار</string>
+    <string name="library_type_all">كل الأنواع</string>
+    <string name="library_type_comics">قصص مصورة / مانغا</string>
+    <string name="library_type_audiobooks">الكتب المسموعة</string>
+    <string name="library_support_sheet_title">فئة الصيغة</string>
+    <string name="library_support_all">كل الصيغ</string>
+    <string name="library_empty_filtered_title">لا توجد كتب تطابق الفلاتر</string>
+    <string name="library_empty_title">مكتبتك بانتظار أول كتاب</string>
+    <string name="library_empty_filtered_body">جرّب توسيع نطاق البحث أو مسح الفلاتر.</string>
+    <string name="library_empty_body">اضغط على «إضافة» أو امسح باركود ISBN من شريط البحث.</string>
+    <string name="library_add_first_book">إضافة كتاب</string>
+    <string name="library_filters_sheet_title">الفرز والفلاتر المتقدمة</string>
+    <string name="library_sort_by">الفرز حسب</string>
+    <string name="library_support_section">فئة الصيغة</string>
+    <string name="library_lent_only">المُعارة فقط</string>
+    <string name="library_physical_format">القطع الورقي</string>
+    <string name="library_digital_format">الصيغة الرقمية</string>
+    <string name="library_reading_status">حالة القراءة</string>
+    <string name="library_min_rating">الحد الأدنى للتقييم</string>
+    <string name="library_rating_at_least">≥ %1$s ★</string>
+    <string name="library_genre">التصنيف الأدبي</string>
+    <string name="library_shelf">الرف</string>
+    <string name="library_published_year">سنة النشر</string>
+    <string name="pal_title">قائمة القراءة</string>
+    <string name="pal_subtitle">%1$d للقراءة • %2$d للشراء</string>
+    <string name="pal_filters_cd">فلاتر قائمة القراءة</string>
+    <string name="pal_sort_cd">فرز قائمة القراءة</string>
+    <string name="pal_tab_to_read">للقراءة (%1$d)</string>
+    <string name="pal_tab_wishlist">للشراء (%1$d)</string>
+    <string name="pal_results_status">%1$s (%2$s)</string>
+    <string name="pal_empty_filtered_title">لا توجد كتب تطابق الفلاتر</string>
+    <string name="pal_empty_title">قائمة القراءة فارغة</string>
+    <string name="pal_empty_filtered_body">عدّل الفلاتر النشطة أو أعد تعيينها لعرض القائمة كاملة.</string>
+    <string name="pal_empty_body">أضف كتابًا ورقيًا أو رقميًا أو مسموعًا لبدء قائمة القراءة الخاصة بك.</string>
+    <string name="pal_wishlist_empty_filtered_title">لا توجد عناصر في قائمة الأمنيات تطابق الفلاتر</string>
+    <string name="pal_wishlist_empty_title">قائمة الأمنيات فارغة</string>
+    <string name="pal_wishlist_empty_filtered_body">أعد تعيين الفلاتر لإظهار قائمة الأمنيات كاملة.</string>
+    <string name="pal_wishlist_empty_body">أضف العناوين التي ترغب بقراءتها أو امسح باركود كتاب في المكتبة.</string>
+    <string name="pal_wishlist_add_cta">إضافة إلى قائمة الأمنيات</string>
+    <string name="pal_chip_author">المؤلف</string>
+    <string name="pal_chip_status">الحالة</string>
+    <string name="pal_chip_format">الصيغة</string>
+    <string name="pal_chip_length">الطول</string>
+    <string name="pal_sheet_status_title">الحالة / التوفّر</string>
+    <string name="pal_sheet_format_title">الصيغة</string>
+    <string name="pal_sheet_length_title">الطول التقديري</string>
+    <string name="pal_sheet_author_title">التصفية حسب المؤلف</string>
+    <string name="pal_sheet_author_search">ابحث عن مؤلف أو عنوان أو سلسلة…</string>
+    <string name="pal_sheet_author_all">كل المؤلفين</string>
+    <string name="pal_sheet_advanced_title">فلاتر قائمة القراءة</string>
+    <string name="pal_sheet_advanced_search">ابحث عن مؤلف أو عنوان أو سلسلة</string>
+    <string name="pal_sheet_advanced_status">الحالة والتوفّر</string>
+    <string name="pal_sheet_advanced_media_type">نوع الإصدار</string>
+    <string name="pal_sheet_advanced_authors">المؤلفون</string>
+    <string name="pal_sheet_advanced_saga">السلاسل</string>
+    <string name="pal_sheet_advanced_shelf">الرف</string>
+    <string name="pal_swipe_start">بدء القراءة</string>
+    <string name="pal_swipe_mark_read">تمت قراءته</string>
+    <string name="pal_drag_reorder_cd">اسحب لإعادة الترتيب</string>
+    <string name="pal_actions_cd">إجراءات</string>
+    <string name="pal_menu_move_top">نقل إلى الأعلى</string>
+    <string name="pal_menu_remove">إزالة من قائمة القراءة</string>
+    <string name="pal_btn_start">بدء</string>
+    <string name="pal_btn_already_read">قرأته مسبقًا</string>
+    <string name="pal_btn_move_to_tbr">تم الشراء ← نقل إلى قائمة القراءة</string>
+    <string name="pal_mark_read_title">اكتملت قراءة الكتاب</string>
+    <string name="pal_mark_read_prompt">قيّم «%1$s»:</string>
+    <string name="pal_purchase_title">إضافة «%1$s» إلى المكتبة</string>
+    <string name="pal_acquisition_mode">طريقة الاقتناء</string>
+    <string name="pal_price_paid_label">السعر الفعلي المدفوع (€)</string>
+    <string name="pal_confirm_move_to_read">تأكيد والنقل إلى «للقراءة»</string>
+    <string name="series_title">السلاسل</string>
+    <string name="series_sort_cd">فرز السلاسل والرفوف</string>
+    <string name="series_tab_sagas">السلاسل (%1$d)</string>
+    <string name="series_tab_shelves">الرفوف (%1$d)</string>
+    <string name="series_new_saga">سلسلة جديدة</string>
+    <string name="series_new_shelf">رف جديد</string>
+    <string name="series_empty_shelves">لم يتم إعداد أي رفوف بعد.</string>
+    <string name="series_empty_sagas">أنشئ سلسلة يدويًا أو امسح المجلدات ضوئيًا: يكتشف Litera سلاسل الكتب ويجمعها تلقائيًا.</string>
+    <string name="series_progress_expected">%1$d / %2$d مجلد • %3$s</string>
+    <string name="series_progress_open">%1$s • %2$s</string>
+    <string name="series_view_saga_cd">عرض السلسلة</string>
+    <string name="series_missing_volume">ينقص مجلد %1$d</string>
+    <string name="series_more_missing">+%1$d أخرى</string>
+    <string name="series_view_shelf_cd">عرض الرف</string>
+    <string name="series_shelf_empty">لا توجد كتب على هذا الرف بعد.</string>
+    <string name="series_shelf_dialog_title">رف جديد</string>
+    <string name="series_shelf_name_label">اسم الرف *</string>
+    <string name="series_shelf_books_to_place">كتب لترتيبها (%1$d)</string>
+    <string name="series_search_book_placeholder">ابحث عن كتاب…</string>
+    <string name="series_saga_dialog_title">سلسلة جديدة</string>
+    <string name="series_saga_name_label">اسم السلسلة *</string>
+    <string name="series_saga_expected_label">عدد المجلدات المتوقع</string>
+    <string name="series_saga_description_opt">الوصف (اختياري)</string>
+    <string name="series_saga_attach_label">ربط كتب موجودة (%1$d)</string>
+    <string name="series_filter_library_placeholder">تصفية مكتبتك…</string>
+    <string name="saga_detail_fallback_subtitle">تفاصيل السلسلة</string>
+    <string name="saga_edit_cd">تعديل السلسلة</string>
+    <string name="saga_delete_cd">حذف السلسلة</string>
+    <string name="saga_detail_progress_expected">%1$d من أصل %2$d مجلد مملوك • %3$s</string>
+    <string name="saga_detail_progress_open">%1$s في السلسلة • %2$s</string>
+    <string name="saga_add_existing_books">إضافة كتب موجودة</string>
+    <string name="saga_volumes_in_library">المجلدات في مكتبتك (%1$d)</string>
+    <string name="saga_missing_volumes_header">مجلدات مفقودة مكتشفة (%1$d)</string>
+    <string name="saga_delete_confirm_title">حذف هذه السلسلة؟</string>
+    <string name="saga_delete_confirm_body">سيتم حذف السلسلة «%1$s» مع الاحتفاظ بجميع الكتب في مكتبتك.</string>
+    <string name="saga_remove_book_cd">إزالة من السلسلة</string>
+    <string name="saga_missing_vol_title">المجلد %1$d مفقود</string>
+    <string name="saga_missing_in_wishlist">موجود بالفعل في قائمة الأمنيات (للشراء)</string>
+    <string name="saga_missing_not_owned">غير موجود في مكتبتك</string>
+    <string name="saga_in_wishlist_btn">في قائمة الأمنيات</string>
+    <string name="saga_wishlist_btn">قائمة الأمنيات</string>
+    <string name="saga_no_other_books">لا توجد كتب أخرى متاحة في مكتبتك.</string>
+    <string name="saga_add_selected_count">إضافة (%1$d)</string>
+    <string name="saga_edit_dialog_title">تعديل السلسلة</string>
+    <string name="saga_expected_volumes_label">العدد المتوقع للمجلدات</string>
+    <string name="saga_description_label">الوصف</string>
+    <string name="saga_merged_feedback">تم دمج السلسلة في «%1$s».</string>
+    <string name="saga_updated_feedback">تم تحديث السلسلة.</string>
+    <string name="saga_book_removed_feedback">تمت إزالة الكتاب من السلسلة.</string>
+    <string name="saga_missing_added_wishlist_feedback">تمت إضافة «%1$s» إلى قائمة الأمنيات.</string>
+    <string name="saga_missing_wishlist_title">%1$s — مجلد %2$d</string>
+    <string name="stats_title">الإحصائيات</string>
+    <string name="stats_subtitle">نظرة عامة على القراءة والمجموعة</string>
+    <string name="stats_kpi_total_books">إجمالي الكتب</string>
+    <string name="stats_kpi_phys_dig">%1$d ورقي • %2$d رقمي</string>
+    <string name="stats_kpi_read_this_year">قُرئ هذا العام</string>
+    <string name="stats_kpi_read_total">إجمالي المقروء: %1$d</string>
+    <string name="stats_kpi_pal">قائمة القراءة</string>
+    <string name="stats_kpi_pal_sub">%1$d قيد القراءة • %2$d في الأمنيات</string>
+    <string name="stats_kpi_avg_rating">متوسط التقييم</string>
+    <string name="stats_kpi_no_rating">لا توجد تقييمات بعد</string>
+    <string name="stats_kpi_lent_books">كتب مُعارة</string>
+    <string name="stats_kpi_lent_sub">مُعارة حاليًا</string>
+    <string name="stats_finance_title">الملخص المالي للمكتبة</string>
+    <string name="stats_finance_retail">إجمالي سعر الناشر</string>
+    <string name="stats_finance_spent">إجمالي المبلغ المدفوع</string>
+    <string name="stats_finance_savings">الوفورات (مستعمل وهدايا)</string>
+    <string name="stats_finance_resale">القيمة التقديرية لإعادة البيع</string>
+    <string name="stats_monthly_pace">وتيرة القراءة (آخر 12 شهرًا)</string>
+    <string name="stats_media_types">أنواع الإصدارات</string>
+    <string name="stats_listening_time">وقت الاستماع: %1$s</string>
+    <string name="stats_media_fallback_counts">%1$d كتب • %2$d قصص مصورة • %3$d صوتي</string>
+    <string name="stats_genre_breakdown">حسب التصنيف الأدبي</string>
+    <string name="stats_format_breakdown">حسب القطع والصيغة</string>
+    <string name="stats_source_breakdown">المصادر</string>
+    <string name="stats_source_manual">إدخال يدوي</string>
+    <string name="add_media_subtitle">إضافة إلى مكتبتك</string>
+    <string name="add_media_step1">1. اختر نوع الإصدار</string>
+    <string name="add_media_novel_title">كتاب</string>
+    <string name="add_media_novel_sub">كتاب جيب، غلاف ورقي، كتاب إلكتروني</string>
+    <string name="add_media_comic_title">قصص مصورة</string>
+    <string name="add_media_comic_sub">قصص مصورة، روايات مصورة، مانغا</string>
+    <string name="add_media_audio_title">صوتي</string>
+    <string name="add_media_audio_sub">Audible، M4B، CD</string>
+    <string name="add_media_step2">2. ابحث بالعنوان أو الصق رابطًا / رمزًا</string>
+    <string name="add_media_hint_book">العنوان، المؤلف، ISBN أو رابط Amazon…</string>
+    <string name="add_media_hint_comic">عنوان القصة المصورة / المانغا، السلسلة، ISBN أو رابط Amazon…</string>
+    <string name="add_media_hint_audio">عنوان الكتاب المسموع، المؤلف، ASIN أو رابط Audible…</string>
+    <string name="add_media_include_amazon">تضمين Amazon.fr</string>
+    <string name="add_media_search_amazon">البحث في Amazon.fr</string>
+    <string name="add_media_amazon_link_detected">تم اكتشاف رابط Amazon (%1$s)</string>
+    <string name="add_media_identifier_detected">تم اكتشاف معرّف: %1$s</string>
+    <string name="add_media_auto_import">استيراد تلقائي</string>
+    <string name="add_media_open_amazon">فتح في Amazon</string>
+    <string name="add_media_suggestions_header">اقتراحات مطابقة (%1$d)</string>
+    <string name="add_media_no_good_match">لا توجد نتيجة مناسبة لـ «%1$s»؟</string>
+    <string name="add_media_see_on_amazon">عرض في Amazon.fr</string>
+    <string name="add_media_manual_entry">إدخال يدوي</string>
+    <string name="add_media_step3_methods">خيارات مخصّصة (%1$s)</string>
+    <string name="add_media_fetching_details">جارٍ جلب التفاصيل…</string>
+    <string name="add_media_dup_title">الكتاب موجود بالفعل في المكتبة</string>
+    <string name="add_media_dup_body_cat">«%1$s» (%2$s) موجود بالفعل في مكتبتك. هل تريد فتح تفاصيله أم إضافته على أي حال؟</string>
+    <string name="add_media_dup_open">عرض الكتاب</string>
+    <string name="add_media_dup_add_anyway">إضافة على أي حال</string>
+    <string name="add_media_import_amazon_cd">استيراد من Amazon.fr</string>
+    <string name="add_media_open_amazon_ext_cd">فتح رابط Amazon خارجيًا</string>
+    <string name="add_media_book_scan_title">مسح الباركود أو ISBN</string>
+    <string name="add_media_book_scan_sub">تعرّف سريع + وضع المسح الفردي والمتعدد</string>
+    <string name="add_media_book_amazon_title">فتح Amazon.fr (الكتب وKindle)</string>
+    <string name="add_media_amazon_sub_query">البحث عن «%1$s» واستيراده</string>
+    <string name="add_media_amazon_sub_default">تصفح واستورد التفاصيل بنقرة واحدة</string>
+    <string name="add_media_book_manual_title">إدخال يدوي (كتاب / Kindle)</string>
+    <string name="add_media_book_manual_sub">كتاب جيب، غلاف ورقي، غلاف مقوّى، قطع كبير، Kindle</string>
+    <string name="add_media_comic_scan_title">مسح قصة مصورة / مانغا</string>
+    <string name="add_media_comic_scan_sub">اكتشاف تلقائي للسلسلة والمجلد والكاتب والرسام والتلوين</string>
+    <string name="add_media_comic_amazon_title">فتح Amazon.fr (القصص المصورة والمانغا)</string>
+    <string name="add_media_comic_amazon_sub_query">البحث عن «%1$s» في Amazon</string>
+    <string name="add_media_comic_amazon_sub_default">استيراد قصة مصورة أو مانغا من Amazon</string>
+    <string name="add_media_comic_manual_title">إدخال يدوي: قصص مصورة / مانغا</string>
+    <string name="add_media_comic_manual_sub">أدخل السلسلة والمجلد والكاتب والرسام والألوان</string>
+    <string name="add_media_audio_amazon_title">فتح Amazon.fr / Audible</string>
+    <string name="add_media_audio_amazon_sub_query">البحث عن «%1$s» في Audible / Amazon</string>
+    <string name="add_media_audio_amazon_sub_default">استيراد كتاب مسموع (ASIN Audible أو رابط)</string>
+    <string name="add_media_audio_manual_title">إدخال يدوي: كتاب مسموع</string>
+    <string name="add_media_audio_manual_sub">الراوي، المدة والمصدر (Audible، MP3/M4B، CD…)</string>
+    <string name="add_media_audio_scan_title">مسح قرص صوتي CD / باركود</string>
+    <string name="add_media_audio_scan_sub">للإصدارات الملموسة من الكتب المسموعة</string>
+    <string name="add_media_vm_no_auto_match">لم يتم العثور على سجل تلقائي. افتح Amazon.fr للاستيراد بنقرة واحدة.</string>
+    <string name="add_media_vm_network_error">خطأ في الشبكة أثناء جلب التفاصيل.</string>
+    <string name="add_media_vm_search_error">البحث غير متاح حاليًا.</string>
+    <string name="quick_add_illustrator">الرسوم: %1$s</string>
+    <string name="quick_add_narrator">بصوت %1$s</string>
+    <string name="quick_add_saga_label">السلسلة: %1$s</string>
+    <string name="quick_add_audio_source">مصدر الصوت</string>
+    <string name="quick_add_comic_paper">قصص مصورة / مانغا (ورقي)</string>
+    <string name="quick_add_reading_status">حالة القراءة</string>
+    <string name="quick_add_saving">جارٍ الحفظ…</string>
+    <string name="quick_add_confirm">إضافة إلى مكتبتي</string>
+    <string name="quick_add_edit_details">تعديل التفاصيل</string>
+    <string name="scanner_align_hint">وجّه الكاميرا نحو باركود EAN-13 أو رقم ISBN المطبوع</string>
+    <string name="scanner_permission_title">إذن الكاميرا مطلوب</string>
+    <string name="scanner_permission_body">يستخدم Litera الكاميرا لقراءة رموز الباركود وأرقام ISBN المطبوعة فورًا.</string>
+    <string name="scanner_permission_cta">السماح بالكاميرا</string>
+    <string name="scanner_recognizing">جارٍ التعرّف…</string>
+    <string name="scanner_batch_mode">المسح المتعدد</string>
+    <string name="scanner_flash_cd">الفلاش</string>
+    <string name="scanner_batch_scanned">تم مسح %1$d</string>
+    <string name="scanner_batch_in_flight">قيد المعالجة: %1$d…</string>
+    <string name="scanner_shortcut_search">بحث</string>
+    <string name="scanner_shortcut_manual">إدخال يدوي</string>
+    <string name="scanner_shortcut_ebook">رقمي / ASIN</string>
+    <string name="scanner_search_dialog_title">البحث عن كتاب</string>
+    <string name="scanner_search_label">العنوان أو المؤلف أو ASIN</string>
+    <string name="scanner_include_amazon">تضمين Amazon</string>
+    <string name="scanner_open_amazon">فتح Amazon.fr</string>
+    <string name="scanner_dup_body_media">«%1$s» (%2$s) موجود بالفعل في مكتبتك. هل تريد فتح تفاصيله أم إضافته على أي حال؟</string>
+    <string name="scanner_detected_code">تم اكتشاف %1$s: %2$s</string>
+    <string name="scanner_batch_feedback">دفعة (%1$s): %2$s</string>
+    <string name="scanner_batch_searching">جارٍ البحث عن %1$s…</string>
+    <string name="scanner_batch_duplicate">%1$s (موجود بالفعل في المكتبة)</string>
+    <string name="scanner_batch_fallback_title">كتاب ISBN %1$s</string>
+    <string name="scanner_source_ocr">قراءة ISBN</string>
+    <string name="scanner_source_barcode">باركود</string>
+    <string name="amazon_web_initial_hint">تصفح إلى صفحة الكتاب، ثم اضغط على «جلب هذا الكتاب».</string>
+    <string name="amazon_web_fetch_btn">جلب هذا الكتاب</string>
+    <string name="amazon_web_title_not_found">لم يتم العثور على العنوان في هذه الصفحة. تأكد من أنك على صفحة منتج كتاب.</string>
+    <string name="cover_picker_title">إضافة أو تغيير الغلاف</string>
+    <string name="cover_picker_searching">جارٍ البحث في عدة مصادر…</string>
+    <string name="cover_picker_search_btn">البحث عن غلاف آخر</string>
+    <string name="cover_picker_proposals">الاقتراحات التي تم العثور عليها (اضغط للاختيار):</string>
+    <string name="cover_picker_none_found">لم يتم العثور على غلاف صالح آخر على الإنترنت لهذا العنوان.</string>
+    <string name="cover_picker_take_photo">التقاط صورة</string>
+    <string name="cover_picker_gallery">الاختيار من المعرض</string>
+    <string name="cover_fullscreen_cd">غلاف %1$s</string>
+    <string name="cover_fullscreen_close_cd">إغلاق المعاينة</string>
+    <string name="cover_fullscreen_zoom_hint">اضغط بإصبعين أو انقر مرتين للتكبير</string>
+    <string name="genre_selector_placeholder">اختر تصنيفًا أدبيًا أو اكتبه</string>
+    <string name="genre_selector_add_custom">إضافة «%1$s»</string>
+    <string name="genre_selector_primary_chip">%1$s · أساسي</string>
+    <string name="genre_selector_remove_cd">إزالة %1$s</string>
+    <string name="genre_selector_help">اضغط على تصنيف لتعيينه كأساسي، أو اضغط على × لإزالته.</string>
+    <string name="shelf_selector_placeholder">اختر رفًا أو أنشئ رفًا جديدًا</string>
+    <string name="shelf_selector_create_custom">إنشاء رف «%1$s»</string>
+    <string name="shelf_selector_none">بدون رف</string>
+    <string name="shelf_selector_suggested_suffix">%1$s (مقترح)</string>
+    <string name="shelf_selector_current">موضوع على: %1$s</string>
+    <string name="shelf_selector_suggested_chip">الرف المقترح: %1$s</string>
+    <string name="detail_refresh_prices_cd">تحديث الأسعار</string>
+    <string name="detail_refresh_info_cd">تحديث التفاصيل</string>
+    <string name="detail_reading_tracker">متابعة القراءة</string>
+    <string name="detail_my_rating">تقييمي</string>
+    <string name="detail_open_abs">فتح في Audiobookshelf</string>
+    <string name="detail_genre_and_shelf">التصنيف والرف</string>
+    <string name="detail_notes_quotes">ملاحظات واقتباسات</string>
+    <string name="detail_delete_title">حذف هذا الكتاب؟</string>
+    <string name="detail_delete_body">سيتم حذف «%1$s» نهائيًا من مكتبتك.</string>
+    <string name="detail_lend_title">إعارة هذا الكتاب</string>
+    <string name="detail_lend_to_label">مُعار إلى (الاسم)</string>
+    <string name="detail_lend_save">حفظ الإعارة</string>
+    <string name="detail_lent_badge">مُعار إلى %1$s</string>
+    <string name="detail_change_cover_btn">إضافة / تغيير الغلاف</string>
+    <string name="detail_synopsis_title">نبذة عن الكتاب</string>
+    <string name="detail_synopsis_empty">لا توجد نبذة محفوظة</string>
+    <string name="detail_synopsis_searching">جارٍ البحث…</string>
+    <string name="detail_synopsis_fetch">البحث عن نبذة</string>
+    <string name="detail_synopsis_add">إضافة نبذة</string>
+    <string name="detail_bib_card_title">البيانات الببليوغرافية</string>
+    <string name="detail_writer">الكاتب / السيناريو</string>
+    <string name="detail_artist">الرسام</string>
+    <string name="detail_colors">التلوين</string>
+    <string name="detail_narrator">الراوي</string>
+    <string name="detail_duration">المدة</string>
+    <string name="detail_publisher">دار النشر</string>
+    <string name="detail_year">السنة</string>
+    <string name="detail_pages">الصفحات</string>
+    <string name="detail_asin">Amazon ASIN</string>
+    <string name="detail_language">اللغة</string>
+    <string name="detail_series">السلسلة</string>
+    <string name="detail_condition">الحالة</string>
+    <string name="detail_platform">المنصة</string>
+    <string name="detail_valuation_title">التقييم وإعادة البيع</string>
+    <string name="detail_calculating">جارٍ الحساب…</string>
+    <string name="detail_retail_price">سعر الغلاف (جديد)</string>
+    <string name="detail_purchase_price">سعر الشراء (%1$s)</string>
+    <string name="detail_resale_range">إعادة البيع التقديرية: %1$s (%2$s – %3$s)</string>
+    <string name="detail_resale_single">سعر إعادة البيع التقديري: %1$s</string>
+    <string name="detail_verify_on">تحقق بنقرة واحدة على:</string>
+    <string name="detail_observed_price_label">تعديل السعر المُلاحَظ (€)</string>
+    <string name="detail_digital_not_resalable">طبعة رقمية: غير قابلة لإعادة البيع كمستعمل.</string>
+    <string name="detail_resale_no_listings">لم يتم العثور على عروض صالحة</string>
+    <string name="detail_resale_market_discount">تقدير السوق (%1$d%% من السعر الجديد)</string>
+    <string name="detail_loan_title">تتبّع الإعارة</string>
+    <string name="detail_loan_since">منذ %1$s</string>
+    <string name="detail_loan_lent_text">مُعار حاليًا إلى %1$s%2$s.</string>
+    <string name="detail_loan_mark_returned">تحديد كمُسترجَع</string>
+    <string name="detail_loan_in_library">هذا الكتاب موجود حاليًا على رفّك.</string>
+    <string name="detail_vm_prices_refreshed">تم تحديث الأسعار (مع الاحتفاظ بالبيانات اليدوية وبيانات Amazon).</string>
+    <string name="detail_vm_all_refreshed">تم تحديث التفاصيل والأسعار.</string>
+    <string name="edit_title_edit">تعديل الكتاب</string>
+    <string name="edit_title_new">كتاب جديد</string>
+    <string name="edit_duplicate_title">تم اكتشاف تكرار</string>
+    <string name="edit_duplicate_body">«%1$s» (%2$s)</string>
+    <string name="edit_cover_fallback">الغلاف</string>
+    <string name="edit_cover_change">تغيير</string>
+    <string name="edit_cover_add">إضافة غلاف</string>
+    <string name="edit_cover_hint">بحث متعدد المصادر أو كاميرا أو معرض</string>
+    <string name="edit_isbn_or_link">ISBN / ASIN أو رابط Amazon</string>
+    <string name="edit_fill_btn">جلب</string>
+    <string name="edit_title_required">العنوان *</string>
+    <string name="edit_subtitle_opt">العنوان الفرعي (اختياري)</string>
+    <string name="edit_swap_title_subtitle_cd">تبديل العنوان والعنوان الفرعي</string>
+    <string name="edit_add_subtitle">إضافة عنوان فرعي</string>
+    <string name="edit_writers_authors">الكاتب (الكتّاب) / المؤلف (المؤلفون)</string>
+    <string name="edit_authors">المؤلف (المؤلفون)</string>
+    <string name="edit_narrator_reader">الراوي / القارئ</string>
+    <string name="edit_duration_min">المدة (بالدقائق)</string>
+    <string name="edit_duration_formatted">المدة المنسّقة: %1$s</string>
+    <string name="edit_audio_source_hint">مصدر الصوت (Audible، MP3/M4B…)</string>
+    <string name="edit_volume">المجلد</string>
+    <string name="edit_section_edition">بيانات الطبعة</string>
+    <string name="edit_digital_support">الصيغة الرقمية</string>
+    <string name="edit_kindle_default">Kindle (افتراضي)</string>
+    <string name="edit_digital_platform">المنصة الرقمية</string>
+    <string name="edit_custom_tags">وسوم شخصية</string>
+    <string name="edit_paid_prefix">مدفوع %1$s</string>
+    <string name="edit_retail_prefix">سعر الناشر %1$s</string>
+    <string name="edit_section_condition_price">الحالة والرف والتسعير</string>
+    <string name="edit_retail_price_estimated">سعر الغلاف (€) · تقديري</string>
+    <string name="edit_retail_price_label">سعر الغلاف (€)</string>
+    <string name="edit_retail_warning">سعر غير معتاد لـ %1$s (عادةً %2$s – %3$s، المرجع %4$s)</string>
+    <string name="edit_apply_format_price">تطبيق السعر الافتراضي للصيغة</string>
+    <string name="edit_resale_manual_label">إعادة البيع التقديرية (€ — تلقائي إذا تُرك فارغًا)</string>
+    <string name="edit_is_lent_toggle">مُعار حاليًا</string>
+    <string name="edit_lent_to">مُعار إلى</string>
+    <string name="edit_synopsis_present">النبذة محفوظة</string>
+    <string name="edit_notes_short">ملاحظات</string>
+    <string name="edit_notes_placeholder">انطباع، نبذة، اقتباسات</string>
+    <string name="edit_section_notes">النبذة والملاحظات الشخصية</string>
+    <string name="edit_rating">التقييم</string>
+    <string name="edit_personal_notes">مراجعة شخصية واقتباسات</string>
+    <string name="edit_search_title_author">العنوان أو المؤلف</string>
+    <string name="edit_vm_prefilled">تمت تعبئة النموذج مسبقًا (%1$s)</string>
+    <string name="edit_vm_amazon_extracted">تم استخراج معرّف Amazon: %1$s</string>
+    <string name="edit_vm_metadata_fetched">تم جلب البيانات الوصفية (%1$s)</string>
+    <string name="edit_vm_not_found_asin">لم يتم العثور على مطابقة تلقائية لـ %1$s (أو بسبب حماية ضد البوتات). استخدم «استيراد من Amazon».</string>
+    <string name="edit_vm_not_found_generic">لم يتم العثور على سجل لهذا ISBN/ASIN. استخدم الإدخال اليدوي أو «استيراد من Amazon».</string>
+    <string name="kindle_title">Kindle (Amazon)</string>
+    <string name="kindle_portal_amazon_content">محتوى Amazon</string>
+    <string name="kindle_manual_selection">اختيار يدوي (%1$s)</string>
+    <string name="kindle_pdocs_domain">amazon.fr/hz/mycd (المستندات الشخصية)</string>
+    <string name="kindle_no_source_error">فعّل مصدرًا واحدًا على الأقل لـ Kindle (المتجر أو المستندات الشخصية) من الإعدادات.</string>
+    <string name="kindle_scanning_pdocs">جارٍ مسح المستندات الشخصية (Cloud)…</string>
+    <string name="kindle_scanning_cloud">جارٍ مسح سحابة Kindle (الكتب المشتراة)…</string>
+    <string name="kindle_delete_confirm_body">الكتب المحددة كمستبعدة والموجودة بالفعل في مكتبتك ستُزال محليًا من Litera فقط. لن يتم حذف أي شيء من حسابك في Amazon.</string>
+    <string name="kindle_options_cd">خيارات Amazon</string>
+    <string name="kindle_menu_pdocs">محتوى Amazon — المستندات الشخصية</string>
+    <string name="kindle_menu_disconnect">فصل حساب Amazon / مسح ملفات تعريف الارتباط</string>
+    <string name="kindle_session_reset">تمت إعادة تعيين جلسة Amazon.</string>
+    <string name="kindle_syncing_short">جارٍ المزامنة…</string>
+    <string name="kindle_sync_count">مزامنة (%1$d)</string>
+    <string name="kindle_signin_banner">سجّل الدخول إلى حسابك في Amazon لعرض مكتبة Kindle الخاصة بك</string>
+    <string name="kindle_scanning_btn">جارٍ المسح…</string>
+    <string name="kindle_scan_list_btn">مسح / جلب القائمة</string>
+    <string name="kindle_active_both">سحابة Kindle (المشتريات) • محتوى Amazon (المستندات الشخصية)</string>
+    <string name="kindle_active_store">المصدر النشط: متجر Kindle فقط (Kindle Cloud)</string>
+    <string name="kindle_active_pdocs">المصدر النشط: المستندات الشخصية فقط (محتوى Amazon)</string>
+    <string name="kindle_active_none">لا يوجد مصدر نشط (يمكنك التغيير من الإعدادات)</string>
+    <string name="kindle_review_banner_title">حدّد العناصر المراد استبعادها (عدم المزامنة)</string>
+    <string name="kindle_review_banner_sub">%1$d للمزامنة • %2$s (يُحفظ تلقائيًا)</string>
+    <string name="kindle_filter_all">الكل (%1$d)</string>
+    <string name="kindle_filter_store">متجر Kindle (%1$d)</string>
+    <string name="kindle_filter_cloud">السحابة (Send to Kindle) (%1$d)</string>
+    <string name="kindle_filter_new">جديدة (%1$d)</string>
+    <string name="kindle_filter_imported">مستوردة مسبقًا (%1$d)</string>
+    <string name="kindle_select_all">تحديد الكل</string>
+    <string name="kindle_deselect_all">إلغاء تحديد الكل</string>
+    <string name="kindle_remove_existing_toggle">إزالة من المكتبة أيضًا (%1$d مستبعد وموجود حاليًا)</string>
+    <string name="kindle_empty_new_only">جميع العناصر في هذه القائمة موجودة بالفعل في مكتبتك.</string>
+    <string name="kindle_empty_imported_only">لا توجد كتب في هذه القائمة مضافة إلى Litera حاليًا.</string>
+    <string name="kindle_empty_store">لم يتم العثور على كتب من متجر Kindle في هذا المسح.</string>
+    <string name="kindle_empty_pdocs">لم يتم العثور على مستندات شخصية (Cloud / Send to Kindle) في هذا الحساب.</string>
+    <string name="kindle_empty_generic">لم يتم اكتشاف أي كتب.</string>
+    <string name="kindle_status_excluded">مستبعد • لن تتم المزامنة</string>
+    <string name="kindle_status_in_library">موجود بالفعل في المكتبة</string>
+    <string name="kindle_error_none_detected">لم يتم اكتشاف كتب Kindle أو مستندات شخصية في هذه الصفحة. تأكد من ظهور مكتبتك.</string>
+    <string name="kindle_error_none_to_sync">لا توجد كتب Kindle للمزامنة.</string>
+    <string name="kindle_preparing_sync">جارٍ التحضير للمزامنة…</string>
+    <string name="kindle_error_generic">حدث خطأ أثناء مزامنة Kindle.</string>
+    <string name="kindle_progress_enriching">جارٍ الاستيراد وجلب البيانات الوصفية (%1$d/%2$d)…</string>
+    <string name="kindle_sync_summary_base">اكتملت مزامنة Kindle: تمت إضافة %1$d، وتحديث %2$d</string>
+    <string name="kindle_sync_summary_excluded">، واستبعاد %1$d</string>
+    <string name="kindle_sync_summary_removed">، وإزالة %1$d</string>
+    <string name="kindle_js_scan_source">جارٍ مسح %1$s (%2$d)…</string>
+    <string name="kindle_js_scan_store">جارٍ مسح متجر Kindle…</string>
+    <string name="kindle_js_scan_pdocs">جارٍ مسح المستندات الشخصية (Cloud)…</string>
+    <string name="kindle_js_scan_mycd_source">جارٍ مسح محتوى Amazon — %1$s (%2$d)…</string>
+    <string name="kindle_js_scan_mycd_store">جارٍ مسح محتوى Amazon — متجر Kindle…</string>
+    <string name="kindle_js_scan_mycd_pdocs">جارٍ مسح محتوى Amazon — المستندات الشخصية…</string>
+    <string name="kindle_js_extracting_dom">جارٍ استخراج العناصر من محتوى Amazon…</string>
+    <string name="kindle_js_wrong_page_pdocs">تعرض هذه الصفحة مشتريات متجر Kindle بينما خيار «المستندات الشخصية (Cloud)» هو المفعّل فقط. انتقل إلى «المستندات الشخصية» أو فعّل متجر Kindle في الإعدادات.</string>
+    <string name="kindle_js_wrong_page_store">تعرض هذه الصفحة المستندات الشخصية بينما خيار «متجر Kindle» هو المفعّل فقط. انتقل إلى «الكتب المشتراة» أو فعّل المستندات الشخصية في الإعدادات.</string>
+    <string name="kindle_js_visual_scan">جارٍ فحص تخطيط مكتبة Kindle…</string>
+    <string name="kindle_js_loading_titles">جارٍ تحميل العناوين (تم اكتشاف %1$d)…</string>
+    <string name="kindle_js_session_expired">انتهت صلاحية جلسة Amazon. يُرجى تسجيل الدخول مجددًا وإعادة المسح.</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_subtitle">الحسابات، التفضيلات وحول التطبيق</string>
+    <string name="settings_group_accounts">الحسابات والمزامنة</string>
+    <string name="settings_drive_title">Google Drive (نسخ احتياطي تلقائي)</string>
+    <string name="settings_drive_connected_time">متصل • آخر مزامنة: %1$s</string>
+    <string name="settings_drive_connected_email">متصل • %1$s</string>
+    <string name="settings_drive_disconnected">غير متصل • نسخ احتياطي محلي فقط</string>
+    <string name="settings_kindle_sub_never">لم تتم المزامنة بعد • %1$s</string>
+    <string name="settings_kindle_sources_both">المتجر + السحابة</string>
+    <string name="settings_kindle_sources_none">لا يوجد مصدر</string>
+    <string name="settings_group_data">المكتبة والبيانات</string>
+    <string name="settings_import_export_title">استيراد / تصدير يدوي</string>
+    <string name="settings_import_export_sub">ملف JSON كامل، CSV (Excel) وأرشيف ZIP</string>
+    <string name="settings_recalc_title">إعادة حساب تقديرات إعادة البيع</string>
+    <string name="settings_recalc_running">جارٍ إعادة حساب القيمة السوقية…</string>
+    <string name="settings_recalc_sub">تحديث قيمة الكتب المستعملة في مكتبتك بالكامل</string>
+    <string name="settings_group_appearance">المظهر والتفضيلات</string>
+    <string name="settings_display_mode">وضع العرض</string>
+    <string name="settings_color_theme">لوحة الألوان</string>
+    <string name="settings_font_style">نمط الخط</string>
+    <string name="settings_group_connectors">الموصلات المتقدمة (استضافة ذاتية)</string>
+    <string name="settings_self_hosted_servers">خوادم مستضافة ذاتيًا</string>
+    <string name="settings_abs_connected_short">Audiobookshelf متصل</string>
+    <string name="settings_abs_optional">اختياري (Audiobookshelf)</string>
+    <string name="settings_syncing_progress">جارٍ المزامنة…</string>
+    <string name="settings_abs_connected_summary">متصل • %1$s</string>
+    <string name="settings_abs_connected_user">متصل (%1$s)</string>
+    <string name="settings_abs_configured">مُعدّ</string>
+    <string name="settings_abs_not_configured">غير مُعدّ</string>
+    <string name="settings_group_about">التطبيق وحول</string>
+    <string name="settings_privacy_title">سياسة الخصوصية</string>
+    <string name="settings_privacy_sub">معالجة البيانات والوصول إلى Google Drive</string>
+    <string name="settings_terms_title">شروط الاستخدام</string>
+    <string name="settings_terms_sub">الشروط والأحكام الخاصة بـ Litera</string>
+    <string name="settings_support_title">التواصل مع الدعم / الإبلاغ عن خطأ</string>
+    <string name="settings_support_sub">إرسال رسالة بريد إلكتروني تتضمن معلومات الجهاز</string>
+    <string name="settings_support_email_body">مرحبًا فريق Litera،\n\nصف سؤالك أو المشكلة التي تواجهها:\n\n---\nالجهاز: %1$s %2$s\nAndroid: %3$s (SDK %4$d)\nالتطبيق: Litera v%5$s (%6$d)</string>
+    <string name="settings_support_email_subject">[Litera v%1$s] الدعم / الملاحظات</string>
+    <string name="settings_no_email_app">لم يتم العثور على تطبيق بريد إلكتروني.</string>
+    <string name="settings_rate_title">تقييم Litera على Play Store</string>
+    <string name="settings_rate_sub">ادعم التطوير بكتابة مراجعة</string>
+    <string name="settings_changelog_title">ما الجديد (سجل التغييرات)</string>
+    <string name="settings_changelog_sub">تاريخ تحديثات Litera</string>
+    <string name="settings_updates_title">التحديثات</string>
+    <string name="settings_version_update_avail">الإصدار %1$s • يتوفر v%2$s</string>
+    <string name="settings_version_label">الإصدار %1$s</string>
+    <string name="settings_checking_short">جارٍ الفحص…</string>
+    <string name="settings_check_btn">فحص</string>
+    <string name="settings_already_up_to_date">تطبيق Litera v%1$s محدّث بالفعل إلى آخر إصدار.</string>
+    <string name="settings_open_link_failed">تعذّر فتح الرابط.</string>
+    <string name="drive_sheet_title">Google Drive والنسخ الاحتياطي التلقائي</string>
+    <string name="backup_ready">جاهز للنسخ الاحتياطي</string>
+    <string name="backup_none">لم يتم إجراء أي نسخ احتياطي بعد</string>
+    <string name="drive_last_local">آخر نسخة محلية: %1$s</string>
+    <string name="drive_last_sync">آخر مزامنة مع Drive: %1$s</string>
+    <string name="drive_connect_btn">تسجيل الدخول باستخدام Google</string>
+    <string name="drive_disconnect_btn">فصل الحساب (%1$s)</string>
+    <string name="drive_backup_now_btn">نسخ احتياطي الآن</string>
+    <string name="drive_searching_short">جارٍ البحث…</string>
+    <string name="drive_restore_btn">استعادة من Drive</string>
+    <string name="drive_picker_title">اختر نسخة احتياطية من Drive</string>
+    <string name="drive_picker_master_empty">النسخة الاحتياطية الأساسية الحالية فارغة (0 كتاب). اختر نسخة غير فارغة أدناه لاستعادة كتبك.</string>
+    <string name="drive_picker_empty_suffix"> • فارغة (0 كتاب)</string>
+    <string name="drive_picker_latest_suffix"> • أحدث حالة</string>
+    <string name="drive_backup_master_dated">النسخة الأساسية (%1$s)</string>
+    <string name="drive_backup_master">النسخة الأساسية</string>
+    <string name="drive_backup_dated">نسخة بتاريخ %1$s</string>
+    <string name="drive_backup_at">نسخة احتياطية (%1$s)</string>
+    <string name="abs_sheet_connected_user">متصل: %1$s</string>
+    <string name="abs_sheet_sub">إعداد مزامنة الكتب المسموعة</string>
+    <string name="abs_server_url_label">رابط الخادم (URL)</string>
+    <string name="abs_api_key_label">مفتاح API (Bearer Token)</string>
+    <string name="abs_api_key_hint">الصق رمز Audiobookshelf الخاص بك</string>
+    <string name="abs_hide_key_cd">إخفاء مفتاح API</string>
+    <string name="abs_show_key_cd">إظهار مفتاح API</string>
+    <string name="abs_testing_short">جارٍ الاختبار…</string>
+    <string name="abs_test_connection">اختبار الاتصال</string>
+    <string name="abs_sync_now">مزامنة الآن</string>
+    <string name="abs_libraries_title">المكتبات الصوتية المراد مزامنتها</string>
+    <string name="abs_auto_sync_title">مزامنة تلقائية عند التشغيل</string>
+    <string name="abs_auto_sync_sub">تحديث كتبك المسموعة وتقدّم الاستماع في الخلفية</string>
+    <string name="abs_last_sync_at">آخر مزامنة ABS: %1$s</string>
+    <string name="abs_reset_btn">مسح مفتاح API وإعادة التعيين</string>
+    <string name="kindle_last_sync_at">آخر مزامنة Kindle: %1$s</string>
+    <string name="kindle_sheet_sub">مزامنة يدوية عبر جلسة Amazon Kindle الخاصة بك.</string>
+    <string name="kindle_store_books_title">الكتب المشتراة (متجر Kindle)</string>
+    <string name="kindle_store_books_sub">الكتب الإلكترونية المشتراة أو المستعارة على Amazon</string>
+    <string name="kindle_pdocs_title">المستندات الشخصية (Cloud / Send to Kindle)</string>
+    <string name="kindle_pdocs_sub">ملفات EPUB المرسلة عبر بريد @kindle.com أو Send to Kindle</string>
+    <string name="kindle_enable_source_hint">فعّل مصدرًا واحدًا على الأقل لبدء المزامنة.</string>
+    <string name="kindle_sync_cta">مزامنة كتب Kindle الخاصة بي</string>
+    <string name="import_export_sheet_title">استيراد وتصدير يدوي</string>
+    <string name="import_export_json">JSON كامل</string>
+    <string name="import_export_csv">CSV (Excel / الجداول)</string>
+    <string name="import_export_zip">أرشيف ZIP (+ الأغلفة)</string>
+    <string name="color_theme_sheet_desc">خصّص لوحة ألوان Litera. يجمع مظهر «أنثراسيت» بين الخلفية الفحمية الداكنة واللمسات الكهرمانية الدافئة.</string>
+    <string name="font_style_sheet_desc">اختر نمط الخط المستخدم للعناوين وبطاقات القراءة.</string>
+    <string name="changelog_dialog_title">ما الجديد في Litera</string>
+    <string name="changelog_entry_header">%1$s (%2$s)</string>
+    <string name="diag_dialog_title">التشخيص والمعلومات التقنية</string>
+    <string name="diag_drive_folder">مجلد Drive الشخصي: /Litera (المعرّف: %1$s)</string>
+    <string name="diag_drive_folder_pending">يُنشأ عند أول مزامنة</string>
+    <string name="diag_update_source">مصدر التحديثات (APK): GitHub Releases (Meresis/Litera)</string>
+    <string name="diag_package">حزمة Android: %1$s</string>
+    <string name="diag_sha1">بصمة SHA-1 للإصدار: %1$s</string>
+    <string name="diag_build">البناء: v%1$s (الرمز %2$d)</string>
+    <string name="settings_vm_drive_connected">تم ربط Google Drive!</string>
+    <string name="settings_vm_drive_authorized">تم تفويض Google Drive!</string>
+    <string name="settings_vm_drive_disconnected">تم فصل حساب Google Drive.</string>
+    <string name="settings_vm_backup_started">بدأ النسخ الاحتياطي…</string>
+    <string name="settings_vm_no_drive_backup">لم يتم العثور على نسخة احتياطية في Google Drive.</string>
+    <string name="settings_vm_list_backups_error">تعذّر سرد النسخ الاحتياطية في Google Drive.</string>
+    <string name="settings_vm_restore_failed">فشلت الاستعادة من Google Drive.</string>
+    <string name="settings_vm_open_target_error">تعذّر فتح الملف الهدف</string>
+    <string name="settings_vm_read_file_error">تعذّرت قراءة الملف</string>
+    <string name="settings_vm_export_json_ok">اكتمل تصدير JSON.</string>
+    <string name="settings_vm_export_json_err">خطأ في تصدير JSON: %1$s</string>
+    <string name="settings_vm_import_json_err">خطأ في استيراد JSON: %1$s</string>
+    <string name="settings_vm_export_csv_ok">اكتمل تصدير CSV.</string>
+    <string name="settings_vm_export_csv_err">خطأ في تصدير CSV: %1$s</string>
+    <string name="settings_vm_import_csv_err">خطأ في استيراد CSV: %1$s</string>
+    <string name="settings_vm_open_zip_error">تعذّر فتح الأرشيف الهدف</string>
+    <string name="settings_vm_read_zip_error">تعذّرت قراءة الأرشيف</string>
+    <string name="settings_vm_export_zip_ok">تم تصدير أرشيف ZIP الكامل.</string>
+    <string name="settings_vm_export_zip_err">خطأ في تصدير ZIP: %1$s</string>
+    <string name="settings_vm_import_zip_err">خطأ في استيراد ZIP: %1$s</string>
+    <string name="settings_vm_abs_no_audio_lib">لم يتم اكتشاف أي مكتبة صوتية</string>
+    <string name="settings_vm_abs_connected">متصل بصفتك %1$s (%2$s)</string>
+    <string name="settings_vm_abs_connect_failed">فشل الاتصال بـ Audiobookshelf</string>
+    <string name="settings_vm_abs_error">خطأ Audiobookshelf: %1$s</string>
+    <string name="settings_vm_abs_reset">تمت إعادة تعيين إعدادات Audiobookshelf.</string>
+    <string name="settings_vm_kindle_error">خطأ Kindle: %1$s</string>
+    <string name="settings_vm_kindle_cookies_cleared">تم مسح جلسة Amazon وملفات تعريف ارتباط Kindle.</string>
+    <string name="settings_vm_recalc_error">حدث خطأ أثناء إعادة حساب التقديرات.</string>
+    <string name="error_unknown">غير معروف</string>
+    <string name="worker_backup_running">النسخ الاحتياطي قيد التنفيذ…</string>
+    <string name="worker_backup_drive_ok">النسخ المحلي + Google Drive ناجح (%1$d كتاب%2$s)</string>
+    <string name="worker_backup_drive_error_fallback">خطأ في Drive</string>
+    <string name="worker_backup_drive_pending">النسخ المحلي ناجح (%1$d كتاب) • Drive قيد الانتظار: %2$s</string>
+    <string name="worker_backup_local_only">النسخ المحلي ناجح (%1$d كتاب) • Drive غير متصل</string>
+    <string name="worker_backup_error">خطأ في النسخ الاحتياطي: %1$s</string>
+    <string name="drive_not_authenticated">حساب Google غير مسجّل الدخول</string>
+    <string name="drive_session_expired">انتهت صلاحية جلسة Google. أعد ربط حساب Drive من الإعدادات.</string>
+    <string name="drive_connect_first">اربط حساب Google Drive أولًا من الإعدادات.</string>
+    <string name="drive_backup_empty_books">هذه النسخة الاحتياطية لا تحتوي على أي كتب.</string>
+    <string name="drive_backup_not_found">لم يتم العثور على نسخة احتياطية لـ Litera في مجلد Google Drive.</string>
+    <string name="drive_backup_no_valid_books">لم يتم العثور على نسخة احتياطية تحتوي على كتب في Google Drive.</string>
+    <string name="drive_restore_ok">اكتملت الاستعادة من Google Drive (%1$d كتاب)</string>
+    <string name="drive_auth_cancelled_detailed">تم إلغاء تسجيل الدخول أو رفضه من Google Play Services (resultCode=%1$d). إذا لم تظهر نافذة اختيار الحساب، فتحقّق من Google Cloud Console: عميل Android OAuth لـ %2$s، وبصمة SHA-1 %3$s، وتفعيل Google Drive API، وإضافة مستخدم الاختبار.</string>
+    <string name="drive_auth_consent_null">شاشة موافقة Google Drive غير متاحة (PendingIntent فارغ).</string>
+    <string name="drive_auth_default_account">حساب Google مفوّض</string>
+    <string name="drive_auth_empty_token">أرجعت Google Play Services رمز OAuth2 فارغًا لـ Google Drive.</string>
+    <string name="drive_auth_play_cancelled">تم إلغاء طلب Google Play Services.</string>
+    <string name="auth_err_timeout">انتهت مهلة الاتصال بـ Google (15 ث). تحقّق من اتصال الإنترنت وGoogle Play Services.</string>
+    <string name="auth_err_generic">خطأ في الاتصال بـ Google: %1$s</string>
+    <string name="auth_err_dev">خطأ في Google Sign-In (الرمز 10: DEVELOPER_ERROR) — تحقّق من اسم الحزمة وبصمة SHA-1 في Google Cloud Console%1$s.</string>
+    <string name="auth_err_network">خطأ شبكة في Google (الرمز 7: NETWORK_ERROR) — تحقّق من اتصالك بالإنترنت.</string>
+    <string name="auth_err_canceled">تم إلغاء تسجيل الدخول (الرمز %1$d: %2$s).</string>
+    <string name="auth_err_sign_in_failed">فشل Google Sign-In (الرمز 12500: SIGN_IN_FAILED) — تحقّق من شاشة موافقة OAuth وأضف حسابك كمستخدم اختبار في Google Cloud Console%1$s.</string>
+    <string name="auth_err_sign_in_required">لا يوجد حساب Google مفوّض (الرمز 4: SIGN_IN_REQUIRED) — أضف حساب Google إلى الجهاز أو تحقّق من عميل Android OAuth.</string>
+    <string name="auth_err_other">خطأ في Google Sign-In (الرمز %1$d: %2$s)%3$s</string>
+    <string name="update_no_internet">لا يوجد اتصال بالإنترنت للتحقق من التحديثات.</string>
+    <string name="update_check_failed">تعذّر التحقق من التحديثات على GitHub: %1$s</string>
+    <string name="update_network_error">خطأ في الشبكة</string>
+    <string name="update_download_http_error">فشل التنزيل (HTTP %1$d)</string>
+    <string name="update_download_empty_body">استجابة فارغة من GitHub Releases</string>
+    <string name="update_download_failed">فشل تنزيل التحديث.</string>
+    <string name="update_dialog_title">تحديث v%1$s</string>
+    <string name="update_version_transition">المثبّت: v%1$s ← المتاح: v%2$s</string>
+    <string name="update_default_notes">يتوفر إصدار جديد على GitHub Releases (Meresis/Litera). يتم الحفاظ على جميع بياناتك المحلية والأغلفة.</string>
+    <string name="update_whats_new_label">ما الجديد</string>
+    <string name="update_downloading_title">جارٍ تنزيل v%1$s</string>
+    <string name="update_downloading_pct">%1$d%% • %2$s / %3$s</string>
+    <string name="update_downloading_bytes">تم تنزيل %1$s…</string>
+    <string name="update_perm_title">إذن مطلوب</string>
+    <string name="update_ready_title">جاهز لتثبيت v%1$s</string>
+    <string name="update_perm_body">اسمح بتثبيت التطبيقات من مصادر غير معروفة لتطبيق Litera في إعدادات Android، ثم عد إلى هنا لإكمال التحديث.</string>
+    <string name="update_ready_body">ملف APK (%1$s) جاهز. اضغط على «تثبيت» إذا لم يفتح مثبّت النظام تلقائيًا.</string>
+    <string name="abs_err_missing_key">مفتاح Audiobookshelf API مفقود.</string>
+    <string name="abs_err_auth_rejected">تم رفض مفتاح API (HTTP %1$d). تحقّق من رمز Bearer الخاص بك.</string>
+    <string name="abs_err_not_found">نقطة النهاية غير موجودة (HTTP 404). تحقّق من رابط خادم Audiobookshelf.</string>
+    <string name="abs_err_server">خطأ في خادم Audiobookshelf (HTTP %1$d).</string>
+    <string name="abs_err_unexpected">استجابة غير متوقعة من Audiobookshelf (HTTP %1$d).</string>
+    <string name="abs_err_invalid_url">رابط غير صالح: يجب أن يبدأ بـ http:// أو https://</string>
+    <string name="abs_err_unknown_host">لم يتم العثور على الخادم: تحقّق من العنوان أو اتصالك.</string>
+    <string name="abs_err_timeout">انتهت مهلة الاتصال بـ Audiobookshelf.</string>
+    <string name="abs_err_ssl">خطأ في شهادة SSL/TLS أثناء الاتصال الآمن.</string>
+    <string name="abs_default_library_name">المكتبة الصوتية</string>
+    <string name="abs_sync_enter_url">أدخل رابط خادم Audiobookshelf الخاص بك.</string>
+    <string name="abs_sync_enter_key">أدخل مفتاح API الخاص بك (Bearer Token).</string>
+    <string name="abs_sync_already_running">المزامنة قيد التشغيل بالفعل</string>
+    <string name="abs_sync_not_configured">Audiobookshelf غير مُعدّ</string>
+    <string name="abs_sync_configure_first">قم بإعداد رابط ومفتاح Audiobookshelf أولًا.</string>
+    <string name="abs_sync_auto_skipped">تم تخطي المزامنة التلقائية (معطّلة أو لا يوجد اتصال)</string>
+    <string name="abs_sync_connecting">جارٍ الاتصال بـ Audiobookshelf…</string>
+    <string name="abs_sync_no_book_libs">لم يتم العثور على مكتبة كتب مسموعة على خادم Audiobookshelf هذا.</string>
+    <string name="abs_sync_importing_item">جارٍ استيراد %1$d/%2$d: %3$s</string>
+    <string name="abs_sync_failed">حدث خطأ أثناء مزامنة Audiobookshelf.</string>
+    <string name="abs_sync_summary_text">تمت مزامنة %1$d • أُضيف %2$d • حُدّث %3$d</string>
+    <string-array name="changelog_v5_9">
+        <item>تدويل كامل (i18n) لتطبيق Litera بـ 11 لغة: الفرنسية والإنجليزية والألمانية والإسبانية والبرتغالية والإيطالية والروسية والصينية المبسطة واليابانية والتركية والعربية (مع دعم أصيل لاتجاه RTL)</item>
+        <item>محدّد جديد لخيار «اللغة» في الإعدادات ← المظهر والتفضيلات (لغة النظام + تبديل فوري عبر AppCompat)</item>
+        <item>تنسيق محلّي للتواريخ والأرقام والرسوم البيانية وأسعار اليورو وصيغ الجمع وعناصر واجهة مرنة دون اقتصاص النصوص، مع سجل تغييرات مترجم داخل التطبيق</item>
+    </string-array>
+    <string-array name="changelog_v5_8">
+        <item>عزل صارم لقائمة الأمنيات: استبعاد الكتب والقصص المصورة والكتب المسموعة المصنّفة «قائمة الأمنيات (للشراء)» من السلاسل والرفوف والمكتبة وقائمة القراءة</item>
+        <item>في تفاصيل السلسلة، لم تعد المجلدات المفقودة المضافة إلى قائمة الأمنيات تُحتسب كمملوكة وتعرض شارة «في قائمة الأمنيات» حتى يتم شراؤها</item>
+    </string-array>
+    <string-array name="changelog_v5_7">
+        <item>نقل التحديثات التلقائية واليدوية إلى GitHub Releases (Meresis/Litera)</item>
+        <item>فحص صامت عند التشغيل مع ذاكرة تخزين مؤقت لمدة ساعتين، ونافذة ملاحظات الإصدار بتصميم Material Design 3، وتنزيل مع شريط تقدّم، وتأجيل «لاحقًا» لمدة 24 ساعة مع شارة لطيفة في الإعدادات</item>
+    </string-array>
+    <string-array name="changelog_v5_6">
+        <item>الشعار الرسمي الجديد لتطبيق Litera على Android (أيقونة متكيّفة لجميع الكثافات، أيقونة دائرية، أيقونة أحادية اللون لـ Android 13+ وشعار شاشة الترحيب)</item>
+    </string-array>
+    <string-array name="changelog_v5_5">
+        <item>إضافة خيارات الفرز في تبويب السلاسل (لكل من السلاسل والرفوف): الاسم أ–ي / ي–أ، المضافة حديثًا، عدد الكتب، المؤلف، السنة، التقييم، سعر الشراء، قيمة إعادة البيع، وتقدّم القراءة</item>
+    </string-array>
+    <string-array name="changelog_v5_4">
+        <item>خيارات فرز كاملة في تبويب قائمة القراءة مطابقة للمكتبة (العنوان أ–ي، المؤلف أ–ي، السنة، التقييم، سعر الشراء، قيمة إعادة البيع إلى جانب الأولوية اليدوية، المضافة حديثًا، الطول/الصفحات، التصنيف، والصيغة في تبويبي للقراءة وقائمة الأمنيات)</item>
+    </string-array>
+    <string-array name="changelog_v5_3">
+        <item>استعادة الفحص التلقائي للتحديثات عند التشغيل وزر «فحص» اليدوي في الإعدادات</item>
+    </string-array>
+    <string-array name="changelog_v5_2">
+        <item>إضافة التصنيف الأدبي «رومانسية عيد الميلاد» ورفّ مخصّص له عبر محدّدات الكتالوج وتوحيد البيانات من الواجهات البرمجية والاكتشاف التلقائي والإحصائيات والفلاتر</item>
+    </string-array>
+    <string-array name="changelog_v5_1">
+        <item>الهوية البصرية: استعادة اسم «Litera» في الترويسة الرئيسية للمكتبة وإزالة شارات رقم الإصدار من شاشة تفاصيل الكتاب والواجهة الرئيسية</item>
+        <item>فلاتر منطقية جديدة في قائمة القراءة: البحث عن مؤلف واختياره، الحالة/التوفّر (للقراءة، قيد القراءة، مُعار)، الصيغة (ورقي، EPUB، صوتي)، الطول التقديري (قصير/متوسط/طويل)، السلسلة، والرف مع عدّاد النتائج وزر إعادة التعيين</item>
+        <item>تحسين الأداء: نقل تحليلات الإحصائيات وتصفية قائمة القراءة والسلاسل إلى Dispatchers.Default مع التخزين المؤقت والتمثيل الافتراضي عبر LazyColumn وحفظ الرسوم البيانية لمنع التقطّع عند تبديل التبويبات</item>
+    </string-array>
+    <string-array name="changelog_v5_0">
+        <item>إعادة تصميم شاملة وفق Material Design 3 (لوحة ألوان الأنثراسيت الفحمي والكهرماني، خط Plus Jakarta Sans، ترويسات قابلة للطي عند التمرير، وزر FAB ديناميكي)</item>
+        <item>المكتبة: شريط بحث مع ماسح ISBN مباشر، شرائح تصفية للنوع والصيغة مع نوافذ سفلية، أغلفة متكيّفة بنسبة 1:1 (صوتي) و2:3 (كتب/قصص مصورة)، وشارات حالة دلالية</item>
+        <item>قائمة القراءة: إيماءات السحب (بدء القراءة / تمت قراءته)، إعادة الترتيب بالسحب والإفلات، وحالة فارغة مُحسّنة لقائمة الأمنيات</item>
+        <item>السلاسل والرفوف: توحيد ترتيب التبويبات مع قائمة القراءة، زر FAB سياقي (سلسلة جديدة / رف جديد)، وإصلاح عرض عناوين الكتب أسفل الأغلفة على الرفوف</item>
+        <item>الإحصائيات والبيانات: توحيد التصنيفات الأدبية (استبعاد صيغ Audio/EPUB عبر ترحيل قاعدة البيانات)، فصل صارم بين الصيغة والمصادر، لوحة ألوان فئوية للمخططات الحلقية، وإظهار القيم على الأعمدة</item>
+        <item>الجاهزية لـ Play Store وشاشة الترحيب: شاشة ترحيب تفاعلية (صيغ القراءة، المظهر، المسح/الاستيراد) بالإضافة إلى روابط الدعم وسياسة الخصوصية والشروط وتقييم المتجر</item>
+    </string-array>
+    <string-array name="changelog_v4_18">
+        <item>سمات ألوان جديدة في الإعدادات: الافتراضي (اللوحة الأصلية)، محايد (رمادي أردوازي وكتان)، أزرق منتصف الليل (كحلي وفولاذي وكونياك)، وأنثراسيت (فحمي داكن مع كهرماني دافئ)</item>
+        <item>خطوط قابلة للتخصيص في المظهر: الافتراضي (Playfair + Plus Jakarta Sans)، عصري (Plus Jakarta Sans بالكامل)، كلاسيكي (Playfair + Serif)، واستوديو (أحادي العرض + Jakarta)</item>
+    </string-array>
+    <string-array name="changelog_v4_17">
+        <item>محرّك بحث مشترك للأغلفة (searchBookCovers): يستخدم الاستيراد التلقائي للمستندات الشخصية الآن المحرّك متعدد المصادر نفسه كما في «البحث عن غلاف آخر» (Goodreads ← Apple Books ← Google Books ← Open Library ← ISBN)</item>
+        <item>سلسلة استعلامات متدرّجة من 3 مراحل مشتركة بين الاستيراد التلقائي والبحث اليدوي عن الأغلفة</item>
+    </string-array>
+    <string-array name="changelog_v4_16">
+        <item>مستندات Kindle الشخصية: إصلاح تنزيل الأغلفة (ترميز Google Books، أولوية سريعة لـ Apple Books / Google Books / Open Library، وتصفية الصور المصغّرة الافتراضية MYCD)</item>
+        <item>مسار تدريجي لجلب البيانات الوصفية مقاوم لانتهاء المهلة (findBestMatchForTitleAuthor) عبر Google Books وApple Books FR وOpen Library وBnF</item>
+        <item>تحسين cleanBookTitleAndAuthor: فواصل النقاط، إزالة البريد الإلكتروني، فصل «المؤلف - العنوان»، وتطبيع حالة الأحرف دون اتصال بالإنترنت</item>
+    </string-array>
+    <string-array name="changelog_v4_15">
+        <item>إصلاح تبويبات Kindle: عرض «Kindle Cloud» أولًا بشكل افتراضي وتحميل المستندات الشخصية (pdocs) دائمًا في «محتوى Amazon»، مع إخفاء شريط التبويبات عند تفعيل مصدر واحد فقط</item>
+        <item>إثراء تلقائي للمستندات الشخصية: تنظيف متقدّم للعنوان والمؤلف، بحث شامل عن البيانات الوصفية، وتنزيل الأغلفة عالية الدقة محليًا مع متابعة التقدّم مباشرة</item>
+        <item>إجراء «تحديد الكل / إلغاء تحديد الكل» في قائمة المسح مع فلاتر الجديدة / المستوردة مسبقًا وتأكيد الحذف المحلي الجماعي</item>
+    </string-array>
+    <string-array name="changelog_v4_14">
+        <item>مزامنة Kindle: يفتح تبويب «محتوى Amazon» الآن مباشرة على القسم المطابق (المستندات الشخصية عند تفعيل مستندات السحابة فقط)</item>
+        <item>استخراج أكثر موثوقية لمحتوى Amazon يدعم GetContentOwnershipData ومراقب الشبكة السلبي والبديل عبر React DOM</item>
+    </string-array>
+    <string-array name="changelog_v4_13">
+        <item>مزامنة Kindle موحّدة (المتجر + السحابة / Send to Kindle): جلب الكتب المشتراة (EBOK) والمستندات الشخصية (PDOC) في جلسة Amazon واحدة</item>
+        <item>حفظ مفاتيح المصادر في إعدادات Amazon وشاشة مراجعة موحّدة مع فلاتر المتجر/السحابة، وقائمة الاستبعاد، والحذف المحلي</item>
+        <item>تنظيف أسماء ملفات EPUB وتخزين معرّفات PDOC دون تعارض عبر ترحيل شفاف لقاعدة Room (v7 ← v8)</item>
+    </string-array>
+    <string-array name="changelog_v4_12">
+        <item>مزامنة Kindle يدوية من خطوتين: يفتح زر «مسح / جلب القائمة» قائمة الكتب الإلكترونية المكتشفة للمراجعة قبل المزامنة</item>
+        <item>قائمة استبعاد دائمة لـ Kindle: تبقى العناصر المحددة محفوظة عبر عمليات المزامنة مع خيار إزالة الكتب المستبعدة الموجودة مسبقًا</item>
+        <item>إعدادات Audiobookshelf: عرض حالة المزامنة في سطر واحد مع نقاط حذف لمنع اهتزاز التخطيط أثناء الاستيراد</item>
+    </string-array>
+    <string-array name="changelog_v4_11">
+        <item>نقل مزامنة Kindle إلى شاشة كاملة مخصّصة في التنقل الرئيسي حتى لا تنقطع أزرار الإجراءات أبدًا</item>
+        <item>عارض WebView بارتفاع كامل لـ Kindle مع تبديل بنقرة واحدة بين «Kindle Cloud» و«محتوى Amazon»</item>
+    </string-array>
+    <string-array name="changelog_v4_10">
+        <item>إصلاح WebView لـ Kindle: إخلاء الشريط السفلي أعلى شريط تنقل Android، التحميل بوكيل مستخدم سطح المكتب في kindle-library، ومفتاح read.amazon.com</item>
+        <item>استخراج Kindle على مستويين باستخدام واجهة /kindle-library/search المقسمة إلى صفحات مع بديل DOM المرئي</item>
+    </string-array>
+    <string-array name="changelog_v4_9">
+        <item>مزامنة Kindle (Amazon) عبر WebView مدمج مع جلسة دائمة والتحقق بخطوتين (2FA)، وإزالة التكرار، والحفاظ على التقييمات والملاحظات والرف والأسعار</item>
+        <item>إعادة تصميم الإعدادات بشكل مريح في 4 مجموعات Material 3 مع نوافذ سفلية مخصّصة</item>
+    </string-array>
+    <string-array name="changelog_v4_8">
+        <item>تكامل كامل مع واجهة Audiobookshelf: تشفير مفتاح API عبر AndroidKeyStore، اختبار الاتصال عبر /api/me، واختيار المكتبات الصوتية</item>
+        <item>محرّك مزامنة Audiobookshelf مع إزالة التكرار، تحديث البيانات مع الحفاظ على الحقول الشخصية، ربط السلاسل، حفظ الأغلفة محليًا وفي Drive، ومزامنة غير معطّلة عند التشغيل</item>
+        <item>تتبّع تلقائي لتقدّم الاستماع، وشارة Audiobookshelf، واختصار «فتح في Audiobookshelf»</item>
+        <item>ترحيل شفاف لقاعدة Room (v6 ← v7) بإضافة absItemId وprogressPercent وlastAbsSyncAt</item>
+    </string-array>
+    <string-array name="changelog_v4_7">
+        <item>تبويب السلاسل: تبويب فرعي جديد «الرفوف» يعرض جميع الرفوف المُعدّة (ورقية ورقمية)، مع عرض السلاسل أولًا بشكل افتراضي</item>
+        <item>إصلاح: تظهر الكتب المسموعة المضافة حديثًا الآن بشكل صحيح ضمن تبويب «صوتي»</item>
+    </string-array>
+    <string-array name="changelog_v4_6">
+        <item>تبويب السلاسل مخصّص 100% لسلاسل الكتب (تظهر العناوين الرقمية وكتب Kindle المنتمية إلى سلسلة مباشرة ضمن السلاسل)</item>
+        <item>أصبحت الرفوف فلترًا مستقلًا في المكتبة صالحًا للكتب الورقية والرقمية على حد سواء</item>
+    </string-array>
+    <string-array name="changelog_v4_5">
+        <item>حماية الإدخالات المضافة يدويًا أو المستوردة من Amazon: التحديث يحدّث الأسعار فقط دون الكتابة فوق البيانات الوصفية المخصّصة</item>
+        <item>ترحيل شفاف لقاعدة Room (v4 ← v5) بإضافة علامة metadataLocked</item>
+    </string-array>
+    <string-array name="changelog_v4_4">
+        <item>إصلاح تحليل العنوان والعنوان الفرعي لمنع الأوصاف العامة من استبدال العنوان الرئيسي</item>
+        <item>حقل مخصّص لـ «العنوان الفرعي» في المحرّر مع تبديل بنقرة واحدة بين العنوان ↔ العنوان الفرعي</item>
+        <item>فحص صارم لتوافق سعر الناشر مع الصيغة المختارة مع تصحيح السعر الافتراضي بنقرة واحدة</item>
+    </string-array>
+    <string-array name="changelog_v4_3">
+        <item>جدول أسعار ناشر افتراضية حسب الصيغة مع وسم «تقديري» وتعبئة مسبقة قابلة للتعديل للسعر المدفوع</item>
+        <item>مقدّر إعادة بيع مطوّر: تصفية القيم الشاذة، حساب الوسيط، سقف 75% من سعر الجديد (باستثناء طبعات الهواة)، وتقدير بديل حسب الحالة</item>
+        <item>إصلاح اكتشاف الاستيراد في Amazon WebView للروابط المحمولة (/gp/aw/d/ و/gp/product/ وamzn.eu/d/)</item>
+    </string-array>
+    <string-array name="changelog_v4_2">
+        <item>إبراز حقل التصنيف الأدبي في شاشات العرض والتعديل مع قائمة منسدلة للتصنيفات الشائعة وإدخال مخصّص</item>
+        <item>محدّد رفوف متوافق مع التصنيف الأدبي مع اقتراح تلقائي بناءً على التصنيف الأساسي</item>
+        <item>تبسيط الصيغة الرقمية مع تحديد Kindle افتراضيًا، وقائمة سوداء لدور النشر لمنع السلاسل الخاطئة</item>
+    </string-array>
+    <string-array name="changelog_v4_1">
+        <item>مركز إضافة جديد حسب نوع الإصدار: اختر كتابًا أو قصة مصورة/مانغا أو كتابًا مسموعًا قبل المسح أو البحث أو الإدخال اليدوي</item>
+        <item>اقتراحات عناوين فورية مرتّبة حسب الصلة وفئة الإصدار مع اختصار مباشر «فتح في Amazon»</item>
+        <item>مسار بيانات وصفية متخصّص حسب النوع (Google Books وBnF وBedetheque وAudible/Audnexus وApple Books وAmazon.fr)</item>
+    </string-array>
+    <string-array name="changelog_v4_0">
+        <item>إعادة بناء شاملة للسلاسل: جدول Saga مخصّص في Room، اكتشاف تلقائي متعدد المصادر، إنشاء يدوي، شاشة تفاصيل، وإضافة المجلدات المفقودة إلى قائمة الأمنيات</item>
+        <item>إدارة أصيلة للقصص المصورة / المانغا مع حقول الكاتب والرسام والتلوين وموصّل Bedetheque</item>
+        <item>دعم أصيل للكتب المسموعة عبر Audnexus وApple Books Audio FR وAmazon.fr مع الراوي والمدة والمصدر</item>
+        <item>شريط تصفية مقسّم حسب النوع (الكل / الكتب / القصص المصورة / صوتي) عبر المكتبة وقائمة القراءة والسلاسل والإحصائيات</item>
+    </string-array>
+    <string-array name="changelog_v3_8">
+        <item>مزامنة حقيقية للحذف: تُحذف أغلفة الكتب المحذوفة تلقائيًا محليًا وعلى Google Drive</item>
+        <item>استعادة موثوقة من Drive مع منتقي النسخ الاحتياطية وإعادة المحاولة التلقائية وإعادة تنزيل الأغلفة المفقودة</item>
+    </string-array>
+    <string-array name="changelog_v3_7">
+        <item>تنظيم أنظف على Google Drive: تجميع النسخ الاحتياطية JSON داخل مجلد فرعي مخصّص «Sauvegardes» إلى جانب «Couvertures»</item>
+    </string-array>
+    <string-array name="changelog_v3_6">
+        <item>نسخ احتياطي متعدد المستخدمين على Google Drive: اكتشاف وإنشاء مجلد /Litera الشخصي تلقائيًا لكل حساب مسجّل</item>
+    </string-array>
+    <string-array name="changelog_v3_5">
+        <item>تنقل مبسّط مع زر FAB قابل للطي عند التمرير، وماسح سريع بـ 3 اختصارات، ونموذج كتاب بالكشف التدريجي</item>
+    </string-array>
+    <string-array name="changelog_v3_4">
+        <item>دعم كامل لمعرّف Amazon ASIN (B0…) عبر البحث بالرمز والاكتشاف التلقائي لـ Kindle وRoom/FTS4 والنسخ الاحتياطي JSON/CSV</item>
+        <item>استيراد تفاعلي عبر Amazon WebView واكتشاف موسّع للتكرار عبر ASIN</item>
+    </string-array>
+    <string-array name="changelog_v3_3">
+        <item>سلسلة بيانات وصفية للكتب الفرنسية من 6 مصادر، فك ترميز كيانات HTML، عارض غلاف بملء الشاشة مع التكبير باللمس، وقسم نبذة ظاهر دائمًا</item>
+    </string-array>
+    <string-array name="changelog_v3_2">
+        <item>محرّك CoverResolver متعدد المصادر مع تحقق صارم ضد الصور النائبة ومنتقي غلاف بنقرة واحدة (بحث، كاميرا، معرض)</item>
+    </string-array>
+    <string-array name="changelog_v3_1">
+        <item>إصلاح تعليق Google Sign-In عبر معالجة سياق Activity، ومهلة 15 ثانية، وتشخيص تفصيلي للأخطاء</item>
+    </string-array>
+    <string-array name="changelog_v3_0">
+        <item>نظام تحديثات هوائية (OTA) داخل التطبيق مع توقيع ثابت بمفتاح الإصدار ومعالجة إذن التثبيت من مصادر غير معروفة</item>
+    </string-array>
+    <string-array name="changelog_v2_0">
+        <item>شاشة ترحيب مع الاستعادة من Drive، وقائمة مزدوجة (قائمة القراءة / قائمة الأمنيات)، وتقدير إعادة بيع الكتب المستعملة</item>
+    </string-array>
+    <string-array name="changelog_v1_0">
+        <item>بنية تعمل دون اتصال أولًا عبر Room + FTS4 + Paging 3، وماسح ISBN عبر CameraX + ML Kit، وسلسلة البيانات الوصفية، والنسخ الاحتياطي عبر Google Drive وJSON/CSV/ZIP</item>
+    </string-array>
+</resources>

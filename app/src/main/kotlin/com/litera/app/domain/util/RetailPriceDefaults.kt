@@ -110,6 +110,42 @@ object RetailPriceDefaults {
         return defaultRetailPrice(mediaType, physicalFormat, category, genres, title, publisher) to true
     }
 
+    data class RetailPriceWarningInfo(
+        val formatKey: String,
+        val minPrice: Double,
+        val maxPrice: Double,
+        val refPrice: Double,
+        val physicalFormat: PhysicalFormat? = null
+    )
+
+    fun retailPriceWarningInfo(
+        price: Double?,
+        mediaType: MediaType,
+        physicalFormat: PhysicalFormat?,
+        category: BookCategory = BookCategory.BOOK,
+        genres: List<String> = emptyList(),
+        title: String = "",
+        publisher: String? = null
+    ): RetailPriceWarningInfo? {
+        if (price == null || price <= 0.0) return null
+        val bounds = retailPriceBounds(mediaType, physicalFormat, category, genres, title, publisher)
+        if (price in bounds) return null
+        val formatKey = when {
+            mediaType == MediaType.DIGITAL -> if (category == BookCategory.AUDIOBOOK) "AUDIOBOOK" else "KINDLE"
+            physicalFormat != null -> physicalFormat.name
+            category == BookCategory.COMIC -> "COMIC"
+            else -> "BOOK"
+        }
+        val ref = defaultRetailPrice(mediaType, physicalFormat, category, genres, title, publisher)
+        return RetailPriceWarningInfo(
+            formatKey = formatKey,
+            minPrice = bounds.start,
+            maxPrice = bounds.endInclusive,
+            refPrice = ref,
+            physicalFormat = physicalFormat
+        )
+    }
+
     fun retailPriceWarning(
         price: Double?,
         mediaType: MediaType,
@@ -119,17 +155,15 @@ object RetailPriceDefaults {
         title: String = "",
         publisher: String? = null
     ): String? {
-        if (price == null || price <= 0.0) return null
-        val bounds = retailPriceBounds(mediaType, physicalFormat, category, genres, title, publisher)
-        if (price in bounds) return null
+        val info = retailPriceWarningInfo(price, mediaType, physicalFormat, category, genres, title, publisher)
+            ?: return null
         val formatName = when {
             mediaType == MediaType.DIGITAL -> if (category == BookCategory.AUDIOBOOK) "Livre audio" else "Kindle"
             physicalFormat != null -> physicalFormat.label
             category == BookCategory.COMIC -> "BD / Manga"
             else -> "Roman"
         }
-        val ref = defaultRetailPrice(mediaType, physicalFormat, category, genres, title, publisher)
-        return "Prix inhabituel pour le format $formatName (habituellement ${formatFr(bounds.start)} – ${formatFr(bounds.endInclusive)}, réf. ${formatFr(ref)})"
+        return "Prix inhabituel pour le format $formatName (habituellement ${formatFr(info.minPrice)} – ${formatFr(info.maxPrice)}, réf. ${formatFr(info.refPrice)})"
     }
 
     fun formatEuroInput(value: Double): String = String.format(Locale.US, "%.2f", value)

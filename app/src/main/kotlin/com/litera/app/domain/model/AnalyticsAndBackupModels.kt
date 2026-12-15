@@ -34,8 +34,16 @@ data class CategoryStat(
 
 data class MonthlyReadStat(
     val monthLabel: String,
-    val count: Int
+    val count: Int,
+    val yearMonthIso: String? = null
 )
+
+enum class ResaleEstimateSourceKind {
+    DIGITAL_NOT_RESALABLE,
+    NO_LISTINGS,
+    LISTING_MEDIAN,
+    MARKET_DISCOUNT
+}
 
 data class ResaleEstimate(
     val minPrice: Double,
@@ -44,7 +52,9 @@ data class ResaleEstimate(
     val sourceDescription: String,
     val sampleCount: Int,
     val isResalable: Boolean = true,
-    val updatedAt: Long = System.currentTimeMillis()
+    val updatedAt: Long = System.currentTimeMillis(),
+    val sourceKind: ResaleEstimateSourceKind = ResaleEstimateSourceKind.NO_LISTINGS,
+    val conditionDiscountPercent: Int? = null
 )
 
 data class SeriesSummary(
@@ -100,7 +110,7 @@ data class BackupStatusInfo(
     val userDriveFolderId: String? = null,
     val lastLocalBackupAt: Long? = null,
     val lastDriveBackupAt: Long? = null,
-    val lastStatusMessage: String = "Aucune sauvegarde effectuée",
+    val lastStatusMessage: String = "",
     val isSyncing: Boolean = false
 )
 

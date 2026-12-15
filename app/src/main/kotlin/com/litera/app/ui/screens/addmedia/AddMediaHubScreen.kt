@@ -61,12 +61,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.litera.app.R
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.MetadataSearchCandidate
@@ -78,6 +80,9 @@ import com.litera.app.ui.components.BookCoverImage
 import com.litera.app.ui.components.LiteraTopAppBar
 import com.litera.app.ui.components.QuickAddBookSheet
 import com.litera.app.ui.components.buildAmazonStartUrl
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedVolumeLabel
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -111,7 +116,7 @@ fun AddMediaHubScreen(
     Scaffold(
         topBar = {
             LiteraTopAppBar(
-                subtitle = "Ajouter à votre bibliothèque",
+                subtitle = stringResource(R.string.add_media_subtitle),
                 onNavigateBack = onBack
             )
         }
@@ -126,7 +131,7 @@ fun AddMediaHubScreen(
             // Étape 1 : Sélection du média en priorité
             item {
                 Text(
-                    text = "1. Choisissez le type de média",
+                    text = stringResource(R.string.add_media_step1),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -138,8 +143,8 @@ fun AddMediaHubScreen(
                     MediaSelectorCard(
                         category = BookCategory.BOOK,
                         icon = Icons.AutoMirrored.Rounded.MenuBook,
-                        title = "Roman",
-                        subtitle = "Poche, broché, ebook",
+                        title = stringResource(R.string.add_media_novel_title),
+                        subtitle = stringResource(R.string.add_media_novel_sub),
                         selected = state.selectedCategory == BookCategory.BOOK,
                         onClick = { viewModel.selectCategory(BookCategory.BOOK) },
                         modifier = Modifier.weight(1f)
@@ -147,8 +152,8 @@ fun AddMediaHubScreen(
                     MediaSelectorCard(
                         category = BookCategory.COMIC,
                         icon = Icons.Rounded.ChatBubbleOutline,
-                        title = "BD",
-                        subtitle = "BD, Comics, Manga",
+                        title = stringResource(R.string.add_media_comic_title),
+                        subtitle = stringResource(R.string.add_media_comic_sub),
                         selected = state.selectedCategory == BookCategory.COMIC,
                         onClick = { viewModel.selectCategory(BookCategory.COMIC) },
                         modifier = Modifier.weight(1f)
@@ -156,8 +161,8 @@ fun AddMediaHubScreen(
                     MediaSelectorCard(
                         category = BookCategory.AUDIOBOOK,
                         icon = Icons.Rounded.Headphones,
-                        title = "Audio",
-                        subtitle = "Audible, M4B, CD",
+                        title = stringResource(R.string.add_media_audio_title),
+                        subtitle = stringResource(R.string.add_media_audio_sub),
                         selected = state.selectedCategory == BookCategory.AUDIOBOOK,
                         onClick = { viewModel.selectCategory(BookCategory.AUDIOBOOK) },
                         modifier = Modifier.weight(1f)
@@ -168,16 +173,18 @@ fun AddMediaHubScreen(
             // Étape 2 : Recherche par titre avec suggestions en direct + collage URL Amazon / ISBN / ASIN
             item {
                 Text(
-                    text = "2. Recherchez un titre ou collez un lien / code",
+                    text = stringResource(R.string.add_media_step2),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(6.dp))
-                val searchHint = when (state.selectedCategory) {
-                    BookCategory.BOOK -> "Titre, auteur, ISBN ou lien Amazon..."
-                    BookCategory.COMIC -> "Titre BD / manga, série, ISBN ou lien Amazon..."
-                    BookCategory.AUDIOBOOK -> "Titre audio, auteur, ASIN ou lien Audible..."
-                }
+                val searchHint = stringResource(
+                    when (state.selectedCategory) {
+                        BookCategory.BOOK -> R.string.add_media_hint_book
+                        BookCategory.COMIC -> R.string.add_media_hint_comic
+                        BookCategory.AUDIOBOOK -> R.string.add_media_hint_audio
+                    }
+                )
                 OutlinedTextField(
                     value = state.query,
                     onValueChange = viewModel::onQueryChanged,
@@ -190,7 +197,7 @@ fun AddMediaHubScreen(
                     trailingIcon = {
                         if (state.query.isNotEmpty()) {
                             IconButton(onClick = { viewModel.onQueryChanged("") }) {
-                                Icon(Icons.Rounded.Close, contentDescription = "Effacer")
+                                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_clear))
                             }
                         }
                     },
@@ -219,7 +226,7 @@ fun AddMediaHubScreen(
                     FilterChip(
                         selected = state.includeAmazon,
                         onClick = viewModel::toggleIncludeAmazon,
-                        label = { Text("Inclure Amazon.fr") }
+                        label = { Text(stringResource(R.string.add_media_include_amazon)) }
                     )
                     if (state.query.trim().length >= 2) {
                         FilterChip(
@@ -228,7 +235,7 @@ fun AddMediaHubScreen(
                             leadingIcon = {
                                 Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                             },
-                            label = { Text("Chercher sur Amazon.fr") }
+                            label = { Text(stringResource(R.string.add_media_search_amazon)) }
                         )
                     }
                 }
@@ -251,9 +258,9 @@ fun AddMediaHubScreen(
                             val codeLabel = parsed.isbn13 ?: parsed.asin ?: parsed.isbn10.orEmpty()
                             Text(
                                 text = if (parsed.isAmazonUrl) {
-                                    "Lien Amazon détecté ($codeLabel)"
+                                    stringResource(R.string.add_media_amazon_link_detected, codeLabel)
                                 } else {
-                                    "Identifiant détecté : $codeLabel"
+                                    stringResource(R.string.add_media_identifier_detected, codeLabel)
                                 },
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
@@ -267,7 +274,7 @@ fun AddMediaHubScreen(
                                 ) {
                                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Importer auto", maxLines = 1)
+                                    Text(stringResource(R.string.add_media_auto_import), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                                 OutlinedButton(
                                     onClick = { openAmazonInApp(state.query.trim()) },
@@ -276,7 +283,7 @@ fun AddMediaHubScreen(
                                 ) {
                                     Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Ouvrir sur Amazon", maxLines = 1)
+                                    Text(stringResource(R.string.add_media_open_amazon), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                         }
@@ -304,7 +311,7 @@ fun AddMediaHubScreen(
             if (state.suggestions.isNotEmpty()) {
                 item {
                     Text(
-                        text = "Suggestions correspondantes (${state.suggestions.size})",
+                        text = stringResource(R.string.add_media_suggestions_header, state.suggestions.size),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -339,7 +346,7 @@ fun AddMediaHubScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "Aucun résultat satisfaisant pour « ${state.query.trim()} » ?",
+                                text = stringResource(R.string.add_media_no_good_match, state.query.trim()),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium
                             )
@@ -351,7 +358,7 @@ fun AddMediaHubScreen(
                                 ) {
                                     Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Voir sur Amazon.fr", maxLines = 1)
+                                    Text(stringResource(R.string.add_media_see_on_amazon), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                                 OutlinedButton(
                                     onClick = {
@@ -361,7 +368,7 @@ fun AddMediaHubScreen(
                                     shape = RoundedCornerShape(50),
                                     modifier = Modifier.weight(1f)
                                 ) {
-                                    Text("Saisie manuelle", maxLines = 1)
+                                    Text(stringResource(R.string.add_media_manual_entry), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                         }
@@ -373,7 +380,7 @@ fun AddMediaHubScreen(
             item {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Méthodes adaptées (${state.selectedCategory.label})",
+                    text = stringResource(R.string.add_media_step3_methods, state.selectedCategory.localizedLabel()),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -410,7 +417,7 @@ fun AddMediaHubScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                        Text("Récupération des détails...", style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.add_media_fetching_details), style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -450,9 +457,9 @@ fun AddMediaHubScreen(
     state.duplicateAlertBook?.let { dup ->
         AlertDialog(
             onDismissRequest = viewModel::dismissDuplicateDialog,
-            title = { Text("Livre déjà dans la bibliothèque") },
+            title = { Text(stringResource(R.string.add_media_dup_title)) },
             text = {
-                Text("« ${dup.title} » (${dup.category.label}) est déjà présent. Ouvrir sa fiche ou l'ajouter quand même ?")
+                Text(stringResource(R.string.add_media_dup_body_cat, dup.title, dup.category.localizedLabel()))
             },
             confirmButton = {
                 Button(onClick = {
@@ -460,12 +467,12 @@ fun AddMediaHubScreen(
                     viewModel.dismissDuplicateDialog()
                     onOpenBookDetail(id)
                 }) {
-                    Text("Voir la fiche")
+                    Text(stringResource(R.string.add_media_dup_open))
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = viewModel::forceOpenDuplicateInQuickAdd) {
-                    Text("Ajouter quand même")
+                    Text(stringResource(R.string.add_media_dup_add_anyway))
                 }
             }
         )
@@ -586,16 +593,16 @@ private fun SuggestionCandidateCard(
                     candidate.bookCategory?.takeIf { it != BookCategory.BOOK }?.let { cat ->
                         BookCategoryBadge(
                             category = cat,
-                            durationLabel = SagaNameNormalizer.formatDurationMinutes(candidate.durationMinutes)
+                            durationLabel = localizedDuration(candidate.durationMinutes)
                         )
                     }
+                    val metaVolStr = localizedVolumeLabel(candidate.seriesVolume)
                     Text(
                         text = listOfNotNull(
                             candidate.source,
                             candidate.publishedYear?.toString(),
                             candidate.seriesName?.let { s ->
-                                val vol = SagaNameNormalizer.formatVolumeLabel(candidate.seriesVolume)
-                                listOfNotNull(s, vol).joinToString(" • ")
+                                listOfNotNull(s, metaVolStr).joinToString(" • ")
                             }
                         ).joinToString(" • "),
                         style = MaterialTheme.typography.labelSmall,
@@ -609,7 +616,7 @@ private fun SuggestionCandidateCard(
                 IconButton(onClick = onOpenAmazon, modifier = Modifier.size(34.dp)) {
                     Icon(
                         imageVector = Icons.Rounded.Public,
-                        contentDescription = "Importer depuis Amazon.fr",
+                        contentDescription = stringResource(R.string.add_media_import_amazon_cd),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
@@ -617,7 +624,7 @@ private fun SuggestionCandidateCard(
                 IconButton(onClick = onOpenAmazonExternal, modifier = Modifier.size(30.dp)) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                        contentDescription = "Ouvrir le lien Amazon externe",
+                        contentDescription = stringResource(R.string.add_media_open_amazon_ext_cd),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(16.dp)
                     )
@@ -641,63 +648,75 @@ private fun MediaSpecificActionsBlock(
             BookCategory.BOOK -> {
                 ActionCardRow(
                     icon = Icons.Rounded.QrCodeScanner,
-                    title = "Scanner un code-barres ou ISBN",
-                    subtitle = "Reconnaissance rapide + modes Rafale et Unitaire",
+                    title = stringResource(R.string.add_media_book_scan_title),
+                    subtitle = stringResource(R.string.add_media_book_scan_sub),
                     onClick = onScan
                 )
                 ActionCardRow(
                     icon = Icons.Rounded.Public,
-                    title = "Ouvrir Amazon.fr (Livres & Kindle)",
-                    subtitle = if (currentQuery.isNotBlank()) "Rechercher « $currentQuery » et importer" else "Naviguer et importer une fiche en 1 clic",
+                    title = stringResource(R.string.add_media_book_amazon_title),
+                    subtitle = if (currentQuery.isNotBlank()) {
+                        stringResource(R.string.add_media_amazon_sub_query, currentQuery)
+                    } else {
+                        stringResource(R.string.add_media_amazon_sub_default)
+                    },
                     onClick = onOpenAmazon,
                     trailingAction = onOpenAmazonExternal
                 )
                 ActionCardRow(
                     icon = Icons.Rounded.EditNote,
-                    title = "Saisie manuelle (Roman / Kindle)",
-                    subtitle = "Poche, Broché, Relié, Grand format, Kindle",
+                    title = stringResource(R.string.add_media_book_manual_title),
+                    subtitle = stringResource(R.string.add_media_book_manual_sub),
                     onClick = { onManual(MediaType.PHYSICAL) }
                 )
             }
             BookCategory.COMIC -> {
                 ActionCardRow(
                     icon = Icons.Rounded.QrCodeScanner,
-                    title = "Scanner une BD / un Manga",
-                    subtitle = "Détection auto série, tome, scénario, dessin et couleurs",
+                    title = stringResource(R.string.add_media_comic_scan_title),
+                    subtitle = stringResource(R.string.add_media_comic_scan_sub),
                     onClick = onScan
                 )
                 ActionCardRow(
                     icon = Icons.Rounded.Public,
-                    title = "Ouvrir Amazon.fr (BD & Manga)",
-                    subtitle = if (currentQuery.isNotBlank()) "Chercher la BD « $currentQuery » sur Amazon" else "Importer une BD ou un manga depuis Amazon",
+                    title = stringResource(R.string.add_media_comic_amazon_title),
+                    subtitle = if (currentQuery.isNotBlank()) {
+                        stringResource(R.string.add_media_comic_amazon_sub_query, currentQuery)
+                    } else {
+                        stringResource(R.string.add_media_comic_amazon_sub_default)
+                    },
                     onClick = onOpenAmazon,
                     trailingAction = onOpenAmazonExternal
                 )
                 ActionCardRow(
                     icon = Icons.Rounded.EditNote,
-                    title = "Saisie manuelle BD / Manga",
-                    subtitle = "Renseigner Série, Tome, Scénario, Dessin et Couleurs",
+                    title = stringResource(R.string.add_media_comic_manual_title),
+                    subtitle = stringResource(R.string.add_media_comic_manual_sub),
                     onClick = { onManual(MediaType.PHYSICAL) }
                 )
             }
             BookCategory.AUDIOBOOK -> {
                 ActionCardRow(
                     icon = Icons.Rounded.Public,
-                    title = "Ouvrir Amazon.fr / Audible",
-                    subtitle = if (currentQuery.isNotBlank()) "Chercher « $currentQuery » sur Audible / Amazon" else "Importer un livre audio (ASIN Audible ou lien)",
+                    title = stringResource(R.string.add_media_audio_amazon_title),
+                    subtitle = if (currentQuery.isNotBlank()) {
+                        stringResource(R.string.add_media_audio_amazon_sub_query, currentQuery)
+                    } else {
+                        stringResource(R.string.add_media_audio_amazon_sub_default)
+                    },
                     onClick = onOpenAmazon,
                     trailingAction = onOpenAmazonExternal
                 )
                 ActionCardRow(
                     icon = Icons.Rounded.EditNote,
-                    title = "Saisie manuelle Livre audio",
-                    subtitle = "Narrateur, durée d'écoute et source (Audible, MP3/M4B, CD...)",
+                    title = stringResource(R.string.add_media_audio_manual_title),
+                    subtitle = stringResource(R.string.add_media_audio_manual_sub),
                     onClick = { onManual(MediaType.DIGITAL) }
                 )
                 ActionCardRow(
                     icon = Icons.Rounded.QrCodeScanner,
-                    title = "Scanner un CD audio / code-barres",
-                    subtitle = "Pour vos livres audio sur support physique",
+                    title = stringResource(R.string.add_media_audio_scan_title),
+                    subtitle = stringResource(R.string.add_media_audio_scan_sub),
                     onClick = onScan
                 )
             }
@@ -755,7 +774,7 @@ private fun ActionCardRow(
                 IconButton(onClick = trailingAction) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                        contentDescription = "Ouvrir dans le navigateur",
+                        contentDescription = stringResource(R.string.action_open_browser),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )

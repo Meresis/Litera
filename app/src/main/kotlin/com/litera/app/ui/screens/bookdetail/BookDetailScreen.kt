@@ -2,6 +2,7 @@ package com.litera.app.ui.screens.bookdetail
 
 import android.content.Intent
 import android.net.Uri
+import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CameraAlt
@@ -59,6 +61,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -67,12 +70,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.litera.app.R
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.ReadingStatus
 import com.litera.app.domain.model.ResaleEstimate
 import com.litera.app.domain.util.GenreShelfCatalog
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.domain.util.ResaleMarketplace
 import com.litera.app.domain.util.ResaleUrlBuilder
 import com.litera.app.ui.components.AudiobookProgressSection
@@ -88,12 +93,13 @@ import com.litera.app.ui.components.PillBadge
 import com.litera.app.ui.components.ReadingStatusBadge
 import com.litera.app.ui.components.ShelfSelectorField
 import com.litera.app.ui.components.StarRatingBar
+import com.litera.app.ui.i18n.localizedDisplayFormat
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedRemainingDuration
+import com.litera.app.ui.i18n.localizedSourceDescription
+import com.litera.app.ui.i18n.localizedVolumeLabel
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
-import java.io.File
-import java.text.NumberFormat
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -150,19 +156,21 @@ fun BookDetailScreen(
                             } else {
                                 Icon(
                                     Icons.Rounded.Sync,
-                                    contentDescription = if (currentBook.isMetadataProtected) {
-                                        "Actualiser les prix"
-                                    } else {
-                                        "Actualiser les infos"
-                                    }
+                                    contentDescription = stringResource(
+                                        if (currentBook.isMetadataProtected) {
+                                            R.string.detail_refresh_prices_cd
+                                        } else {
+                                            R.string.detail_refresh_info_cd
+                                        }
+                                    )
                                 )
                             }
                         }
                         IconButton(onClick = { onEdit(currentBook.id) }) {
-                            Icon(Icons.Rounded.Edit, contentDescription = "Modifier")
+                            Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.action_edit))
                         }
                         IconButton(onClick = { showDeleteDialog = true }) {
-                            Icon(Icons.Rounded.DeleteOutline, contentDescription = "Supprimer")
+                            Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.action_delete))
                         }
                     }
                 }
@@ -224,22 +232,23 @@ fun BookDetailScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("Mon suivi de lecture", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.detail_reading_tracker), style = MaterialTheme.typography.titleMedium)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             ReadingStatus.entries.forEach { status ->
                                 FilterChip(
                                     selected = currentBook.readingStatus == status,
                                     onClick = { viewModel.updateReadingStatus(status) },
-                                    label = { Text(status.label) }
+                                    label = { Text(status.localizedLabel()) }
                                 )
                             }
                         }
+                        val activeLocale = LocaleFormatter.activeLocale(LocalContext.current)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Ma note", style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.detail_my_rating), style = MaterialTheme.typography.bodyMedium)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 StarRatingBar(
                                     rating = currentBook.rating,
@@ -248,7 +257,10 @@ fun BookDetailScreen(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "${currentBook.rating}/5",
+                                    text = stringResource(
+                                        R.string.label_rating_value,
+                                        LocaleFormatter.formatDecimal(currentBook.rating.toDouble(), 1, activeLocale)
+                                    ),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -262,7 +274,7 @@ fun BookDetailScreen(
                             HorizontalDivider()
                             AudiobookProgressSection(
                                 progressPercent = detailProgress,
-                                remainingLabel = currentBook.formattedRemainingDuration(),
+                                remainingLabel = currentBook.localizedRemainingDuration(),
                                 compact = false
                             )
                         }
@@ -290,7 +302,7 @@ fun BookDetailScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Ouvrir dans Audiobookshelf")
+                                Text(stringResource(R.string.detail_open_abs))
                             }
                         }
                     }
@@ -305,7 +317,7 @@ fun BookDetailScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("Genre & Étagère", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.detail_genre_and_shelf), style = MaterialTheme.typography.titleMedium)
                         GenreSelectorField(
                             genres = currentBook.genres,
                             onGenresChange = viewModel::updateGenres,
@@ -341,7 +353,7 @@ fun BookDetailScreen(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Text("Notes & Citations", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.detail_notes_quotes), style = MaterialTheme.typography.titleMedium)
                             Text(
                                 text = currentBook.personalNotes,
                                 style = MaterialTheme.typography.bodyMedium,
@@ -380,8 +392,8 @@ fun BookDetailScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Supprimer ce livre ?") },
-            text = { Text("« ${currentBook?.title.orEmpty()} » sera retiré définitivement de votre bibliothèque.") },
+            title = { Text(stringResource(R.string.detail_delete_title)) },
+            text = { Text(stringResource(R.string.detail_delete_body, currentBook?.title.orEmpty())) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -390,11 +402,11 @@ fun BookDetailScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Supprimer")
+                    Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) { Text("Annuler") }
+                TextButton(onClick = { showDeleteDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -403,12 +415,12 @@ fun BookDetailScreen(
         var borrower by remember { mutableStateOf(currentBook?.lentTo.orEmpty()) }
         AlertDialog(
             onDismissRequest = { showLentDialog = false },
-            title = { Text("Prêter ce livre") },
+            title = { Text(stringResource(R.string.detail_lend_title)) },
             text = {
                 OutlinedTextField(
                     value = borrower,
                     onValueChange = { borrower = it },
-                    label = { Text("Prêté à (prénom / nom)") },
+                    label = { Text(stringResource(R.string.detail_lend_to_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -421,11 +433,11 @@ fun BookDetailScreen(
                     },
                     enabled = borrower.isNotBlank()
                 ) {
-                    Text("Enregistrer le prêt")
+                    Text(stringResource(R.string.detail_lend_save))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showLentDialog = false }) { Text("Annuler") }
+                TextButton(onClick = { showLentDialog = false }) { Text(stringResource(R.string.action_cancel)) }
             }
         )
     }
@@ -546,15 +558,15 @@ private fun ImmersiveCoverHeader(
                     ) {
                         ReadingStatusBadge(status = book.readingStatus)
                         if (book.category != BookCategory.BOOK) {
-                            BookCategoryBadge(category = book.category, durationLabel = book.formattedDuration)
+                            BookCategoryBadge(category = book.category, durationLabel = book.localizedDuration())
                         }
-                        MediaTypeBadge(mediaType = book.mediaType, formatLabel = book.displayFormat)
+                        MediaTypeBadge(mediaType = book.mediaType, formatLabel = book.localizedDisplayFormat())
                         if (book.category == BookCategory.AUDIOBOOK && book.isAudiobookshelfSource) {
                             AudiobookshelfBadge()
                         }
                         if (book.isLent) {
                             PillBadge(
-                                text = "Prêté à ${book.lentTo.orEmpty()}",
+                                text = stringResource(R.string.detail_lent_badge, book.lentTo.orEmpty()),
                                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                             )
@@ -569,7 +581,7 @@ private fun ImmersiveCoverHeader(
             ) {
                 Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Ajouter / Changer la couverture")
+                Text(stringResource(R.string.detail_change_cover_btn))
             }
         }
     }
@@ -597,7 +609,7 @@ private fun SynopsisCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Résumé", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.detail_synopsis_title), style = MaterialTheme.typography.titleMedium)
             if (!description.isNullOrBlank()) {
                 Text(
                     text = description,
@@ -615,7 +627,7 @@ private fun SynopsisCard(
                 )
                 if (hasOverflow || expanded) {
                     Text(
-                        text = if (expanded) "Voir moins" else "Voir plus",
+                        text = stringResource(if (expanded) R.string.action_see_less else R.string.action_see_more),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.clickable(onClick = onToggleExpand)
@@ -623,7 +635,7 @@ private fun SynopsisCard(
                 }
             } else {
                 Text(
-                    text = "Aucun résumé enregistré",
+                    text = stringResource(R.string.detail_synopsis_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     fontStyle = FontStyle.Italic,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -640,17 +652,17 @@ private fun SynopsisCard(
                         if (isRefreshingMetadata) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Recherche...")
+                            Text(stringResource(R.string.detail_synopsis_searching))
                         } else {
                             Icon(Icons.Rounded.Sync, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Rechercher un résumé")
+                            Text(stringResource(R.string.detail_synopsis_fetch))
                         }
                     }
                     TextButton(onClick = onManualEdit) {
                         Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Ajouter un résumé")
+                        Text(stringResource(R.string.detail_synopsis_add))
                     }
                 }
             }
@@ -672,31 +684,29 @@ private fun EditorialDetailsCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Fiche bibliographique", style = MaterialTheme.typography.titleMedium)
-            DetailLine("Type de média", book.category.label)
+            Text(stringResource(R.string.detail_bib_card_title), style = MaterialTheme.typography.titleMedium)
+            DetailLine(stringResource(R.string.library_type_sheet_title), book.category.localizedLabel())
             if (book.category == BookCategory.COMIC) {
-                DetailLine("Scénario", book.authors.joinToString(", ").takeIf { it.isNotBlank() })
-                DetailLine("Dessin", book.illustrator)
-                DetailLine("Couleurs", book.colorist)
+                DetailLine(stringResource(R.string.detail_writer), book.authors.joinToString(", ").takeIf { it.isNotBlank() })
+                DetailLine(stringResource(R.string.detail_artist), book.illustrator)
+                DetailLine(stringResource(R.string.detail_colors), book.colorist)
             }
             if (book.category == BookCategory.AUDIOBOOK) {
-                DetailLine("Narrateur", book.narrator)
-                DetailLine("Durée", book.formattedDuration)
-                DetailLine("Source audio", book.audioSource)
+                DetailLine(stringResource(R.string.detail_narrator), book.narrator)
+                DetailLine(stringResource(R.string.detail_duration), book.localizedDuration())
+                DetailLine(stringResource(R.string.quick_add_audio_source), book.audioSource)
             }
-            DetailLine("Éditeur", book.publisher)
-            DetailLine("Année", book.publishedYear?.toString())
+            DetailLine(stringResource(R.string.detail_publisher), book.publisher)
+            DetailLine(stringResource(R.string.detail_year), book.publishedYear?.toString())
             if (book.category != BookCategory.AUDIOBOOK) {
-                DetailLine("Pages", book.pageCount?.let { "$it pages" })
+                DetailLine(stringResource(R.string.detail_pages), book.pageCount?.let { stringResource(R.string.label_pages_long, it) })
             }
-            DetailLine("ISBN-13", book.isbn13)
-            DetailLine("ISBN-10", book.isbn10)
-            DetailLine("ASIN Amazon", book.asin)
-            DetailLine("Langue", book.language?.uppercase())
+            DetailLine(stringResource(R.string.detail_isbn13), book.isbn13)
+            DetailLine(stringResource(R.string.detail_isbn10), book.isbn10)
+            DetailLine(stringResource(R.string.detail_asin), book.asin)
+            DetailLine(stringResource(R.string.detail_language), book.language?.uppercase())
             if (!book.seriesName.isNullOrBlank()) {
-                val vol = book.seriesVolume?.let {
-                    if (it % 1.0 == 0.0) "Tome ${it.toInt()}" else "Tome $it"
-                }.orEmpty()
+                val vol = localizedVolumeLabel(book.seriesVolume).orEmpty()
                 val sagaText = listOf(book.seriesName, vol).filter { it.isNotBlank() }.joinToString(" • ")
                 val sagaId = book.sagaId
                 if (sagaId != null) {
@@ -704,24 +714,40 @@ private fun EditorialDetailsCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onOpenSaga(sagaId) },
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Saga / Série", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(
-                            text = "$sagaText ›",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
+                            stringResource(R.string.detail_series),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = sagaText,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 } else {
-                    DetailLine("Saga / Série", sagaText)
+                    DetailLine(stringResource(R.string.detail_series), sagaText)
                 }
             }
             if (book.mediaType == MediaType.PHYSICAL) {
-                DetailLine("État", book.condition?.label)
+                DetailLine(stringResource(R.string.detail_condition), book.condition?.localizedLabel())
             } else {
-                DetailLine("Plateforme", book.platform)
+                DetailLine(stringResource(R.string.detail_platform), book.platform)
             }
             if (book.customTags.isNotEmpty()) {
                 FlowRow(
@@ -772,7 +798,7 @@ private fun ValuationCard(
     onSaveObservedPrice: (Double) -> Unit
 ) {
     val context = LocalContext.current
-    val currencyFormat = remember { NumberFormat.getCurrencyInstance(Locale.FRANCE) }
+    val activeLocale = LocaleFormatter.activeLocale(context)
     var customPriceInput by remember(book.estimatedResalePrice) {
         mutableStateOf(book.estimatedResalePrice?.toString().orEmpty())
     }
@@ -792,14 +818,20 @@ private fun ValuationCard(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.AutoAwesome,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
-                    Text("Valorisation & Revente", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(R.string.detail_valuation_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
                 if (book.mediaType == MediaType.PHYSICAL) {
                     OutlinedButton(
@@ -810,20 +842,23 @@ private fun ValuationCard(
                         if (isEstimating) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Calcul...")
+                            Text(stringResource(R.string.detail_calculating))
                         } else {
                             Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Recalculer")
+                            Text(stringResource(R.string.action_recalculate))
                         }
                     }
                 }
             }
 
-            DetailLine("Prix éditeur (neuf)", book.publisherPrice?.let { currencyFormat.format(it) })
             DetailLine(
-                "Prix d'achat (${book.purchaseType.label})",
-                book.purchasePrice?.let { currencyFormat.format(it) }
+                stringResource(R.string.detail_retail_price),
+                book.publisherPrice?.let { LocaleFormatter.formatCurrency(it, activeLocale) }
+            )
+            DetailLine(
+                stringResource(R.string.detail_purchase_price, book.purchaseType.localizedLabel()),
+                book.purchasePrice?.let { LocaleFormatter.formatCurrency(it, activeLocale) }
             )
 
             if (book.mediaType == MediaType.PHYSICAL) {
@@ -831,10 +866,17 @@ private fun ValuationCard(
                 if (avgPrice != null) {
                     Text(
                         text = if (estimate != null) {
-                            "Revente estimée : ${currencyFormat.format(estimate.averagePrice)} " +
-                                "(${currencyFormat.format(estimate.minPrice)} – ${currencyFormat.format(estimate.maxPrice)})"
+                            stringResource(
+                                R.string.detail_resale_range,
+                                LocaleFormatter.formatCurrency(estimate.averagePrice, activeLocale),
+                                LocaleFormatter.formatCurrency(estimate.minPrice, activeLocale),
+                                LocaleFormatter.formatCurrency(estimate.maxPrice, activeLocale)
+                            )
                         } else {
-                            "Prix de revente estimé : ${currencyFormat.format(avgPrice)}"
+                            stringResource(
+                                R.string.detail_resale_single,
+                                LocaleFormatter.formatCurrency(avgPrice, activeLocale)
+                            )
                         },
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary
@@ -842,14 +884,14 @@ private fun ValuationCard(
                 }
                 if (estimate != null) {
                     Text(
-                        text = estimate.sourceDescription,
+                        text = estimate.localizedSourceDescription(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
                 Text(
-                    text = "Vérifier en 1 clic sur :",
+                    text = stringResource(R.string.detail_verify_on),
                     style = MaterialTheme.typography.labelLarge
                 )
                 FlowRow(
@@ -884,7 +926,7 @@ private fun ValuationCard(
                     OutlinedTextField(
                         value = customPriceInput,
                         onValueChange = { customPriceInput = it.replace(',', '.') },
-                        label = { Text("Ajuster prix constaté (€)") },
+                        label = { Text(stringResource(R.string.detail_observed_price_label)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         modifier = Modifier.weight(1f)
@@ -895,12 +937,12 @@ private fun ValuationCard(
                         },
                         enabled = customPriceInput.toDoubleOrNull() != null
                     ) {
-                        Text("Valider")
+                        Text(stringResource(R.string.action_validate))
                     }
                 }
             } else {
                 Text(
-                    text = "Livre numérique : non éligible à la revente d'occasion.",
+                    text = stringResource(R.string.detail_digital_not_resalable),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -915,7 +957,7 @@ private fun LoanTrackingCard(
     onOpenLentDialog: () -> Unit,
     onMarkReturned: () -> Unit
 ) {
-    val dateFmt = remember { SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE) }
+    val activeLocale = LocaleFormatter.activeLocale(LocalContext.current)
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -929,25 +971,27 @@ private fun LoanTrackingCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Icon(Icons.Rounded.PersonOutline, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Text("Suivi de prêt", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.detail_loan_title), style = MaterialTheme.typography.titleMedium)
             }
             if (book.isLent) {
-                val dateLabel = book.lentDate?.let { " depuis le ${dateFmt.format(Date(it))}" }.orEmpty()
+                val dateLabel = book.lentDate?.let {
+                    " " + stringResource(R.string.detail_loan_since, LocaleFormatter.formatDate(it, activeLocale))
+                }.orEmpty()
                 Text(
-                    text = "Actuellement prêté à ${book.lentTo.orEmpty()}$dateLabel.",
+                    text = stringResource(R.string.detail_loan_lent_text, book.lentTo.orEmpty(), dateLabel),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = onMarkReturned) { Text("Marquer comme rendu") }
-                    OutlinedButton(onClick = onOpenLentDialog) { Text("Modifier") }
+                    Button(onClick = onMarkReturned) { Text(stringResource(R.string.detail_loan_mark_returned)) }
+                    OutlinedButton(onClick = onOpenLentDialog) { Text(stringResource(R.string.action_edit)) }
                 }
             } else {
                 Text(
-                    text = "Ce livre est actuellement dans votre bibliothèque.",
+                    text = stringResource(R.string.detail_loan_in_library),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                OutlinedButton(onClick = onOpenLentDialog) { Text("Prêter ce livre") }
+                OutlinedButton(onClick = onOpenLentDialog) { Text(stringResource(R.string.detail_lend_title)) }
             }
         }
     }

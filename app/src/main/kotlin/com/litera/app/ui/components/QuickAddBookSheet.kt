@@ -38,11 +38,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.litera.app.R
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.DigitalFormat
 import com.litera.app.domain.model.MediaType
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedVolumeLabel
 import com.litera.app.domain.model.MetadataSearchCandidate
 import com.litera.app.domain.model.PhysicalFormat
 import com.litera.app.domain.model.ReadingStatus
@@ -223,7 +228,7 @@ fun QuickAddBookSheet(
                     }
                     if (inferredCategory == BookCategory.COMIC && !candidate.illustrator.isNullOrBlank()) {
                         Text(
-                            text = "Dessin : ${candidate.illustrator}",
+                            text = stringResource(R.string.quick_add_illustrator, candidate.illustrator),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -231,34 +236,42 @@ fun QuickAddBookSheet(
                         )
                     } else if (inferredCategory == BookCategory.AUDIOBOOK && !candidate.narrator.isNullOrBlank()) {
                         Text(
-                            text = "Lu par ${candidate.narrator}",
+                            text = stringResource(R.string.quick_add_narrator, candidate.narrator),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+                    val localizedDurationLabel = candidate.durationMinutes?.let { localizedDuration(it) } ?: durationLabel
+                    val localizedFormatLabel = when {
+                        selectedMediaType == MediaType.PHYSICAL -> selectedPhysicalFormat.localizedLabel()
+                        else -> selectedDigitalFormat.localizedLabel()
+                    }
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (inferredCategory != BookCategory.BOOK) {
-                            BookCategoryBadge(category = inferredCategory, durationLabel = durationLabel)
+                            BookCategoryBadge(category = inferredCategory, durationLabel = localizedDurationLabel)
                         } else {
-                            MediaTypeBadge(mediaType = selectedMediaType, formatLabel = formatLabel)
+                            MediaTypeBadge(mediaType = selectedMediaType, formatLabel = localizedFormatLabel)
                         }
                         candidate.pageCount?.takeIf { inferredCategory != BookCategory.AUDIOBOOK }?.let {
                             PillBadge(
-                                text = "$it p.",
+                                text = stringResource(R.string.label_pages_short, it),
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant,
                                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                     if (!candidate.seriesName.isNullOrBlank()) {
-                        val volStr = SagaNameNormalizer.formatVolumeLabel(candidate.seriesVolume)
+                        val volStr = localizedVolumeLabel(candidate.seriesVolume)
                         Text(
-                            text = listOfNotNull("Saga : ${candidate.seriesName}", volStr).joinToString(" • "),
+                            text = listOfNotNull(
+                                stringResource(R.string.quick_add_saga_label, candidate.seriesName),
+                                volStr
+                            ).joinToString(" • "),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                             maxLines = 1,
@@ -285,7 +298,10 @@ fun QuickAddBookSheet(
             // Sélecteur rapide de format adapté au média
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = if (inferredCategory == BookCategory.AUDIOBOOK) "Source audio" else "Format",
+                    text = stringResource(
+                        if (inferredCategory == BookCategory.AUDIOBOOK) R.string.quick_add_audio_source
+                        else R.string.pal_sheet_format_title
+                    ),
                     style = MaterialTheme.typography.labelLarge
                 )
                 FlowRow(
@@ -306,7 +322,7 @@ fun QuickAddBookSheet(
                                         selectedMediaType = MediaType.PHYSICAL
                                         selectedPhysicalFormat = fmt
                                     },
-                                    label = { Text(fmt.label) }
+                                    label = { Text(fmt.localizedLabel()) }
                                 )
                             }
                             FilterChip(
@@ -315,7 +331,7 @@ fun QuickAddBookSheet(
                                     selectedMediaType = MediaType.DIGITAL
                                     selectedDigitalFormat = candidate.digitalFormat ?: DigitalFormat.KINDLE_AZW
                                 },
-                                label = { Text("Kindle") }
+                                label = { Text(stringResource(R.string.digital_kindle)) }
                             )
                         }
                         BookCategory.COMIC -> {
@@ -325,7 +341,7 @@ fun QuickAddBookSheet(
                                     selectedMediaType = MediaType.PHYSICAL
                                     selectedPhysicalFormat = PhysicalFormat.BD_MANGA
                                 },
-                                label = { Text("BD / Manga (Papier)") }
+                                label = { Text(stringResource(R.string.quick_add_comic_paper)) }
                             )
                             FilterChip(
                                 selected = selectedMediaType == MediaType.DIGITAL,
@@ -333,7 +349,7 @@ fun QuickAddBookSheet(
                                     selectedMediaType = MediaType.DIGITAL
                                     selectedDigitalFormat = DigitalFormat.PDF
                                 },
-                                label = { Text("Numérique") }
+                                label = { Text(stringResource(R.string.media_type_digital)) }
                             )
                         }
                         BookCategory.AUDIOBOOK -> {
@@ -354,14 +370,14 @@ fun QuickAddBookSheet(
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Statut de lecture", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.quick_add_reading_status), style = MaterialTheme.typography.labelLarge)
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     quickStatuses.forEachIndexed { idx, status ->
                         val shortLabel = when (status) {
-                            ReadingStatus.TO_READ -> "À lire (PAL)"
-                            ReadingStatus.READ -> "Lu"
-                            ReadingStatus.WISHLIST -> "Wishlist"
-                            else -> status.label
+                            ReadingStatus.TO_READ -> stringResource(R.string.status_to_read)
+                            ReadingStatus.READ -> stringResource(R.string.status_read)
+                            ReadingStatus.WISHLIST -> stringResource(R.string.status_wishlist)
+                            else -> status.localizedLabel()
                         }
                         SegmentedButton(
                             selected = selectedStatus == status,
@@ -390,11 +406,11 @@ fun QuickAddBookSheet(
                             color = MaterialTheme.colorScheme.onPrimary
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Enregistrement...")
+                        Text(stringResource(R.string.quick_add_saving))
                     } else {
                         Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Ajouter à ma bibliothèque")
+                        Text(stringResource(R.string.quick_add_confirm))
                     }
                 }
 
@@ -406,7 +422,7 @@ fun QuickAddBookSheet(
                 ) {
                     Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Modifier les détails")
+                    Text(stringResource(R.string.quick_add_edit_details))
                 }
             }
 

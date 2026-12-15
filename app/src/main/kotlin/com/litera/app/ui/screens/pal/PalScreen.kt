@@ -96,6 +96,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -104,15 +107,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.litera.app.R
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.DigitalFormat
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.PhysicalFormat
 import com.litera.app.domain.model.PurchaseType
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.ui.components.AdaptiveCoverBox
 import com.litera.app.ui.components.FormatBadge
 import com.litera.app.ui.components.LiteraSectionTopBar
+import com.litera.app.ui.i18n.localizedDetail
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedShelf
+import com.litera.app.ui.i18n.localizedShortLabel
 import com.litera.app.ui.components.StarRatingBar
 import com.litera.app.ui.theme.LocalLiteraDisplayFont
 import com.litera.app.ui.theme.LocalLiteraExtraColors
@@ -186,8 +196,8 @@ fun PalScreen(
         topBar = {
             Column(modifier = Modifier.background(MaterialTheme.colorScheme.surface)) {
                 LiteraSectionTopBar(
-                    title = "Pile à Lire",
-                    subtitle = "${toReadBooks.size} à lire • ${wishlistBooks.size} à acheter",
+                    title = stringResource(R.string.pal_title),
+                    subtitle = stringResource(R.string.pal_subtitle, toReadBooks.size, wishlistBooks.size),
                     scrollBehavior = scrollBehavior,
                     actions = {
                         IconButton(onClick = { showAdvancedSheet = true }) {
@@ -200,7 +210,7 @@ fun PalScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Tune,
-                                    contentDescription = "Filtres de la PAL"
+                                    contentDescription = stringResource(R.string.pal_filters_cd)
                                 )
                             }
                         }
@@ -208,7 +218,7 @@ fun PalScreen(
                             IconButton(onClick = { showSortMenu = true }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.Sort,
-                                    contentDescription = "Trier la PAL"
+                                    contentDescription = stringResource(R.string.pal_sort_cd)
                                 )
                             }
                             DropdownMenu(
@@ -219,7 +229,7 @@ fun PalScreen(
                                     DropdownMenuItem(
                                         text = {
                                             Text(
-                                                text = mode.label,
+                                                text = mode.localizedLabel(),
                                                 fontWeight = if (sortMode == mode) FontWeight.SemiBold else FontWeight.Normal
                                             )
                                         },
@@ -250,12 +260,24 @@ fun PalScreen(
                     Tab(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        text = { Text("À lire (${toReadBooks.size})", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        text = {
+                            Text(
+                                stringResource(R.string.pal_tab_to_read, toReadBooks.size),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     )
                     Tab(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
-                        text = { Text("À acheter (${wishlistBooks.size})", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        text = {
+                            Text(
+                                stringResource(R.string.pal_tab_wishlist, wishlistBooks.size),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     )
                 }
 
@@ -270,6 +292,11 @@ fun PalScreen(
                 )
 
                 if (filterState.hasActiveFilters) {
+                    val resultText = pluralStringResource(
+                        R.plurals.result_count,
+                        activeShownCount,
+                        activeShownCount
+                    )
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -279,13 +306,25 @@ fun PalScreen(
                     ) {
                         Text(
                             text = if (selectedTab == 0 && filterState.statusFilter != PalStatusFilter.DEFAULT) {
-                                "$activeShownCount résultat${if (activeShownCount > 1) "s" else ""} (${filterState.statusFilter.label})"
+                                stringResource(
+                                    R.string.pal_results_status,
+                                    resultText,
+                                    filterState.statusFilter.localizedLabel()
+                                )
                             } else {
-                                "$activeShownCount résultat${if (activeShownCount > 1) "s" else ""} sur $totalBaseCount"
+                                pluralStringResource(
+                                    R.plurals.result_count_of_total,
+                                    activeShownCount,
+                                    activeShownCount,
+                                    totalBaseCount
+                                )
                             },
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         TextButton(
                             onClick = viewModel::resetFilters,
@@ -297,7 +336,7 @@ fun PalScreen(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Réinitialiser")
+                            Text(stringResource(R.string.action_reset))
                         }
                     }
                 }
@@ -314,17 +353,13 @@ fun PalScreen(
                 if (displayList.isEmpty()) {
                     PalEmptyState(
                         icon = Icons.Rounded.Bookmarks,
-                        title = if (filterState.hasActiveFilters) {
-                            "Aucun livre ne correspond aux filtres"
-                        } else {
-                            "Votre PAL est vide"
-                        },
-                        body = if (filterState.hasActiveFilters) {
-                            "Modifiez ou réinitialisez les filtres actifs pour revoir toute votre pile à lire."
-                        } else {
-                            "Ajoutez un livre physique, numérique ou audio pour commencer votre liste de lecture."
-                        },
-                        ctaLabel = if (filterState.hasActiveFilters) "Réinitialiser les filtres" else null,
+                        title = stringResource(
+                            if (filterState.hasActiveFilters) R.string.pal_empty_filtered_title else R.string.pal_empty_title
+                        ),
+                        body = stringResource(
+                            if (filterState.hasActiveFilters) R.string.pal_empty_filtered_body else R.string.pal_empty_body
+                        ),
+                        ctaLabel = if (filterState.hasActiveFilters) stringResource(R.string.action_reset_filters) else null,
                         onCtaClick = if (filterState.hasActiveFilters) viewModel::resetFilters else null
                     )
                 } else {
@@ -393,17 +428,23 @@ fun PalScreen(
                 if (wishlistBooks.isEmpty()) {
                     PalEmptyState(
                         icon = Icons.Rounded.ShoppingBag,
-                        title = if (filterState.hasActiveFilters) {
-                            "Aucune envie ne correspond aux filtres"
-                        } else {
-                            "Aucune envie de lecture"
-                        },
-                        body = if (filterState.hasActiveFilters) {
-                            "Réinitialisez les filtres pour afficher toute votre liste À acheter."
-                        } else {
-                            "Ajoutez les titres qui vous font envie ou scannez un code-barres en librairie."
-                        },
-                        ctaLabel = if (filterState.hasActiveFilters) "Réinitialiser les filtres" else "Ajouter une envie de lecture",
+                        title = stringResource(
+                            if (filterState.hasActiveFilters) {
+                                R.string.pal_wishlist_empty_filtered_title
+                            } else {
+                                R.string.pal_wishlist_empty_title
+                            }
+                        ),
+                        body = stringResource(
+                            if (filterState.hasActiveFilters) {
+                                R.string.pal_wishlist_empty_filtered_body
+                            } else {
+                                R.string.pal_wishlist_empty_body
+                            }
+                        ),
+                        ctaLabel = stringResource(
+                            if (filterState.hasActiveFilters) R.string.action_reset_filters else R.string.pal_wishlist_add_cta
+                        ),
                         onCtaClick = if (filterState.hasActiveFilters) viewModel::resetFilters else onManualAddWishlist
                     )
                 } else {
@@ -442,8 +483,8 @@ fun PalScreen(
 
     if (showStatusSheet) {
         PalOptionSheet(
-            title = "Statut / disponibilité",
-            options = PalStatusFilter.entries.map { it to it.label },
+            title = stringResource(R.string.pal_sheet_status_title),
+            options = PalStatusFilter.entries.map { it to it.localizedLabel() },
             selected = filterState.statusFilter,
             onSelect = {
                 viewModel.setStatusFilter(it)
@@ -455,8 +496,8 @@ fun PalScreen(
 
     if (showFormatSheet) {
         PalOptionSheet(
-            title = "Format",
-            options = PalFormatFilter.entries.map { it to it.label },
+            title = stringResource(R.string.pal_sheet_format_title),
+            options = PalFormatFilter.entries.map { it to it.localizedLabel() },
             selected = filterState.format,
             onSelect = {
                 viewModel.setFormatFilter(it)
@@ -468,9 +509,9 @@ fun PalScreen(
 
     if (showLengthSheet) {
         PalOptionSheet(
-            title = "Longueur estimée",
+            title = stringResource(R.string.pal_sheet_length_title),
             options = PalLengthFilter.entries.map {
-                it to if (it == PalLengthFilter.ALL) it.detail else "${it.label} (${it.detail})"
+                it to if (it == PalLengthFilter.ALL) it.localizedDetail() else "${it.localizedLabel()} (${it.localizedDetail()})"
             },
             selected = filterState.length,
             onSelect = {
@@ -537,10 +578,10 @@ fun MediaFilterChipRow(
     modifier: Modifier = Modifier
 ) {
     val options: List<Pair<BookCategory?, String>> = listOf(
-        null to "Tous",
-        BookCategory.BOOK to "Romans",
-        BookCategory.COMIC to "BD",
-        BookCategory.AUDIOBOOK to "Audio"
+        null to stringResource(R.string.category_all),
+        BookCategory.BOOK to BookCategory.BOOK.localizedShortLabel(),
+        BookCategory.COMIC to BookCategory.COMIC.localizedShortLabel(),
+        BookCategory.AUDIOBOOK to BookCategory.AUDIOBOOK.localizedShortLabel()
     )
     val chipColors = FilterChipDefaults.filterChipColors(
         selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -575,10 +616,10 @@ private fun PalLogicalFilterChipRow(
     onOpenLengthSheet: () -> Unit
 ) {
     val mediaOptions: List<Pair<BookCategory?, String>> = listOf(
-        null to "Tous",
-        BookCategory.BOOK to "Romans",
-        BookCategory.COMIC to "BD",
-        BookCategory.AUDIOBOOK to "Audio"
+        null to stringResource(R.string.category_all),
+        BookCategory.BOOK to BookCategory.BOOK.localizedShortLabel(),
+        BookCategory.COMIC to BookCategory.COMIC.localizedShortLabel(),
+        BookCategory.AUDIOBOOK to BookCategory.AUDIOBOOK.localizedShortLabel()
     )
     val chipColors = FilterChipDefaults.filterChipColors(
         selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -591,12 +632,12 @@ private fun PalLogicalFilterChipRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        items(mediaOptions, key = { it.second }) { (category, label) ->
+        items(mediaOptions, key = { it.first?.name ?: "ALL" }) { (category, label) ->
             val isSelected = filterState.category == category
             FilterChip(
                 selected = isSelected,
                 onClick = { onSelectCategory(category) },
-                label = { Text(label) },
+                label = { Text(label, maxLines = 1) },
                 colors = chipColors,
                 border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             )
@@ -606,7 +647,7 @@ private fun PalLogicalFilterChipRow(
             val selected = filterState.selectedAuthor != null || filterState.authorQuery.isNotBlank()
             val label = filterState.selectedAuthor
                 ?: filterState.authorQuery.takeIf { it.isNotBlank() }?.let { "« $it »" }
-                ?: "Auteur"
+                ?: stringResource(R.string.pal_chip_author)
             FilterChip(
                 selected = selected,
                 onClick = onOpenAuthorSheet,
@@ -624,7 +665,12 @@ private fun PalLogicalFilterChipRow(
             FilterChip(
                 selected = selected,
                 onClick = onOpenStatusSheet,
-                label = { Text(if (selected) filterState.statusFilter.label else "Statut") },
+                label = {
+                    Text(
+                        if (selected) filterState.statusFilter.localizedLabel() else stringResource(R.string.pal_chip_status),
+                        maxLines = 1
+                    )
+                },
                 trailingIcon = {
                     Icon(Icons.Rounded.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
                 },
@@ -638,7 +684,12 @@ private fun PalLogicalFilterChipRow(
             FilterChip(
                 selected = selected,
                 onClick = onOpenFormatSheet,
-                label = { Text(if (selected) filterState.format.label else "Format") },
+                label = {
+                    Text(
+                        if (selected) filterState.format.localizedLabel() else stringResource(R.string.pal_chip_format),
+                        maxLines = 1
+                    )
+                },
                 trailingIcon = {
                     Icon(Icons.Rounded.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
                 },
@@ -652,7 +703,12 @@ private fun PalLogicalFilterChipRow(
             FilterChip(
                 selected = selected,
                 onClick = onOpenLengthSheet,
-                label = { Text(if (selected) filterState.length.label else "Longueur") },
+                label = {
+                    Text(
+                        if (selected) filterState.length.localizedLabel() else stringResource(R.string.pal_chip_length),
+                        maxLines = 1
+                    )
+                },
                 trailingIcon = {
                     Icon(Icons.Rounded.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
                 },
@@ -695,7 +751,7 @@ private fun PalAuthorPickerSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Filtrer par auteur", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.pal_sheet_author_title), style = MaterialTheme.typography.titleLarge)
                 if (selectedAuthor != null || authorQuery.isNotBlank()) {
                     TextButton(
                         onClick = {
@@ -703,19 +759,19 @@ private fun PalAuthorPickerSheet(
                             onSelectAuthor(null)
                         }
                     ) {
-                        Text("Effacer")
+                        Text(stringResource(R.string.action_clear))
                     }
                 }
             }
             OutlinedTextField(
                 value = authorQuery,
                 onValueChange = onQueryChange,
-                placeholder = { Text("Rechercher un auteur, titre ou saga...") },
+                placeholder = { Text(stringResource(R.string.pal_sheet_author_search)) },
                 leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                 trailingIcon = {
                     if (authorQuery.isNotEmpty()) {
                         IconButton(onClick = { onQueryChange("") }) {
-                            Icon(Icons.Rounded.Close, contentDescription = "Effacer")
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_clear))
                         }
                     }
                 },
@@ -725,7 +781,7 @@ private fun PalAuthorPickerSheet(
             LazyColumn(modifier = Modifier.weight(1f, fill = false)) {
                 item {
                     ListItem(
-                        headlineContent = { Text("Tous les auteurs", fontWeight = FontWeight.Medium) },
+                        headlineContent = { Text(stringResource(R.string.pal_sheet_author_all), fontWeight = FontWeight.Medium) },
                         trailingContent = {
                             if (selectedAuthor == null) {
                                 Icon(Icons.Rounded.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
@@ -833,21 +889,21 @@ private fun PalAdvancedFiltersSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Filtres de la PAL", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.pal_sheet_advanced_title), style = MaterialTheme.typography.headlineSmall)
                 TextButton(onClick = onReset) {
-                    Text("Réinitialiser")
+                    Text(stringResource(R.string.action_reset))
                 }
             }
 
             OutlinedTextField(
                 value = filterState.authorQuery,
                 onValueChange = onQueryChange,
-                label = { Text("Recherche auteur, titre ou saga") },
+                label = { Text(stringResource(R.string.pal_sheet_advanced_search)) },
                 leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                 trailingIcon = {
                     if (filterState.authorQuery.isNotEmpty()) {
                         IconButton(onClick = { onQueryChange("") }) {
-                            Icon(Icons.Rounded.Close, contentDescription = "Effacer")
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.action_clear))
                         }
                     }
                 },
@@ -855,20 +911,25 @@ private fun PalAdvancedFiltersSheet(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Text("Statut & disponibilité", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.pal_sheet_advanced_status), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PalStatusFilter.entries.forEach { st ->
                     FilterChip(
                         selected = filterState.statusFilter == st,
                         onClick = { onSelectStatus(st) },
-                        label = { Text(st.label) }
+                        label = { Text(st.localizedLabel()) }
                     )
                 }
             }
 
-            Text("Type de média", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.pal_sheet_advanced_media_type), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(null to "Tous", BookCategory.BOOK to "Romans", BookCategory.COMIC to "BD", BookCategory.AUDIOBOOK to "Audio").forEach { (cat, label) ->
+                listOf(
+                    null to stringResource(R.string.category_all),
+                    BookCategory.BOOK to BookCategory.BOOK.localizedShortLabel(),
+                    BookCategory.COMIC to BookCategory.COMIC.localizedShortLabel(),
+                    BookCategory.AUDIOBOOK to BookCategory.AUDIOBOOK.localizedShortLabel()
+                ).forEach { (cat, label) ->
                     FilterChip(
                         selected = filterState.category == cat,
                         onClick = { onSelectCategory(cat) },
@@ -877,30 +938,35 @@ private fun PalAdvancedFiltersSheet(
                 }
             }
 
-            Text("Format", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.pal_sheet_format_title), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PalFormatFilter.entries.forEach { fmt ->
                     FilterChip(
                         selected = filterState.format == fmt,
                         onClick = { onSelectFormat(fmt) },
-                        label = { Text(fmt.label) }
+                        label = { Text(fmt.localizedLabel()) }
                     )
                 }
             }
 
-            Text("Longueur estimée", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.pal_sheet_length_title), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PalLengthFilter.entries.forEach { len ->
                     FilterChip(
                         selected = filterState.length == len,
                         onClick = { onSelectLength(len) },
-                        label = { Text(if (len == PalLengthFilter.ALL) "Toutes" else "${len.label} (${len.detail})") }
+                        label = {
+                            Text(
+                                if (len == PalLengthFilter.ALL) len.localizedDetail()
+                                else "${len.localizedLabel()} (${len.localizedDetail()})"
+                            )
+                        }
                     )
                 }
             }
 
             if (availableAuthors.isNotEmpty()) {
-                Text("Auteurs", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.pal_sheet_advanced_authors), style = MaterialTheme.typography.titleSmall)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(availableAuthors.take(25), key = { it }) { author ->
                         val isSel = filterState.selectedAuthor.equals(author, ignoreCase = true)
@@ -914,7 +980,7 @@ private fun PalAdvancedFiltersSheet(
             }
 
             if (availableSagas.isNotEmpty()) {
-                Text("Saga", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.pal_sheet_advanced_saga), style = MaterialTheme.typography.titleSmall)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(availableSagas, key = { it }) { saga ->
                         val isSel = filterState.saga.equals(saga, ignoreCase = true)
@@ -928,14 +994,14 @@ private fun PalAdvancedFiltersSheet(
             }
 
             if (availableShelves.isNotEmpty()) {
-                Text("Étagère", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.pal_sheet_advanced_shelf), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     availableShelves.forEach { shelf ->
                         val isSel = filterState.shelf.equals(shelf, ignoreCase = true)
                         FilterChip(
                             selected = isSel,
                             onClick = { onSelectShelf(if (isSel) null else shelf) },
-                            label = { Text(shelf) }
+                            label = { Text(localizedShelf(shelf)) }
                         )
                     }
                 }
@@ -947,7 +1013,7 @@ private fun PalAdvancedFiltersSheet(
                     .fillMaxWidth()
                     .padding(vertical = 8.dp)
             ) {
-                Text("Appliquer")
+                Text(stringResource(R.string.action_apply))
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -989,16 +1055,13 @@ private fun SwipeablePalCard(
         }
     )
 
-    val formatBadge = remember(book) {
-        when {
-            book.category == BookCategory.AUDIOBOOK -> "Audio"
-            book.mediaType == MediaType.DIGITAL -> "EPUB"
-            else -> book.physicalFormat?.label ?: "Papier"
-        }
+    val formatBadge = when {
+        book.category == BookCategory.AUDIOBOOK -> stringResource(R.string.category_audiobook_short)
+        book.mediaType == MediaType.DIGITAL -> stringResource(R.string.digital_epub)
+        else -> book.physicalFormat?.localizedLabel() ?: stringResource(R.string.format_paper)
     }
-    val metricLabel = remember(book) {
-        book.formattedDuration ?: book.pageCount?.let { "$it p." }
-    }
+    val metricLabel = book.durationMinutes?.let { localizedDuration(it) }
+        ?: book.pageCount?.let { stringResource(R.string.label_pages_short, it) }
 
     SwipeToDismissBox(
         state = dismissState,
@@ -1031,14 +1094,14 @@ private fun SwipeablePalCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = fgColor)
-                        Text("Commencer", color = fgColor, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.pal_swipe_start), color = fgColor, fontWeight = FontWeight.SemiBold)
                     }
                 } else if (dir == SwipeToDismissBoxValue.EndToStart) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text("Marquer lu", color = fgColor, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.pal_swipe_mark_read), color = fgColor, fontWeight = FontWeight.SemiBold)
                         Icon(Icons.Rounded.Check, contentDescription = null, tint = fgColor)
                     }
                 }
@@ -1074,7 +1137,7 @@ private fun SwipeablePalCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.DragIndicator,
-                                contentDescription = "Réordonner par glisser-déposer",
+                                contentDescription = stringResource(R.string.pal_drag_reorder_cd),
                                 tint = MaterialTheme.colorScheme.outlineVariant
                             )
                         }
@@ -1120,7 +1183,7 @@ private fun SwipeablePalCard(
                             )
                         }
                         Text(
-                            text = book.authors.joinToString(", ").ifBlank { "Auteur inconnu" },
+                            text = book.authors.joinToString(", ").ifBlank { stringResource(R.string.label_unknown_author) },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -1148,7 +1211,7 @@ private fun SwipeablePalCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.MoreVert,
-                                contentDescription = "Actions",
+                                contentDescription = stringResource(R.string.pal_actions_cd),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -1157,21 +1220,21 @@ private fun SwipeablePalCard(
                             onDismissRequest = { menuExpanded = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Placer en tête") },
+                                text = { Text(stringResource(R.string.pal_menu_move_top)) },
                                 onClick = {
                                     menuExpanded = false
                                     onMoveToTop()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Retirer de la PAL") },
+                                text = { Text(stringResource(R.string.pal_menu_remove)) },
                                 onClick = {
                                     menuExpanded = false
                                     onRemoveFromPal()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Modifier") },
+                                text = { Text(stringResource(R.string.action_edit)) },
                                 onClick = {
                                     menuExpanded = false
                                     onOpen()
@@ -1190,26 +1253,36 @@ private fun SwipeablePalCard(
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                         ),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(36.dp)
+                            .heightIn(min = 36.dp)
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Commencer", style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            stringResource(R.string.pal_btn_start),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                     OutlinedButton(
                         onClick = onMarkRead,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(36.dp)
+                            .heightIn(min = 36.dp)
                     ) {
                         Icon(Icons.Rounded.CheckCircleOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Déjà lu", style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            stringResource(R.string.pal_btn_already_read),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
@@ -1223,6 +1296,7 @@ private fun WishlistCard(
     onOpen: () -> Unit,
     onPurchased: () -> Unit
 ) {
+    val activeLocale = LocaleFormatter.activeLocale(LocalContext.current)
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -1248,16 +1322,16 @@ private fun WishlistCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = book.authors.joinToString(", ").ifBlank { "Auteur inconnu" },
+                        text = book.authors.joinToString(", ").ifBlank { stringResource(R.string.label_unknown_author) },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        FormatBadge(text = book.category.shortLabel)
+                        FormatBadge(text = book.category.localizedShortLabel())
                         book.publisherPrice?.let {
-                            FormatBadge(text = "${String.format("%.2f", it)} €")
+                            FormatBadge(text = LocaleFormatter.formatCurrency(it, activeLocale))
                         }
                     }
                 }
@@ -1271,11 +1345,16 @@ private fun WishlistCard(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(36.dp)
+                    .heightIn(min = 36.dp)
             ) {
                 Icon(Icons.Rounded.ShoppingBag, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Passer en acheté → À lire", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    stringResource(R.string.pal_btn_move_to_tbr),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }
@@ -1290,20 +1369,20 @@ private fun MarkAsReadDialog(
     var rating by remember { mutableFloatStateOf(4f) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Livre terminé") },
+        title = { Text(stringResource(R.string.pal_mark_read_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Attribuez une note à « $title » :")
+                Text(stringResource(R.string.pal_mark_read_prompt, title))
                 StarRatingBar(rating = rating, starSize = 30.dp, onRatingChanged = { rating = it })
             }
         },
         confirmButton = {
             Button(onClick = { onConfirm(rating) }) {
-                Text("Enregistrer")
+                Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Annuler") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
 }
@@ -1345,7 +1424,7 @@ private fun PurchaseWishlistSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Ajouter « ${book.title} » à la bibliothèque",
+                text = stringResource(R.string.pal_purchase_title, book.title),
                 style = MaterialTheme.typography.titleLarge,
                 fontFamily = LocalLiteraDisplayFont.current
             )
@@ -1357,24 +1436,24 @@ private fun PurchaseWishlistSheet(
                         onClick = { mediaType = type },
                         shape = SegmentedButtonDefaults.itemShape(index = idx, count = MediaType.entries.size)
                     ) {
-                        Text(type.label)
+                        Text(type.localizedLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
 
             if (mediaType == MediaType.PHYSICAL) {
-                Text("Format", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.pal_sheet_format_title), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PhysicalFormat.entries.forEach { fmt ->
                         FilterChip(
                             selected = physicalFormat == fmt,
                             onClick = { physicalFormat = fmt },
-                            label = { Text(fmt.label) }
+                            label = { Text(fmt.localizedLabel()) }
                         )
                     }
                 }
             } else {
-                Text("Support numérique", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.edit_digital_support), style = MaterialTheme.typography.titleSmall)
                 val digitalChoices = if (book.category == BookCategory.AUDIOBOOK) {
                     listOf(DigitalFormat.AUDIOBOOK)
                 } else {
@@ -1385,13 +1464,13 @@ private fun PurchaseWishlistSheet(
                         FilterChip(
                             selected = digitalFormat == fmt,
                             onClick = { digitalFormat = fmt },
-                            label = { Text(fmt.label) }
+                            label = { Text(fmt.localizedLabel()) }
                         )
                     }
                 }
             }
 
-            Text("Mode d'acquisition", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.pal_acquisition_mode), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PurchaseType.entries.forEach { pt ->
                     FilterChip(
@@ -1402,7 +1481,7 @@ private fun PurchaseWishlistSheet(
                                 priceInput = "0"
                             }
                         },
-                        label = { Text(pt.label) }
+                        label = { Text(pt.localizedLabel()) }
                     )
                 }
             }
@@ -1410,7 +1489,7 @@ private fun PurchaseWishlistSheet(
             OutlinedTextField(
                 value = priceInput,
                 onValueChange = { priceInput = it.replace(',', '.') },
-                label = { Text("Prix réellement payé (€)") },
+                label = { Text(stringResource(R.string.pal_price_paid_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -1430,7 +1509,7 @@ private fun PurchaseWishlistSheet(
                     .fillMaxWidth()
                     .height(50.dp)
             ) {
-                Text("Confirmer et placer dans « À lire »")
+                Text(stringResource(R.string.pal_confirm_move_to_read), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Spacer(modifier = Modifier.height(16.dp))
         }

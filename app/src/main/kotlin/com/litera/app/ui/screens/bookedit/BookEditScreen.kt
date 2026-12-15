@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -63,12 +64,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.litera.app.R
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.BookCondition
 import com.litera.app.domain.model.DigitalFormat
@@ -78,8 +82,8 @@ import com.litera.app.domain.model.PhysicalFormat
 import com.litera.app.domain.model.PurchaseType
 import com.litera.app.domain.model.ReadingStatus
 import com.litera.app.domain.util.GenreShelfCatalog
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.domain.util.RetailPriceDefaults
-import com.litera.app.domain.util.SagaNameNormalizer
 import com.litera.app.ui.components.AmazonWebImportDialog
 import com.litera.app.ui.components.BookCoverImage
 import com.litera.app.ui.components.CoverPickerSheet
@@ -89,6 +93,11 @@ import com.litera.app.ui.components.LiteraTopAppBar
 import com.litera.app.ui.components.QuickAddBookSheet
 import com.litera.app.ui.components.ShelfSelectorField
 import com.litera.app.ui.components.StarRatingBar
+import com.litera.app.ui.i18n.localizedDuration
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedRetailPriceWarning
+import com.litera.app.ui.i18n.localizedShelf
+import com.litera.app.ui.i18n.localizedShortLabel
 import java.io.File
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -123,7 +132,7 @@ fun BookEditScreen(
     Scaffold(
         topBar = {
             LiteraTopAppBar(
-                subtitle = if (state.isEditing) "Modifier le livre" else "Nouveau livre",
+                subtitle = stringResource(if (state.isEditing) R.string.edit_title_edit else R.string.edit_title_new),
                 onNavigateBack = onBack
             )
         },
@@ -146,11 +155,12 @@ fun BookEditScreen(
                 ) {
                     Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(if (state.isEditing) "Enregistrer les modifications" else "Enregistrer le livre")
+                    Text(stringResource(if (state.isEditing) R.string.action_save_changes else R.string.action_save_book))
                 }
             }
         }
     ) { innerPadding ->
+        val activeLocale = LocaleFormatter.activeLocale(LocalContext.current)
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -179,18 +189,22 @@ fun BookEditScreen(
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Doublon détecté",
+                                text = stringResource(R.string.edit_duplicate_title),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer
                             )
                             Text(
-                                text = "« ${dup.title} » (${dup.mediaType.label})",
+                                text = stringResource(
+                                    R.string.edit_duplicate_body,
+                                    dup.title,
+                                    dup.mediaType.localizedLabel()
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer
                             )
                         }
                         TextButton(onClick = { onOpenDuplicate(dup.id) }) {
-                            Text("Voir")
+                            Text(stringResource(R.string.action_view))
                         }
                     }
                 }
@@ -211,7 +225,7 @@ fun BookEditScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         BookCoverImage(
-                            title = state.title.ifBlank { "Couverture" },
+                            title = state.title.ifBlank { stringResource(R.string.edit_cover_fallback) },
                             coverUrl = state.coverUrl,
                             localCoverPath = state.localCoverPath,
                             modifier = Modifier
@@ -230,10 +244,10 @@ fun BookEditScreen(
                             ) {
                                 Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(if (hasCover) "Changer" else "Ajouter couverture")
+                                Text(stringResource(if (hasCover) R.string.edit_cover_change else R.string.edit_cover_add))
                             }
                             Text(
-                                text = "Multi-sources, photo ou galerie",
+                                text = stringResource(R.string.edit_cover_hint),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -248,7 +262,7 @@ fun BookEditScreen(
                         OutlinedTextField(
                             value = state.isbn,
                             onValueChange = viewModel::onIdentifierInputChanged,
-                            label = { Text("ISBN / ASIN ou lien Amazon") },
+                            label = { Text(stringResource(R.string.edit_isbn_or_link)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f)
                         )
@@ -262,7 +276,7 @@ fun BookEditScreen(
                             } else {
                                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Remplir")
+                                Text(stringResource(R.string.edit_fill_btn), maxLines = 1)
                             }
                         }
                     }
@@ -281,7 +295,7 @@ fun BookEditScreen(
                         ) {
                             Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Rechercher", maxLines = 1)
+                            Text(stringResource(R.string.action_search), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         FilledTonalButton(
                             onClick = { showAmazonWebImport = true },
@@ -290,7 +304,7 @@ fun BookEditScreen(
                         ) {
                             Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Amazon.fr", maxLines = 1)
+                            Text(stringResource(R.string.amazon_web_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
 
@@ -304,7 +318,7 @@ fun BookEditScreen(
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = 2.dp))
 
-                    Text("Type de média", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.library_type_sheet_title), style = MaterialTheme.typography.labelLarge)
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         BookCategory.entries.forEachIndexed { idx, cat ->
                             SegmentedButton(
@@ -312,7 +326,7 @@ fun BookEditScreen(
                                 onClick = { viewModel.setBookCategory(cat) },
                                 shape = SegmentedButtonDefaults.itemShape(index = idx, count = BookCategory.entries.size)
                             ) {
-                                Text(cat.shortLabel, maxLines = 1)
+                                Text(cat.localizedShortLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -320,7 +334,7 @@ fun BookEditScreen(
                     OutlinedTextField(
                         value = state.title,
                         onValueChange = { v -> viewModel.updateState { it.copy(title = v) } },
-                        label = { Text("Titre *") },
+                        label = { Text(stringResource(R.string.edit_title_required)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -328,14 +342,14 @@ fun BookEditScreen(
                         OutlinedTextField(
                             value = state.subtitle,
                             onValueChange = { v -> viewModel.updateState { it.copy(subtitle = v) } },
-                            label = { Text("Sous-titre (optionnel)") },
+                            label = { Text(stringResource(R.string.edit_subtitle_opt)) },
                             singleLine = true,
                             trailingIcon = if (state.title.isNotBlank() && state.subtitle.isNotBlank()) {
                                 {
                                     IconButton(onClick = viewModel::swapTitleAndSubtitle) {
                                         Icon(
                                             imageVector = Icons.Rounded.SwapVert,
-                                            contentDescription = "Inverser titre et sous-titre"
+                                            contentDescription = stringResource(R.string.edit_swap_title_subtitle_cd)
                                         )
                                     }
                                 }
@@ -349,7 +363,7 @@ fun BookEditScreen(
                         ) {
                             Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Ajouter un sous-titre")
+                            Text(stringResource(R.string.edit_add_subtitle))
                         }
                     }
                     OutlinedTextField(
@@ -357,8 +371,10 @@ fun BookEditScreen(
                         onValueChange = { v -> viewModel.updateState { it.copy(authorsText = v) } },
                         label = {
                             Text(
-                                if (state.bookCategory == BookCategory.COMIC) "Scénariste(s) / Auteur(s)"
-                                else "Auteur(s)"
+                                stringResource(
+                                    if (state.bookCategory == BookCategory.COMIC) R.string.edit_writers_authors
+                                    else R.string.edit_authors
+                                )
                             )
                         },
                         singleLine = true,
@@ -370,14 +386,14 @@ fun BookEditScreen(
                             OutlinedTextField(
                                 value = state.illustrator,
                                 onValueChange = { v -> viewModel.updateState { it.copy(illustrator = v) } },
-                                label = { Text("Dessinateur") },
+                                label = { Text(stringResource(R.string.detail_artist), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f)
                             )
                             OutlinedTextField(
                                 value = state.colorist,
                                 onValueChange = { v -> viewModel.updateState { it.copy(colorist = v) } },
-                                label = { Text("Coloriste") },
+                                label = { Text(stringResource(R.string.detail_colors), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f)
                             )
@@ -387,22 +403,22 @@ fun BookEditScreen(
                             OutlinedTextField(
                                 value = state.narrator,
                                 onValueChange = { v -> viewModel.updateState { it.copy(narrator = v) } },
-                                label = { Text("Narrateur / Lecteur") },
+                                label = { Text(stringResource(R.string.edit_narrator_reader), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f)
                             )
                             OutlinedTextField(
                                 value = state.durationMinutes,
                                 onValueChange = { v -> viewModel.updateState { it.copy(durationMinutes = v.filter(Char::isDigit)) } },
-                                label = { Text("Durée (min)") },
+                                label = { Text(stringResource(R.string.edit_duration_min), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                modifier = Modifier.width(116.dp)
+                                modifier = Modifier.widthIn(min = 112.dp, max = 148.dp)
                             )
                         }
-                        SagaNameNormalizer.formatDurationMinutes(state.durationMinutes.toIntOrNull())?.let { formatted ->
+                        localizedDuration(state.durationMinutes.toIntOrNull())?.let { formatted ->
                             Text(
-                                text = "Durée formatée : $formatted",
+                                text = stringResource(R.string.edit_duration_formatted, formatted),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -423,7 +439,7 @@ fun BookEditScreen(
                         OutlinedTextField(
                             value = state.audioSource,
                             onValueChange = { v -> viewModel.updateState { it.copy(audioSource = v) } },
-                            label = { Text("Source audio (Audible, MP3/M4B...)") },
+                            label = { Text(stringResource(R.string.edit_audio_source_hint)) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -440,17 +456,17 @@ fun BookEditScreen(
                                     )
                                 }
                             },
-                            label = { Text("Saga / Série") },
+                            label = { Text(stringResource(R.string.detail_series)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f)
                         )
                         OutlinedTextField(
                             value = state.seriesVolume,
                             onValueChange = { v -> viewModel.updateState { it.copy(seriesVolume = v) } },
-                            label = { Text("Tome") },
+                            label = { Text(stringResource(R.string.edit_volume), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            modifier = Modifier.width(88.dp)
+                            modifier = Modifier.widthIn(min = 88.dp, max = 124.dp)
                         )
                     }
                     val matchingSagas = remember(existingSagas, state.seriesName) {
@@ -482,12 +498,12 @@ fun BookEditScreen(
                                 onClick = { viewModel.setMediaType(type) },
                                 shape = SegmentedButtonDefaults.itemShape(index = idx, count = MediaType.entries.size)
                             ) {
-                                Text(type.label)
+                                Text(type.localizedLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
 
-                    Text("Statut de lecture", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.quick_add_reading_status), style = MaterialTheme.typography.labelLarge)
                     val orderedStatuses = remember {
                         listOf(
                             ReadingStatus.TO_READ,
@@ -505,7 +521,7 @@ fun BookEditScreen(
                             FilterChip(
                                 selected = state.readingStatus == status,
                                 onClick = { viewModel.updateState { it.copy(readingStatus = status) } },
-                                label = { Text(status.label) }
+                                label = { Text(status.localizedLabel()) }
                             )
                         }
                     }
@@ -532,45 +548,39 @@ fun BookEditScreen(
             }
 
             // SECTION 2 — ACCORDÉONS REPLIABLES
-            val editionSummary = remember(
-                state.mediaType,
-                state.physicalFormat,
-                state.digitalFormat,
-                state.pageCount,
-                state.publisher,
-                state.asin
-            ) {
-                val formatLbl = if (state.mediaType == MediaType.PHYSICAL) {
-                    state.physicalFormat.label
-                } else {
-                    state.digitalFormat.label
-                }
-                listOfNotNull(
-                    formatLbl,
-                    state.pageCount.takeIf { it.isNotBlank() }?.let { "$it p." },
-                    state.publisher.takeIf { it.isNotBlank() },
-                    state.asin.takeIf { it.isNotBlank() }?.let { "ASIN $it" }
-                ).joinToString(" • ")
+            val formatLbl = if (state.mediaType == MediaType.PHYSICAL) {
+                state.physicalFormat.localizedLabel()
+            } else {
+                state.digitalFormat.localizedLabel()
             }
+            val pageStr = state.pageCount.toIntOrNull()?.let { stringResource(R.string.label_pages_short, it) }
+                ?: state.pageCount.takeIf { it.isNotBlank() }?.let { "$it p." }
+            val asinStr = state.asin.takeIf { it.isNotBlank() }?.let { stringResource(R.string.label_asin_badge, it) }
+            val editionSummary = listOfNotNull(
+                formatLbl,
+                pageStr,
+                state.publisher.takeIf { it.isNotBlank() },
+                asinStr
+            ).joinToString(" • ")
             ExpandableFormSection(
-                title = "Détails de l'édition",
+                title = stringResource(R.string.edit_section_edition),
                 summary = editionSummary,
                 expanded = expandEdition,
                 onToggle = { expandEdition = !expandEdition }
             ) {
                 if (state.mediaType == MediaType.PHYSICAL) {
-                    Text("Format physique", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.library_physical_format), style = MaterialTheme.typography.labelLarge)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PhysicalFormat.entries.forEach { fmt ->
                             FilterChip(
                                 selected = state.physicalFormat == fmt,
                                 onClick = { viewModel.setPhysicalFormat(fmt) },
-                                label = { Text(fmt.label) }
+                                label = { Text(fmt.localizedLabel()) }
                             )
                         }
                     }
                 } else {
-                    Text("Support numérique", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.edit_digital_support), style = MaterialTheme.typography.labelLarge)
                     if (state.bookCategory != BookCategory.AUDIOBOOK) {
                         FilterChip(
                             selected = state.platform.equals("Kindle", ignoreCase = true) || state.platform.isBlank(),
@@ -579,13 +589,13 @@ fun BookEditScreen(
                                     it.copy(digitalFormat = DigitalFormat.KINDLE_AZW, platform = "Kindle")
                                 }
                             },
-                            label = { Text("Kindle (par défaut)") }
+                            label = { Text(stringResource(R.string.edit_kindle_default)) }
                         )
                     }
                     OutlinedTextField(
                         value = state.platform,
                         onValueChange = { v -> viewModel.updateState { it.copy(platform = v) } },
-                        label = { Text("Plateforme numérique") },
+                        label = { Text(stringResource(R.string.edit_digital_platform)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -594,80 +604,74 @@ fun BookEditScreen(
                     OutlinedTextField(
                         value = state.publisher,
                         onValueChange = { v -> viewModel.updateState { it.copy(publisher = v) } },
-                        label = { Text("Éditeur") },
+                        label = { Text(stringResource(R.string.detail_publisher)) },
                         modifier = Modifier.weight(1f)
                     )
                     OutlinedTextField(
                         value = state.publishedYear,
                         onValueChange = { v -> viewModel.updateState { it.copy(publishedYear = v.filter(Char::isDigit)) } },
-                        label = { Text("Année") },
+                        label = { Text(stringResource(R.string.detail_year), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.width(96.dp)
+                        modifier = Modifier.widthIn(min = 96.dp, max = 132.dp)
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = state.pageCount,
                         onValueChange = { v -> viewModel.updateState { it.copy(pageCount = v.filter(Char::isDigit)) } },
-                        label = { Text("Pages") },
+                        label = { Text(stringResource(R.string.detail_pages)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f)
                     )
                     OutlinedTextField(
                         value = state.language,
                         onValueChange = { v -> viewModel.updateState { it.copy(language = v) } },
-                        label = { Text("Langue") },
+                        label = { Text(stringResource(R.string.detail_language)) },
                         modifier = Modifier.weight(1f)
                     )
                 }
                 OutlinedTextField(
                     value = state.asin,
                     onValueChange = { v -> viewModel.updateState { it.copy(asin = v.trim().uppercase()) } },
-                    label = { Text("ASIN Amazon (optionnel)") },
+                    label = { Text("${stringResource(R.string.detail_asin)} (${stringResource(R.string.label_optional)})") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = state.customTagsText,
                     onValueChange = { v -> viewModel.updateState { it.copy(customTagsText = v) } },
-                    label = { Text("Tags personnels") },
+                    label = { Text(stringResource(R.string.edit_custom_tags)) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
-            val conditionPriceSummary = remember(
-                state.mediaType,
-                state.condition,
-                state.location,
-                state.purchasePrice,
-                state.publisherPrice
-            ) {
-                listOfNotNull(
-                    if (state.mediaType == MediaType.PHYSICAL) state.condition.label else null,
-                    state.location.takeIf { it.isNotBlank() },
-                    state.purchasePrice.takeIf { it.isNotBlank() }?.let { "Payé $it €" }
-                        ?: state.publisherPrice.takeIf { it.isNotBlank() }?.let { "Neuf $it €" }
-                ).joinToString(" • ").ifBlank { "Optionnel" }
-            }
+            val paidVal = state.purchasePrice.replace(',', '.').toDoubleOrNull()
+            val retailVal = state.publisherPrice.replace(',', '.').toDoubleOrNull()
+            val conditionPriceSummary = listOfNotNull(
+                if (state.mediaType == MediaType.PHYSICAL) state.condition.localizedLabel() else null,
+                state.location.takeIf { it.isNotBlank() }?.let { localizedShelf(it) },
+                paidVal?.let { stringResource(R.string.edit_paid_prefix, LocaleFormatter.formatCurrency(it, activeLocale)) }
+                    ?: retailVal?.let { stringResource(R.string.edit_retail_prefix, LocaleFormatter.formatCurrency(it, activeLocale)) }
+            ).joinToString(" • ").ifBlank { stringResource(R.string.label_optional) }
             ExpandableFormSection(
-                title = "État, Rangement & Prix",
+                title = stringResource(R.string.edit_section_condition_price),
                 summary = conditionPriceSummary,
                 expanded = expandConditionPrice,
                 onToggle = { expandConditionPrice = !expandConditionPrice }
             ) {
                 if (state.mediaType == MediaType.PHYSICAL) {
-                    Text("État", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.detail_condition), style = MaterialTheme.typography.labelLarge)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         BookCondition.entries.forEach { cond ->
                             FilterChip(
                                 selected = state.condition == cond,
                                 onClick = { viewModel.updateState { it.copy(condition = cond) } },
-                                label = { Text(cond.label) }
+                                label = { Text(cond.localizedLabel()) }
                             )
                         }
                     }
                 }
-                Text("Mode d'acquisition", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.pal_acquisition_mode), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PurchaseType.entries.forEach { type ->
                         FilterChip(
@@ -682,7 +686,7 @@ fun BookEditScreen(
                                     it.copy(purchaseType = type, purchasePrice = autoPaid)
                                 }
                             },
-                            label = { Text(type.label) }
+                            label = { Text(type.localizedLabel()) }
                         )
                     }
                 }
@@ -690,7 +694,7 @@ fun BookEditScreen(
                     OutlinedTextField(
                         value = state.purchasePrice,
                         onValueChange = { v -> viewModel.updateState { it.copy(purchasePrice = v) } },
-                        label = { Text("Prix payé (€)") },
+                        label = { Text(stringResource(R.string.pal_price_paid_label)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f)
                     )
@@ -702,13 +706,21 @@ fun BookEditScreen(
                             }
                         },
                         label = {
-                            Text(if (state.isPublisherPriceEstimated) "Prix neuf (€) · estimé" else "Prix neuf (€)")
+                            Text(
+                                stringResource(
+                                    if (state.isPublisherPriceEstimated) {
+                                        R.string.edit_retail_price_estimated
+                                    } else {
+                                        R.string.edit_retail_price_label
+                                    }
+                                )
+                            )
                         },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f)
                     )
                 }
-                val retailWarning = remember(
+                val retailWarningInfo = remember(
                     state.publisherPrice,
                     state.mediaType,
                     state.physicalFormat,
@@ -718,7 +730,7 @@ fun BookEditScreen(
                     state.publisher
                 ) {
                     val entered = state.publisherPrice.replace(',', '.').toDoubleOrNull()
-                    RetailPriceDefaults.retailPriceWarning(
+                    RetailPriceDefaults.retailPriceWarningInfo(
                         price = entered,
                         mediaType = state.mediaType,
                         physicalFormat = if (state.mediaType == MediaType.PHYSICAL) state.physicalFormat else null,
@@ -728,7 +740,7 @@ fun BookEditScreen(
                         publisher = state.publisher
                     )
                 }
-                if (retailWarning != null) {
+                if (retailWarningInfo != null) {
                     Card(
                         shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
@@ -740,7 +752,7 @@ fun BookEditScreen(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
-                                text = retailWarning,
+                                text = localizedRetailPriceWarning(retailWarningInfo),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer
                             )
@@ -748,7 +760,7 @@ fun BookEditScreen(
                                 onClick = viewModel::applyFormatDefaultRetailPrice,
                                 contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
                             ) {
-                                Text("Appliquer le prix du format")
+                                Text(stringResource(R.string.edit_apply_format_price))
                             }
                         }
                     }
@@ -757,7 +769,7 @@ fun BookEditScreen(
                     OutlinedTextField(
                         value = state.estimatedResalePrice,
                         onValueChange = { v -> viewModel.updateState { it.copy(estimatedResalePrice = v) } },
-                        label = { Text("Revente estimée (€ - auto si vide)") },
+                        label = { Text(stringResource(R.string.edit_resale_manual_label)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -766,7 +778,7 @@ fun BookEditScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Livre actuellement prêté", style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.edit_is_lent_toggle), style = MaterialTheme.typography.bodyMedium)
                         Switch(
                             checked = state.isLent,
                             onCheckedChange = { checked -> viewModel.updateState { it.copy(isLent = checked) } }
@@ -776,22 +788,20 @@ fun BookEditScreen(
                         OutlinedTextField(
                             value = state.lentTo,
                             onValueChange = { v -> viewModel.updateState { it.copy(lentTo = v) } },
-                            label = { Text("Prêté à") },
+                            label = { Text(stringResource(R.string.edit_lent_to)) },
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
             }
 
-            val notesSummary = remember(state.rating, state.description, state.personalNotes) {
-                listOfNotNull(
-                    if (state.rating > 0f) "${state.rating} ★" else null,
-                    if (state.description.isNotBlank()) "Résumé présent" else null,
-                    if (state.personalNotes.isNotBlank()) "Notes" else null
-                ).joinToString(" • ").ifBlank { "Note, résumé, citations" }
-            }
+            val notesSummary = listOfNotNull(
+                if (state.rating > 0f) "${LocaleFormatter.formatDecimal(state.rating.toDouble(), 1, activeLocale)} ★" else null,
+                if (state.description.isNotBlank()) stringResource(R.string.edit_synopsis_present) else null,
+                if (state.personalNotes.isNotBlank()) stringResource(R.string.edit_notes_short) else null
+            ).joinToString(" • ").ifBlank { stringResource(R.string.edit_notes_placeholder) }
             ExpandableFormSection(
-                title = "Résumé & Notes personnelles",
+                title = stringResource(R.string.edit_section_notes),
                 summary = notesSummary,
                 expanded = expandSynopsisNotes,
                 onToggle = { expandSynopsisNotes = !expandSynopsisNotes }
@@ -801,7 +811,7 @@ fun BookEditScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Note", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.edit_rating), style = MaterialTheme.typography.labelLarge)
                     StarRatingBar(
                         rating = state.rating,
                         starSize = 26.dp,
@@ -811,7 +821,7 @@ fun BookEditScreen(
                 OutlinedTextField(
                     value = state.description,
                     onValueChange = { v -> viewModel.updateState { it.copy(description = v) } },
-                    label = { Text("Résumé") },
+                    label = { Text(stringResource(R.string.detail_synopsis_title)) },
                     minLines = 3,
                     maxLines = 6,
                     modifier = Modifier.fillMaxWidth()
@@ -819,7 +829,7 @@ fun BookEditScreen(
                 OutlinedTextField(
                     value = state.personalNotes,
                     onValueChange = { v -> viewModel.updateState { it.copy(personalNotes = v) } },
-                    label = { Text("Avis personnel & Citations") },
+                    label = { Text(stringResource(R.string.edit_personal_notes)) },
                     minLines = 2,
                     maxLines = 5,
                     modifier = Modifier.fillMaxWidth()
@@ -836,14 +846,14 @@ fun BookEditScreen(
                 showSearchDialog = false
                 viewModel.clearSearchResults()
             },
-            title = { Text("Rechercher un livre") },
+            title = { Text(stringResource(R.string.scanner_search_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            label = { Text("Titre ou Auteur") },
+                            label = { Text(stringResource(R.string.edit_search_title_author)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f)
                         )
@@ -851,7 +861,7 @@ fun BookEditScreen(
                             onClick = { viewModel.searchByTitleOrAuthor(searchQuery) },
                             enabled = searchQuery.isNotBlank() && !state.isSearching
                         ) {
-                            Text("OK")
+                            Text(stringResource(R.string.action_ok))
                         }
                     }
                     Row(
@@ -861,7 +871,7 @@ fun BookEditScreen(
                         FilterChip(
                             selected = state.includeAmazonSearch,
                             onClick = { viewModel.toggleIncludeAmazonSearch(!state.includeAmazonSearch) },
-                            label = { Text("Inclure Amazon") }
+                            label = { Text(stringResource(R.string.scanner_include_amazon)) }
                         )
                         TextButton(
                             onClick = {
@@ -869,7 +879,7 @@ fun BookEditScreen(
                                 showAmazonWebImport = true
                             }
                         ) {
-                            Text("Ouvrir Amazon.fr")
+                            Text(stringResource(R.string.scanner_open_amazon))
                         }
                     }
                     if (state.isSearching) {
@@ -937,7 +947,7 @@ fun BookEditScreen(
                     showSearchDialog = false
                     viewModel.clearSearchResults()
                 }) {
-                    Text("Fermer")
+                    Text(stringResource(R.string.action_close))
                 }
             }
         )
@@ -977,7 +987,7 @@ fun BookEditScreen(
 
     if (showFullScreenCover) {
         FullScreenCoverDialog(
-            title = state.title.ifBlank { "Couverture" },
+            title = state.title.ifBlank { stringResource(R.string.edit_cover_fallback) },
             coverUrl = state.coverUrl,
             localCoverPath = state.localCoverPath,
             onDismiss = { showFullScreenCover = false }
@@ -985,13 +995,15 @@ fun BookEditScreen(
     }
 
     if (showAmazonWebImport) {
+        val amazonImportedTitle = state.lookupMessage
+        val amazonCtx = LocalContext.current
         AmazonWebImportDialog(
             initialCodeOrQuery = state.asin.ifBlank { state.isbn.ifBlank { state.title } },
             preferredCategory = state.bookCategory,
             onCandidateImported = { candidate ->
                 viewModel.applyCandidate(candidate)
                 viewModel.updateState {
-                    it.copy(lookupMessage = "Fiche importée depuis ${candidate.source}")
+                    it.copy(lookupMessage = amazonCtx.getString(R.string.edit_vm_metadata_fetched, candidate.source))
                 }
                 showAmazonWebImport = false
             },
@@ -1039,7 +1051,7 @@ private fun ExpandableFormSection(
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = if (expanded) "Replier" else "Déplier",
+                    contentDescription = stringResource(if (expanded) R.string.action_see_less else R.string.action_see_more),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

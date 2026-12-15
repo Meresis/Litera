@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.settings
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -48,6 +49,7 @@ import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.ImportExport
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Palette
@@ -103,6 +105,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -111,6 +115,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.litera.app.BuildConfig
+import com.litera.app.R
 import com.litera.app.data.remote.drive.UpdateUiState
 import com.litera.app.domain.model.AppColorTheme
 import com.litera.app.domain.model.AppFontStyle
@@ -120,15 +125,18 @@ import com.litera.app.domain.model.BackupStatusInfo
 import com.litera.app.domain.model.DriveBackupFileInfo
 import com.litera.app.domain.model.KindleSyncConfig
 import com.litera.app.domain.model.ThemeMode
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.ui.components.LiteraSectionTopBar
 import com.litera.app.ui.components.findActivity
+import com.litera.app.ui.i18n.AppLanguage
+import com.litera.app.ui.i18n.formatFileSizeLocalized
+import com.litera.app.ui.i18n.localizedChangelogEntries
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedSubtitle
 import com.litera.app.ui.theme.fontPairFor
 import com.litera.app.ui.theme.previewSwatchesFor
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
-import java.util.TimeZone
 
 private val StatusConnectedGreen = Color(0xFF2E7D32)
 
@@ -166,9 +174,7 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
-    val shortDateFormat = remember { SimpleDateFormat("dd/MM HH:mm", Locale.FRANCE) }
-    val dayDateFormat = remember { SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE) }
-    val fullDateFormat = remember { SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.FRANCE) }
+    val activeLocale = LocaleFormatter.activeLocale(context)
 
     var showDriveSheet by remember { mutableStateOf(false) }
     var showAbsSheet by remember { mutableStateOf(false) }
@@ -176,6 +182,7 @@ fun SettingsScreen(
     var showImportExportSheet by remember { mutableStateOf(false) }
     var showColorThemeSheet by remember { mutableStateOf(false) }
     var showFontStyleSheet by remember { mutableStateOf(false) }
+    var showLanguageSheet by remember { mutableStateOf(false) }
     var showChangelogDialog by remember { mutableStateOf(false) }
     var showDiagnosticDialog by remember { mutableStateOf(false) }
     var advancedConnectorsExpanded by remember { mutableStateOf(false) }
@@ -184,7 +191,9 @@ fun SettingsScreen(
     LaunchedEffect(updateState) {
         when (val u = updateState) {
             is UpdateUiState.UpToDate -> {
-                snackbarHostState.showSnackbar("Litera v${u.currentVersion} est déjà à jour.")
+                snackbarHostState.showSnackbar(
+                    context.getString(R.string.settings_already_up_to_date, u.currentVersion)
+                )
                 viewModel.acknowledgeUpdateFeedback()
             }
             is UpdateUiState.Error -> {
@@ -200,7 +209,9 @@ fun SettingsScreen(
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         }.isSuccess
         if (!opened) {
-            scope.launch { snackbarHostState.showSnackbar("Impossible d'ouvrir le lien.") }
+            scope.launch {
+                snackbarHostState.showSnackbar(context.getString(R.string.settings_open_link_failed))
+            }
         }
     }
 
@@ -260,8 +271,8 @@ fun SettingsScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             LiteraSectionTopBar(
-                title = "Réglages",
-                subtitle = "Comptes, préférences & à propos",
+                title = stringResource(R.string.settings_title),
+                subtitle = stringResource(R.string.settings_subtitle),
                 scrollBehavior = scrollBehavior
             )
         }
@@ -275,7 +286,7 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // GROUPE 1 — Comptes & Synchronisations
-            SettingsGroupHeader("Comptes & Synchronisations")
+            SettingsGroupHeader(stringResource(R.string.settings_group_accounts))
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -283,14 +294,23 @@ fun SettingsScreen(
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     val driveSubtitle = if (backupStatus.isDriveConnected) {
-                        val time = backupStatus.lastDriveBackupAt?.let { shortDateFormat.format(Date(it)) }
-                        if (time != null) "Connecté • Dernière synchro : $time" else "Connecté • ${backupStatus.connectedEmail ?: "Drive"}"
+                        val time = backupStatus.lastDriveBackupAt?.let {
+                            LocaleFormatter.formatDateTime(it, activeLocale)
+                        }
+                        if (time != null) {
+                            stringResource(R.string.settings_drive_connected_time, time)
+                        } else {
+                            stringResource(
+                                R.string.settings_drive_connected_email,
+                                backupStatus.connectedEmail ?: "Drive"
+                            )
+                        }
                     } else {
-                        "Non connecté • Sauvegarde hors-ligne uniquement"
+                        stringResource(R.string.settings_drive_disconnected)
                     }
                     SettingsAccountRow(
                         icon = if (backupStatus.isDriveConnected) Icons.Rounded.CloudDone else Icons.Rounded.CloudOff,
-                        title = "Google Drive (Sauvegarde auto)",
+                        title = stringResource(R.string.settings_drive_title),
                         subtitle = driveSubtitle,
                         isConnected = backupStatus.isDriveConnected,
                         onClick = { showDriveSheet = true }
@@ -299,10 +319,10 @@ fun SettingsScreen(
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
                     val kindleConnected = kindleConfig.lastSyncAt != null
-                    val kindleSubtitle = buildKindleSubtitle(kindleConfig, dayDateFormat)
+                    val kindleSubtitle = buildKindleSubtitle(kindleConfig, context, activeLocale)
                     SettingsAccountRow(
                         icon = Icons.Rounded.AutoStories,
-                        title = "Kindle (Amazon)",
+                        title = stringResource(R.string.kindle_title),
                         subtitle = kindleSubtitle,
                         isConnected = kindleConnected,
                         onClick = { showKindleSheet = true }
@@ -311,7 +331,7 @@ fun SettingsScreen(
             }
 
             // GROUPE 2 — Bibliothèque & Données
-            SettingsGroupHeader("Bibliothèque & Données")
+            SettingsGroupHeader(stringResource(R.string.settings_group_data))
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -320,8 +340,8 @@ fun SettingsScreen(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     SettingsActionRow(
                         icon = Icons.Rounded.ImportExport,
-                        title = "Import / Export manuel",
-                        subtitle = "JSON complet, CSV (Excel) et archive ZIP",
+                        title = stringResource(R.string.settings_import_export_title),
+                        subtitle = stringResource(R.string.settings_import_export_sub),
                         onClick = { showImportExportSheet = true }
                     )
 
@@ -329,11 +349,11 @@ fun SettingsScreen(
 
                     SettingsActionRow(
                         icon = Icons.Rounded.Refresh,
-                        title = "Recalculer les estimations de revente",
+                        title = stringResource(R.string.settings_recalc_title),
                         subtitle = if (isRecalculatingResale) {
-                            "Recalcul du barème en cours..."
+                            stringResource(R.string.settings_recalc_running)
                         } else {
-                            "Mettre à jour la valeur d'occasion de votre bibliothèque"
+                            stringResource(R.string.settings_recalc_sub)
                         },
                         enabled = !isRecalculatingResale,
                         onClick = viewModel::recalculateAllResaleEstimates,
@@ -356,7 +376,7 @@ fun SettingsScreen(
             }
 
             // GROUPE 3 — Apparence & Préférences
-            SettingsGroupHeader("Apparence & Préférences")
+            SettingsGroupHeader(stringResource(R.string.settings_group_appearance))
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -379,7 +399,7 @@ fun SettingsScreen(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("Mode d'affichage", style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.settings_display_mode), style = MaterialTheme.typography.titleSmall)
                             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                                 ThemeMode.entries.forEachIndexed { idx, mode ->
                                     SegmentedButton(
@@ -390,7 +410,11 @@ fun SettingsScreen(
                                             count = ThemeMode.entries.size
                                         )
                                     ) {
-                                        Text(mode.label, maxLines = 1)
+                                        Text(
+                                            text = mode.localizedLabel(),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
                                     }
                                 }
                             }
@@ -402,8 +426,8 @@ fun SettingsScreen(
                     val activeSwatches = previewSwatchesFor(colorTheme)
                     SettingsActionRow(
                         icon = Icons.Rounded.Palette,
-                        title = "Thème de couleurs",
-                        subtitle = "${colorTheme.label} • ${colorTheme.subtitle}",
+                        title = stringResource(R.string.settings_color_theme),
+                        subtitle = "${colorTheme.localizedLabel()} • ${colorTheme.localizedSubtitle()}",
                         onClick = { showColorThemeSheet = true },
                         trailingContent = {
                             Row(
@@ -437,15 +461,25 @@ fun SettingsScreen(
 
                     SettingsActionRow(
                         icon = Icons.Rounded.TextFields,
-                        title = "Police d'écriture",
-                        subtitle = "${fontStyle.label} • ${fontStyle.subtitle}",
+                        title = stringResource(R.string.settings_font_style),
+                        subtitle = "${fontStyle.localizedLabel()} • ${fontStyle.localizedSubtitle()}",
                         onClick = { showFontStyleSheet = true }
+                    )
+
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+
+                    val currentLanguage = remember(activeLocale) { AppLanguage.current() }
+                    SettingsActionRow(
+                        icon = Icons.Rounded.Language,
+                        title = stringResource(R.string.settings_language),
+                        subtitle = currentLanguage.displayName(),
+                        onClick = { showLanguageSheet = true }
                     )
                 }
             }
 
             // Sous-section Connecteurs avancés (Auto-hébergement)
-            SettingsGroupHeader("Connecteurs avancés (Auto-hébergement)")
+            SettingsGroupHeader(stringResource(R.string.settings_group_connectors))
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -455,8 +489,12 @@ fun SettingsScreen(
                     val isAbsConfigured = absConfig.hasApiKey && absConfig.serverUrl.isNotBlank()
                     SettingsActionRow(
                         icon = Icons.Rounded.Headphones,
-                        title = "Serveurs auto-hébergés",
-                        subtitle = if (isAbsConfigured) "Audiobookshelf connecté" else "Optionnel (Audiobookshelf)",
+                        title = stringResource(R.string.settings_self_hosted_servers),
+                        subtitle = if (isAbsConfigured) {
+                            stringResource(R.string.settings_abs_connected_short)
+                        } else {
+                            stringResource(R.string.settings_abs_optional)
+                        },
                         onClick = { advancedConnectorsExpanded = !advancedConnectorsExpanded },
                         trailingContent = {
                             Icon(
@@ -474,13 +512,14 @@ fun SettingsScreen(
                         Column(modifier = Modifier.fillMaxWidth()) {
                             HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                             val absSubtitle = when {
-                                absSyncState.isSyncing -> absSyncState.progressMessage ?: "Synchronisation en cours..."
+                                absSyncState.isSyncing -> absSyncState.progressMessage
+                                    ?: stringResource(R.string.settings_syncing_progress)
                                 isAbsConfigured && !absConfig.lastSyncSummary.isNullOrBlank() ->
-                                    "Connecté • ${absConfig.lastSyncSummary}"
+                                    stringResource(R.string.settings_abs_connected_summary, absConfig.lastSyncSummary!!)
                                 isAbsConfigured && !absConfig.connectedUsername.isNullOrBlank() ->
-                                    "Connecté (${absConfig.connectedUsername})"
-                                isAbsConfigured -> "Configuré"
-                                else -> "Non configuré"
+                                    stringResource(R.string.settings_abs_connected_user, absConfig.connectedUsername!!)
+                                isAbsConfigured -> stringResource(R.string.settings_abs_configured)
+                                else -> stringResource(R.string.settings_abs_not_configured)
                             }
                             SettingsAccountRow(
                                 icon = Icons.Rounded.Headphones,
@@ -495,7 +534,7 @@ fun SettingsScreen(
             }
 
             // GROUPE 4 — Application & À propos (Play Store)
-            SettingsGroupHeader("Application & À propos")
+            SettingsGroupHeader(stringResource(R.string.settings_group_about))
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -504,8 +543,8 @@ fun SettingsScreen(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     SettingsActionRow(
                         icon = Icons.Rounded.PrivacyTip,
-                        title = "Politique de confidentialité",
-                        subtitle = "Gestion de vos données et accès Google Drive",
+                        title = stringResource(R.string.settings_privacy_title),
+                        subtitle = stringResource(R.string.settings_privacy_sub),
                         onClick = { openExternalUrl("https://litera-app.fr/privacy") }
                     )
 
@@ -513,8 +552,8 @@ fun SettingsScreen(
 
                     SettingsActionRow(
                         icon = Icons.Rounded.Description,
-                        title = "Conditions d'utilisation",
-                        subtitle = "Conditions générales de Litera",
+                        title = stringResource(R.string.settings_terms_title),
+                        subtitle = stringResource(R.string.settings_terms_sub),
                         onClick = { openExternalUrl("https://litera-app.fr/terms") }
                     )
 
@@ -522,27 +561,31 @@ fun SettingsScreen(
 
                     SettingsActionRow(
                         icon = Icons.Rounded.BugReport,
-                        title = "Contacter le support / Signaler un bug",
-                        subtitle = "Envoyer un e-mail avec les infos de l'appareil",
+                        title = stringResource(R.string.settings_support_title),
+                        subtitle = stringResource(R.string.settings_support_sub),
                         onClick = {
-                            val body = buildString {
-                                appendLine("Bonjour l'équipe Litera,")
-                                appendLine()
-                                appendLine("Décrivez votre question ou le problème rencontré :")
-                                appendLine()
-                                appendLine("---")
-                                appendLine("Appareil : ${Build.MANUFACTURER} ${Build.MODEL}")
-                                appendLine("Android : ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
-                                appendLine("Application : Litera v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-                            }
+                            val body = context.getString(
+                                R.string.settings_support_email_body,
+                                Build.MANUFACTURER,
+                                Build.MODEL,
+                                Build.VERSION.RELEASE,
+                                Build.VERSION.SDK_INT,
+                                BuildConfig.VERSION_NAME,
+                                BuildConfig.VERSION_CODE
+                            )
                             val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
                                 data = Uri.parse("mailto:support@litera-app.fr")
-                                putExtra(Intent.EXTRA_SUBJECT, "[Litera v${BuildConfig.VERSION_NAME}] Support / Signalement")
+                                putExtra(
+                                    Intent.EXTRA_SUBJECT,
+                                    context.getString(R.string.settings_support_email_subject, BuildConfig.VERSION_NAME)
+                                )
                                 putExtra(Intent.EXTRA_TEXT, body)
                             }
                             val launched = runCatching { context.startActivity(emailIntent) }.isSuccess
                             if (!launched) {
-                                scope.launch { snackbarHostState.showSnackbar("Aucune application de messagerie trouvée.") }
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(context.getString(R.string.settings_no_email_app))
+                                }
                             }
                         }
                     )
@@ -551,8 +594,8 @@ fun SettingsScreen(
 
                     SettingsActionRow(
                         icon = Icons.Rounded.StarRate,
-                        title = "Noter Litera sur le Play Store",
-                        subtitle = "Soutenir le développement par une note",
+                        title = stringResource(R.string.settings_rate_title),
+                        subtitle = stringResource(R.string.settings_rate_sub),
                         onClick = {
                             val pkg = context.packageName
                             val marketOpened = runCatching {
@@ -570,14 +613,14 @@ fun SettingsScreen(
 
                     SettingsActionRow(
                         icon = Icons.Rounded.NewReleases,
-                        title = "Nouveautés (Changelog)",
-                        subtitle = "Historique des évolutions de Litera",
+                        title = stringResource(R.string.settings_changelog_title),
+                        subtitle = stringResource(R.string.settings_changelog_sub),
                         onClick = { showChangelogDialog = true }
                     )
 
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
-                    // Mises à jour OTA (Google Drive) + Easter Egg 7 appuis rapides pour Diagnostic
+                    // Mises à jour OTA + Easter Egg 7 appuis rapides pour Diagnostic
                     val displayVersion = if (BuildConfig.VERSION_NAME.count { it == '.' } == 1) {
                         "${BuildConfig.VERSION_NAME}.0"
                     } else {
@@ -612,16 +655,20 @@ fun SettingsScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Text("Mises à jour", style = MaterialTheme.typography.titleSmall)
+                                    Text(stringResource(R.string.settings_updates_title), style = MaterialTheme.typography.titleSmall)
                                     if (!availableUpdateVersion.isNullOrBlank()) {
                                         Badge(containerColor = MaterialTheme.colorScheme.primary)
                                     }
                                 }
                                 Text(
                                     text = if (!availableUpdateVersion.isNullOrBlank()) {
-                                        "Version $displayVersion • v$availableUpdateVersion disponible"
+                                        stringResource(
+                                            R.string.settings_version_update_avail,
+                                            displayVersion,
+                                            availableUpdateVersion!!
+                                        )
                                     } else {
-                                        "Version $displayVersion"
+                                        stringResource(R.string.settings_version_label, displayVersion)
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (!availableUpdateVersion.isNullOrBlank()) {
@@ -640,9 +687,9 @@ fun SettingsScreen(
                             if (updateState is UpdateUiState.Checking) {
                                 CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Vérif...")
+                                Text(stringResource(R.string.settings_checking_short), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             } else {
-                                Text("Vérifier")
+                                Text(stringResource(R.string.settings_check_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -658,7 +705,7 @@ fun SettingsScreen(
             isLoadingDriveBackups = isLoadingDriveBackups,
             isRestoringFromDrive = isRestoringFromDrive,
             driveAuthError = driveAuthError,
-            dateFormat = fullDateFormat,
+            locale = activeLocale,
             onConnect = { viewModel.connectGoogleDrive(activity) },
             onDisconnect = viewModel::disconnectGoogleDrive,
             onBackupNow = viewModel::backupNow,
@@ -675,7 +722,7 @@ fun SettingsScreen(
             syncState = absSyncState,
             isTestingConnection = isTestingAbsConnection,
             connectionFeedback = absConnectionFeedback,
-            dateFormat = fullDateFormat,
+            locale = activeLocale,
             onServerUrlChange = viewModel::onAbsServerUrlChange,
             onApiKeyChange = viewModel::onAbsApiKeyChange,
             onTestConnection = viewModel::testAbsConnection,
@@ -690,7 +737,7 @@ fun SettingsScreen(
     if (showKindleSheet) {
         KindleBottomSheet(
             config = kindleConfig,
-            dateFormat = fullDateFormat,
+            locale = activeLocale,
             onToggleStoreBooks = viewModel::setKindleSyncStoreBooks,
             onTogglePersonalDocs = viewModel::setKindleSyncPersonalDocs,
             onOpenSync = {
@@ -759,11 +806,22 @@ fun SettingsScreen(
         )
     }
 
+    if (showLanguageSheet) {
+        LanguageBottomSheet(
+            selected = AppLanguage.current(),
+            onSelect = { chosen ->
+                showLanguageSheet = false
+                AppLanguage.apply(chosen)
+            },
+            onDismiss = { showLanguageSheet = false }
+        )
+    }
+
     availableDriveBackups?.let { backups ->
         val masterEmpty = backups.firstOrNull { it.isMaster }?.isLikelyEmpty == true
         AlertDialog(
             onDismissRequest = viewModel::dismissDriveRestorePicker,
-            title = { Text("Choisir une sauvegarde Drive") },
+            title = { Text(stringResource(R.string.drive_picker_title)) },
             text = {
                 Column(
                     modifier = Modifier
@@ -774,20 +832,20 @@ fun SettingsScreen(
                 ) {
                     if (masterEmpty) {
                         Text(
-                            text = "La sauvegarde principale actuelle est vide (0 livre). Sélectionnez une sauvegarde historique non vide ci-dessous pour récupérer vos livres.",
+                            text = stringResource(R.string.drive_picker_master_empty),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
                     backups.forEach { backup ->
-                        val title = formatBackupLabel(backup)
-                        val sizeText = formatFileSizeFr(backup.sizeBytes)
+                        val title = formatBackupLabel(backup, context, activeLocale)
+                        val sizeText = formatFileSizeLocalized(backup.sizeBytes, context, emptyAsUnknown = true)
                         val subtitle = buildString {
                             append(sizeText)
                             if (backup.isLikelyEmpty) {
-                                append(" • Vide (0 livre)")
+                                append(stringResource(R.string.drive_picker_empty_suffix))
                             } else if (backup.isMaster) {
-                                append(" • État le plus récent")
+                                append(stringResource(R.string.drive_picker_latest_suffix))
                             }
                         }
                         Card(
@@ -842,16 +900,17 @@ fun SettingsScreen(
             confirmButton = {},
             dismissButton = {
                 TextButton(onClick = viewModel::dismissDriveRestorePicker) {
-                    Text("Annuler")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
     }
 
     if (showChangelogDialog) {
+        val changelogEntries = localizedChangelogEntries()
         AlertDialog(
             onDismissRequest = { showChangelogDialog = false },
-            title = { Text("Nouveautés de Litera") },
+            title = { Text(stringResource(R.string.changelog_dialog_title)) },
             text = {
                 Column(
                     modifier = Modifier
@@ -860,9 +919,9 @@ fun SettingsScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    viewModel.changelog.forEach { entry ->
+                    changelogEntries.forEach { entry ->
                         Text(
-                            text = "${entry.version} (${entry.date})",
+                            text = stringResource(R.string.changelog_entry_header, entry.version, entry.date),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -874,43 +933,44 @@ fun SettingsScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showChangelogDialog = false }) {
-                    Text("Fermer")
+                    Text(stringResource(R.string.action_close))
                 }
             }
         )
     }
 
     if (showDiagnosticDialog) {
+        val folderIdDisplay = backupStatus.userDriveFolderId ?: stringResource(R.string.diag_drive_folder_pending)
         AlertDialog(
             onDismissRequest = { showDiagnosticDialog = false },
-            title = { Text("Diagnostic & Infos techniques") },
+            title = { Text(stringResource(R.string.diag_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Dossier personnel Drive : /Litera (ID : ${backupStatus.userDriveFolderId ?: "créé à la 1re synchro"})",
+                        text = stringResource(R.string.diag_drive_folder, folderIdDisplay),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
-                        text = "Source mises à jour (APK) : GitHub Releases (Meresis/Litera)",
+                        text = stringResource(R.string.diag_update_source),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
-                        text = "Package Android : ${BuildConfig.APPLICATION_ID}",
+                        text = stringResource(R.string.diag_package, BuildConfig.APPLICATION_ID),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
-                        text = "Empreinte SHA-1 (release) : ${BuildConfig.SIGNING_SHA1}",
+                        text = stringResource(R.string.diag_sha1, BuildConfig.SIGNING_SHA1),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
-                        text = "Build : v${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})",
+                        text = stringResource(R.string.diag_build, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
             },
             confirmButton = {
                 TextButton(onClick = { showDiagnosticDialog = false }) {
-                    Text("Fermer")
+                    Text(stringResource(R.string.action_close))
                 }
             }
         )
@@ -1040,7 +1100,7 @@ private fun GoogleDriveBottomSheet(
     isLoadingDriveBackups: Boolean,
     isRestoringFromDrive: Boolean,
     driveAuthError: String?,
-    dateFormat: SimpleDateFormat,
+    locale: Locale,
     onConnect: () -> Unit,
     onDisconnect: () -> Unit,
     onBackupNow: () -> Unit,
@@ -1069,24 +1129,24 @@ private fun GoogleDriveBottomSheet(
                     contentDescription = null,
                     tint = if (backupStatus.isDriveConnected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                 )
-                Text("Google Drive & Sauvegarde Auto", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.drive_sheet_title), style = MaterialTheme.typography.titleMedium)
             }
 
             Text(
-                text = backupStatus.lastStatusMessage,
+                text = backupStatus.lastStatusMessage.ifBlank { stringResource(R.string.backup_ready) },
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium
             )
             backupStatus.lastLocalBackupAt?.let {
                 Text(
-                    text = "Dernière sauvegarde locale : ${dateFormat.format(Date(it))}",
+                    text = stringResource(R.string.drive_last_local, LocaleFormatter.formatDateTime(it, locale)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             backupStatus.lastDriveBackupAt?.let {
                 Text(
-                    text = "Dernière synchro Drive : ${dateFormat.format(Date(it))}",
+                    text = stringResource(R.string.drive_last_sync, LocaleFormatter.formatDateTime(it, locale)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.secondary
                 )
@@ -1104,20 +1164,20 @@ private fun GoogleDriveBottomSheet(
                         if (isConnectingDrive) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Connexion...")
+                            Text(stringResource(R.string.abs_testing_short))
                         } else {
-                            Text("Se connecter avec Google")
+                            Text(stringResource(R.string.drive_connect_btn))
                         }
                     }
                 } else {
                     OutlinedButton(onClick = onDisconnect) {
-                        Text("Déconnecter (${backupStatus.connectedEmail ?: "Drive"})")
+                        Text(stringResource(R.string.drive_disconnect_btn, backupStatus.connectedEmail ?: "Drive"))
                     }
                 }
                 OutlinedButton(onClick = onBackupNow) {
                     Icon(Icons.Rounded.Backup, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Sauvegarder maintenant")
+                    Text(stringResource(R.string.drive_backup_now_btn))
                 }
                 OutlinedButton(
                     onClick = onOpenRestorePicker,
@@ -1126,11 +1186,11 @@ private fun GoogleDriveBottomSheet(
                     if (isLoadingDriveBackups || isRestoringFromDrive) {
                         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (isRestoringFromDrive) "Restauration..." else "Recherche...")
+                        Text(stringResource(R.string.drive_searching_short))
                     } else {
                         Icon(Icons.Rounded.CloudDownload, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Restaurer depuis Drive")
+                        Text(stringResource(R.string.drive_restore_btn))
                     }
                 }
             }
@@ -1162,7 +1222,7 @@ private fun AudiobookshelfBottomSheet(
     syncState: AudiobookshelfSyncState,
     isTestingConnection: Boolean,
     connectionFeedback: Pair<Boolean, String>?,
-    dateFormat: SimpleDateFormat,
+    locale: Locale,
     onServerUrlChange: (String) -> Unit,
     onApiKeyChange: (String) -> Unit,
     onTestConnection: () -> Unit,
@@ -1198,8 +1258,9 @@ private fun AudiobookshelfBottomSheet(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Audiobookshelf", style = MaterialTheme.typography.titleMedium)
-                    val subtitle = config.connectedUsername?.let { "Connecté : $it" }
-                        ?: "Configuration de la synchronisation audio"
+                    val subtitle = config.connectedUsername?.let {
+                        stringResource(R.string.abs_sheet_connected_user, it)
+                    } ?: stringResource(R.string.abs_sheet_sub)
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
@@ -1215,8 +1276,8 @@ private fun AudiobookshelfBottomSheet(
             OutlinedTextField(
                 value = serverUrl,
                 onValueChange = onServerUrlChange,
-                label = { Text("URL du serveur") },
-                placeholder = { Text("https://abs.monserveur.com") },
+                label = { Text(stringResource(R.string.abs_server_url_label)) },
+                placeholder = { Text(stringResource(R.string.abs_server_url_hint)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -1224,15 +1285,19 @@ private fun AudiobookshelfBottomSheet(
             OutlinedTextField(
                 value = apiKey,
                 onValueChange = onApiKeyChange,
-                label = { Text("Clé API (Token Bearer)") },
-                placeholder = { Text("Collez votre token Audiobookshelf") },
+                label = { Text(stringResource(R.string.abs_api_key_label)) },
+                placeholder = { Text(stringResource(R.string.abs_api_key_hint)) },
                 singleLine = true,
                 visualTransformation = if (showApiKey) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
                     IconButton(onClick = { showApiKey = !showApiKey }) {
                         Icon(
                             imageVector = if (showApiKey) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                            contentDescription = if (showApiKey) "Masquer la clé API" else "Afficher la clé API"
+                            contentDescription = if (showApiKey) {
+                                stringResource(R.string.abs_hide_key_cd)
+                            } else {
+                                stringResource(R.string.abs_show_key_cd)
+                            }
                         )
                     }
                 },
@@ -1250,9 +1315,9 @@ private fun AudiobookshelfBottomSheet(
                     if (isTestingConnection) {
                         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Test...")
+                        Text(stringResource(R.string.abs_testing_short))
                     } else {
-                        Text("Tester la connexion")
+                        Text(stringResource(R.string.abs_test_connection))
                     }
                 }
 
@@ -1264,11 +1329,11 @@ private fun AudiobookshelfBottomSheet(
                         if (syncState.isSyncing) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Synchro...")
+                            Text(stringResource(R.string.settings_syncing_progress))
                         } else {
                             Icon(Icons.Rounded.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Synchroniser maintenant")
+                            Text(stringResource(R.string.abs_sync_now))
                         }
                     }
                 }
@@ -1311,7 +1376,7 @@ private fun AudiobookshelfBottomSheet(
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
                     Text(
-                        text = syncState.progressMessage.orEmpty().ifBlank { "Synchronisation en cours..." },
+                        text = syncState.progressMessage.orEmpty().ifBlank { stringResource(R.string.settings_syncing_progress) },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -1338,7 +1403,7 @@ private fun AudiobookshelfBottomSheet(
 
             if (config.availableLibraries.isNotEmpty()) {
                 HorizontalDivider()
-                Text("Bibliothèques audio à synchroniser", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.abs_libraries_title), style = MaterialTheme.typography.titleSmall)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -1360,9 +1425,9 @@ private fun AudiobookshelfBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Synchroniser automatiquement à l'ouverture", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.abs_auto_sync_title), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        text = "Actualise vos livres et progressions en arrière-plan",
+                        text = stringResource(R.string.abs_auto_sync_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1385,7 +1450,7 @@ private fun AudiobookshelfBottomSheet(
                     }
                     config.lastSyncAt?.let { at ->
                         Text(
-                            text = "Dernière synchro ABS : ${dateFormat.format(Date(at))}",
+                            text = stringResource(R.string.abs_last_sync_at, LocaleFormatter.formatDateTime(at, locale)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1395,7 +1460,7 @@ private fun AudiobookshelfBottomSheet(
 
             if (config.hasApiKey) {
                 TextButton(onClick = onDisconnect) {
-                    Text("Effacer la clé API et réinitialiser", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.abs_reset_btn), color = MaterialTheme.colorScheme.error)
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -1407,7 +1472,7 @@ private fun AudiobookshelfBottomSheet(
 @Composable
 private fun KindleBottomSheet(
     config: KindleSyncConfig,
-    dateFormat: SimpleDateFormat,
+    locale: Locale,
     onToggleStoreBooks: (Boolean) -> Unit,
     onTogglePersonalDocs: (Boolean) -> Unit,
     onOpenSync: () -> Unit,
@@ -1428,7 +1493,7 @@ private fun KindleBottomSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Kindle (Amazon)", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.kindle_title), style = MaterialTheme.typography.titleMedium)
 
             if (config.lastSyncAt != null || !config.lastSyncSummary.isNullOrBlank()) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1442,7 +1507,7 @@ private fun KindleBottomSheet(
                     }
                     config.lastSyncAt?.let { at ->
                         Text(
-                            text = "Dernière synchro Kindle : ${dateFormat.format(Date(at))}",
+                            text = stringResource(R.string.kindle_last_sync_at, LocaleFormatter.formatDateTime(at, locale)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1450,7 +1515,7 @@ private fun KindleBottomSheet(
                 }
             } else {
                 Text(
-                    text = "Synchronisation manuelle via votre session Amazon Kindle.",
+                    text = stringResource(R.string.kindle_sheet_sub),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1466,9 +1531,9 @@ private fun KindleBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                    Text("Livres achetés (Kindle Store)", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.kindle_store_books_title), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        text = "Ebooks achetés ou empruntés sur Amazon",
+                        text = stringResource(R.string.kindle_store_books_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1487,9 +1552,9 @@ private fun KindleBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                    Text("Documents personnels (Cloud / Send to Kindle)", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.kindle_pdocs_title), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        text = "EPUB envoyés par mail @kindle.com ou Send to Kindle",
+                        text = stringResource(R.string.kindle_pdocs_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1502,7 +1567,7 @@ private fun KindleBottomSheet(
 
             if (!hasActiveSource) {
                 Text(
-                    text = "Activez au moins une source pour lancer la synchronisation.",
+                    text = stringResource(R.string.kindle_enable_source_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error
                 )
@@ -1516,12 +1581,12 @@ private fun KindleBottomSheet(
             ) {
                 Icon(Icons.Rounded.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Synchroniser mes livres Kindle")
+                Text(stringResource(R.string.kindle_sync_cta))
             }
 
             TextButton(onClick = onDisconnect) {
                 Text(
-                    text = "Déconnecter le compte Amazon / vider les cookies",
+                    text = stringResource(R.string.kindle_menu_disconnect),
                     color = MaterialTheme.colorScheme.error
                 )
             }
@@ -1553,21 +1618,21 @@ private fun ImportExportBottomSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Import & Export manuel", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.import_export_sheet_title), style = MaterialTheme.typography.titleMedium)
             ExportImportRow(
-                label = "JSON complet",
+                label = stringResource(R.string.import_export_json),
                 onExport = onExportJson,
                 onImport = onImportJson
             )
             HorizontalDivider()
             ExportImportRow(
-                label = "CSV (Excel / Sheets)",
+                label = stringResource(R.string.import_export_csv),
                 onExport = onExportCsv,
                 onImport = onImportCsv
             )
             HorizontalDivider()
             ExportImportRow(
-                label = "Archive ZIP (+ couvertures)",
+                label = stringResource(R.string.import_export_zip),
                 onExport = onExportZip,
                 onImport = onImportZip
             )
@@ -1595,9 +1660,9 @@ private fun ColorThemeBottomSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Thème de couleurs", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_color_theme), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Personnalisez la palette de Litera. Le thème Anthracite privilégie un fond sombre avec des accents jaune orangé.",
+                text = stringResource(R.string.color_theme_sheet_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1641,12 +1706,12 @@ private fun ColorThemeBottomSheet(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = option.label,
+                                text = option.localizedLabel(),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = option.subtitle,
+                                text = option.localizedSubtitle(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1654,7 +1719,7 @@ private fun ColorThemeBottomSheet(
                         if (isSelected) {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = "Sélectionné",
+                                contentDescription = stringResource(R.string.label_selected),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -1685,9 +1750,9 @@ private fun FontStyleBottomSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Police d'écriture", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_font_style), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Choisissez la typographie appliquée aux titres et aux fiches de lecture.",
+                text = stringResource(R.string.font_style_sheet_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1723,13 +1788,13 @@ private fun FontStyleBottomSheet(
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Text(
-                                text = option.label,
+                                text = option.localizedLabel(),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontFamily = displayFamily,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = option.subtitle,
+                                text = option.localizedSubtitle(),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontFamily = bodyFamily,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1738,7 +1803,80 @@ private fun FontStyleBottomSheet(
                         if (isSelected) {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = "Sélectionnée",
+                                contentDescription = stringResource(R.string.label_selected),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LanguageBottomSheet(
+    selected: AppLanguage,
+    onSelect: (AppLanguage) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surface
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.settings_language_sheet_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            AppLanguage.entries.forEach { option ->
+                val isSelected = option == selected
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(
+                        width = if (isSelected) 2.dp else 1.dp,
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                    ),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSelected) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        }
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onSelect(option) }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = option.displayName(),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (isSelected) {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = stringResource(R.string.label_selected),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -1766,67 +1904,66 @@ private fun ExportImportRow(
             TextButton(onClick = onExport) {
                 Icon(Icons.Rounded.FileUpload, contentDescription = null)
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Exporter")
+                Text(stringResource(R.string.action_export), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             TextButton(onClick = onImport) {
                 Icon(Icons.Rounded.FileDownload, contentDescription = null)
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Importer")
+                Text(stringResource(R.string.action_import), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
 }
 
-private fun buildKindleSubtitle(config: KindleSyncConfig, dateFormat: SimpleDateFormat): String {
+private fun buildKindleSubtitle(
+    config: KindleSyncConfig,
+    context: Context,
+    locale: Locale
+): String {
     val sourcesLabel = when {
-        config.syncStoreBooks && config.syncPersonalDocs -> "Store + Cloud"
-        config.syncStoreBooks -> "Store"
-        config.syncPersonalDocs -> "Cloud"
-        else -> "Aucune source"
+        config.syncStoreBooks && config.syncPersonalDocs ->
+            context.getString(R.string.settings_kindle_sources_both)
+        config.syncStoreBooks -> context.getString(R.string.kindle_badge_store)
+        config.syncPersonalDocs -> context.getString(R.string.kindle_badge_cloud)
+        else -> context.getString(R.string.settings_kindle_sources_none)
     }
-    val at = config.lastSyncAt ?: return "Jamais synchronisé • $sourcesLabel"
-    val formatted = dateFormat.format(Date(at))
+    val at = config.lastSyncAt ?: return context.getString(R.string.settings_kindle_sub_never, sourcesLabel)
+    val formatted = LocaleFormatter.formatDate(at, locale)
     return if (config.lastBookCount > 0) {
-        "${config.lastBookCount} titres • $sourcesLabel • $formatted"
+        val countLabel = context.resources.getQuantityString(
+            R.plurals.kindle_title_count,
+            config.lastBookCount,
+            config.lastBookCount
+        )
+        "$countLabel • $sourcesLabel • $formatted"
     } else {
         "$sourcesLabel • $formatted"
     }
 }
 
-private fun formatBackupLabel(backup: DriveBackupFileInfo): String {
+private fun formatBackupLabel(
+    backup: DriveBackupFileInfo,
+    context: Context,
+    locale: Locale
+): String {
     if (backup.isMaster) {
-        val formattedTime = backup.modifiedTime?.let { formatIsoTimestampFr(it) }
+        val formattedTime = backup.modifiedTime?.let { LocaleFormatter.formatIsoTimestampLocal(it, locale) }
         return if (formattedTime != null) {
-            "Sauvegarde principale ($formattedTime)"
+            context.getString(R.string.drive_backup_master_dated, formattedTime)
         } else {
-            "Sauvegarde principale"
+            context.getString(R.string.drive_backup_master)
         }
     }
     val match = Regex("""litera_inc_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})\.json""", RegexOption.IGNORE_CASE)
         .find(backup.name)
     if (match != null) {
         val (year, month, day, hour, minute, second) = match.destructured
-        return "Sauvegarde du $day/$month/$year à $hour:$minute:$second"
+        val date = "$year-$month-$day"
+        val formattedDate = LocaleFormatter.formatIsoDateMedium(date, locale)
+        return context.getString(R.string.drive_backup_dated, "$formattedDate $hour:$minute:$second")
     }
-    return backup.modifiedTime?.let { "Sauvegarde (${formatIsoTimestampFr(it)})" } ?: backup.name
-}
-
-private fun formatIsoTimestampFr(iso: String): String? {
-    return runCatching {
-        val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply {
-            timeZone = TimeZone.getTimeZone("UTC")
-        }
-        val cleaned = iso.substringBefore(".").removeSuffix("Z")
-        val date = parser.parse(cleaned) ?: return@runCatching null
-        SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.FRANCE).format(date)
-    }.getOrNull()
-}
-
-private fun formatFileSizeFr(bytes: Long): String {
-    if (bytes <= 0L) return "Taille inconnue"
-    if (bytes < 1024L) return "$bytes o"
-    val kb = bytes / 1024.0
-    if (kb < 1024.0) return String.format(Locale.FRANCE, "%.1f Ko", kb)
-    val mb = kb / 1024.0
-    return String.format(Locale.FRANCE, "%.1f Mo", mb)
+    return backup.modifiedTime?.let {
+        val formatted = LocaleFormatter.formatIsoTimestampLocal(it, locale) ?: it
+        context.getString(R.string.drive_backup_at, formatted)
+    } ?: backup.name
 }

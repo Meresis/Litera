@@ -36,4 +36,5 @@ Additionner les points correspondant aux changements réellement effectués dans
 
 ## 3. Invariants de build & distribution
 - **Signature constante obligatoire :** Signer chaque build release avec le keystore fixe `app/keystore/litera_release.jks` via `keystore.properties` (ne jamais modifier l'alias ni la clé pour préserver les mises à jour OTA sans perte de données).
+- **Changelog multilingue obligatoire (11 langues) :** À chaque future mise à jour / release, la nouvelle entrée du changelog (ressources in-app dans `res/values*/strings.xml`) doit **obligatoirement** être traduite dans les **11 langues** supportées (`fr`, `en`, `de`, `es`, `pt`, `it`, `ru`, `zh-rCN`, `ja`, `tr`, `ar`, plus le fallback `values/`) avant toute compilation.
 - **Export, Git & GitHub Releases :** Exporter l'APK sous `dist/Litera_v<versionName>.apk` (`exportVersionedApk`), committer et pousser les sources sur `origin main`, puis publier l'APK signé sur le dépôt **`Meresis/Litera`** via `gh release create v<versionName> dist/Litera_v<versionName>.apk --title "Litera v<versionName>" --notes "<changelog>"` (sans téléversement redondant sur Google Drive).

@@ -1,0 +1,1050 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">书库</string>
+    <string name="nav_pal">待读清单</string>
+    <string name="nav_series">系列丛书</string>
+    <string name="nav_stats">统计</string>
+    <string name="nav_settings">设置</string>
+    <string name="action_add">添加</string>
+    <string name="action_save">保存</string>
+    <string name="action_save_changes">保存更改</string>
+    <string name="action_save_book">保存图书</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_back">返回</string>
+    <string name="action_delete">删除</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_search">搜索</string>
+    <string name="action_clear">清除</string>
+    <string name="action_clear_all">全部清除</string>
+    <string name="action_reset">重置</string>
+    <string name="action_reset_filters">重置筛选</string>
+    <string name="action_apply">应用</string>
+    <string name="action_ok">确定</string>
+    <string name="action_create">创建</string>
+    <string name="action_allow">允许</string>
+    <string name="action_install">安装</string>
+    <string name="action_later">稍后</string>
+    <string name="action_update_now">立即更新</string>
+    <string name="action_view">查看</string>
+    <string name="action_refresh">刷新</string>
+    <string name="action_scan">扫描</string>
+    <string name="action_recalculate">重新计算</string>
+    <string name="action_validate">确认</string>
+    <string name="action_export">导出</string>
+    <string name="action_import">导入</string>
+    <string name="action_see_more">展开更多</string>
+    <string name="action_see_less">收起</string>
+    <string name="action_open_browser">在浏览器中打开</string>
+    <string name="label_unknown_author">未知作者</string>
+    <string name="label_untitled_book">无标题图书</string>
+    <string name="label_optional">可选</string>
+    <string name="label_selected">已选</string>
+    <string name="label_pages_short">%1$d 页</string>
+    <string name="label_pages_long">共 %1$d 页</string>
+    <string name="label_volume_int">第 %1$d 卷</string>
+    <string name="label_volume_str">第 %1$s 卷</string>
+    <string name="label_volume_short_field">卷次</string>
+    <string name="label_rating_value">%1$s/5</string>
+    <string name="label_star_rating_cd">评分：%1$d / 5 星</string>
+    <string name="label_asin_badge">ASIN %1$s</string>
+    <string name="label_duration_hours_mins">%1$d 小时 %2$02d 分钟</string>
+    <string name="label_duration_hours_only">%1$d 小时</string>
+    <string name="label_duration_mins_only">%1$d 分钟</string>
+    <string name="label_audio_with_duration">有声书 • %1$s</string>
+    <string name="label_audiobook_progress_remaining">%1$d%% • 剩余 %2$s</string>
+    <string name="label_audiobook_progress_pct">%1$d%%</string>
+    <string name="unit_bytes">%1$d B</string>
+    <string name="unit_kb">%1$s KB</string>
+    <string name="unit_mb">%1$s MB</string>
+    <string name="unit_unknown_size">大小未知</string>
+    <plurals name="book_count">
+        <item quantity="other">%1$d 本图书</item>
+    </plurals>
+    <plurals name="rated_book_count">
+        <item quantity="other">%1$d 本已评分图书</item>
+    </plurals>
+    <plurals name="volume_count">
+        <item quantity="other">%1$d 卷</item>
+    </plurals>
+    <plurals name="read_volume_count">
+        <item quantity="other">已读 %1$d 卷</item>
+    </plurals>
+    <plurals name="saga_count">
+        <item quantity="other">%1$d 个系列</item>
+    </plurals>
+    <plurals name="active_shelf_count">
+        <item quantity="other">%1$d 个使用中的书架</item>
+    </plurals>
+    <plurals name="result_count">
+        <item quantity="other">%1$d 条结果</item>
+    </plurals>
+    <plurals name="result_count_of_total">
+        <item quantity="other">%1$d / %2$d 条结果</item>
+    </plurals>
+    <plurals name="kindle_delete_confirm_title">
+        <item quantity="other">从 Litera 中移除 %1$d 本图书？</item>
+    </plurals>
+    <plurals name="kindle_displayed_count">
+        <item quantity="other">已显示 %1$d 本</item>
+    </plurals>
+    <plurals name="kindle_excluded_count">
+        <item quantity="other">已排除 %1$d 本</item>
+    </plurals>
+    <plurals name="resale_listings_median">
+        <item quantity="other">基于 %1$d 条二手挂牌的中位价</item>
+    </plurals>
+    <plurals name="recalculate_resale_done">
+        <item quantity="other">已重新计算 %1$d 本书的二手估值。</item>
+    </plurals>
+    <plurals name="restore_drive_success">
+        <item quantity="other">已从 Google Drive 恢复 %1$d 本图书。</item>
+    </plurals>
+    <plurals name="import_json_success">
+        <item quantity="other">已从 JSON 导入 %1$d 本图书。</item>
+    </plurals>
+    <plurals name="import_csv_success">
+        <item quantity="other">已从 CSV 导入 %1$d 本图书。</item>
+    </plurals>
+    <plurals name="import_zip_success">
+        <item quantity="other">已从 ZIP 恢复 %1$d 本图书及封面。</item>
+    </plurals>
+    <plurals name="attached_books_to_saga">
+        <item quantity="other">已将 %1$d 本图书加入系列丛书。</item>
+    </plurals>
+    <plurals name="abs_libraries_count">
+        <item quantity="other">%1$d 个有声书库</item>
+    </plurals>
+    <plurals name="kindle_title_count">
+        <item quantity="other">%1$d 本书</item>
+    </plurals>
+    <plurals name="deleted_covers_suffix">
+        <item quantity="other">，已删除 %1$d 张封面</item>
+    </plurals>
+    <plurals name="abs_syncing_books">
+        <item quantity="other">正在同步 %1$d 本有声书…</item>
+    </plurals>
+    <string name="media_type_physical">实体书</string>
+    <string name="media_type_digital">电子书</string>
+    <string name="category_all">全部</string>
+    <string name="category_book">小说 / 图书</string>
+    <string name="category_book_short">图书</string>
+    <string name="category_comic">漫画 / 绘本</string>
+    <string name="category_comic_short">漫画</string>
+    <string name="category_audiobook">有声书</string>
+    <string name="category_audiobook_short">有声</string>
+    <string name="format_poche">口袋本</string>
+    <string name="format_broche">平装</string>
+    <string name="format_relie">精装</string>
+    <string name="format_grand_format">大开本</string>
+    <string name="format_bd_manga">漫画</string>
+    <string name="format_collector">典藏版</string>
+    <string name="format_autre">其他</string>
+    <string name="format_paper">纸质版</string>
+    <string name="condition_new">近全新</string>
+    <string name="condition_very_good">九成新</string>
+    <string name="condition_good">八成新</string>
+    <string name="condition_fair">一般</string>
+    <string name="digital_audiobook">有声书</string>
+    <string name="digital_other">其他</string>
+    <string name="status_to_read">待读（待读清单）</string>
+    <string name="status_to_read_short">待读</string>
+    <string name="status_reading">在读</string>
+    <string name="status_read">已读</string>
+    <string name="status_read_plural">已读完</string>
+    <string name="status_abandoned">弃读</string>
+    <string name="status_wishlist">心愿单</string>
+    <string name="purchase_new">全新购买</string>
+    <string name="purchase_used">二手购入</string>
+    <string name="purchase_gift">获赠</string>
+    <string name="purchase_borrowed">借阅</string>
+    <string name="sort_date_added_desc">最近添加</string>
+    <string name="sort_title_asc">书名（A–Z）</string>
+    <string name="sort_author_asc">作者（A–Z）</string>
+    <string name="sort_year_desc">出版年份（最新）</string>
+    <string name="sort_rating_desc">评分（最高）</string>
+    <string name="sort_purchase_price_desc">购入价格</string>
+    <string name="sort_resale_value_desc">二手估值</string>
+    <string name="pal_sort_manual_priority">手动排序</string>
+    <string name="pal_sort_page_count">篇幅 / 页数</string>
+    <string name="pal_sort_genre">题材类型</string>
+    <string name="pal_sort_support">版本格式</string>
+    <string name="pal_filter_status_default">待读（待读清单）</string>
+    <string name="pal_filter_status_available">可阅读（未借出）</string>
+    <string name="pal_filter_status_include_reading">待读 + 在读</string>
+    <string name="pal_filter_status_reading_only">在读</string>
+    <string name="pal_filter_status_lent_only">已借出</string>
+    <string name="pal_filter_format_all">全部格式</string>
+    <string name="pal_filter_format_physical">实体书</string>
+    <string name="pal_filter_format_epub">EPUB / Kindle</string>
+    <string name="pal_filter_format_audio">有声书</string>
+    <string name="pal_filter_length_all">全部</string>
+    <string name="pal_filter_length_all_detail">不限篇幅</string>
+    <string name="pal_filter_length_short">短篇</string>
+    <string name="pal_filter_length_short_detail">&lt; 250 页或 &lt; 5 小时</string>
+    <string name="pal_filter_length_medium">中篇</string>
+    <string name="pal_filter_length_medium_detail">250–500 页或 5–12 小时</string>
+    <string name="pal_filter_length_long">长篇</string>
+    <string name="pal_filter_length_long_detail">&gt; 500 页或 &gt; 12 小时</string>
+    <string name="series_sort_name_asc">名称（A–Z）</string>
+    <string name="series_sort_name_desc">名称（Z–A）</string>
+    <string name="series_sort_book_count">册数</string>
+    <string name="series_sort_progress">阅读进度</string>
+    <string name="theme_mode_system">跟随系统</string>
+    <string name="theme_mode_light">浅色</string>
+    <string name="theme_mode_dark">深色</string>
+    <string name="color_theme_default">默认</string>
+    <string name="color_theme_default_sub">干枯玫瑰与编辑绿</string>
+    <string name="color_theme_neutral">素雅中性</string>
+    <string name="color_theme_neutral_sub">柔石板灰与亚麻白</string>
+    <string name="color_theme_masculine">午夜深蓝</string>
+    <string name="color_theme_masculine_sub">海军蓝、钢灰与干邑棕</string>
+    <string name="color_theme_anthracite">炭黑金</string>
+    <string name="color_theme_anthracite_sub">深炭黑与暖琥珀</string>
+    <string name="font_style_default">默认</string>
+    <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
+    <string name="font_style_modern">现代</string>
+    <string name="font_style_modern_sub">纯 Plus Jakarta Sans</string>
+    <string name="font_style_classic">经典</string>
+    <string name="font_style_classic_sub">Playfair 标题 + 衬线正文</string>
+    <string name="font_style_studio">工作室</string>
+    <string name="font_style_studio_sub">等宽标题 + Jakarta 正文</string>
+    <string name="genre_romance">言情</string>
+    <string name="genre_dark_romance">暗黑言情</string>
+    <string name="genre_new_romance">当代新言情</string>
+    <string name="genre_romance_noel">圣诞言情</string>
+    <string name="genre_romantasy">浪漫奇幻</string>
+    <string name="genre_fantasy">奇幻</string>
+    <string name="genre_fantastique">超自然 / 悬疑惊悚</string>
+    <string name="genre_sf">科幻</string>
+    <string name="genre_thriller">悬疑 / 推理</string>
+    <string name="genre_contemporain">当代文学</string>
+    <string name="genre_historique">历史</string>
+    <string name="genre_ya">青少年文学</string>
+    <string name="genre_biographie">传记 / 回忆录</string>
+    <string name="genre_dev_perso">个人成长</string>
+    <string name="genre_bd_manga">漫画 / 图像小说</string>
+    <string name="genre_jeunesse">少儿 / 童书</string>
+    <string name="genre_classique">经典名著</string>
+    <string name="genre_autre">其他</string>
+    <string name="genre_unclassified">未分类</string>
+    <string name="shelf_fantasy_romantasy">奇幻 / 浪漫奇幻</string>
+    <string name="shelf_classiques">经典文学</string>
+    <string name="shelf_divers">综合</string>
+    <string name="shelf_unassigned">未上架</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_language_sheet_desc">选择您偏好的应用语言。选择“跟随系统”将自动匹配设备语言设置。</string>
+    <string name="language_system">跟随系统</string>
+    <string name="onboarding_logo_cd">Litera 图标</string>
+    <string name="onboarding_tagline">您的私人书库，井然有序，私密安全。</string>
+    <string name="onboarding_formats_title">您平时阅读哪些格式的书籍？</string>
+    <string name="onboarding_theme_title">选择主题配色</string>
+    <string name="onboarding_drive_backup_found">已找到 Google Drive 备份！</string>
+    <string name="onboarding_restoring">正在恢复…</string>
+    <string name="onboarding_restore_cta">恢复书库与封面</string>
+    <string name="onboarding_start_empty">从空书库开始</string>
+    <string name="onboarding_start_library">开始建立您的书库</string>
+    <string name="onboarding_scan_isbn">扫描 ISBN</string>
+    <string name="onboarding_import_csv">导入 CSV</string>
+    <string name="onboarding_importing">正在导入…</string>
+    <string name="onboarding_connecting">正在连接…</string>
+    <string name="onboarding_connect_drive">连接 Google Drive（备份）</string>
+    <string name="onboarding_skip_to_library">直接进入我的书库</string>
+    <string name="onboarding_csv_in_progress">正在导入 CSV / Goodreads…</string>
+    <string name="onboarding_csv_read_error">无法读取 CSV 文件</string>
+    <string name="onboarding_csv_failed">CSV 导入失败。</string>
+    <string name="onboarding_google_connecting">正在连接 Google…</string>
+    <string name="onboarding_google_select_account">请选择您的 Google 账号…</string>
+    <string name="onboarding_google_finalizing">正在完成授权…</string>
+    <string name="onboarding_google_incomplete">Google 授权未完成。</string>
+    <string name="onboarding_drive_checking">正在检查 Drive 文件夹与封面…</string>
+    <string name="onboarding_drive_found_named">已在 Google Drive 上找到备份（%1$s）。</string>
+    <string name="onboarding_drive_inaccessible">已连接，但无法访问 Drive 文件夹：%1$s</string>
+    <string name="onboarding_restoring_books">正在恢复图书与封面…</string>
+    <string name="onboarding_restore_failed">恢复失败。</string>
+    <string name="library_subtitle">%1$s • %2$s</string>
+    <string name="library_toggle_view_cd">切换视图</string>
+    <string name="library_advanced_filters_cd">高级筛选</string>
+    <string name="library_search_placeholder">书名、作者、系列丛书、ISBN…</string>
+    <string name="library_scan_barcode_cd">扫描条形码</string>
+    <string name="library_chip_type">类型：%1$s</string>
+    <string name="library_chip_support">格式：%1$s</string>
+    <string name="library_type_sheet_title">载体类型</string>
+    <string name="library_type_all">全部类型</string>
+    <string name="library_type_comics">漫画</string>
+    <string name="library_type_audiobooks">有声书</string>
+    <string name="library_support_sheet_title">格式分类</string>
+    <string name="library_support_all">全部格式</string>
+    <string name="library_empty_filtered_title">没有符合筛选条件的图书</string>
+    <string name="library_empty_title">您的书库正等待第一本书</string>
+    <string name="library_empty_filtered_body">请尝试放宽搜索条件或清除筛选。</string>
+    <string name="library_empty_body">点击“添加”或在搜索栏中扫描 ISBN 条形码。</string>
+    <string name="library_add_first_book">添加图书</string>
+    <string name="library_filters_sheet_title">排序与高级筛选</string>
+    <string name="library_sort_by">排序方式</string>
+    <string name="library_support_section">格式分类</string>
+    <string name="library_lent_only">仅显示已借出</string>
+    <string name="library_physical_format">实体版式</string>
+    <string name="library_digital_format">电子格式</string>
+    <string name="library_reading_status">阅读状态</string>
+    <string name="library_min_rating">最低评分</string>
+    <string name="library_rating_at_least">≥ %1$s ★</string>
+    <string name="library_genre">题材类型</string>
+    <string name="library_shelf">书架</string>
+    <string name="library_published_year">出版年份</string>
+    <string name="pal_title">待读清单</string>
+    <string name="pal_subtitle">%1$d 本待读 • %2$d 本待购</string>
+    <string name="pal_filters_cd">待读清单筛选</string>
+    <string name="pal_sort_cd">待读清单排序</string>
+    <string name="pal_tab_to_read">待读（%1$d）</string>
+    <string name="pal_tab_wishlist">待购（%1$d）</string>
+    <string name="pal_results_status">%1$s（%2$s）</string>
+    <string name="pal_empty_filtered_title">没有符合筛选条件的图书</string>
+    <string name="pal_empty_title">您的待读清单为空</string>
+    <string name="pal_empty_filtered_body">调整或重置当前筛选条件以查看完整阅读队列。</string>
+    <string name="pal_empty_body">添加实体书、电子书或有声书，开启您的待读队列。</string>
+    <string name="pal_wishlist_empty_filtered_title">心愿单中没有符合条件的作品</string>
+    <string name="pal_wishlist_empty_title">您的心愿单为空</string>
+    <string name="pal_wishlist_empty_filtered_body">重置筛选条件以显示完整心愿单。</string>
+    <string name="pal_wishlist_empty_body">添加您想读的书目，或在书店直接扫码收录。</string>
+    <string name="pal_wishlist_add_cta">添加到心愿单</string>
+    <string name="pal_chip_author">作者</string>
+    <string name="pal_chip_status">状态</string>
+    <string name="pal_chip_format">格式</string>
+    <string name="pal_chip_length">篇幅</string>
+    <string name="pal_sheet_status_title">状态 / 可读性</string>
+    <string name="pal_sheet_format_title">格式</string>
+    <string name="pal_sheet_length_title">预估篇幅</string>
+    <string name="pal_sheet_author_title">按作者筛选</string>
+    <string name="pal_sheet_author_search">搜索作者、书名或系列丛书…</string>
+    <string name="pal_sheet_author_all">全部作者</string>
+    <string name="pal_sheet_advanced_title">待读清单筛选</string>
+    <string name="pal_sheet_advanced_search">搜索作者、书名或系列丛书</string>
+    <string name="pal_sheet_advanced_status">状态与可读性</string>
+    <string name="pal_sheet_advanced_media_type">载体类型</string>
+    <string name="pal_sheet_advanced_authors">作者</string>
+    <string name="pal_sheet_advanced_saga">系列丛书</string>
+    <string name="pal_sheet_advanced_shelf">书架</string>
+    <string name="pal_swipe_start">开始阅读</string>
+    <string name="pal_swipe_mark_read">标为已读</string>
+    <string name="pal_drag_reorder_cd">拖动排序</string>
+    <string name="pal_actions_cd">操作</string>
+    <string name="pal_menu_move_top">置顶</string>
+    <string name="pal_menu_remove">从待读清单移除</string>
+    <string name="pal_btn_start">开始阅读</string>
+    <string name="pal_btn_already_read">我已读过</string>
+    <string name="pal_btn_move_to_tbr">已购入 → 移至待读清单</string>
+    <string name="pal_mark_read_title">图书已读完</string>
+    <string name="pal_mark_read_prompt">为《%1$s》评分：</string>
+    <string name="pal_purchase_title">将《%1$s》加入书库</string>
+    <string name="pal_acquisition_mode">获取方式</string>
+    <string name="pal_price_paid_label">实际支付价格 (€)</string>
+    <string name="pal_confirm_move_to_read">确认并移至“待读”</string>
+    <string name="series_title">系列丛书</string>
+    <string name="series_sort_cd">排序系列丛书与书架</string>
+    <string name="series_tab_sagas">系列丛书（%1$d）</string>
+    <string name="series_tab_shelves">书架（%1$d）</string>
+    <string name="series_new_saga">新建系列</string>
+    <string name="series_new_shelf">新建书架</string>
+    <string name="series_empty_shelves">暂未设置任何书架。</string>
+    <string name="series_empty_sagas">手动创建系列或直接扫描各卷图书：Litera 会自动识别并归类您的系列丛书。</string>
+    <string name="series_progress_expected">%1$d / %2$d 卷 • %3$s</string>
+    <string name="series_progress_open">%1$s • %2$s</string>
+    <string name="series_view_saga_cd">查看系列详情</string>
+    <string name="series_missing_volume">缺第 %1$d 卷</string>
+    <string name="series_more_missing">另外缺 %1$d 卷</string>
+    <string name="series_view_shelf_cd">查看书架</string>
+    <string name="series_shelf_empty">此书架上暂无图书。</string>
+    <string name="series_shelf_dialog_title">新建书架</string>
+    <string name="series_shelf_name_label">书架名称 *</string>
+    <string name="series_shelf_books_to_place">待上架图书（%1$d）</string>
+    <string name="series_search_book_placeholder">搜索图书…</string>
+    <string name="series_saga_dialog_title">新建系列</string>
+    <string name="series_saga_name_label">系列名称 *</string>
+    <string name="series_saga_expected_label">计划总卷数</string>
+    <string name="series_saga_description_opt">简介（可选）</string>
+    <string name="series_saga_attach_label">关联现有图书（%1$d）</string>
+    <string name="series_filter_library_placeholder">筛选您的书库…</string>
+    <string name="saga_detail_fallback_subtitle">系列详情</string>
+    <string name="saga_edit_cd">编辑系列</string>
+    <string name="saga_delete_cd">删除系列</string>
+    <string name="saga_detail_progress_expected">已拥有 %1$d / %2$d 卷 • %3$s</string>
+    <string name="saga_detail_progress_open">本系列共 %1$s • %2$s</string>
+    <string name="saga_add_existing_books">添加现有图书</string>
+    <string name="saga_volumes_in_library">书库中已有卷册（%1$d）</string>
+    <string name="saga_missing_volumes_header">检测到缺失卷册（%1$d）</string>
+    <string name="saga_delete_confirm_title">删除此系列？</string>
+    <string name="saga_delete_confirm_body">将删除系列“%1$s”，书库中的所有图书均会保留。</string>
+    <string name="saga_remove_book_cd">从系列中移除</string>
+    <string name="saga_missing_vol_title">缺失第 %1$d 卷</string>
+    <string name="saga_missing_in_wishlist">已在心愿单（待购）中</string>
+    <string name="saga_missing_not_owned">尚未入库</string>
+    <string name="saga_in_wishlist_btn">已在心愿单</string>
+    <string name="saga_wishlist_btn">加入心愿单</string>
+    <string name="saga_no_other_books">书库中没有其他可关联的图书。</string>
+    <string name="saga_add_selected_count">添加（%1$d）</string>
+    <string name="saga_edit_dialog_title">编辑系列</string>
+    <string name="saga_expected_volumes_label">计划卷数</string>
+    <string name="saga_description_label">简介</string>
+    <string name="saga_merged_feedback">已合并到系列“%1$s”。</string>
+    <string name="saga_updated_feedback">系列已更新。</string>
+    <string name="saga_book_removed_feedback">已从系列中移除图书。</string>
+    <string name="saga_missing_added_wishlist_feedback">已将《%1$s》加入心愿单。</string>
+    <string name="saga_missing_wishlist_title">%1$s — 第 %2$d 卷</string>
+    <string name="stats_title">统计数据</string>
+    <string name="stats_subtitle">阅读与藏书概览</string>
+    <string name="stats_kpi_total_books">藏书总量</string>
+    <string name="stats_kpi_phys_dig">实体 %1$d • 电子 %2$d</string>
+    <string name="stats_kpi_read_this_year">今年已读</string>
+    <string name="stats_kpi_read_total">累计已读 %1$d 本</string>
+    <string name="stats_kpi_pal">待读清单</string>
+    <string name="stats_kpi_pal_sub">在读 %1$d • 心愿单 %2$d</string>
+    <string name="stats_kpi_avg_rating">平均评分</string>
+    <string name="stats_kpi_no_rating">暂无评分</string>
+    <string name="stats_kpi_lent_books">借出图书</string>
+    <string name="stats_kpi_lent_sub">当前外借中</string>
+    <string name="stats_finance_title">书库财务概览</string>
+    <string name="stats_finance_retail">全新定价总值</string>
+    <string name="stats_finance_spent">实际总支出</string>
+    <string name="stats_finance_savings">节省金额（二手与赠书）</string>
+    <string name="stats_finance_resale">预估二手残值</string>
+    <string name="stats_monthly_pace">阅读节奏（近 12 个月）</string>
+    <string name="stats_media_types">载体分布</string>
+    <string name="stats_listening_time">收听时长：%1$s</string>
+    <string name="stats_media_fallback_counts">图书 %1$d • 漫画 %2$d • 有声 %3$d</string>
+    <string name="stats_genre_breakdown">按题材</string>
+    <string name="stats_format_breakdown">按版式</string>
+    <string name="stats_source_breakdown">数据来源</string>
+    <string name="stats_source_manual">手动录入</string>
+    <string name="add_media_subtitle">添加到您的书库</string>
+    <string name="add_media_step1">1. 选择载体类型</string>
+    <string name="add_media_novel_title">图书</string>
+    <string name="add_media_novel_sub">口袋本、平装、电子书</string>
+    <string name="add_media_comic_title">漫画</string>
+    <string name="add_media_comic_sub">条漫、图像小说、日漫</string>
+    <string name="add_media_audio_title">有声书</string>
+    <string name="add_media_audio_sub">Audible、M4B、CD</string>
+    <string name="add_media_step2">2. 搜索书名或粘贴链接 / 代码</string>
+    <string name="add_media_hint_book">书名、作者、ISBN 或 Amazon 链接…</string>
+    <string name="add_media_hint_comic">漫画名、系列、ISBN 或 Amazon 链接…</string>
+    <string name="add_media_hint_audio">有声书名、作者、ASIN 或 Audible 链接…</string>
+    <string name="add_media_include_amazon">包含 Amazon.fr</string>
+    <string name="add_media_search_amazon">在 Amazon.fr 上搜索</string>
+    <string name="add_media_amazon_link_detected">已识别 Amazon 链接（%1$s）</string>
+    <string name="add_media_identifier_detected">已识别编号：%1$s</string>
+    <string name="add_media_auto_import">自动导入</string>
+    <string name="add_media_open_amazon">在 Amazon 打开</string>
+    <string name="add_media_suggestions_header">匹配建议（%1$d）</string>
+    <string name="add_media_no_good_match">未找到与“%1$s”精准匹配的结果？</string>
+    <string name="add_media_see_on_amazon">前往 Amazon.fr 查看</string>
+    <string name="add_media_manual_entry">手动录入</string>
+    <string name="add_media_step3_methods">快捷方式（%1$s）</string>
+    <string name="add_media_fetching_details">正在获取书籍信息…</string>
+    <string name="add_media_dup_title">书库中已有此书</string>
+    <string name="add_media_dup_body_cat">《%1$s》（%2$s）已在您的书库中。要查看详情还是重复添加？</string>
+    <string name="add_media_dup_open">查看图书</string>
+    <string name="add_media_dup_add_anyway">仍然添加</string>
+    <string name="add_media_import_amazon_cd">从 Amazon.fr 导入</string>
+    <string name="add_media_open_amazon_ext_cd">在外部浏览器打开 Amazon 链接</string>
+    <string name="add_media_book_scan_title">扫描条形码或 ISBN</string>
+    <string name="add_media_book_scan_sub">极速识别 + 支持批量与单本扫描</string>
+    <string name="add_media_book_amazon_title">打开 Amazon.fr（图书与 Kindle）</string>
+    <string name="add_media_amazon_sub_query">搜索“%1$s”并导入</string>
+    <string name="add_media_amazon_sub_default">浏览并一键导入图书信息</string>
+    <string name="add_media_book_manual_title">手动录入（图书 / Kindle）</string>
+    <string name="add_media_book_manual_sub">口袋本、平装、精装、大开本、Kindle</string>
+    <string name="add_media_comic_scan_title">扫描漫画条形码</string>
+    <string name="add_media_comic_scan_sub">自动识别系列、卷次、编剧、画师与上色</string>
+    <string name="add_media_comic_amazon_title">打开 Amazon.fr（漫画专区）</string>
+    <string name="add_media_comic_amazon_sub_query">在 Amazon 搜索漫画“%1$s”</string>
+    <string name="add_media_comic_amazon_sub_default">从 Amazon 导入漫画</string>
+    <string name="add_media_comic_manual_title">手动录入漫画</string>
+    <string name="add_media_comic_manual_sub">填写系列、卷次、编剧、画师与上色</string>
+    <string name="add_media_audio_amazon_title">打开 Amazon.fr / Audible</string>
+    <string name="add_media_audio_amazon_sub_query">在 Audible / Amazon 搜索“%1$s”</string>
+    <string name="add_media_audio_amazon_sub_default">导入有声书（Audible ASIN 或链接）</string>
+    <string name="add_media_audio_manual_title">手动录入有声书</string>
+    <string name="add_media_audio_manual_sub">演播者、时长及来源（Audible、MP3/M4B、CD…）</string>
+    <string name="add_media_audio_scan_title">扫描有声 CD / 条形码</string>
+    <string name="add_media_audio_scan_sub">适用于实体有声书版本</string>
+    <string name="add_media_vm_no_auto_match">未找到自动匹配结果。请打开 Amazon.fr 一键导入。</string>
+    <string name="add_media_vm_network_error">获取详情时发生网络错误。</string>
+    <string name="add_media_vm_search_error">搜索服务暂时不可用。</string>
+    <string name="quick_add_illustrator">绘画：%1$s</string>
+    <string name="quick_add_narrator">演播：%1$s</string>
+    <string name="quick_add_saga_label">系列丛书：%1$s</string>
+    <string name="quick_add_audio_source">音频来源</string>
+    <string name="quick_add_comic_paper">漫画（纸质版）</string>
+    <string name="quick_add_reading_status">阅读状态</string>
+    <string name="quick_add_saving">正在保存…</string>
+    <string name="quick_add_confirm">加入我的书库</string>
+    <string name="quick_add_edit_details">编辑详情</string>
+    <string name="scanner_align_hint">将 EAN-13 条形码或印刷 ISBN 字符对准取景框</string>
+    <string name="scanner_permission_title">需要相机权限</string>
+    <string name="scanner_permission_body">Litera 需要使用相机实时识别条形码与印刷 ISBN 号。</string>
+    <string name="scanner_permission_cta">允许使用相机</string>
+    <string name="scanner_recognizing">正在识别…</string>
+    <string name="scanner_batch_mode">批量模式</string>
+    <string name="scanner_flash_cd">闪光灯</string>
+    <string name="scanner_batch_scanned">已扫描 %1$d 本</string>
+    <string name="scanner_batch_in_flight">%1$d 本处理中…</string>
+    <string name="scanner_shortcut_search">搜索</string>
+    <string name="scanner_shortcut_manual">手动录入</string>
+    <string name="scanner_shortcut_ebook">电子书 / ASIN</string>
+    <string name="scanner_search_dialog_title">搜索图书</string>
+    <string name="scanner_search_label">书名、作者或 ASIN</string>
+    <string name="scanner_include_amazon">包含 Amazon</string>
+    <string name="scanner_open_amazon">打开 Amazon.fr</string>
+    <string name="scanner_dup_body_media">《%1$s》（%2$s）已在您的书库中。要查看详情还是重复添加？</string>
+    <string name="scanner_detected_code">检测到 %1$s：%2$s</string>
+    <string name="scanner_batch_feedback">批量（%1$s）：%2$s</string>
+    <string name="scanner_batch_searching">正在搜索 %1$s…</string>
+    <string name="scanner_batch_duplicate">%1$s（已在书库中）</string>
+    <string name="scanner_batch_fallback_title">图书 ISBN %1$s</string>
+    <string name="scanner_source_ocr">ISBN OCR 识别</string>
+    <string name="scanner_source_barcode">条形码</string>
+    <string name="amazon_web_initial_hint">浏览至图书商品页后，点击“抓取此书”。</string>
+    <string name="amazon_web_fetch_btn">抓取此书</string>
+    <string name="amazon_web_title_not_found">当前页面未检测到书名，请确认您已打开图书详情页。</string>
+    <string name="cover_picker_title">添加或更换封面</string>
+    <string name="cover_picker_searching">正在多源搜索封面…</string>
+    <string name="cover_picker_search_btn">搜索其他封面</string>
+    <string name="cover_picker_proposals">找到的候选封面（点击选用）：</string>
+    <string name="cover_picker_none_found">在线未找到此书的其他有效封面。</string>
+    <string name="cover_picker_take_photo">拍照上传</string>
+    <string name="cover_picker_gallery">从相册选择</string>
+    <string name="cover_fullscreen_cd">《%1$s》封面</string>
+    <string name="cover_fullscreen_close_cd">关闭预览</string>
+    <string name="cover_fullscreen_zoom_hint">双指捏合或双击缩放</string>
+    <string name="genre_selector_placeholder">选择或输入题材</string>
+    <string name="genre_selector_add_custom">添加“%1$s”</string>
+    <string name="genre_selector_primary_chip">%1$s · 主分类</string>
+    <string name="genre_selector_remove_cd">移除 %1$s</string>
+    <string name="genre_selector_help">点击题材可设为主分类，点击 × 可移除。</string>
+    <string name="shelf_selector_placeholder">选择或新建书架</string>
+    <string name="shelf_selector_create_custom">新建书架“%1$s”</string>
+    <string name="shelf_selector_none">不放置书架</string>
+    <string name="shelf_selector_suggested_suffix">%1$s（推荐）</string>
+    <string name="shelf_selector_current">所在书架：%1$s</string>
+    <string name="shelf_selector_suggested_chip">推荐书架：%1$s</string>
+    <string name="detail_refresh_prices_cd">刷新价格</string>
+    <string name="detail_refresh_info_cd">刷新书目信息</string>
+    <string name="detail_reading_tracker">阅读进度</string>
+    <string name="detail_my_rating">我的评分</string>
+    <string name="detail_open_abs">在 Audiobookshelf 中打开</string>
+    <string name="detail_genre_and_shelf">题材与书架</string>
+    <string name="detail_notes_quotes">笔记与摘录</string>
+    <string name="detail_delete_title">删除此书？</string>
+    <string name="detail_delete_body">《%1$s》将从您的书库中永久删除。</string>
+    <string name="detail_lend_title">借出此书</string>
+    <string name="detail_lend_to_label">借阅人（姓名）</string>
+    <string name="detail_lend_save">记录借出</string>
+    <string name="detail_lent_badge">已借给 %1$s</string>
+    <string name="detail_change_cover_btn">添加 / 更换封面</string>
+    <string name="detail_synopsis_title">内容简介</string>
+    <string name="detail_synopsis_empty">暂无简介</string>
+    <string name="detail_synopsis_searching">正在搜索…</string>
+    <string name="detail_synopsis_fetch">获取简介</string>
+    <string name="detail_synopsis_add">添加简介</string>
+    <string name="detail_bib_card_title">出版信息</string>
+    <string name="detail_writer">编剧 / 原作</string>
+    <string name="detail_artist">绘者</string>
+    <string name="detail_colors">上色</string>
+    <string name="detail_narrator">演播</string>
+    <string name="detail_duration">时长</string>
+    <string name="detail_publisher">出版社</string>
+    <string name="detail_year">出版年份</string>
+    <string name="detail_pages">页数</string>
+    <string name="detail_asin">Amazon ASIN</string>
+    <string name="detail_language">语言</string>
+    <string name="detail_series">系列丛书</string>
+    <string name="detail_condition">品相</string>
+    <string name="detail_platform">平台</string>
+    <string name="detail_valuation_title">定价与二手估值</string>
+    <string name="detail_calculating">正在计算…</string>
+    <string name="detail_retail_price">官方定价（全新）</string>
+    <string name="detail_purchase_price">购入价格（%1$s）</string>
+    <string name="detail_resale_range">预估二手价：%1$s（%2$s – %3$s）</string>
+    <string name="detail_resale_single">预估二手价：%1$s</string>
+    <string name="detail_verify_on">一键比价：</string>
+    <string name="detail_observed_price_label">手动调整参考价 (€)</string>
+    <string name="detail_digital_not_resalable">数字版本：不参与二手转售估值。</string>
+    <string name="detail_resale_no_listings">未找到有效二手挂牌价格</string>
+    <string name="detail_resale_market_discount">市场折扣估算（定价的 %1$d%%）</string>
+    <string name="detail_loan_title">借阅记录</string>
+    <string name="detail_loan_since">借出于 %1$s</string>
+    <string name="detail_loan_lent_text">当前已借给 %1$s%2$s。</string>
+    <string name="detail_loan_mark_returned">标记为已归还</string>
+    <string name="detail_loan_in_library">此书目前在您的书架上。</string>
+    <string name="detail_vm_prices_refreshed">价格已更新（保留手动 / Amazon 元数据）。</string>
+    <string name="detail_vm_all_refreshed">书目信息与价格已更新。</string>
+    <string name="edit_title_edit">编辑图书</string>
+    <string name="edit_title_new">新增图书</string>
+    <string name="edit_duplicate_title">检测到重复图书</string>
+    <string name="edit_duplicate_body">《%1$s》（%2$s）</string>
+    <string name="edit_cover_fallback">封面</string>
+    <string name="edit_cover_change">更换</string>
+    <string name="edit_cover_add">添加封面</string>
+    <string name="edit_cover_hint">支持多源搜索、拍照或相册选取</string>
+    <string name="edit_isbn_or_link">ISBN / ASIN 或 Amazon 链接</string>
+    <string name="edit_fill_btn">自动填充</string>
+    <string name="edit_title_required">书名 *</string>
+    <string name="edit_subtitle_opt">副标题（可选）</string>
+    <string name="edit_swap_title_subtitle_cd">互换主标题与副标题</string>
+    <string name="edit_add_subtitle">添加副标题</string>
+    <string name="edit_writers_authors">编剧 / 作者</string>
+    <string name="edit_authors">作者</string>
+    <string name="edit_narrator_reader">演播 / 朗读者</string>
+    <string name="edit_duration_min">时长（分钟）</string>
+    <string name="edit_duration_formatted">格式化时长：%1$s</string>
+    <string name="edit_audio_source_hint">音频来源（Audible、MP3/M4B…）</string>
+    <string name="edit_volume">卷号</string>
+    <string name="edit_section_edition">版本详情</string>
+    <string name="edit_digital_support">电子载体</string>
+    <string name="edit_kindle_default">Kindle（默认）</string>
+    <string name="edit_digital_platform">数字平台</string>
+    <string name="edit_custom_tags">个人标签</string>
+    <string name="edit_paid_prefix">实付 %1$s</string>
+    <string name="edit_retail_prefix">定价 %1$s</string>
+    <string name="edit_section_condition_price">品相、书架与价格</string>
+    <string name="edit_retail_price_estimated">参考定价 (€) · 估算</string>
+    <string name="edit_retail_price_label">官方定价 (€)</string>
+    <string name="edit_retail_warning">此价格对于%1$s较为异常（常见范围 %2$s – %3$s，参考价 %4$s）</string>
+    <string name="edit_apply_format_price">套用该版式默认定价</string>
+    <string name="edit_resale_manual_label">二手估值 (€ - 留空自动估算)</string>
+    <string name="edit_is_lent_toggle">目前正在借出</string>
+    <string name="edit_lent_to">借阅人</string>
+    <string name="edit_synopsis_present">已保存简介</string>
+    <string name="edit_notes_short">笔记</string>
+    <string name="edit_notes_placeholder">评分、简介、摘录</string>
+    <string name="edit_section_notes">内容简介与个人笔记</string>
+    <string name="edit_rating">评分</string>
+    <string name="edit_personal_notes">个人书评与摘录</string>
+    <string name="edit_search_title_author">书名或作者</string>
+    <string name="edit_vm_prefilled">已自动填充表单（%1$s）</string>
+    <string name="edit_vm_amazon_extracted">已提取 Amazon 编号：%1$s</string>
+    <string name="edit_vm_metadata_fetched">已获取书目信息（%1$s）</string>
+    <string name="edit_vm_not_found_asin">未找到 %1$s 的自动匹配结果（或受反爬拦截）。请使用“从 Amazon 导入”。</string>
+    <string name="edit_vm_not_found_generic">未找到该 ISBN/ASIN 对应的记录。请手动录入或使用“从 Amazon 导入”。</string>
+    <string name="kindle_title">Kindle (Amazon)</string>
+    <string name="kindle_portal_amazon_content">Amazon 内容库</string>
+    <string name="kindle_manual_selection">手动选择（%1$s）</string>
+    <string name="kindle_pdocs_domain">amazon.fr/hz/mycd（个人文档）</string>
+    <string name="kindle_no_source_error">请在“设置”中至少启用一个 Kindle 数据源（商店或个人文档）。</string>
+    <string name="kindle_scanning_pdocs">正在扫描个人文档（Cloud）…</string>
+    <string name="kindle_scanning_cloud">正在扫描 Kindle Cloud（已购图书）…</string>
+    <string name="kindle_delete_confirm_body">勾选为“排除”且已在您书库中的图书将仅从 Litera 本地移除，不会删除您的 Amazon 账号内容。</string>
+    <string name="kindle_options_cd">Amazon 选项</string>
+    <string name="kindle_menu_pdocs">Amazon 内容库 — 个人文档</string>
+    <string name="kindle_menu_disconnect">断开 Amazon 账号 / 清除 Cookie</string>
+    <string name="kindle_session_reset">Amazon 会话已重置。</string>
+    <string name="kindle_syncing_short">同步中…</string>
+    <string name="kindle_sync_count">同步（%1$d）</string>
+    <string name="kindle_signin_banner">登录您的 Amazon 账号以查看 Kindle 书库</string>
+    <string name="kindle_scanning_btn">扫描中…</string>
+    <string name="kindle_scan_list_btn">扫描 / 获取列表</string>
+    <string name="kindle_active_both">Kindle Cloud（已购）• Amazon 内容库（个人文档）</string>
+    <string name="kindle_active_store">当前数据源：仅 Kindle 商店（Kindle Cloud）</string>
+    <string name="kindle_active_pdocs">当前数据源：仅个人文档（Amazon 内容库）</string>
+    <string name="kindle_active_none">未启用任何数据源（请在设置中修改）</string>
+    <string name="kindle_review_banner_title">勾选需要排除的项目（不同步）</string>
+    <string name="kindle_review_banner_sub">待同步 %1$d • %2$s（自动记住选择）</string>
+    <string name="kindle_filter_all">全部（%1$d）</string>
+    <string name="kindle_filter_store">Kindle 商店（%1$d）</string>
+    <string name="kindle_filter_cloud">Cloud（Send to Kindle）（%1$d）</string>
+    <string name="kindle_filter_new">新增（%1$d）</string>
+    <string name="kindle_filter_imported">已导入（%1$d）</string>
+    <string name="kindle_select_all">全选</string>
+    <string name="kindle_deselect_all">取消全选</string>
+    <string name="kindle_remove_existing_toggle">同时从书库移除（%1$d 本已排除且在库中）</string>
+    <string name="kindle_empty_new_only">此列表中的所有项目均已在您的书库中。</string>
+    <string name="kindle_empty_imported_only">此列表中暂无图书在 Litera 书库内。</string>
+    <string name="kindle_empty_store">本次扫描未发现 Kindle 商店图书。</string>
+    <string name="kindle_empty_pdocs">此账号下未发现个人文档（Cloud / Send to Kindle）。</string>
+    <string name="kindle_empty_generic">未检测到图书。</string>
+    <string name="kindle_status_excluded">已排除 • 不同步</string>
+    <string name="kindle_status_in_library">已在书库中</string>
+    <string name="kindle_error_none_detected">当前页面未检测到 Kindle 图书或个人文档，请确保书库列表已加载显示。</string>
+    <string name="kindle_error_none_to_sync">没有可同步的 Kindle 图书。</string>
+    <string name="kindle_preparing_sync">正在准备同步…</string>
+    <string name="kindle_error_generic">Kindle 同步时出错。</string>
+    <string name="kindle_progress_enriching">正在导入并抓取书目信息（%1$d/%2$d）…</string>
+    <string name="kindle_sync_summary_base">Kindle 同步完成：新增 %1$d 本，更新 %2$d 本</string>
+    <string name="kindle_sync_summary_excluded">，已排除 %1$d 本</string>
+    <string name="kindle_sync_summary_removed">，已移除 %1$d 本</string>
+    <string name="kindle_js_scan_source">正在扫描 %1$s（%2$d）…</string>
+    <string name="kindle_js_scan_store">正在扫描 Kindle 商店…</string>
+    <string name="kindle_js_scan_pdocs">正在扫描个人文档（Cloud）…</string>
+    <string name="kindle_js_scan_mycd_source">正在扫描 Amazon 内容库 — %1$s（%2$d）…</string>
+    <string name="kindle_js_scan_mycd_store">正在扫描 Amazon 内容库 — Kindle 商店…</string>
+    <string name="kindle_js_scan_mycd_pdocs">正在扫描 Amazon 内容库 — 个人文档…</string>
+    <string name="kindle_js_extracting_dom">正在从 Amazon 内容库提取项目…</string>
+    <string name="kindle_js_wrong_page_pdocs">当前页面显示的是 Kindle 商店已购图书，但您仅启用了“个人文档（Cloud）”。请切换至“个人文档”或在设置中启用 Kindle 商店。</string>
+    <string name="kindle_js_wrong_page_store">当前页面显示的是个人文档，但您仅启用了“Kindle 商店”。请切换至“已购图书”或在设置中启用个人文档。</string>
+    <string name="kindle_js_visual_scan">正在解析 Kindle 书库页面结构…</string>
+    <string name="kindle_js_loading_titles">正在加载书目（已检测到 %1$d 本）…</string>
+    <string name="kindle_js_session_expired">Amazon 登录状态已过期，请重新登录后再试扫描。</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_subtitle">账号、偏好设置与关于</string>
+    <string name="settings_group_accounts">账号与同步</string>
+    <string name="settings_drive_title">Google Drive（自动备份）</string>
+    <string name="settings_drive_connected_time">已连接 • 上次同步：%1$s</string>
+    <string name="settings_drive_connected_email">已连接 • %1$s</string>
+    <string name="settings_drive_disconnected">未连接 • 仅本地备份</string>
+    <string name="settings_kindle_sub_never">从未同步 • %1$s</string>
+    <string name="settings_kindle_sources_both">商店 + Cloud</string>
+    <string name="settings_kindle_sources_none">未选择数据源</string>
+    <string name="settings_group_data">书库与数据</string>
+    <string name="settings_import_export_title">手动导入 / 导出</string>
+    <string name="settings_import_export_sub">完整 JSON、CSV (Excel) 与 ZIP 压缩包</string>
+    <string name="settings_recalc_title">重新计算二手估值</string>
+    <string name="settings_recalc_running">正在重新计算市场估值…</string>
+    <string name="settings_recalc_sub">更新整个书库的二手参考价</string>
+    <string name="settings_group_appearance">外观与偏好</string>
+    <string name="settings_display_mode">显示模式</string>
+    <string name="settings_color_theme">主题配色</string>
+    <string name="settings_font_style">字体风格</string>
+    <string name="settings_group_connectors">高级连接器（自托管）</string>
+    <string name="settings_self_hosted_servers">自托管服务器</string>
+    <string name="settings_abs_connected_short">Audiobookshelf 已连接</string>
+    <string name="settings_abs_optional">可选（Audiobookshelf）</string>
+    <string name="settings_syncing_progress">正在同步…</string>
+    <string name="settings_abs_connected_summary">已连接 • %1$s</string>
+    <string name="settings_abs_connected_user">已连接（%1$s）</string>
+    <string name="settings_abs_configured">已配置</string>
+    <string name="settings_abs_not_configured">未配置</string>
+    <string name="settings_group_about">应用与关于</string>
+    <string name="settings_privacy_title">隐私政策</string>
+    <string name="settings_privacy_sub">数据处理与 Google Drive 访问权限</string>
+    <string name="settings_terms_title">使用条款</string>
+    <string name="settings_terms_sub">Litera 服务条款与细则</string>
+    <string name="settings_support_title">联系支持 / 反馈问题</string>
+    <string name="settings_support_sub">发送包含设备信息的电子邮件</string>
+    <string name="settings_support_email_body">Litera 团队您好：\n\n请在此描述您的问题或建议：\n\n---\n设备型号：%1$s %2$s\nAndroid 版本：%3$s (SDK %4$d)\n应用版本：Litera v%5$s (%6$d)</string>
+    <string name="settings_support_email_subject">[Litera v%1$s] 支持与反馈</string>
+    <string name="settings_no_email_app">未找到可用的邮件应用。</string>
+    <string name="settings_rate_title">在 Play Store 为 Litera 评分</string>
+    <string name="settings_rate_sub">撰写评价支持开发</string>
+    <string name="settings_changelog_title">更新日志</string>
+    <string name="settings_changelog_sub">Litera 版本更新历史</string>
+    <string name="settings_updates_title">应用更新</string>
+    <string name="settings_version_update_avail">当前版本 %1$s • 新版本 v%2$s 可用</string>
+    <string name="settings_version_label">版本 %1$s</string>
+    <string name="settings_checking_short">检查中…</string>
+    <string name="settings_check_btn">检查更新</string>
+    <string name="settings_already_up_to_date">Litera v%1$s 已是最新版本。</string>
+    <string name="settings_open_link_failed">无法打开链接。</string>
+    <string name="drive_sheet_title">Google Drive 与自动备份</string>
+    <string name="backup_ready">备份已就绪</string>
+    <string name="backup_none">尚未执行任何备份</string>
+    <string name="drive_last_local">上次本地备份：%1$s</string>
+    <string name="drive_last_sync">上次 Drive 同步：%1$s</string>
+    <string name="drive_connect_btn">使用 Google 账号登录</string>
+    <string name="drive_disconnect_btn">断开连接（%1$s）</string>
+    <string name="drive_backup_now_btn">立即备份</string>
+    <string name="drive_searching_short">搜索中…</string>
+    <string name="drive_restore_btn">从 Drive 恢复</string>
+    <string name="drive_picker_title">选择 Drive 备份</string>
+    <string name="drive_picker_master_empty">当前主备份为空（0 本图书）。请在下方选择一个非空快照以恢复您的藏书。</string>
+    <string name="drive_picker_empty_suffix"> • 空（0 本）</string>
+    <string name="drive_picker_latest_suffix"> • 最新状态</string>
+    <string name="drive_backup_master_dated">主备份（%1$s）</string>
+    <string name="drive_backup_master">主备份</string>
+    <string name="drive_backup_dated">%1$s 的备份</string>
+    <string name="drive_backup_at">备份（%1$s）</string>
+    <string name="abs_sheet_connected_user">已连接：%1$s</string>
+    <string name="abs_sheet_sub">配置有声书同步</string>
+    <string name="abs_server_url_label">服务器地址 (URL)</string>
+    <string name="abs_api_key_label">API 密钥 (Bearer Token)</string>
+    <string name="abs_api_key_hint">粘贴您的 Audiobookshelf Token</string>
+    <string name="abs_hide_key_cd">隐藏 API 密钥</string>
+    <string name="abs_show_key_cd">显示 API 密钥</string>
+    <string name="abs_testing_short">测试中…</string>
+    <string name="abs_test_connection">测试连接</string>
+    <string name="abs_sync_now">立即同步</string>
+    <string name="abs_libraries_title">需要同步的有声书库</string>
+    <string name="abs_auto_sync_title">启动时自动同步</string>
+    <string name="abs_auto_sync_sub">在后台自动更新您的有声书与收听进度</string>
+    <string name="abs_last_sync_at">上次 ABS 同步：%1$s</string>
+    <string name="abs_reset_btn">清除 API 密钥并重置</string>
+    <string name="kindle_last_sync_at">上次 Kindle 同步：%1$s</string>
+    <string name="kindle_sheet_sub">通过您的 Amazon Kindle 会话手动同步。</string>
+    <string name="kindle_store_books_title">已购图书（Kindle 商店）</string>
+    <string name="kindle_store_books_sub">在 Amazon 购买或借阅的电子书</string>
+    <string name="kindle_pdocs_title">个人文档（Cloud / Send to Kindle）</string>
+    <string name="kindle_pdocs_sub">通过 @kindle.com 邮箱或 Send to Kindle 发送的 EPUB</string>
+    <string name="kindle_enable_source_hint">请至少启用一个数据源以开始同步。</string>
+    <string name="kindle_sync_cta">同步我的 Kindle 图书</string>
+    <string name="import_export_sheet_title">手动导入与导出</string>
+    <string name="import_export_json">完整 JSON</string>
+    <string name="import_export_csv">CSV（Excel / Sheets）</string>
+    <string name="import_export_zip">ZIP 归档（含封面）</string>
+    <string name="color_theme_sheet_desc">自定义 Litera 配色方案。“炭黑金”将深炭黑画布与暖琥珀点缀融为一体。</string>
+    <string name="font_style_sheet_desc">选择用于标题与阅读卡片的排版字体。</string>
+    <string name="changelog_dialog_title">Litera 更新日志</string>
+    <string name="changelog_entry_header">%1$s（%2$s）</string>
+    <string name="diag_dialog_title">诊断与技术信息</string>
+    <string name="diag_drive_folder">个人 Drive 文件夹：/Litera（ID：%1$s）</string>
+    <string name="diag_drive_folder_pending">将在首次同步时创建</string>
+    <string name="diag_update_source">更新来源 (APK)：GitHub Releases (Meresis/Litera)</string>
+    <string name="diag_package">Android 包名：%1$s</string>
+    <string name="diag_sha1">Release SHA-1 指纹：%1$s</string>
+    <string name="diag_build">构建版本：v%1$s（code %2$d）</string>
+    <string name="settings_vm_drive_connected">Google Drive 已连接！</string>
+    <string name="settings_vm_drive_authorized">Google Drive 已授权！</string>
+    <string name="settings_vm_drive_disconnected">已断开 Google Drive 账号。</string>
+    <string name="settings_vm_backup_started">已开始备份…</string>
+    <string name="settings_vm_no_drive_backup">Google Drive 上未找到备份。</string>
+    <string name="settings_vm_list_backups_error">无法列出 Google Drive 备份。</string>
+    <string name="settings_vm_restore_failed">Google Drive 恢复失败。</string>
+    <string name="settings_vm_open_target_error">无法打开目标文件</string>
+    <string name="settings_vm_read_file_error">无法读取文件</string>
+    <string name="settings_vm_export_json_ok">JSON 导出完成。</string>
+    <string name="settings_vm_export_json_err">JSON 导出错误：%1$s</string>
+    <string name="settings_vm_import_json_err">JSON 导入错误：%1$s</string>
+    <string name="settings_vm_export_csv_ok">CSV 导出完成。</string>
+    <string name="settings_vm_export_csv_err">CSV 导出错误：%1$s</string>
+    <string name="settings_vm_import_csv_err">CSV 导入错误：%1$s</string>
+    <string name="settings_vm_open_zip_error">无法打开目标压缩包</string>
+    <string name="settings_vm_read_zip_error">无法读取压缩包</string>
+    <string name="settings_vm_export_zip_ok">完整 ZIP 归档导出成功。</string>
+    <string name="settings_vm_export_zip_err">ZIP 导出错误：%1$s</string>
+    <string name="settings_vm_import_zip_err">ZIP 导入错误：%1$s</string>
+    <string name="settings_vm_abs_no_audio_lib">未检测到有声书库</string>
+    <string name="settings_vm_abs_connected">已连接为 %1$s（%2$s）</string>
+    <string name="settings_vm_abs_connect_failed">无法连接到 Audiobookshelf</string>
+    <string name="settings_vm_abs_error">Audiobookshelf 错误：%1$s</string>
+    <string name="settings_vm_abs_reset">Audiobookshelf 配置已重置。</string>
+    <string name="settings_vm_kindle_error">Kindle 错误：%1$s</string>
+    <string name="settings_vm_kindle_cookies_cleared">已清除 Amazon 会话 / Kindle Cookie。</string>
+    <string name="settings_vm_recalc_error">重新计算估值时出错。</string>
+    <string name="error_unknown">未知</string>
+    <string name="worker_backup_running">正在备份…</string>
+    <string name="worker_backup_drive_ok">本地 + Google Drive 备份成功（%1$d 本图书%2$s）</string>
+    <string name="worker_backup_drive_error_fallback">Drive 错误</string>
+    <string name="worker_backup_drive_pending">本地备份成功（%1$d 本）• Drive 等待中：%2$s</string>
+    <string name="worker_backup_local_only">本地备份成功（%1$d 本）• 未连接 Drive</string>
+    <string name="worker_backup_error">备份出错：%1$s</string>
+    <string name="drive_not_authenticated">未登录 Google 账号</string>
+    <string name="drive_session_expired">Google 会话已过期，请在“设置”中重新连接 Drive 账号。</string>
+    <string name="drive_connect_first">请先在“设置”中连接您的 Google Drive 账号。</string>
+    <string name="drive_backup_empty_books">此备份不包含任何图书。</string>
+    <string name="drive_backup_not_found">Google Drive 文件夹中未找到 Litera 备份。</string>
+    <string name="drive_backup_no_valid_books">Google Drive 上未找到包含图书的备份。</string>
+    <string name="drive_restore_ok">Google Drive 恢复完成（%1$d 本图书）</string>
+    <string name="drive_auth_cancelled_detailed">登录已取消或被 Google Play Services 拒绝（resultCode=%1$d）。若未弹出账号选择器，请检查 Google Cloud Console：确认 %2$s 的 Android OAuth 客户端、SHA-1 %3$s、已启用 Google Drive API 且已添加测试用户。</string>
+    <string name="drive_auth_consent_null">Google Drive 授权确认界面不可用（PendingIntent 为空）。</string>
+    <string name="drive_auth_default_account">已授权的 Google 账号</string>
+    <string name="drive_auth_empty_token">Google Play Services 返回了空的 Google Drive OAuth2 令牌。</string>
+    <string name="drive_auth_play_cancelled">Google Play Services 请求已取消。</string>
+    <string name="auth_err_timeout">连接 Google 超时（15 秒）。请检查网络连接和 Google Play Services。</string>
+    <string name="auth_err_generic">Google 连接错误：%1$s</string>
+    <string name="auth_err_dev">Google 登录错误（代码 10：DEVELOPER_ERROR）— 请在 Google Cloud Console 中核对包名与 SHA-1%1$s。</string>
+    <string name="auth_err_network">Google 网络错误（代码 7：NETWORK_ERROR）— 请检查您的网络连接。</string>
+    <string name="auth_err_canceled">登录已取消（代码 %1$d：%2$s）。</string>
+    <string name="auth_err_sign_in_failed">Google 登录失败（代码 12500：SIGN_IN_FAILED）— 请检查 OAuth 同意屏幕并在 Google Cloud Console 中将您的账号添加为测试用户%1$s。</string>
+    <string name="auth_err_sign_in_required">无已授权的 Google 账号（代码 4：SIGN_IN_REQUIRED）— 请在设备上添加 Google 账号或检查 Android OAuth 客户端配置。</string>
+    <string name="auth_err_other">Google 登录错误（代码 %1$d：%2$s）%3$s</string>
+    <string name="update_no_internet">无网络连接，无法检查更新。</string>
+    <string name="update_check_failed">无法在 GitHub 检查更新：%1$s</string>
+    <string name="update_network_error">网络错误</string>
+    <string name="update_download_http_error">下载失败（HTTP %1$d）</string>
+    <string name="update_download_empty_body">GitHub Releases 返回空响应</string>
+    <string name="update_download_failed">下载更新失败。</string>
+    <string name="update_dialog_title">更新 v%1$s</string>
+    <string name="update_version_transition">当前版本：v%1$s → 新版本：v%2$s</string>
+    <string name="update_default_notes">GitHub Releases (Meresis/Litera) 已发布新版本。您的所有本地数据与封面均会完整保留。</string>
+    <string name="update_whats_new_label">更新内容</string>
+    <string name="update_downloading_title">正在下载 v%1$s</string>
+    <string name="update_downloading_pct">%1$d%% • %2$s / %3$s</string>
+    <string name="update_downloading_bytes">已下载 %1$s…</string>
+    <string name="update_perm_title">需要授权</string>
+    <string name="update_ready_title">已准备好安装 v%1$s</string>
+    <string name="update_perm_body">请在 Android 设置中允许 Litera 安装未知来源应用，然后返回此处完成更新。</string>
+    <string name="update_ready_body">APK 安装包（%1$s）已就绪。如果系统安装器未自动弹出，请点击“安装”。</string>
+    <string name="abs_err_missing_key">缺少 Audiobookshelf API 密钥。</string>
+    <string name="abs_err_auth_rejected">API 密钥被拒绝（HTTP %1$d），请检查您的 Bearer Token。</string>
+    <string name="abs_err_not_found">未找到接口（HTTP 404），请检查 Audiobookshelf 服务器地址。</string>
+    <string name="abs_err_server">Audiobookshelf 服务器错误（HTTP %1$d）。</string>
+    <string name="abs_err_unexpected">Audiobookshelf 返回异常响应（HTTP %1$d）。</string>
+    <string name="abs_err_invalid_url">无效地址：必须以 http:// 或 https:// 开头</string>
+    <string name="abs_err_unknown_host">找不到服务器：请检查地址或您的网络连接。</string>
+    <string name="abs_err_timeout">连接 Audiobookshelf 超时。</string>
+    <string name="abs_err_ssl">建立安全连接时发生 SSL/TLS 证书错误。</string>
+    <string name="abs_default_library_name">有声书库</string>
+    <string name="abs_sync_enter_url">请输入您的 Audiobookshelf 服务器地址。</string>
+    <string name="abs_sync_enter_key">请输入您的 API 密钥 (Bearer Token)。</string>
+    <string name="abs_sync_already_running">同步已在进行中</string>
+    <string name="abs_sync_not_configured">尚未配置 Audiobookshelf</string>
+    <string name="abs_sync_configure_first">请先配置 Audiobookshelf 服务器地址与 API 密钥。</string>
+    <string name="abs_sync_auto_skipped">已跳过自动同步（未启用或无网络）</string>
+    <string name="abs_sync_connecting">正在连接 Audiobookshelf…</string>
+    <string name="abs_sync_no_book_libs">此 Audiobookshelf 服务器上未找到有声书库。</string>
+    <string name="abs_sync_importing_item">正在导入 %1$d/%2$d：%3$s</string>
+    <string name="abs_sync_failed">Audiobookshelf 同步过程中出错。</string>
+    <string name="abs_sync_summary_text">已同步 %1$d • 新增 %2$d • 更新 %3$d</string>
+    <string-array name="changelog_v5_9">
+        <item>全面实现 Litera 11 种语言的国际化 (i18n)：法语、英语、德语、西班牙语、葡萄牙语、意大利语、俄语、简体中文、日语、土耳其语及阿拉伯语（含原生 RTL 布局）</item>
+        <item>在“设置 → 外观与偏好”中新增“语言”选择器（支持跟随系统及通过 AppCompat 应用内语言实现即时切换）</item>
+        <item>针对日期、数字、图表、欧元价格、复数规则、自适应防截断控件及应用内更新日志完成全面本地化适配</item>
+    </string-array>
+    <string-array name="changelog_v5_8">
+        <item>严格隔离心愿单：标记为“心愿单（待购）”的图书、漫画和有声书将不会出现在“系列丛书”、“书架”、“书库”及待读清单的“待读”队列中</item>
+        <item>在系列详情页中，已加入心愿单的缺失卷册不再计入“已拥有”，购入前将显示“已在心愿单”标识</item>
+    </string-array>
+    <string-array name="changelog_v5_7">
+        <item>将自动与手动更新迁移至 GitHub Releases (Meresis/Litera)</item>
+        <item>支持启动静默检查（2 小时缓存）、Material Design 3 更新说明弹窗、下载进度条及 24 小时“稍后”提醒（在设置页显示精致角标）</item>
+    </string-array>
+    <string-array name="changelog_v5_6">
+        <item>全新 Litera 官方 Android 图标（适配全密度自适应图标、圆形图标、Android 13+ 单色主题图标及引导页图标）</item>
+    </string-array>
+    <string-array name="changelog_v5_5">
+        <item>“系列丛书”标签页新增排序功能（同时支持系列丛书与书架）：名称 A–Z / Z–A、最近添加、册数、作者、年份、评分、购入价格、二手估值及阅读进度</item>
+    </string-array>
+    <string-array name="changelog_v5_4">
+        <item>待读清单标签页补齐与“书库”一致的完整排序选项（“待读”与“心愿单”均支持按书名 A–Z、作者 A–Z、年份、评分、购入价格、二手估值以及手动排序、最近添加、篇幅/页数、题材和格式排序）</item>
+    </string-array>
+    <string-array name="changelog_v5_3">
+        <item>恢复启动时自动检查更新及设置中的手动“检查更新”按钮</item>
+    </string-array>
+    <string-array name="changelog_v5_2">
+        <item>新增“圣诞言情”文学题材及专属书架，全面覆盖目录选择器、API 标准化、自动识别、统计图表与筛选器</item>
+    </string-array>
+    <string-array name="changelog_v5_1">
+        <item>品牌视觉统一：在书库主标题栏恢复“Litera”标志，并移除图书详情页及主界面中的版本号角标</item>
+        <item>待读清单新增组合筛选：作者搜索/选择、状态与可读性（待读、在读、已借出）、格式（实体书、EPUB、有声书）、预估篇幅（短/中/长篇）、系列丛书及书架，支持结果计数与一键重置</item>
+        <item>性能优化：将统计分析与待读清单/系列筛选迁移至 Dispatchers.Default 并引入缓存、LazyColumn 虚拟化及图表记忆化，消除切换标签页的卡顿</item>
+    </string-array>
+    <string-array name="changelog_v5_0">
+        <item>Material Design 3 全面焕新（炭黑与暖琥珀配色、Plus Jakarta Sans 字体排版、可折叠滚动顶栏及动态悬浮按钮）</item>
+        <item>书库：集成直接调用 ISBN 扫描仪的搜索栏、带模态面板的类型/格式筛选标签、自适应 1:1（有声）与 2:3（图书/漫画）封面比例及语义化状态徽章</item>
+        <item>待读清单：支持滑动手势（开始阅读 / 标为已读）、长按拖拽排序，并优化心愿单空状态引导</item>
+        <item>系列丛书与书架：统一标签页顺序、上下文感知悬浮按钮（新建系列 / 新建书架），并修复书架封面上书名的显示问题</item>
+        <item>统计与数据：通过数据库迁移实现题材标准化（剔除 Audio/EPUB 等格式标签）、严格区分格式与来源、分类环形图配色及柱状图数值标注</item>
+        <item>上线 Play Store 准备与引导页：交互式欢迎引导（阅读格式、主题、扫码/导入），新增支持、隐私政策、使用条款及商店评分入口</item>
+    </string-array>
+    <string-array name="changelog_v4_18">
+        <item>设置中新增多款主题配色：默认（经典原版配色）、素雅中性（柔石板灰与亚麻白）、午夜深蓝（海军蓝、钢灰与干邑棕）及炭黑金（深炭黑与暖琥珀）</item>
+        <item>外观设置支持自定义字体风格：默认（Playfair + Plus Jakarta Sans）、现代（纯 Plus Jakarta Sans）、经典（Playfair + 衬线）与工作室（等宽 + Jakarta）</item>
+    </string-array>
+    <string-array name="changelog_v4_17">
+        <item>统一封面搜索引擎 (searchBookCovers)：个人文档自动导入现与“搜索其他封面”共用同一多源引擎（Goodreads → Apple Books → Google Books → Open Library → ISBN）</item>
+        <item>自动导入与手动搜索封面共享三阶渐进式查询链路</item>
+    </string-array>
+    <string-array name="changelog_v4_16">
+        <item>Kindle 个人文档：修复封面下载问题（Google Books 编码处理、优先调用高速 Apple Books / Google Books / Open Library 并过滤通用 MYCD 占位缩略图）</item>
+        <item>跨 Google Books、Apple Books FR、Open Library 与 BnF 的渐进式防超时元数据匹配管线 (findBestMatchForTitleAuthor)</item>
+        <item>增强 cleanBookTitleAndAuthor：支持点号分隔符、邮箱地址清理、“作者 - 书名”拆分及离线标题大小写规范化</item>
+    </string-array>
+    <string-array name="changelog_v4_15">
+        <item>修复 Kindle 标签页逻辑：默认优先展示“Kindle Cloud”，“Amazon 内容库”始终直接加载个人文档 (pdocs)，仅启用单一数据源时自动隐藏标签栏</item>
+        <item>个人文档自动信息补全：高阶书名/作者清洗、完整元数据检索以及带实时进度的本地高清封面下载</item>
+        <item>扫描列表新增“全选 / 取消全选”操作，支持“新增 / 已导入”筛选及本地批量移除确认</item>
+    </string-array>
+    <string-array name="changelog_v4_14">
+        <item>Kindle 同步优化：“Amazon 内容库”标签页现可直接定位至对应区域（仅开启 Cloud 文档时直达个人文档）</item>
+        <item>提升 Amazon 内容提取稳定性，支持 GetContentOwnershipData、被动网络监听及 React DOM 回退解析</item>
+    </string-array>
+    <string-array name="changelog_v4_13">
+        <item>统一 Kindle 同步（商店 + Cloud / Send to Kindle）：单次 Amazon 登录会话即可同时拉取已购电子书 (EBOK) 与个人文档 (PDOC)</item>
+        <item>Amazon 设置持久化数据源开关，并在统一审核界面中提供商店/Cloud 筛选、排除列表及本地移除功能</item>
+        <item>通过无感 Room 数据库迁移 (v7 → v8) 优化 EPUB 文件名清洗与无冲突 PDOC ID 存储</item>
+    </string-array>
+    <string-array name="changelog_v4_12">
+        <item>两步式手动 Kindle 同步：点击“扫描 / 获取列表”先打开待审核电子书列表再确认同步</item>
+        <item>持久化 Kindle 排除黑名单：勾选排除的项目将在后续同步中被持续记住，并支持顺带移除库内已有项目</item>
+        <item>Audiobookshelf 设置优化：单行省略号显示同步状态，防止导入过程中界面跳动</item>
+    </string-array>
+    <string-array name="changelog_v4_11">
+        <item>将 Kindle 同步移至主导航下的独立全屏页面，彻底避免操作按钮被裁切</item>
+        <item>全高 Kindle WebView 视图，支持在“Kindle Cloud”与“Amazon 内容库”之间一键切换</item>
+    </string-array>
+    <string-array name="changelog_v4_10">
+        <item>Kindle WebView 修复：使底部操作栏避开 Android 系统导航栏、在 kindle-library 启用桌面端 User-Agent 并支持切换 read.amazon.com</item>
+        <item>双层 Kindle 提取机制：结合分页 /kindle-library/search API 与可视化 DOM 回退解析</item>
+    </string-array>
+    <string-array name="changelog_v4_9">
+        <item>内置 WebView 实现 Kindle (Amazon) 同步，支持持久化会话与双重验证 (2FA)、去重，并保留评分、笔记、书架与价格</item>
+        <item>采用 Material 3 风格重新设计设置页，归纳为 4 大分组并配以专属底部弹窗</item>
+    </string-array>
+    <string-array name="changelog_v4_8">
+        <item>完整集成 Audiobookshelf API：支持 AndroidKeyStore 加密存储 API 密钥、/api/me 连接测试及有声书库选择</item>
+        <item>Audiobookshelf 同步引擎支持去重、保留个人字段的元数据同步、系列关联、本地与 Drive 封面存储及启动非阻塞后台同步</item>
+        <item>自动追踪有声书收听进度，展示 Audiobookshelf 徽章及“在 Audiobookshelf 中打开”快捷方式</item>
+        <item>无感 Room 数据库迁移 (v6 → v7)，新增 absItemId、progressPercent 与 lastAbsSyncAt 字段</item>
+    </string-array>
+    <string-array name="changelog_v4_7">
+        <item>系列丛书标签页新增“书架”子标签，列出所有已配置的书架（涵盖实体书与电子书），默认优先展示“系列丛书”</item>
+        <item>修复：新添加的有声书现可正确显示在“有声”分类下</item>
+    </string-array>
+    <string-array name="changelog_v4_6">
+        <item>“系列丛书”标签页专注服务于丛书管理（归属某系列的电子书/Kindle 图书将直接显示在系列下）</item>
+        <item>“书架”升级为书库中的独立筛选项，实体书与电子书均可使用</item>
+    </string-array>
+    <string-array name="changelog_v4_5">
+        <item>手动添加或从 Amazon 导入的图书元数据保护：刷新时仅更新价格，不再覆盖自定义书目信息</item>
+        <item>无感 Room 数据库迁移 (v4 → v5)，新增 metadataLocked 锁定标记</item>
+    </string-array>
+    <string-array name="changelog_v4_4">
+        <item>修复书名 / 副标题解析，避免通用描述词覆盖主书名</item>
+        <item>编辑页新增独立“副标题”输入框，支持一键互换主副标题</item>
+        <item>针对所选版式进行严格的定价合理性校验，支持一键恢复默认参考价</item>
+    </string-array>
+    <string-array name="changelog_v4_3">
+        <item>内置各版式出版社默认定价表，带“估算”提示并自动预填可编辑的实付价格</item>
+        <item>重构二手估值算法：离群值过滤、中位数定价、75% 定价上限（非典藏版）及基于品相的兜底估算</item>
+        <item>修复 Amazon WebView 在移动端链接（/gp/aw/d/、/gp/product/、amzn.eu/d/）上的导入识别</item>
+    </string-array>
+    <string-array name="changelog_v4_2">
+        <item>提升“题材”字段在详情页与编辑页的权重，提供常见题材下拉列表及自定义输入</item>
+        <item>与题材联动的书架选择器，支持根据主题材自动推荐书架</item>
+        <item>简化电子载体选项（默认选中 Kindle），新增出版社黑名单以防误判为系列丛书</item>
+    </string-array>
+    <string-array name="changelog_v4_1">
+        <item>全新以载体为核心的添加中心：先选图书、漫画或有声书，再扫码、搜索或手动录入</item>
+        <item>按相关度与载体分类排序的实时书名联想，内置“在 Amazon 打开”快捷入口</item>
+        <item>按载体定制的多源元数据管线（Google Books、BnF、Bedetheque、Audible/Audnexus、Apple Books、Amazon.fr）</item>
+    </string-array>
+    <string-array name="changelog_v4_0">
+        <item>系列丛书全面升级：独立 Room Saga 数据表、多源自动识别、手动创建、详情视图及心愿单补齐缺失卷册</item>
+        <item>原生漫画管理：支持编剧、绘者、上色字段及 Bedetheque 数据源</item>
+        <item>原生有声书支持：接入 Audnexus、Apple Books Audio FR 与 Amazon.fr，记录演播者、时长与来源</item>
+        <item>在书库、待读清单、系列丛书与统计页面全局加入分段载体筛选栏（全部 / 图书 / 漫画 / 有声）</item>
+    </string-array>
+    <string-array name="changelog_v3_8">
+        <item>真实删除同步：删除图书时自动同步清理本地与 Google Drive 上的封面文件</item>
+        <item>高可靠 Drive 恢复：支持备份快照选择、自动重试及缺失封面重新下载</item>
+    </string-array>
+    <string-array name="changelog_v3_7">
+        <item>优化 Google Drive 目录结构：JSON 备份集中存放于专用“Sauvegardes”子文件夹，与“Couvertures”并列</item>
+    </string-array>
+    <string-array name="changelog_v3_6">
+        <item>支持多账号 Google Drive 备份：根据当前登录账号自动检测并创建个人专属 /Litera 文件夹</item>
+    </string-array>
+    <string-array name="changelog_v3_5">
+        <item>精简交互导航：随滚动收起的悬浮按钮、三捷径快速扫描器以及渐进式展开的图书表单</item>
+    </string-array>
+    <string-array name="changelog_v3_4">
+        <item>全面支持 Amazon ASIN (B0…)，覆盖编码检索、Kindle 自动识别、Room/FTS4 全文检索及 JSON/CSV 备份</item>
+        <item>支持交互式 Amazon WebView 导入及扩展 ASIN 查重</item>
+    </string-array>
+    <string-array name="changelog_v3_3">
+        <item>六源法语图书元数据级联检索、HTML 实体解码、双指缩放全屏封面预览及常驻显示的“内容简介”板块</item>
+    </string-array>
+    <string-array name="changelog_v3_2">
+        <item>多源 CoverResolver 封面解析器：严格过滤占位图，支持一键封面选择器（搜索、拍照、相册）</item>
+    </string-array>
+    <string-array name="changelog_v3_1">
+        <item>修复 Google 登录卡死问题，完善 Activity 上下文处理、15 秒超时机制及详细错误诊断</item>
+    </string-array>
+    <string-array name="changelog_v3_0">
+        <item>应用内 OTA 更新系统，采用固定发布签名密钥并支持未知来源安装权限引导</item>
+    </string-array>
+    <string-array name="changelog_v2_0">
+        <item>欢迎引导页支持从 Drive 恢复，新增双列表待读清单（待读 / 心愿单）及二手书转售估值</item>
+    </string-array>
+    <string-array name="changelog_v1_0">
+        <item>离线优先的 Room + FTS4 + Paging 3 架构、CameraX + ML Kit ISBN 扫描仪、多源元数据级联及 Google Drive + JSON/CSV/ZIP 备份</item>
+    </string-array>
+</resources>

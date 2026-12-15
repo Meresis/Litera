@@ -43,6 +43,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.stringResource
+import com.litera.app.R
+import com.litera.app.ui.i18n.localizedBadgeLabel
+import com.litera.app.ui.i18n.localizedLabel
+import com.litera.app.ui.i18n.localizedShortLabel
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -77,7 +82,7 @@ fun LiteraTopAppBar(
                 IconButton(onClick = onNavigateBack) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "Retour"
+                        contentDescription = stringResource(R.string.action_back)
                     )
                 }
             }
@@ -85,7 +90,7 @@ fun LiteraTopAppBar(
         title = {
             Column {
                 Text(
-                    text = "Litera",
+                    text = stringResource(R.string.app_name),
                     fontFamily = LocalLiteraDisplayFont.current,
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.headlineMedium,
@@ -286,7 +291,7 @@ fun StarRatingBar(
             ) {
                 Icon(
                     imageVector = icon,
-                    contentDescription = "Note $i sur 5",
+                    contentDescription = stringResource(R.string.label_star_rating_cd, i),
                     tint = starColor,
                     modifier = Modifier.size(starSize)
                 )
@@ -328,13 +333,7 @@ fun ReadingStatusBadge(status: ReadingStatus) {
         ReadingStatus.WISHLIST -> extra.toReadStatusBg to MaterialTheme.colorScheme.onSurfaceVariant
         ReadingStatus.ABANDONED -> extra.toReadStatusBg to MaterialTheme.colorScheme.onSurfaceVariant
     }
-    val label = when (status) {
-        ReadingStatus.READ -> "Lu"
-        ReadingStatus.READING -> "En cours"
-        ReadingStatus.TO_READ -> "À lire"
-        ReadingStatus.WISHLIST -> "Wishlist"
-        ReadingStatus.ABANDONED -> "Abandonné"
-    }
+    val label = status.localizedBadgeLabel()
     PillBadge(text = label, containerColor = bg, contentColor = fg)
 }
 
@@ -378,8 +377,9 @@ fun BookCategoryBadge(
         )
     }
     val text = when {
-        category == BookCategory.AUDIOBOOK && !durationLabel.isNullOrBlank() -> "Audio • $durationLabel"
-        else -> category.shortLabel
+        category == BookCategory.AUDIOBOOK && !durationLabel.isNullOrBlank() ->
+            stringResource(R.string.label_audio_with_duration, durationLabel)
+        else -> category.localizedShortLabel()
     }
     Surface(
         modifier = modifier,
@@ -416,10 +416,10 @@ fun MediaCategorySegmentedBar(
     modifier: Modifier = Modifier
 ) {
     val options: List<Pair<BookCategory?, String>> = listOf(
-        null to "Tous",
-        BookCategory.BOOK to "Romans",
-        BookCategory.COMIC to "BD",
-        BookCategory.AUDIOBOOK to "Audio"
+        null to stringResource(R.string.category_all),
+        BookCategory.BOOK to BookCategory.BOOK.localizedShortLabel(),
+        BookCategory.COMIC to BookCategory.COMIC.localizedShortLabel(),
+        BookCategory.AUDIOBOOK to BookCategory.AUDIOBOOK.localizedShortLabel()
     )
     SingleChoiceSegmentedButtonRow(modifier = modifier) {
         options.forEachIndexed { index, (cat, label) ->
@@ -494,9 +494,9 @@ fun AudiobookProgressSection(
     val clamped = progressPercent.coerceIn(0f, 100f)
     val pctInt = kotlin.math.round(clamped).toInt()
     val label = if (!remainingLabel.isNullOrBlank()) {
-        "$pctInt % • $remainingLabel restantes"
+        stringResource(R.string.label_audiobook_progress_remaining, pctInt, remainingLabel)
     } else {
-        "$pctInt %"
+        stringResource(R.string.label_audiobook_progress_pct, pctInt)
     }
     Column(
         modifier = modifier.fillMaxWidth(),

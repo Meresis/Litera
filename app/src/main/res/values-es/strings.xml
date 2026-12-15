@@ -1,0 +1,1094 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_pal">Pendientes</string>
+    <string name="nav_series">Sagas</string>
+    <string name="nav_stats">Estadísticas</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="action_add">Añadir</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_save_changes">Guardar cambios</string>
+    <string name="action_save_book">Guardar libro</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_clear">Limpiar</string>
+    <string name="action_clear_all">Borrar todo</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="action_reset_filters">Restablecer filtros</string>
+    <string name="action_apply">Aplicar</string>
+    <string name="action_ok">Aceptar</string>
+    <string name="action_create">Crear</string>
+    <string name="action_allow">Permitir</string>
+    <string name="action_install">Instalar</string>
+    <string name="action_later">Más tarde</string>
+    <string name="action_update_now">Actualizar</string>
+    <string name="action_view">Ver</string>
+    <string name="action_refresh">Actualizar</string>
+    <string name="action_scan">Escanear</string>
+    <string name="action_recalculate">Recalcular</string>
+    <string name="action_validate">Confirmar</string>
+    <string name="action_export">Exportar</string>
+    <string name="action_import">Importar</string>
+    <string name="action_see_more">Ver más</string>
+    <string name="action_see_less">Ver menos</string>
+    <string name="action_open_browser">Abrir en el navegador</string>
+    <string name="label_unknown_author">Autor desconocido</string>
+    <string name="label_untitled_book">Libro sin título</string>
+    <string name="label_optional">Opcional</string>
+    <string name="label_selected">Seleccionado</string>
+    <string name="label_pages_short">%1$d p.</string>
+    <string name="label_pages_long">%1$d páginas</string>
+    <string name="label_volume_int">Vol. %1$d</string>
+    <string name="label_volume_str">Vol. %1$s</string>
+    <string name="label_volume_short_field">Vol.</string>
+    <string name="label_rating_value">%1$s/5</string>
+    <string name="label_star_rating_cd">Valorar %1$d de 5</string>
+    <string name="label_asin_badge">ASIN %1$s</string>
+    <string name="label_duration_hours_mins">%1$dh %2$02dmin</string>
+    <string name="label_duration_hours_only">%1$dh</string>
+    <string name="label_duration_mins_only">%1$d min</string>
+    <string name="label_audio_with_duration">Audio • %1$s</string>
+    <string name="label_audiobook_progress_remaining">%1$d%% • %2$s restantes</string>
+    <string name="label_audiobook_progress_pct">%1$d%%</string>
+    <string name="unit_bytes">%1$d B</string>
+    <string name="unit_kb">%1$s KB</string>
+    <string name="unit_mb">%1$s MB</string>
+    <string name="unit_unknown_size">Tamaño desconocido</string>
+    <plurals name="book_count">
+        <item quantity="one">%1$d libro</item>
+        <item quantity="many">%1$d libros</item>
+        <item quantity="other">%1$d libros</item>
+    </plurals>
+    <plurals name="rated_book_count">
+        <item quantity="one">%1$d libro valorado</item>
+        <item quantity="many">%1$d libros valorados</item>
+        <item quantity="other">%1$d libros valorados</item>
+    </plurals>
+    <plurals name="volume_count">
+        <item quantity="one">%1$d volumen</item>
+        <item quantity="many">%1$d volúmenes</item>
+        <item quantity="other">%1$d volúmenes</item>
+    </plurals>
+    <plurals name="read_volume_count">
+        <item quantity="one">%1$d leído</item>
+        <item quantity="many">%1$d leídos</item>
+        <item quantity="other">%1$d leídos</item>
+    </plurals>
+    <plurals name="saga_count">
+        <item quantity="one">%1$d saga</item>
+        <item quantity="many">%1$d sagas</item>
+        <item quantity="other">%1$d sagas</item>
+    </plurals>
+    <plurals name="active_shelf_count">
+        <item quantity="one">%1$d estantería activa</item>
+        <item quantity="many">%1$d estanterías activas</item>
+        <item quantity="other">%1$d estanterías activas</item>
+    </plurals>
+    <plurals name="result_count">
+        <item quantity="one">%1$d resultado</item>
+        <item quantity="many">%1$d resultados</item>
+        <item quantity="other">%1$d resultados</item>
+    </plurals>
+    <plurals name="result_count_of_total">
+        <item quantity="one">%1$d resultado de %2$d</item>
+        <item quantity="many">%1$d resultados de %2$d</item>
+        <item quantity="other">%1$d resultados de %2$d</item>
+    </plurals>
+    <plurals name="kindle_delete_confirm_title">
+        <item quantity="one">¿Eliminar %1$d libro de Litera?</item>
+        <item quantity="many">¿Eliminar %1$d libros de Litera?</item>
+        <item quantity="other">¿Eliminar %1$d libros de Litera?</item>
+    </plurals>
+    <plurals name="kindle_displayed_count">
+        <item quantity="one">%1$d mostrado</item>
+        <item quantity="many">%1$d mostrados</item>
+        <item quantity="other">%1$d mostrados</item>
+    </plurals>
+    <plurals name="kindle_excluded_count">
+        <item quantity="one">%1$d excluido</item>
+        <item quantity="many">%1$d excluidos</item>
+        <item quantity="other">%1$d excluidos</item>
+    </plurals>
+    <plurals name="resale_listings_median">
+        <item quantity="one">Mediana de %1$d anuncio de segunda mano</item>
+        <item quantity="many">Mediana de %1$d anuncios de segunda mano</item>
+        <item quantity="other">Mediana de %1$d anuncios de segunda mano</item>
+    </plurals>
+    <plurals name="recalculate_resale_done">
+        <item quantity="one">%1$d estimación de reventa recalculada.</item>
+        <item quantity="many">%1$d estimaciones de reventa recalculadas.</item>
+        <item quantity="other">%1$d estimaciones de reventa recalculadas.</item>
+    </plurals>
+    <plurals name="restore_drive_success">
+        <item quantity="one">%1$d libro restaurado desde Google Drive.</item>
+        <item quantity="many">%1$d libros restaurados desde Google Drive.</item>
+        <item quantity="other">%1$d libros restaurados desde Google Drive.</item>
+    </plurals>
+    <plurals name="import_json_success">
+        <item quantity="one">%1$d libro importado desde JSON.</item>
+        <item quantity="many">%1$d libros importados desde JSON.</item>
+        <item quantity="other">%1$d libros importados desde JSON.</item>
+    </plurals>
+    <plurals name="import_csv_success">
+        <item quantity="one">%1$d libro importado desde CSV.</item>
+        <item quantity="many">%1$d libros importados desde CSV.</item>
+        <item quantity="other">%1$d libros importados desde CSV.</item>
+    </plurals>
+    <plurals name="import_zip_success">
+        <item quantity="one">%1$d libro y portadas restaurados desde ZIP.</item>
+        <item quantity="many">%1$d libros y portadas restaurados desde ZIP.</item>
+        <item quantity="other">%1$d libros y portadas restaurados desde ZIP.</item>
+    </plurals>
+    <plurals name="attached_books_to_saga">
+        <item quantity="one">%1$d libro añadido a la saga.</item>
+        <item quantity="many">%1$d libros añadidos a la saga.</item>
+        <item quantity="other">%1$d libros añadidos a la saga.</item>
+    </plurals>
+    <plurals name="abs_libraries_count">
+        <item quantity="one">%1$d biblioteca de audio</item>
+        <item quantity="many">%1$d bibliotecas de audio</item>
+        <item quantity="other">%1$d bibliotecas de audio</item>
+    </plurals>
+    <plurals name="kindle_title_count">
+        <item quantity="one">%1$d título</item>
+        <item quantity="many">%1$d títulos</item>
+        <item quantity="other">%1$d títulos</item>
+    </plurals>
+    <plurals name="deleted_covers_suffix">
+        <item quantity="one">, %1$d portada eliminada</item>
+        <item quantity="many">, %1$d portadas eliminadas</item>
+        <item quantity="other">, %1$d portadas eliminadas</item>
+    </plurals>
+    <plurals name="abs_syncing_books">
+        <item quantity="one">Sincronizando %1$d audiolibro…</item>
+        <item quantity="many">Sincronizando %1$d audiolibros…</item>
+        <item quantity="other">Sincronizando %1$d audiolibros…</item>
+    </plurals>
+    <string name="media_type_physical">Físico</string>
+    <string name="media_type_digital">Digital</string>
+    <string name="category_all">Todo</string>
+    <string name="category_book">Ficción / Libro</string>
+    <string name="category_book_short">Libros</string>
+    <string name="category_comic">Cómic / Manga</string>
+    <string name="category_comic_short">Cómics</string>
+    <string name="category_audiobook">Audiolibro</string>
+    <string name="category_audiobook_short">Audio</string>
+    <string name="format_poche">Bolsillo</string>
+    <string name="format_broche">Tapa blanda</string>
+    <string name="format_relie">Tapa dura</string>
+    <string name="format_grand_format">Gran formato</string>
+    <string name="format_bd_manga">Cómic / Manga</string>
+    <string name="format_collector">Edición coleccionista</string>
+    <string name="format_autre">Otro</string>
+    <string name="format_paper">Papel</string>
+    <string name="condition_new">Como nuevo</string>
+    <string name="condition_very_good">Muy bueno</string>
+    <string name="condition_good">Bueno</string>
+    <string name="condition_fair">Aceptable</string>
+    <string name="digital_audiobook">Audiolibro</string>
+    <string name="digital_other">Otro</string>
+    <string name="status_to_read">Por leer (Pendientes)</string>
+    <string name="status_to_read_short">Por leer</string>
+    <string name="status_reading">Leyendo</string>
+    <string name="status_read">Leído</string>
+    <string name="status_read_plural">Leídos</string>
+    <string name="status_abandoned">Abandonado</string>
+    <string name="status_wishlist">Lista de deseos</string>
+    <string name="purchase_new">Nuevo</string>
+    <string name="purchase_used">Segunda mano</string>
+    <string name="purchase_gift">Regalo</string>
+    <string name="purchase_borrowed">Prestado</string>
+    <string name="sort_date_added_desc">Añadidos recientemente</string>
+    <string name="sort_title_asc">Título (A–Z)</string>
+    <string name="sort_author_asc">Autor (A–Z)</string>
+    <string name="sort_year_desc">Año (más reciente)</string>
+    <string name="sort_rating_desc">Valoración (mayor)</string>
+    <string name="sort_purchase_price_desc">Precio de compra</string>
+    <string name="sort_resale_value_desc">Valor de reventa</string>
+    <string name="pal_sort_manual_priority">Prioridad manual</string>
+    <string name="pal_sort_page_count">Extensión / Páginas</string>
+    <string name="pal_sort_genre">Género</string>
+    <string name="pal_sort_support">Tipo de formato</string>
+    <string name="pal_filter_status_default">Por leer (Pendientes)</string>
+    <string name="pal_filter_status_available">Disponibles (no prestados)</string>
+    <string name="pal_filter_status_include_reading">Por leer + Leyendo</string>
+    <string name="pal_filter_status_reading_only">Leyendo</string>
+    <string name="pal_filter_status_lent_only">Prestados</string>
+    <string name="pal_filter_format_all">Todos los formatos</string>
+    <string name="pal_filter_format_physical">Físico</string>
+    <string name="pal_filter_format_epub">EPUB / Kindle</string>
+    <string name="pal_filter_format_audio">Audio</string>
+    <string name="pal_filter_length_all">Todos</string>
+    <string name="pal_filter_length_all_detail">Cualquier extensión</string>
+    <string name="pal_filter_length_short">Corto</string>
+    <string name="pal_filter_length_short_detail">&lt; 250 p. o &lt; 5h</string>
+    <string name="pal_filter_length_medium">Medio</string>
+    <string name="pal_filter_length_medium_detail">250–500 p. o 5h–12h</string>
+    <string name="pal_filter_length_long">Largo</string>
+    <string name="pal_filter_length_long_detail">&gt; 500 p. o &gt; 12h</string>
+    <string name="series_sort_name_asc">Nombre (A–Z)</string>
+    <string name="series_sort_name_desc">Nombre (Z–A)</string>
+    <string name="series_sort_book_count">Número de libros</string>
+    <string name="series_sort_progress">Progreso de lectura</string>
+    <string name="theme_mode_system">Sistema</string>
+    <string name="theme_mode_light">Claro</string>
+    <string name="theme_mode_dark">Oscuro</string>
+    <string name="color_theme_default">Predeterminado</string>
+    <string name="color_theme_default_sub">Rosa empolvado y salvia editorial</string>
+    <string name="color_theme_neutral">Neutro</string>
+    <string name="color_theme_neutral_sub">Pizarra suave y lino mineral</string>
+    <string name="color_theme_masculine">Azul medianoche</string>
+    <string name="color_theme_masculine_sub">Azul marino, acero y coñac</string>
+    <string name="color_theme_anthracite">Antracita</string>
+    <string name="color_theme_anthracite_sub">Carbón oscuro y ámbar cálido</string>
+    <string name="font_style_default">Predeterminado</string>
+    <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
+    <string name="font_style_modern">Moderno</string>
+    <string name="font_style_modern_sub">Todo Plus Jakarta Sans</string>
+    <string name="font_style_classic">Clásico</string>
+    <string name="font_style_classic_sub">Títulos Playfair + cuerpo Serif</string>
+    <string name="font_style_studio">Estudio</string>
+    <string name="font_style_studio_sub">Títulos monoespaciados + cuerpo Jakarta</string>
+    <string name="genre_romance">Romance</string>
+    <string name="genre_dark_romance">Dark Romance</string>
+    <string name="genre_new_romance">New Romance</string>
+    <string name="genre_romance_noel">Romance navideño</string>
+    <string name="genre_romantasy">Romantasy</string>
+    <string name="genre_fantasy">Fantasía</string>
+    <string name="genre_fantastique">Fantástico / Terror</string>
+    <string name="genre_sf">Ciencia ficción</string>
+    <string name="genre_thriller">Thriller / Misterio</string>
+    <string name="genre_contemporain">Contemporánea</string>
+    <string name="genre_historique">Histórica</string>
+    <string name="genre_ya">Juvenil (YA)</string>
+    <string name="genre_biographie">Biografía / Memorias</string>
+    <string name="genre_dev_perso">Desarrollo personal</string>
+    <string name="genre_bd_manga">Cómic / Manga</string>
+    <string name="genre_jeunesse">Infantil / Juvenil</string>
+    <string name="genre_classique">Clásico</string>
+    <string name="genre_autre">Otro</string>
+    <string name="genre_unclassified">Sin clasificar</string>
+    <string name="shelf_fantasy_romantasy">Fantasía / Romantasy</string>
+    <string name="shelf_classiques">Clásicos</string>
+    <string name="shelf_divers">Varios</string>
+    <string name="shelf_unassigned">Sin estantería</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_sheet_desc">Elige tu idioma preferido para la aplicación. El predeterminado del sistema sigue automáticamente los ajustes de tu dispositivo.</string>
+    <string name="language_system">Predeterminado del sistema</string>
+    <string name="onboarding_logo_cd">Logotipo de Litera</string>
+    <string name="onboarding_tagline">Tu biblioteca personal, organizada y privada.</string>
+    <string name="onboarding_formats_title">¿Qué formatos lees?</string>
+    <string name="onboarding_theme_title">Elige tu tema</string>
+    <string name="onboarding_drive_backup_found">¡Copia de seguridad en Google Drive encontrada!</string>
+    <string name="onboarding_restoring">Restaurando…</string>
+    <string name="onboarding_restore_cta">Restaurar biblioteca y portadas</string>
+    <string name="onboarding_start_empty">Empezar con una biblioteca vacía</string>
+    <string name="onboarding_start_library">Empieza a crear tu biblioteca</string>
+    <string name="onboarding_scan_isbn">Escanear ISBN</string>
+    <string name="onboarding_import_csv">Importar CSV</string>
+    <string name="onboarding_importing">Importando…</string>
+    <string name="onboarding_connecting">Conectando…</string>
+    <string name="onboarding_connect_drive">Conectar Google Drive (Copia)</string>
+    <string name="onboarding_skip_to_library">Ir directamente a mi biblioteca</string>
+    <string name="onboarding_csv_in_progress">Importando CSV / Goodreads…</string>
+    <string name="onboarding_csv_read_error">No se pudo leer el archivo CSV</string>
+    <string name="onboarding_csv_failed">Error al importar el CSV.</string>
+    <string name="onboarding_google_connecting">Conectando con Google…</string>
+    <string name="onboarding_google_select_account">Selecciona tu cuenta de Google…</string>
+    <string name="onboarding_google_finalizing">Completando autorización…</string>
+    <string name="onboarding_google_incomplete">Autorización de Google incompleta.</string>
+    <string name="onboarding_drive_checking">Comprobando carpeta de Drive y portadas…</string>
+    <string name="onboarding_drive_found_named">Copia de seguridad encontrada en Google Drive (%1$s).</string>
+    <string name="onboarding_drive_inaccessible">Conectado, pero la carpeta de Drive no es accesible: %1$s</string>
+    <string name="onboarding_restoring_books">Restaurando libros y portadas…</string>
+    <string name="onboarding_restore_failed">Error al restaurar.</string>
+    <string name="library_subtitle">%1$s • %2$s</string>
+    <string name="library_toggle_view_cd">Cambiar vista</string>
+    <string name="library_advanced_filters_cd">Filtros avanzados</string>
+    <string name="library_search_placeholder">Título, autor, saga, ISBN…</string>
+    <string name="library_scan_barcode_cd">Escanear código de barras</string>
+    <string name="library_chip_type">Tipo: %1$s</string>
+    <string name="library_chip_support">Formato: %1$s</string>
+    <string name="library_type_sheet_title">Tipo de medio</string>
+    <string name="library_type_all">Todos los tipos</string>
+    <string name="library_type_comics">Cómics / Manga</string>
+    <string name="library_type_audiobooks">Audiolibros</string>
+    <string name="library_support_sheet_title">Categoría de formato</string>
+    <string name="library_support_all">Todos los formatos</string>
+    <string name="library_empty_filtered_title">Ningún libro coincide con tus filtros</string>
+    <string name="library_empty_title">Tu biblioteca espera su primer libro</string>
+    <string name="library_empty_filtered_body">Prueba a ampliar la búsqueda o restablecer los filtros.</string>
+    <string name="library_empty_body">Toca Añadir o escanea un código ISBN desde la barra de búsqueda.</string>
+    <string name="library_add_first_book">Añadir un libro</string>
+    <string name="library_filters_sheet_title">Orden y filtros avanzados</string>
+    <string name="library_sort_by">Ordenar por</string>
+    <string name="library_support_section">Categoría de formato</string>
+    <string name="library_lent_only">Solo prestados</string>
+    <string name="library_physical_format">Formato físico</string>
+    <string name="library_digital_format">Formato digital</string>
+    <string name="library_reading_status">Estado de lectura</string>
+    <string name="library_min_rating">Valoración mínima</string>
+    <string name="library_rating_at_least">≥ %1$s ★</string>
+    <string name="library_genre">Género</string>
+    <string name="library_shelf">Estantería</string>
+    <string name="library_published_year">Año de publicación</string>
+    <string name="pal_title">Lecturas pendientes</string>
+    <string name="pal_subtitle">%1$d por leer • %2$d por comprar</string>
+    <string name="pal_filters_cd">Filtros de pendientes</string>
+    <string name="pal_sort_cd">Ordenar pendientes</string>
+    <string name="pal_tab_to_read">Por leer (%1$d)</string>
+    <string name="pal_tab_wishlist">Por comprar (%1$d)</string>
+    <string name="pal_results_status">%1$s (%2$s)</string>
+    <string name="pal_empty_filtered_title">Ningún libro coincide con los filtros</string>
+    <string name="pal_empty_title">Tu lista de pendientes está vacía</string>
+    <string name="pal_empty_filtered_body">Cambia o restablece los filtros activos para ver toda tu lista de lectura.</string>
+    <string name="pal_empty_body">Añade un libro físico, digital o audiolibro para empezar tu cola de lectura.</string>
+    <string name="pal_wishlist_empty_filtered_title">Ningún título de la lista coincide</string>
+    <string name="pal_wishlist_empty_title">Tu lista de deseos está vacía</string>
+    <string name="pal_wishlist_empty_filtered_body">Restablece los filtros para mostrar toda tu lista de deseos.</string>
+    <string name="pal_wishlist_empty_body">Añade títulos que quieras leer o escanea un código de barras en la librería.</string>
+    <string name="pal_wishlist_add_cta">Añadir a la lista de deseos</string>
+    <string name="pal_chip_author">Autor</string>
+    <string name="pal_chip_status">Estado</string>
+    <string name="pal_chip_format">Formato</string>
+    <string name="pal_chip_length">Extensión</string>
+    <string name="pal_sheet_status_title">Estado / disponibilidad</string>
+    <string name="pal_sheet_format_title">Formato</string>
+    <string name="pal_sheet_length_title">Extensión estimada</string>
+    <string name="pal_sheet_author_title">Filtrar por autor</string>
+    <string name="pal_sheet_author_search">Buscar autor, título o saga…</string>
+    <string name="pal_sheet_author_all">Todos los autores</string>
+    <string name="pal_sheet_advanced_title">Filtros de pendientes</string>
+    <string name="pal_sheet_advanced_search">Buscar autor, título o saga</string>
+    <string name="pal_sheet_advanced_status">Estado y disponibilidad</string>
+    <string name="pal_sheet_advanced_media_type">Tipo de medio</string>
+    <string name="pal_sheet_advanced_authors">Autores</string>
+    <string name="pal_sheet_advanced_saga">Sagas</string>
+    <string name="pal_sheet_advanced_shelf">Estantería</string>
+    <string name="pal_swipe_start">Empezar a leer</string>
+    <string name="pal_swipe_mark_read">Marcar leído</string>
+    <string name="pal_drag_reorder_cd">Arrastrar para reordenar</string>
+    <string name="pal_actions_cd">Acciones</string>
+    <string name="pal_menu_move_top">Mover al principio</string>
+    <string name="pal_menu_remove">Quitar de pendientes</string>
+    <string name="pal_btn_start">Empezar</string>
+    <string name="pal_btn_already_read">Ya leído</string>
+    <string name="pal_btn_move_to_tbr">Comprado → Mover a pendientes</string>
+    <string name="pal_mark_read_title">Libro terminado</string>
+    <string name="pal_mark_read_prompt">Valora “%1$s”:</string>
+    <string name="pal_purchase_title">Añadir “%1$s” a la biblioteca</string>
+    <string name="pal_acquisition_mode">Modo de adquisición</string>
+    <string name="pal_price_paid_label">Precio real pagado (€)</string>
+    <string name="pal_confirm_move_to_read">Confirmar y mover a “Por leer”</string>
+    <string name="series_title">Sagas</string>
+    <string name="series_sort_cd">Ordenar sagas y estanterías</string>
+    <string name="series_tab_sagas">Sagas (%1$d)</string>
+    <string name="series_tab_shelves">Estanterías (%1$d)</string>
+    <string name="series_new_saga">Nueva saga</string>
+    <string name="series_new_shelf">Nueva estantería</string>
+    <string name="series_empty_shelves">Aún no hay estanterías configuradas.</string>
+    <string name="series_empty_sagas">Crea una saga manualmente o escanea volúmenes: Litera detecta y agrupa automáticamente tus sagas.</string>
+    <string name="series_progress_expected">%1$d / %2$d vol. • %3$s</string>
+    <string name="series_progress_open">%1$s • %2$s</string>
+    <string name="series_view_saga_cd">Ver saga</string>
+    <string name="series_missing_volume">Falta el vol. %1$d</string>
+    <string name="series_more_missing">+%1$d más</string>
+    <string name="series_view_shelf_cd">Ver estantería</string>
+    <string name="series_shelf_empty">Aún no hay libros en esta estantería.</string>
+    <string name="series_shelf_dialog_title">Nueva estantería</string>
+    <string name="series_shelf_name_label">Nombre de la estantería *</string>
+    <string name="series_shelf_books_to_place">Libros por colocar (%1$d)</string>
+    <string name="series_search_book_placeholder">Buscar un libro…</string>
+    <string name="series_saga_dialog_title">Nueva saga</string>
+    <string name="series_saga_name_label">Nombre de la saga *</string>
+    <string name="series_saga_expected_label">Volúmenes previstos</string>
+    <string name="series_saga_description_opt">Descripción (opcional)</string>
+    <string name="series_saga_attach_label">Vincular libros existentes (%1$d)</string>
+    <string name="series_filter_library_placeholder">Filtrar tu biblioteca…</string>
+    <string name="saga_detail_fallback_subtitle">Detalles de la saga</string>
+    <string name="saga_edit_cd">Editar saga</string>
+    <string name="saga_delete_cd">Eliminar saga</string>
+    <string name="saga_detail_progress_expected">%1$d / %2$d volúmenes en propiedad • %3$s</string>
+    <string name="saga_detail_progress_open">%1$s en la saga • %2$s</string>
+    <string name="saga_add_existing_books">Añadir libros existentes</string>
+    <string name="saga_volumes_in_library">Volúmenes en tu biblioteca (%1$d)</string>
+    <string name="saga_missing_volumes_header">Volúmenes faltantes detectados (%1$d)</string>
+    <string name="saga_delete_confirm_title">¿Eliminar esta saga?</string>
+    <string name="saga_delete_confirm_body">Se eliminará la saga “%1$s”, conservando todos los libros en tu biblioteca.</string>
+    <string name="saga_remove_book_cd">Quitar de la saga</string>
+    <string name="saga_missing_vol_title">Falta el volumen %1$d</string>
+    <string name="saga_missing_in_wishlist">Ya está en tu lista de deseos (Por comprar)</string>
+    <string name="saga_missing_not_owned">No está en tu biblioteca</string>
+    <string name="saga_in_wishlist_btn">En deseos</string>
+    <string name="saga_wishlist_btn">Deseos</string>
+    <string name="saga_no_other_books">No hay otros libros disponibles en tu biblioteca.</string>
+    <string name="saga_add_selected_count">Añadir (%1$d)</string>
+    <string name="saga_edit_dialog_title">Editar saga</string>
+    <string name="saga_expected_volumes_label">Número previsto de volúmenes</string>
+    <string name="saga_description_label">Descripción</string>
+    <string name="saga_merged_feedback">Saga fusionada en “%1$s”.</string>
+    <string name="saga_updated_feedback">Saga actualizada.</string>
+    <string name="saga_book_removed_feedback">Libro quitado de la saga.</string>
+    <string name="saga_missing_added_wishlist_feedback">“%1$s” añadido a tu lista de deseos.</string>
+    <string name="saga_missing_wishlist_title">%1$s — Vol. %2$d</string>
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_subtitle">Resumen de lectura y colección</string>
+    <string name="stats_kpi_total_books">Total de libros</string>
+    <string name="stats_kpi_phys_dig">%1$d fís. • %2$d dig.</string>
+    <string name="stats_kpi_read_this_year">Leídos este año</string>
+    <string name="stats_kpi_read_total">%1$d leídos en total</string>
+    <string name="stats_kpi_pal">Pendientes (Por leer)</string>
+    <string name="stats_kpi_pal_sub">%1$d leyendo • %2$d deseos</string>
+    <string name="stats_kpi_avg_rating">Valoración media</string>
+    <string name="stats_kpi_no_rating">Sin valoraciones aún</string>
+    <string name="stats_kpi_lent_books">Libros prestados</string>
+    <string name="stats_kpi_lent_sub">Prestados actualmente</string>
+    <string name="stats_finance_title">Resumen financiero de la biblioteca</string>
+    <string name="stats_finance_retail">Valor PVP total</string>
+    <string name="stats_finance_spent">Total gastado</string>
+    <string name="stats_finance_savings">Ahorro (2.ª mano y regalos)</string>
+    <string name="stats_finance_resale">Valor estimado de reventa</string>
+    <string name="stats_monthly_pace">Ritmo de lectura (últimos 12 meses)</string>
+    <string name="stats_media_types">Tipos de medio</string>
+    <string name="stats_listening_time">Escucha: %1$s</string>
+    <string name="stats_media_fallback_counts">%1$d libros • %2$d cómics • %3$d audio</string>
+    <string name="stats_genre_breakdown">Por género</string>
+    <string name="stats_format_breakdown">Por formato</string>
+    <string name="stats_source_breakdown">Fuentes</string>
+    <string name="stats_source_manual">Entrada manual</string>
+    <string name="add_media_subtitle">Añadir a tu biblioteca</string>
+    <string name="add_media_step1">1. Elige el tipo de medio</string>
+    <string name="add_media_novel_title">Libro</string>
+    <string name="add_media_novel_sub">Bolsillo, tapa blanda, ebook</string>
+    <string name="add_media_comic_title">Cómic</string>
+    <string name="add_media_comic_sub">Cómics, novela gráfica, manga</string>
+    <string name="add_media_audio_title">Audio</string>
+    <string name="add_media_audio_sub">Audible, M4B, CD</string>
+    <string name="add_media_step2">2. Busca por título o pega enlace / código</string>
+    <string name="add_media_hint_book">Título, autor, ISBN o enlace de Amazon…</string>
+    <string name="add_media_hint_comic">Título de cómic/manga, saga, ISBN o enlace Amazon…</string>
+    <string name="add_media_hint_audio">Título de audio, autor, ASIN o enlace de Audible…</string>
+    <string name="add_media_include_amazon">Incluir Amazon.fr</string>
+    <string name="add_media_search_amazon">Buscar en Amazon.fr</string>
+    <string name="add_media_amazon_link_detected">Enlace de Amazon detectado (%1$s)</string>
+    <string name="add_media_identifier_detected">Identificador detectado: %1$s</string>
+    <string name="add_media_auto_import">Importación automática</string>
+    <string name="add_media_open_amazon">Abrir en Amazon</string>
+    <string name="add_media_suggestions_header">Sugerencias coincidentes (%1$d)</string>
+    <string name="add_media_no_good_match">¿No hay buena coincidencia para “%1$s”?</string>
+    <string name="add_media_see_on_amazon">Ver en Amazon.fr</string>
+    <string name="add_media_manual_entry">Entrada manual</string>
+    <string name="add_media_step3_methods">Opciones adaptadas (%1$s)</string>
+    <string name="add_media_fetching_details">Obteniendo detalles…</string>
+    <string name="add_media_dup_title">Libro ya en la biblioteca</string>
+    <string name="add_media_dup_body_cat">“%1$s” (%2$s) ya está en tu biblioteca. ¿Abrir su ficha o añadir de todos modos?</string>
+    <string name="add_media_dup_open">Ver libro</string>
+    <string name="add_media_dup_add_anyway">Añadir igualmente</string>
+    <string name="add_media_import_amazon_cd">Importar desde Amazon.fr</string>
+    <string name="add_media_open_amazon_ext_cd">Abrir enlace de Amazon externamente</string>
+    <string name="add_media_book_scan_title">Escanear código de barras o ISBN</string>
+    <string name="add_media_book_scan_sub">Reconocimiento rápido + modos Lote y Único</string>
+    <string name="add_media_book_amazon_title">Abrir Amazon.fr (Libros y Kindle)</string>
+    <string name="add_media_amazon_sub_query">Buscar “%1$s” e importar</string>
+    <string name="add_media_amazon_sub_default">Explora e importa detalles en 1 toque</string>
+    <string name="add_media_book_manual_title">Entrada manual (Libro / Kindle)</string>
+    <string name="add_media_book_manual_sub">Bolsillo, Tapa blanda, Tapa dura, Gran formato, Kindle</string>
+    <string name="add_media_comic_scan_title">Escanear Cómic / Manga</string>
+    <string name="add_media_comic_scan_sub">Detección automática de saga, volumen, guionista, dibujante y colorista</string>
+    <string name="add_media_comic_amazon_title">Abrir Amazon.fr (Cómics y Manga)</string>
+    <string name="add_media_comic_amazon_sub_query">Buscar cómic “%1$s” en Amazon</string>
+    <string name="add_media_comic_amazon_sub_default">Importar un cómic o manga desde Amazon</string>
+    <string name="add_media_comic_manual_title">Entrada manual Cómic / Manga</string>
+    <string name="add_media_comic_manual_sub">Indica Saga, Volumen, Guionista, Dibujante y Color</string>
+    <string name="add_media_audio_amazon_title">Abrir Amazon.fr / Audible</string>
+    <string name="add_media_audio_amazon_sub_query">Buscar “%1$s” en Audible / Amazon</string>
+    <string name="add_media_audio_amazon_sub_default">Importar un audiolibro (ASIN o enlace de Audible)</string>
+    <string name="add_media_audio_manual_title">Entrada manual Audiolibro</string>
+    <string name="add_media_audio_manual_sub">Narrador, duración y fuente (Audible, MP3/M4B, CD…)</string>
+    <string name="add_media_audio_scan_title">Escanear CD de audio / Código</string>
+    <string name="add_media_audio_scan_sub">Para ediciones físicas de audiolibro</string>
+    <string name="add_media_vm_no_auto_match">No se encontró coincidencia automática. Abre Amazon.fr para importar en 1 toque.</string>
+    <string name="add_media_vm_network_error">Error de red al obtener los detalles.</string>
+    <string name="add_media_vm_search_error">Búsqueda no disponible en este momento.</string>
+    <string name="quick_add_illustrator">Dibujo: %1$s</string>
+    <string name="quick_add_narrator">Narrado por %1$s</string>
+    <string name="quick_add_saga_label">Saga: %1$s</string>
+    <string name="quick_add_audio_source">Fuente de audio</string>
+    <string name="quick_add_comic_paper">Cómic / Manga (Papel)</string>
+    <string name="quick_add_reading_status">Estado de lectura</string>
+    <string name="quick_add_saving">Guardando…</string>
+    <string name="quick_add_confirm">Añadir a mi biblioteca</string>
+    <string name="quick_add_edit_details">Editar detalles</string>
+    <string name="scanner_align_hint">Alinea el código EAN-13 o el ISBN impreso</string>
+    <string name="scanner_permission_title">Permiso de cámara necesario</string>
+    <string name="scanner_permission_body">Litera usa la cámara para leer al instante códigos de barras e ISBN impresos.</string>
+    <string name="scanner_permission_cta">Permitir cámara</string>
+    <string name="scanner_recognizing">Reconociendo…</string>
+    <string name="scanner_batch_mode">Modo lote</string>
+    <string name="scanner_flash_cd">Flash</string>
+    <string name="scanner_batch_scanned">%1$d escaneados</string>
+    <string name="scanner_batch_in_flight">%1$d en curso…</string>
+    <string name="scanner_shortcut_search">Buscar</string>
+    <string name="scanner_shortcut_manual">Entrada manual</string>
+    <string name="scanner_shortcut_ebook">Ebook / ASIN</string>
+    <string name="scanner_search_dialog_title">Buscar un libro</string>
+    <string name="scanner_search_label">Título, autor o ASIN</string>
+    <string name="scanner_include_amazon">Incluir Amazon</string>
+    <string name="scanner_open_amazon">Abrir Amazon.fr</string>
+    <string name="scanner_dup_body_media">“%1$s” (%2$s) ya está en tu biblioteca. ¿Abrir su ficha o añadir de todos modos?</string>
+    <string name="scanner_detected_code">%1$s detectado: %2$s</string>
+    <string name="scanner_batch_feedback">Lote (%1$s): %2$s</string>
+    <string name="scanner_batch_searching">Buscando %1$s…</string>
+    <string name="scanner_batch_duplicate">%1$s (Ya en la biblioteca)</string>
+    <string name="scanner_batch_fallback_title">Libro ISBN %1$s</string>
+    <string name="scanner_source_ocr">OCR ISBN</string>
+    <string name="scanner_source_barcode">Código de barras</string>
+    <string name="amazon_web_initial_hint">Navega hasta la página del libro y pulsa “Obtener este libro”.</string>
+    <string name="amazon_web_fetch_btn">Obtener este libro</string>
+    <string name="amazon_web_title_not_found">No se encontró el título en esta página. Asegúrate de estar en la ficha de un libro.</string>
+    <string name="cover_picker_title">Añadir o cambiar portada</string>
+    <string name="cover_picker_searching">Buscando en múltiples fuentes…</string>
+    <string name="cover_picker_search_btn">Buscar otra portada</string>
+    <string name="cover_picker_proposals">Sugerencias encontradas (toca para elegir):</string>
+    <string name="cover_picker_none_found">No se encontró otra portada válida en línea para este título.</string>
+    <string name="cover_picker_take_photo">Hacer una foto</string>
+    <string name="cover_picker_gallery">Elegir de la galería</string>
+    <string name="cover_fullscreen_cd">Portada de %1$s</string>
+    <string name="cover_fullscreen_close_cd">Cerrar vista previa</string>
+    <string name="cover_fullscreen_zoom_hint">Pellizca o toca dos veces para hacer zoom</string>
+    <string name="genre_selector_placeholder">Elige o escribe un género</string>
+    <string name="genre_selector_add_custom">Añadir “%1$s”</string>
+    <string name="genre_selector_primary_chip">%1$s · principal</string>
+    <string name="genre_selector_remove_cd">Quitar %1$s</string>
+    <string name="genre_selector_help">Toca un género para fijarlo como principal o toca × para quitarlo.</string>
+    <string name="shelf_selector_placeholder">Elige o crea una estantería</string>
+    <string name="shelf_selector_create_custom">Crear estantería “%1$s”</string>
+    <string name="shelf_selector_none">Sin estantería</string>
+    <string name="shelf_selector_suggested_suffix">%1$s (sugerida)</string>
+    <string name="shelf_selector_current">Colocado en: %1$s</string>
+    <string name="shelf_selector_suggested_chip">Estantería sugerida: %1$s</string>
+    <string name="detail_refresh_prices_cd">Actualizar precios</string>
+    <string name="detail_refresh_info_cd">Actualizar detalles</string>
+    <string name="detail_reading_tracker">Seguimiento de lectura</string>
+    <string name="detail_my_rating">Mi valoración</string>
+    <string name="detail_open_abs">Abrir en Audiobookshelf</string>
+    <string name="detail_genre_and_shelf">Género y estantería</string>
+    <string name="detail_notes_quotes">Notas y citas</string>
+    <string name="detail_delete_title">¿Eliminar este libro?</string>
+    <string name="detail_delete_body">“%1$s” se eliminará permanentemente de tu biblioteca.</string>
+    <string name="detail_lend_title">Prestar este libro</string>
+    <string name="detail_lend_to_label">Prestado a (nombre)</string>
+    <string name="detail_lend_save">Guardar préstamo</string>
+    <string name="detail_lent_badge">Prestado a %1$s</string>
+    <string name="detail_change_cover_btn">Añadir / Cambiar portada</string>
+    <string name="detail_synopsis_title">Sinopsis</string>
+    <string name="detail_synopsis_empty">Sin sinopsis guardada</string>
+    <string name="detail_synopsis_searching">Buscando…</string>
+    <string name="detail_synopsis_fetch">Buscar sinopsis</string>
+    <string name="detail_synopsis_add">Añadir sinopsis</string>
+    <string name="detail_bib_card_title">Datos bibliográficos</string>
+    <string name="detail_writer">Guionista</string>
+    <string name="detail_artist">Dibujante</string>
+    <string name="detail_colors">Colorista</string>
+    <string name="detail_narrator">Narrador</string>
+    <string name="detail_duration">Duración</string>
+    <string name="detail_publisher">Editorial</string>
+    <string name="detail_year">Año</string>
+    <string name="detail_pages">Páginas</string>
+    <string name="detail_asin">ASIN de Amazon</string>
+    <string name="detail_language">Idioma</string>
+    <string name="detail_series">Saga</string>
+    <string name="detail_condition">Estado</string>
+    <string name="detail_platform">Plataforma</string>
+    <string name="detail_valuation_title">Valoración y reventa</string>
+    <string name="detail_calculating">Calculando…</string>
+    <string name="detail_retail_price">Precio de catálogo (nuevo)</string>
+    <string name="detail_purchase_price">Precio de compra (%1$s)</string>
+    <string name="detail_resale_range">Reventa est.: %1$s (%2$s – %3$s)</string>
+    <string name="detail_resale_single">Precio de reventa estimado: %1$s</string>
+    <string name="detail_verify_on">Comprobar en 1 toque en:</string>
+    <string name="detail_observed_price_label">Ajustar precio observado (€)</string>
+    <string name="detail_digital_not_resalable">Edición digital: no apta para reventa de segunda mano.</string>
+    <string name="detail_resale_no_listings">No se encontraron anuncios válidos</string>
+    <string name="detail_resale_market_discount">Estimación de mercado (%1$d%% del PVP)</string>
+    <string name="detail_loan_title">Seguimiento de préstamo</string>
+    <string name="detail_loan_since">desde %1$s</string>
+    <string name="detail_loan_lent_text">Prestado actualmente a %1$s%2$s.</string>
+    <string name="detail_loan_mark_returned">Marcar como devuelto</string>
+    <string name="detail_loan_in_library">Este libro está actualmente en tu estantería.</string>
+    <string name="detail_vm_prices_refreshed">Precios actualizados (metadatos manuales/Amazon conservados).</string>
+    <string name="detail_vm_all_refreshed">Detalles y precios actualizados.</string>
+    <string name="edit_title_edit">Editar libro</string>
+    <string name="edit_title_new">Nuevo libro</string>
+    <string name="edit_duplicate_title">Duplicado detectado</string>
+    <string name="edit_duplicate_body">“%1$s” (%2$s)</string>
+    <string name="edit_cover_fallback">Portada</string>
+    <string name="edit_cover_change">Cambiar</string>
+    <string name="edit_cover_add">Añadir portada</string>
+    <string name="edit_cover_hint">Búsqueda multifuente, cámara o galería</string>
+    <string name="edit_isbn_or_link">ISBN / ASIN o enlace de Amazon</string>
+    <string name="edit_fill_btn">Obtener</string>
+    <string name="edit_title_required">Título *</string>
+    <string name="edit_subtitle_opt">Subtítulo (opcional)</string>
+    <string name="edit_swap_title_subtitle_cd">Intercambiar título y subtítulo</string>
+    <string name="edit_add_subtitle">Añadir un subtítulo</string>
+    <string name="edit_writers_authors">Guionista(s) / Autor(es)</string>
+    <string name="edit_authors">Autor(es)</string>
+    <string name="edit_narrator_reader">Narrador / Lector</string>
+    <string name="edit_duration_min">Duración (min)</string>
+    <string name="edit_duration_formatted">Duración formateada: %1$s</string>
+    <string name="edit_audio_source_hint">Fuente de audio (Audible, MP3/M4B…)</string>
+    <string name="edit_volume">Volumen</string>
+    <string name="edit_section_edition">Detalles de la edición</string>
+    <string name="edit_digital_support">Soporte digital</string>
+    <string name="edit_kindle_default">Kindle (predeterminado)</string>
+    <string name="edit_digital_platform">Plataforma digital</string>
+    <string name="edit_custom_tags">Etiquetas personales</string>
+    <string name="edit_paid_prefix">Pagado %1$s</string>
+    <string name="edit_retail_prefix">PVP %1$s</string>
+    <string name="edit_section_condition_price">Estado, estantería y precios</string>
+    <string name="edit_retail_price_estimated">Precio de catálogo (€) · est.</string>
+    <string name="edit_retail_price_label">Precio de catálogo (€)</string>
+    <string name="edit_retail_warning">Precio inusual para %1$s (normalmente %2$s – %3$s, ref. %4$s)</string>
+    <string name="edit_apply_format_price">Aplicar precio por defecto del formato</string>
+    <string name="edit_resale_manual_label">Reventa est. (€ - auto si vacío)</string>
+    <string name="edit_is_lent_toggle">Prestado actualmente</string>
+    <string name="edit_lent_to">Prestado a</string>
+    <string name="edit_synopsis_present">Sinopsis guardada</string>
+    <string name="edit_notes_short">Notas</string>
+    <string name="edit_notes_placeholder">Valoración, sinopsis, citas</string>
+    <string name="edit_section_notes">Sinopsis y notas personales</string>
+    <string name="edit_rating">Valoración</string>
+    <string name="edit_personal_notes">Reseña personal y citas</string>
+    <string name="edit_search_title_author">Título o autor</string>
+    <string name="edit_vm_prefilled">Formulario prerrellenado (%1$s)</string>
+    <string name="edit_vm_amazon_extracted">Identificador de Amazon extraído: %1$s</string>
+    <string name="edit_vm_metadata_fetched">Metadatos obtenidos (%1$s)</string>
+    <string name="edit_vm_not_found_asin">Sin coincidencia automática para %1$s (o bloqueo antibot). Usa “Importar desde Amazon”.</string>
+    <string name="edit_vm_not_found_generic">No se encontró ninguna entrada para este ISBN/ASIN. Usa entrada manual o “Importar desde Amazon”.</string>
+    <string name="kindle_title">Kindle (Amazon)</string>
+    <string name="kindle_portal_amazon_content">Contenido de Amazon</string>
+    <string name="kindle_manual_selection">Selección manual (%1$s)</string>
+    <string name="kindle_pdocs_domain">amazon.fr/hz/mycd (Documentos personales)</string>
+    <string name="kindle_no_source_error">Activa al menos una fuente de Kindle (Tienda o Documentos personales) en Ajustes.</string>
+    <string name="kindle_scanning_pdocs">Escaneando Documentos personales (Cloud)…</string>
+    <string name="kindle_scanning_cloud">Escaneando Kindle Cloud (libros comprados)…</string>
+    <string name="kindle_delete_confirm_body">Los libros marcados como excluidos que ya estén en tu biblioteca se eliminarán localmente de Litera. No se borrará nada de tu cuenta de Amazon.</string>
+    <string name="kindle_options_cd">Opciones de Amazon</string>
+    <string name="kindle_menu_pdocs">Contenido de Amazon — Documentos personales</string>
+    <string name="kindle_menu_disconnect">Desconectar cuenta de Amazon / borrar cookies</string>
+    <string name="kindle_session_reset">Sesión de Amazon restablecida.</string>
+    <string name="kindle_syncing_short">Sincronizando…</string>
+    <string name="kindle_sync_count">Sincronizar (%1$d)</string>
+    <string name="kindle_signin_banner">Inicia sesión en tu cuenta de Amazon para ver tu biblioteca Kindle</string>
+    <string name="kindle_scanning_btn">Escaneando…</string>
+    <string name="kindle_scan_list_btn">Escanear / Obtener lista</string>
+    <string name="kindle_active_both">Kindle Cloud (comprados) • Contenido de Amazon (docs. personales)</string>
+    <string name="kindle_active_store">Fuente activa: solo Tienda Kindle (Kindle Cloud)</string>
+    <string name="kindle_active_pdocs">Fuente activa: solo Documentos personales (Contenido de Amazon)</string>
+    <string name="kindle_active_none">Sin fuente activa (cámbialo en Ajustes)</string>
+    <string name="kindle_review_banner_title">Marca los elementos a excluir (No sincronizar)</string>
+    <string name="kindle_review_banner_sub">%1$d para sincronizar • %2$s (recordado automáticamente)</string>
+    <string name="kindle_filter_all">Todos (%1$d)</string>
+    <string name="kindle_filter_store">Tienda Kindle (%1$d)</string>
+    <string name="kindle_filter_cloud">Cloud (Send to Kindle) (%1$d)</string>
+    <string name="kindle_filter_new">Nuevos (%1$d)</string>
+    <string name="kindle_filter_imported">Ya importados (%1$d)</string>
+    <string name="kindle_select_all">Seleccionar todo</string>
+    <string name="kindle_deselect_all">Deseleccionar todo</string>
+    <string name="kindle_remove_existing_toggle">Eliminar también de la biblioteca (%1$d excluidos y ya presentes)</string>
+    <string name="kindle_empty_new_only">Todos los elementos de esta lista ya están en tu biblioteca.</string>
+    <string name="kindle_empty_imported_only">Ningún libro de esta lista está actualmente en Litera.</string>
+    <string name="kindle_empty_store">No se encontraron libros de Tienda Kindle en este escaneo.</string>
+    <string name="kindle_empty_pdocs">No se encontraron documentos personales (Cloud / Send to Kindle) en esta cuenta.</string>
+    <string name="kindle_empty_generic">No se detectaron libros.</string>
+    <string name="kindle_status_excluded">Excluido • No sincronizar</string>
+    <string name="kindle_status_in_library">Ya en la biblioteca</string>
+    <string name="kindle_error_none_detected">No se detectaron libros Kindle ni documentos personales en esta página. Asegúrate de que tu biblioteca esté visible.</string>
+    <string name="kindle_error_none_to_sync">No hay libros Kindle para sincronizar.</string>
+    <string name="kindle_preparing_sync">Preparando sincronización…</string>
+    <string name="kindle_error_generic">Error durante la sincronización de Kindle.</string>
+    <string name="kindle_progress_enriching">Importando y obteniendo metadatos (%1$d/%2$d)…</string>
+    <string name="kindle_sync_summary_base">Sincronización Kindle completa: %1$d añadidos, %2$d actualizados</string>
+    <string name="kindle_sync_summary_excluded">, %1$d excluidos</string>
+    <string name="kindle_sync_summary_removed">, %1$d eliminados</string>
+    <string name="kindle_js_scan_source">Escaneando %1$s (%2$d)…</string>
+    <string name="kindle_js_scan_store">Escaneando Tienda Kindle…</string>
+    <string name="kindle_js_scan_pdocs">Escaneando Documentos personales (Cloud)…</string>
+    <string name="kindle_js_scan_mycd_source">Escaneando Contenido de Amazon — %1$s (%2$d)…</string>
+    <string name="kindle_js_scan_mycd_store">Escaneando Contenido de Amazon — Tienda Kindle…</string>
+    <string name="kindle_js_scan_mycd_pdocs">Escaneando Contenido de Amazon — Documentos personales…</string>
+    <string name="kindle_js_extracting_dom">Extrayendo elementos de Contenido de Amazon…</string>
+    <string name="kindle_js_wrong_page_pdocs">Esta página muestra compras de la Tienda Kindle mientras solo está activado “Documentos personales (Cloud)”. Cambia a “Documentos personales” o activa Tienda Kindle en Ajustes.</string>
+    <string name="kindle_js_wrong_page_store">Esta página muestra Documentos personales mientras solo está activado “Tienda Kindle”. Cambia a “Libros comprados” o activa Documentos personales en Ajustes.</string>
+    <string name="kindle_js_visual_scan">Escaneando el diseño de la biblioteca Kindle…</string>
+    <string name="kindle_js_loading_titles">Cargando títulos (%1$d detectados)…</string>
+    <string name="kindle_js_session_expired">La sesión de Amazon ha caducado. Inicia sesión de nuevo y reintenta el escaneo.</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_subtitle">Cuentas, preferencias e información</string>
+    <string name="settings_group_accounts">Cuentas y sincronización</string>
+    <string name="settings_drive_title">Google Drive (Copia auto.)</string>
+    <string name="settings_drive_connected_time">Conectado • Última sinc.: %1$s</string>
+    <string name="settings_drive_connected_email">Conectado • %1$s</string>
+    <string name="settings_drive_disconnected">No conectado • Solo copia local</string>
+    <string name="settings_kindle_sub_never">Nunca sincronizado • %1$s</string>
+    <string name="settings_kindle_sources_both">Tienda + Cloud</string>
+    <string name="settings_kindle_sources_none">Sin fuente</string>
+    <string name="settings_group_data">Biblioteca y datos</string>
+    <string name="settings_import_export_title">Importación / Exportación manual</string>
+    <string name="settings_import_export_sub">JSON completo, CSV (Excel) y archivo ZIP</string>
+    <string name="settings_recalc_title">Recalcular estimaciones de reventa</string>
+    <string name="settings_recalc_running">Recalculando valores de mercado…</string>
+    <string name="settings_recalc_sub">Actualizar el valor de segunda mano en tu biblioteca</string>
+    <string name="settings_group_appearance">Apariencia y preferencias</string>
+    <string name="settings_display_mode">Modo de visualización</string>
+    <string name="settings_color_theme">Tema de color</string>
+    <string name="settings_font_style">Estilo tipográfico</string>
+    <string name="settings_group_connectors">Conectores avanzados (Autoalojados)</string>
+    <string name="settings_self_hosted_servers">Servidores autoalojados</string>
+    <string name="settings_abs_connected_short">Audiobookshelf conectado</string>
+    <string name="settings_abs_optional">Opcional (Audiobookshelf)</string>
+    <string name="settings_syncing_progress">Sincronizando…</string>
+    <string name="settings_abs_connected_summary">Conectado • %1$s</string>
+    <string name="settings_abs_connected_user">Conectado (%1$s)</string>
+    <string name="settings_abs_configured">Configurado</string>
+    <string name="settings_abs_not_configured">Sin configurar</string>
+    <string name="settings_group_about">Aplicación e información</string>
+    <string name="settings_privacy_title">Política de privacidad</string>
+    <string name="settings_privacy_sub">Tratamiento de datos y acceso a Google Drive</string>
+    <string name="settings_terms_title">Condiciones de uso</string>
+    <string name="settings_terms_sub">Términos y condiciones de Litera</string>
+    <string name="settings_support_title">Contactar soporte / Reportar un error</string>
+    <string name="settings_support_sub">Enviar un correo con la información del dispositivo</string>
+    <string name="settings_support_email_body">Hola equipo de Litera,\n\nDescribe tu consulta o problema:\n\n---\nDispositivo: %1$s %2$s\nAndroid: %3$s (SDK %4$d)\nApp: Litera v%5$s (%6$d)</string>
+    <string name="settings_support_email_subject">[Litera v%1$s] Soporte / Comentarios</string>
+    <string name="settings_no_email_app">No se encontró ninguna aplicación de correo.</string>
+    <string name="settings_rate_title">Valorar Litera en Play Store</string>
+    <string name="settings_rate_sub">Apoya el desarrollo con una reseña</string>
+    <string name="settings_changelog_title">Novedades (Historial)</string>
+    <string name="settings_changelog_sub">Historial de actualizaciones de Litera</string>
+    <string name="settings_updates_title">Actualizaciones</string>
+    <string name="settings_version_update_avail">Versión %1$s • v%2$s disponible</string>
+    <string name="settings_version_label">Versión %1$s</string>
+    <string name="settings_checking_short">Buscando…</string>
+    <string name="settings_check_btn">Buscar</string>
+    <string name="settings_already_up_to_date">Litera v%1$s ya está actualizada.</string>
+    <string name="settings_open_link_failed">No se pudo abrir el enlace.</string>
+    <string name="drive_sheet_title">Google Drive y copia automática</string>
+    <string name="backup_ready">Listo para copia de seguridad</string>
+    <string name="backup_none">Aún no se ha realizado ninguna copia</string>
+    <string name="drive_last_local">Última copia local: %1$s</string>
+    <string name="drive_last_sync">Última sinc. de Drive: %1$s</string>
+    <string name="drive_connect_btn">Iniciar sesión con Google</string>
+    <string name="drive_disconnect_btn">Desconectar (%1$s)</string>
+    <string name="drive_backup_now_btn">Hacer copia ahora</string>
+    <string name="drive_searching_short">Buscando…</string>
+    <string name="drive_restore_btn">Restaurar desde Drive</string>
+    <string name="drive_picker_title">Elige una copia de Drive</string>
+    <string name="drive_picker_master_empty">La copia principal actual está vacía (0 libros). Elige una instantánea con datos abajo para restaurar tus libros.</string>
+    <string name="drive_picker_empty_suffix"> • Vacía (0 libros)</string>
+    <string name="drive_picker_latest_suffix"> • Estado más reciente</string>
+    <string name="drive_backup_master_dated">Copia principal (%1$s)</string>
+    <string name="drive_backup_master">Copia principal</string>
+    <string name="drive_backup_dated">Copia del %1$s</string>
+    <string name="drive_backup_at">Copia (%1$s)</string>
+    <string name="abs_sheet_connected_user">Conectado: %1$s</string>
+    <string name="abs_sheet_sub">Configurar sincronización de audiolibros</string>
+    <string name="abs_server_url_label">URL del servidor</string>
+    <string name="abs_api_key_label">Clave API (Bearer Token)</string>
+    <string name="abs_api_key_hint">Pega tu token de Audiobookshelf</string>
+    <string name="abs_hide_key_cd">Ocultar clave API</string>
+    <string name="abs_show_key_cd">Mostrar clave API</string>
+    <string name="abs_testing_short">Probando…</string>
+    <string name="abs_test_connection">Probar conexión</string>
+    <string name="abs_sync_now">Sincronizar ahora</string>
+    <string name="abs_libraries_title">Bibliotecas de audio a sincronizar</string>
+    <string name="abs_auto_sync_title">Sincronizar automáticamente al abrir</string>
+    <string name="abs_auto_sync_sub">Actualiza tus audiolibros y progreso de escucha en segundo plano</string>
+    <string name="abs_last_sync_at">Última sinc. ABS: %1$s</string>
+    <string name="abs_reset_btn">Borrar clave API y restablecer</string>
+    <string name="kindle_last_sync_at">Última sinc. Kindle: %1$s</string>
+    <string name="kindle_sheet_sub">Sincronización manual mediante tu sesión de Amazon Kindle.</string>
+    <string name="kindle_store_books_title">Libros comprados (Tienda Kindle)</string>
+    <string name="kindle_store_books_sub">Ebooks comprados o prestados en Amazon</string>
+    <string name="kindle_pdocs_title">Documentos personales (Cloud / Send to Kindle)</string>
+    <string name="kindle_pdocs_sub">EPUB enviados por correo @kindle.com o Send to Kindle</string>
+    <string name="kindle_enable_source_hint">Activa al menos una fuente para iniciar la sincronización.</string>
+    <string name="kindle_sync_cta">Sincronizar mis libros Kindle</string>
+    <string name="import_export_sheet_title">Importación y exportación manual</string>
+    <string name="import_export_json">JSON completo</string>
+    <string name="import_export_csv">CSV (Excel / Sheets)</string>
+    <string name="import_export_zip">Archivo ZIP (+ portadas)</string>
+    <string name="color_theme_sheet_desc">Personaliza la paleta de Litera. Antracita combina un fondo carbón oscuro con acentos ámbar cálidos.</string>
+    <string name="font_style_sheet_desc">Elige la tipografía utilizada para los títulos y las fichas de lectura.</string>
+    <string name="changelog_dialog_title">Novedades en Litera</string>
+    <string name="changelog_entry_header">%1$s (%2$s)</string>
+    <string name="diag_dialog_title">Diagnóstico e información técnica</string>
+    <string name="diag_drive_folder">Carpeta personal de Drive: /Litera (ID: %1$s)</string>
+    <string name="diag_drive_folder_pending">creada en la 1.ª sincronización</string>
+    <string name="diag_update_source">Fuente de actualización (APK): GitHub Releases (Meresis/Litera)</string>
+    <string name="diag_package">Paquete Android: %1$s</string>
+    <string name="diag_sha1">Huella SHA-1 de lanzamiento: %1$s</string>
+    <string name="diag_build">Compilación: v%1$s (código %2$d)</string>
+    <string name="settings_vm_drive_connected">¡Google Drive conectado!</string>
+    <string name="settings_vm_drive_authorized">¡Google Drive autorizado!</string>
+    <string name="settings_vm_drive_disconnected">Cuenta de Google Drive desconectada.</string>
+    <string name="settings_vm_backup_started">Copia de seguridad iniciada…</string>
+    <string name="settings_vm_no_drive_backup">No se encontró ninguna copia en Google Drive.</string>
+    <string name="settings_vm_list_backups_error">No se pudieron listar las copias de Google Drive.</string>
+    <string name="settings_vm_restore_failed">Error al restaurar desde Google Drive.</string>
+    <string name="settings_vm_open_target_error">No se pudo abrir el archivo de destino</string>
+    <string name="settings_vm_read_file_error">No se pudo leer el archivo</string>
+    <string name="settings_vm_export_json_ok">Exportación JSON completada.</string>
+    <string name="settings_vm_export_json_err">Error al exportar JSON: %1$s</string>
+    <string name="settings_vm_import_json_err">Error al importar JSON: %1$s</string>
+    <string name="settings_vm_export_csv_ok">Exportación CSV completada.</string>
+    <string name="settings_vm_export_csv_err">Error al exportar CSV: %1$s</string>
+    <string name="settings_vm_import_csv_err">Error al importar CSV: %1$s</string>
+    <string name="settings_vm_open_zip_error">No se pudo abrir el archivo comprimido de destino</string>
+    <string name="settings_vm_read_zip_error">No se pudo leer el archivo comprimido</string>
+    <string name="settings_vm_export_zip_ok">Archivo ZIP completo exportado.</string>
+    <string name="settings_vm_export_zip_err">Error al exportar ZIP: %1$s</string>
+    <string name="settings_vm_import_zip_err">Error al importar ZIP: %1$s</string>
+    <string name="settings_vm_abs_no_audio_lib">ninguna biblioteca de audio detectada</string>
+    <string name="settings_vm_abs_connected">Conectado como %1$s (%2$s)</string>
+    <string name="settings_vm_abs_connect_failed">Error al conectar con Audiobookshelf</string>
+    <string name="settings_vm_abs_error">Error de Audiobookshelf: %1$s</string>
+    <string name="settings_vm_abs_reset">Configuración de Audiobookshelf restablecida.</string>
+    <string name="settings_vm_kindle_error">Error de Kindle: %1$s</string>
+    <string name="settings_vm_kindle_cookies_cleared">Sesión de Amazon / cookies de Kindle borradas.</string>
+    <string name="settings_vm_recalc_error">Error al recalcular las estimaciones.</string>
+    <string name="error_unknown">desconocido</string>
+    <string name="worker_backup_running">Copia de seguridad en curso…</string>
+    <string name="worker_backup_drive_ok">Copia local + Google Drive OK (%1$d libros%2$s)</string>
+    <string name="worker_backup_drive_error_fallback">Error de Drive</string>
+    <string name="worker_backup_drive_pending">Local OK (%1$d libros) • Drive pendiente: %2$s</string>
+    <string name="worker_backup_local_only">Copia local OK (%1$d libros) • Drive sin conectar</string>
+    <string name="worker_backup_error">Error en la copia de seguridad: %1$s</string>
+    <string name="drive_not_authenticated">Cuenta de Google no iniciada</string>
+    <string name="drive_session_expired">Sesión de Google caducada. Vuelve a conectar tu cuenta de Drive en Ajustes.</string>
+    <string name="drive_connect_first">Conecta primero tu cuenta de Google Drive en Ajustes.</string>
+    <string name="drive_backup_empty_books">Esta copia de seguridad no contiene libros.</string>
+    <string name="drive_backup_not_found">No se encontró ninguna copia de Litera en la carpeta de Google Drive.</string>
+    <string name="drive_backup_no_valid_books">No se encontró ninguna copia con libros en Google Drive.</string>
+    <string name="drive_restore_ok">Restauración de Google Drive completada (%1$d libros)</string>
+    <string name="drive_auth_cancelled_detailed">Inicio de sesión cancelado o rechazado por Google Play Services (resultCode=%1$d). Si no apareció el selector de cuentas, revisa Google Cloud Console: cliente OAuth de Android para %2$s, SHA-1 %3$s, Google Drive API habilitada y usuario de prueba añadido.</string>
+    <string name="drive_auth_consent_null">Pantalla de consentimiento de Google Drive no disponible (PendingIntent nulo).</string>
+    <string name="drive_auth_default_account">Cuenta de Google autorizada</string>
+    <string name="drive_auth_empty_token">Google Play Services devolvió un token OAuth2 de Google Drive vacío.</string>
+    <string name="drive_auth_play_cancelled">Solicitud de Google Play Services cancelada.</string>
+    <string name="auth_err_timeout">Tiempo de conexión con Google agotado (15s). Comprueba tu conexión a Internet y Google Play Services.</string>
+    <string name="auth_err_generic">Error de conexión con Google: %1$s</string>
+    <string name="auth_err_dev">Error de Google Sign-In (código 10: DEVELOPER_ERROR) — Comprueba el nombre del paquete y SHA-1 en Google Cloud Console%1$s.</string>
+    <string name="auth_err_network">Error de red de Google (código 7: NETWORK_ERROR) — Comprueba tu conexión a Internet.</string>
+    <string name="auth_err_canceled">Inicio de sesión cancelado (código %1$d: %2$s).</string>
+    <string name="auth_err_sign_in_failed">Error de Google Sign-In (código 12500: SIGN_IN_FAILED) — Verifica la pantalla de consentimiento OAuth y añade tu cuenta como usuario de prueba en Google Cloud Console%1$s.</string>
+    <string name="auth_err_sign_in_required">Ninguna cuenta de Google autorizada (código 4: SIGN_IN_REQUIRED) — Añade una cuenta de Google al dispositivo o comprueba el cliente OAuth de Android.</string>
+    <string name="auth_err_other">Error de Google Sign-In (código %1$d: %2$s)%3$s</string>
+    <string name="update_no_internet">Sin conexión a Internet para buscar actualizaciones.</string>
+    <string name="update_check_failed">No se pudieron buscar actualizaciones en GitHub: %1$s</string>
+    <string name="update_network_error">error de red</string>
+    <string name="update_download_http_error">Error en la descarga (HTTP %1$d)</string>
+    <string name="update_download_empty_body">Respuesta vacía de GitHub Releases</string>
+    <string name="update_download_failed">Error al descargar la actualización.</string>
+    <string name="update_dialog_title">Actualización v%1$s</string>
+    <string name="update_version_transition">Instalada: v%1$s → Disponible: v%2$s</string>
+    <string name="update_default_notes">Nueva versión disponible en GitHub Releases (Meresis/Litera). Se conservan todos tus datos locales y portadas.</string>
+    <string name="update_whats_new_label">Novedades</string>
+    <string name="update_downloading_title">Descargando v%1$s</string>
+    <string name="update_downloading_pct">%1$d%% • %2$s / %3$s</string>
+    <string name="update_downloading_bytes">%1$s descargados…</string>
+    <string name="update_perm_title">Permiso necesario</string>
+    <string name="update_ready_title">Lista para instalar v%1$s</string>
+    <string name="update_perm_body">Permite instalar aplicaciones de fuentes desconocidas para Litera en los ajustes de Android y vuelve aquí para completar la actualización.</string>
+    <string name="update_ready_body">El archivo APK (%1$s) está listo. Toca Instalar si el instalador del sistema no se abrió automáticamente.</string>
+    <string name="abs_err_missing_key">Falta la clave API de Audiobookshelf.</string>
+    <string name="abs_err_auth_rejected">Clave API rechazada (HTTP %1$d). Comprueba tu Bearer token.</string>
+    <string name="abs_err_not_found">Endpoint no encontrado (HTTP 404). Comprueba la URL de tu servidor Audiobookshelf.</string>
+    <string name="abs_err_server">Error del servidor Audiobookshelf (HTTP %1$d).</string>
+    <string name="abs_err_unexpected">Respuesta inesperada de Audiobookshelf (HTTP %1$d).</string>
+    <string name="abs_err_invalid_url">URL no válida: debe empezar por http:// o https://</string>
+    <string name="abs_err_unknown_host">Servidor no encontrado: comprueba la dirección o tu conexión.</string>
+    <string name="abs_err_timeout">Tiempo de espera agotado al conectar con Audiobookshelf.</string>
+    <string name="abs_err_ssl">Error de certificado SSL/TLS durante la conexión segura.</string>
+    <string name="abs_default_library_name">Biblioteca de audio</string>
+    <string name="abs_sync_enter_url">Introduce la URL de tu servidor Audiobookshelf.</string>
+    <string name="abs_sync_enter_key">Introduce tu clave API (Bearer Token).</string>
+    <string name="abs_sync_already_running">Sincronización ya en curso</string>
+    <string name="abs_sync_not_configured">Audiobookshelf sin configurar</string>
+    <string name="abs_sync_configure_first">Configura primero la URL y la clave API de Audiobookshelf.</string>
+    <string name="abs_sync_auto_skipped">Sincronización automática omitida (desactivada o sin conexión)</string>
+    <string name="abs_sync_connecting">Conectando con Audiobookshelf…</string>
+    <string name="abs_sync_no_book_libs">No se encontró ninguna biblioteca de audiolibros en este servidor Audiobookshelf.</string>
+    <string name="abs_sync_importing_item">Importando %1$d/%2$d: %3$s</string>
+    <string name="abs_sync_failed">Error durante la sincronización de Audiobookshelf.</string>
+    <string name="abs_sync_summary_text">%1$d sincronizados • %2$d añadidos • %3$d actualizados</string>
+    <string-array name="changelog_v5_9">
+        <item>Internacionalización completa (i18n) de Litera en 11 idiomas: francés, inglés, alemán, español, portugués, italiano, ruso, chino simplificado, japonés, turco y árabe (con diseño RTL nativo)</item>
+        <item>Nuevo selector “Idioma” en Ajustes → Apariencia y preferencias (Predeterminado del sistema + cambio instantáneo mediante idiomas por app de AppCompat)</item>
+        <item>Formato localizado para fechas, números, gráficos, precios en EUR, plurales, controles flexibles sin recortes e historial de novedades traducido en la app</item>
+    </string-array>
+    <string-array name="changelog_v5_8">
+        <item>Aislamiento estricto de Lista de deseos: libros, cómics y audiolibros marcados como “Lista de deseos (Por comprar)” se excluyen de Sagas, Estanterías, Biblioteca y la cola “Por leer” de Pendientes</item>
+        <item>En detalles de la saga, los volúmenes faltantes añadidos a Lista de deseos dejan de contarse como propios y muestran el indicador “En deseos” hasta su compra</item>
+    </string-array>
+    <string-array name="changelog_v5_7">
+        <item>Migración de las actualizaciones automáticas y manuales a GitHub Releases (Meresis/Litera)</item>
+        <item>Comprobación silenciosa al iniciar con caché de 2 h, diálogo de notas de versión Material Design 3, descarga con progreso y aplazamiento de 24 h “Más tarde” con insignia discreta en Ajustes</item>
+    </string-array>
+    <string-array name="changelog_v5_6">
+        <item>Nuevo logotipo oficial de Litera para Android (icono adaptativo en todas las densidades, icono redondo, icono monocromo Android 13+ y logotipo de bienvenida)</item>
+    </string-array>
+    <string-array name="changelog_v5_5">
+        <item>Ordenación añadida en la pestaña Sagas (tanto para Sagas como para Estanterías): Nombre A–Z/Z–A, Añadidos recientemente, Número de libros, Autor, Año, Valoración, Precio de compra, Valor de reventa y Progreso</item>
+    </string-array>
+    <string-array name="changelog_v5_4">
+        <item>Opciones completas de ordenación en Pendientes equivalentes a Biblioteca (Título A–Z, Autor A–Z, Año, Valoración, Precio de compra, Valor de reventa junto a Prioridad manual, Añadidos recientemente, Extensión/Páginas, Género y Formato tanto en Por leer como en Lista de deseos)</item>
+    </string-array>
+    <string-array name="changelog_v5_3">
+        <item>Restaurada la comprobación automática de actualizaciones al abrir y el botón manual “Buscar” en Ajustes</item>
+    </string-array>
+    <string-array name="changelog_v5_2">
+        <item>Añadido el género literario “Romance navideño” y su estantería dedicada en selectores de catálogo, normalización de API, detección automática, estadísticas y filtros</item>
+    </string-array>
+    <string-array name="changelog_v5_1">
+        <item>Identidad de marca: restaurado “Litera” en la cabecera principal de Biblioteca y eliminadas las insignias de versión de la ficha del libro y la interfaz principal</item>
+        <item>Nuevos filtros lógicos en Pendientes: buscador/selector de autor, estado/disponibilidad (Por leer, Leyendo, Prestados), formato (Físico, EPUB, Audio), extensión estimada (Corto/Medio/Largo), saga y estantería con contador de resultados y botón Restablecer</item>
+        <item>Optimización de rendimiento: cálculo de estadísticas y filtrado de Pendientes/Sagas movidos a Dispatchers.Default con caché, virtualización LazyColumn y memorización de gráficos para eliminar la latencia al cambiar de pestaña</item>
+    </string-array>
+    <string-array name="changelog_v5_0">
+        <item>Rediseño completo Material Design 3 (paleta carbón antracita y ámbar, tipografía Plus Jakarta Sans, cabeceras plegables al desplazar y FAB dinámico)</item>
+        <item>Biblioteca: barra de búsqueda con escáner ISBN directo, chips de filtro Tipo/Formato con paneles modales, portadas adaptativas 1:1 (Audio) y 2:3 (Libros/Cómics) e insignias semánticas de estado</item>
+        <item>Pendientes: gestos deslizantes (Empezar a leer / Marcar leído), reordenación por arrastrar y soltar y estado vacío enriquecido en Lista de deseos</item>
+        <item>Sagas y Estanterías: orden de pestañas armonizado con Pendientes, FAB contextual (Nueva saga / Nueva estantería) y títulos fijos bajo las portadas en estanterías</item>
+        <item>Estadísticas y datos: normalización de géneros (excluyendo formatos Audio/EPUB mediante migración de BD), separación estricta Formato vs. Fuentes, paleta categórica en gráfico de donut y valores en barras</item>
+        <item>Preparación para Play Store y bienvenida: pantalla interactiva de bienvenida (formatos de lectura, tema, escanear/importar) además de enlaces de Soporte, Política de privacidad, Condiciones y Valoración</item>
+    </string-array>
+    <string-array name="changelog_v4_18">
+        <item>Nuevos temas de color en Ajustes: Predeterminado (paleta original), Neutro (pizarra suave y lino mineral), Azul medianoche (marino, acero y coñac) y Antracita (carbón oscuro con ámbar cálido)</item>
+        <item>Tipografía personalizable en Apariencia: Predeterminado (Playfair + Plus Jakarta Sans), Moderno (todo Plus Jakarta Sans), Clásico (Playfair + Serif) y Estudio (Monoespaciado + Jakarta)</item>
+    </string-array>
+    <string-array name="changelog_v4_17">
+        <item>Motor compartido de búsqueda de portadas (searchBookCovers): la importación automática de Documentos personales ahora usa el mismo motor multifuente que “Buscar otra portada” (Goodreads → Apple Books → Google Books → Open Library → ISBN)</item>
+        <item>Cascada progresiva de consultas en 3 pasos compartida entre autoimportación y búsqueda manual de portadas</item>
+    </string-array>
+    <string-array name="changelog_v4_16">
+        <item>Kindle Personal Docs: descarga de portadas corregida (codificación de Google Books, prioridad rápida Apple Books / Google Books / Open Library y filtrado de miniaturas genéricas MYCD)</item>
+        <item>Pipeline progresivo antitiempo de espera para metadatos (findBestMatchForTitleAuthor) entre Google Books, Apple Books FR, Open Library y BnF</item>
+        <item>Mejora de cleanBookTitleAndAuthor: separadores con punto, limpieza de correos, división “Autor - Título” y normalización de mayúsculas sin conexión</item>
+    </string-array>
+    <string-array name="changelog_v4_15">
+        <item>Pestañas Kindle corregidas: “Kindle Cloud” se muestra primero por defecto y “Contenido de Amazon” carga siempre Documentos personales (pdocs), ocultando la barra de pestañas cuando solo hay una fuente activa</item>
+        <item>Enriquecimiento automático para Documentos personales: limpieza avanzada de título/autor, búsqueda completa de metadatos y descarga local de portada HD con progreso en vivo</item>
+        <item>Acción “Seleccionar todo / Deseleccionar todo” en la lista de escaneo con filtros Nuevos / Ya importados y confirmación de borrado local masivo</item>
+    </string-array>
+    <string-array name="changelog_v4_14">
+        <item>Sincronización Kindle: la pestaña “Contenido de Amazon” ahora abre directamente la sección correspondiente (Documentos personales cuando solo están activos los documentos Cloud)</item>
+        <item>Extracción de Contenido de Amazon más fiable compatible con GetContentOwnershipData, observador pasivo de red y respaldo por DOM de React</item>
+    </string-array>
+    <string-array name="changelog_v4_13">
+        <item>Sincronización Kindle unificada (Tienda + Cloud / Send to Kindle): obtén tanto libros comprados (EBOK) como documentos personales (PDOC) en una sola sesión de Amazon</item>
+        <item>Interruptores de fuentes persistentes en ajustes de Amazon y pantalla de revisión unificada con filtros Tienda/Cloud, lista de exclusión y borrado local</item>
+        <item>Limpieza de nombres de archivo EPUB y almacenamiento de ID PDOC sin colisiones mediante migración transparente de Room (v7 → v8)</item>
+    </string-array>
+    <string-array name="changelog_v4_12">
+        <item>Sincronización Kindle manual en 2 pasos: “Escanear / Obtener lista” abre la lista de revisión de ebooks detectados antes de sincronizar</item>
+        <item>Lista negra de exclusión Kindle persistente: los elementos marcados se recuerdan entre sincronizaciones con eliminación opcional de libros ya presentes</item>
+        <item>Ajustes de Audiobookshelf: estado de sincronización en una sola línea con puntos suspensivos para evitar saltos de diseño durante la importación</item>
+    </string-array>
+    <string-array name="changelog_v4_11">
+        <item>Sincronización Kindle movida a una pantalla completa dedicada en la navegación principal para que los botones de acción nunca queden recortados</item>
+        <item>WebView de Kindle a altura completa con cambio en 1 toque entre “Kindle Cloud” y “Contenido de Amazon”</item>
+    </string-array>
+    <string-array name="changelog_v4_10">
+        <item>Corrección de Kindle WebView: barra inferior despejada sobre la barra de navegación de Android, carga con User-Agent de escritorio en kindle-library y cambio a read.amazon.com</item>
+        <item>Extracción Kindle en 2 niveles usando la API paginada /kindle-library/search con respaldo visual en DOM</item>
+    </string-array>
+    <string-array name="changelog_v4_9">
+        <item>Sincronización Kindle (Amazon) mediante WebView integrado con sesión persistente y 2FA, deduplicación y conservación de valoraciones, notas, estantería y precios</item>
+        <item>Rediseño ergonómico de Ajustes en 4 grupos Material 3 con BottomSheets dedicados</item>
+    </string-array>
+    <string-array name="changelog_v4_8">
+        <item>Integración completa de la API de Audiobookshelf: clave API cifrada con AndroidKeyStore, prueba de conexión /api/me y selección de bibliotecas de audio</item>
+        <item>Motor de sincronización Audiobookshelf con deduplicación, sincronización de metadatos conservando campos personales, enlace a sagas, portadas locales + Drive y sincronización no bloqueante al iniciar</item>
+        <item>Seguimiento automático del progreso de escucha, insignia de Audiobookshelf y acceso directo “Abrir en Audiobookshelf”</item>
+        <item>Migración transparente de Room (v6 → v7) añadiendo absItemId, progressPercent y lastAbsSyncAt</item>
+    </string-array>
+    <string-array name="changelog_v4_7">
+        <item>Pestaña Sagas: nueva subpestaña “Estanterías” con todas las estanterías configuradas (físicas y digitales), mostrando Sagas primero por defecto</item>
+        <item>Corrección: los audiolibros recién añadidos ahora aparecen correctamente en la pestaña “Audio”</item>
+    </string-array>
+    <string-array name="changelog_v4_6">
+        <item>Pestaña Sagas 100% dedicada a las sagas literarias (los títulos digitales/Kindle de una saga aparecen directamente en Sagas)</item>
+        <item>Las estanterías pasan a ser un filtro independiente en Biblioteca válido tanto para libros físicos como digitales</item>
+    </string-array>
+    <string-array name="changelog_v4_5">
+        <item>Protección para entradas añadidas manualmente o importadas de Amazon: al actualizar solo se refrescan los precios sin sobrescribir metadatos personalizados</item>
+        <item>Migración transparente de Room (v4 → v5) añadiendo el indicador metadataLocked</item>
+    </string-array>
+    <string-array name="changelog_v4_4">
+        <item>Corrección del análisis Título / Subtítulo para evitar que descriptores genéricos reemplacen el título principal</item>
+        <item>Campo dedicado “Subtítulo” en el editor con intercambio Título ↔ Subtítulo en 1 toque</item>
+        <item>Comprobación estricta de coherencia del precio de catálogo frente al formato seleccionado con ajuste por defecto en 1 toque</item>
+    </string-array>
+    <string-array name="changelog_v4_3">
+        <item>Tabla de precios editoriales por defecto según formato con etiqueta “estimado” y prerrelleno editable del precio pagado</item>
+        <item>Estimador de reventa renovado: filtrado de valores atípicos, precio mediano, tope del 75% del PVP (salvo Coleccionista) y respaldo según estado</item>
+        <item>Corrección de la detección de importación en Amazon WebView para URL móviles (/gp/aw/d/, /gp/product/, amzn.eu/d/)</item>
+    </string-array>
+    <string-array name="changelog_v4_2">
+        <item>Campo Género destacado en vistas de detalle y edición con desplegable de géneros comunes y entrada personalizada</item>
+        <item>Selector de estantería alineado con géneros y sugerencia automática según el género principal</item>
+        <item>Soporte digital simplificado con Kindle seleccionado por defecto y lista negra de editoriales para evitar falsos positivos de Sagas</item>
+    </string-array>
+    <string-array name="changelog_v4_1">
+        <item>Nuevo centro de adición por medio: elige Libro, Cómic/Manga o Audiolibro antes de escanear, buscar o introducir manualmente</item>
+        <item>Sugerencias de títulos en vivo ordenadas por relevancia y categoría con acceso directo “Abrir en Amazon”</item>
+        <item>Pipeline de metadatos especializado por medio (Google Books, BnF, Bedetheque, Audible/Audnexus, Apple Books, Amazon.fr)</item>
+    </string-array>
+    <string-array name="changelog_v4_0">
+        <item>Renovación completa de Sagas: tabla dedicada Saga en Room, detección automática multifuente, creación manual, vista de detalle y volúmenes faltantes a Lista de deseos</item>
+        <item>Gestión nativa de Cómic / Manga con campos de Guionista, Dibujante, Colorista y conector Bedetheque</item>
+        <item>Soporte nativo de Audiolibros mediante Audnexus, Apple Books Audio FR y Amazon.fr con Narrador, Duración y Fuente</item>
+        <item>Barra segmentada de filtros por medio (Todo / Libros / Cómics / Audio) en Biblioteca, Pendientes, Sagas y Estadísticas</item>
+    </string-array>
+    <string-array name="changelog_v3_8">
+        <item>Sincronización real de borrados: las portadas de libros eliminados se borran automáticamente en local y en Google Drive</item>
+        <item>Restauración de Drive fiable con selector de copias, reintento automático y re-descarga de portadas faltantes</item>
+    </string-array>
+    <string-array name="changelog_v3_7">
+        <item>Organización más limpia en Google Drive: copias JSON agrupadas dentro de la subcarpeta dedicada “Sauvegardes” junto a “Couvertures”</item>
+    </string-array>
+    <string-array name="changelog_v3_6">
+        <item>Copia de seguridad multiusuario en Google Drive: detección y creación automática de carpeta personal /Litera por cuenta conectada</item>
+    </string-array>
+    <string-array name="changelog_v3_5">
+        <item>Navegación optimizada con FAB plegable al desplazar, escáner rápido con 3 accesos directos y formulario de libro de despliegue progresivo</item>
+    </string-array>
+    <string-array name="changelog_v3_4">
+        <item>Soporte completo de ASIN de Amazon (B0…) en búsqueda por código, detección automática Kindle, Room/FTS4 y copia JSON/CSV</item>
+        <item>Importación interactiva mediante Amazon WebView y detección ampliada de duplicados por ASIN</item>
+    </string-array>
+    <string-array name="changelog_v3_3">
+        <item>Cascada de metadatos de libros en francés de 6 fuentes, decodificación de entidades HTML, visor de portadas a pantalla completa con zoom por pellizco y sección Sinopsis siempre visible</item>
+    </string-array>
+    <string-array name="changelog_v3_2">
+        <item>CoverResolver multifuente con validación estricta anti-marcadores y selector de portada en 1 toque (búsqueda, cámara, galería)</item>
+    </string-array>
+    <string-array name="changelog_v3_1">
+        <item>Corregido el bloqueo de Google Sign-In mediante gestión del contexto Activity, tiempo límite de 15 s y diagnóstico detallado de errores</item>
+    </string-array>
+    <string-array name="changelog_v3_0">
+        <item>Sistema de actualización OTA integrada con firma de keystore de lanzamiento fija y gestión del permiso de fuentes desconocidas</item>
+    </string-array>
+    <string-array name="changelog_v2_0">
+        <item>Pantalla de bienvenida con restauración de Drive, doble lista de Pendientes (Por leer / Lista de deseos) y estimación de reventa de segunda mano</item>
+    </string-array>
+    <string-array name="changelog_v1_0">
+        <item>Arquitectura Offline-First Room + FTS4 + Paging 3, escáner ISBN con CameraX + ML Kit, cascada de metadatos y copia en Google Drive + JSON/CSV/ZIP</item>
+    </string-array>
+</resources>

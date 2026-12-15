@@ -1,8 +1,10 @@
 package com.litera.app.ui.screens.scanner
 
+import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.litera.app.R
 import com.litera.app.data.remote.CoverDownloadManager
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
@@ -18,12 +20,15 @@ import com.litera.app.domain.repository.SagaRepository
 import com.litera.app.domain.util.DescriptionSanitizer
 import com.litera.app.domain.util.GenreShelfCatalog
 import com.litera.app.domain.util.IsbnUtils
+import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.domain.util.MediaCategoryClassifier
 import com.litera.app.domain.util.RetailPriceDefaults
 import com.litera.app.domain.util.SeriesNameGuard
+import com.litera.app.domain.util.localizedContext
 import com.litera.app.ui.components.PendingBookCandidateHolder
 import com.litera.app.ui.components.QuickAddChoice
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -61,6 +66,7 @@ data class ScannerUiState(
 
 @HiltViewModel
 class ScannerViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
     private val bookRepository: BookRepository,
     private val sagaRepository: SagaRepository,
@@ -215,7 +221,8 @@ class ScannerViewModel @Inject constructor(
         onNavigateToEditWithIsbn: (String) -> Unit
     ) {
         val isbn13 = IsbnUtils.normalizeToIsbn13(rawIsbn) ?: return
-        val sourceLabel = if (viaOcr) "OCR ISBN" else "Code-barres"
+        val lCtx = context.localizedContext()
+        val sourceLabel = lCtx.getString(if (viaOcr) R.string.scanner_source_ocr else R.string.scanner_source_barcode)
 
         if (_uiState.value.isBatchMode) {
             if (!batchSeenIsbns.add(isbn13)) return
@@ -230,7 +237,7 @@ class ScannerViewModel @Inject constructor(
                     it.copy(
                         isProcessingSingle = true,
                         isLoadingPreview = true,
-                        lastFeedbackText = "$sourceLabel détecté : $isbn13"
+                        lastFeedbackText = lCtx.getString(R.string.scanner_detected_code, sourceLabel, isbn13)
                     )
                 }
                 val existing = bookRepository.findDuplicateByIsbn(isbn13)
@@ -321,13 +328,13 @@ class ScannerViewModel @Inject constructor(
             isbn13 = isbn13,
             isbn10 = isbn10,
             asin = candidate.asin,
-            title = candidate.title.ifBlank { "Livre sans titre" },
+            title = candidate.title.ifBlank { context.localizedContext().getString(R.string.label_untitled_book) },
             subtitle = candidate.subtitle,
             authors = candidate.authors,
             publisher = candidate.publisher,
             publishedYear = candidate.publishedYear,
             pageCount = candidate.pageCount,
-            language = candidate.language ?: "fr",
+            language = candidate.language ?: LocaleFormatter.activeLocale(context).language.ifBlank { "en" },
             description = DescriptionSanitizer.sanitizeOrNull(candidate.description)
                 ?: candidate.description?.trim()?.takeIf { it.isNotEmpty() },
             coverUrl = finalCoverUrl,
@@ -372,15 +379,16 @@ class ScannerViewModel @Inject constructor(
     }
 
     private fun handleBatchScan(isbn13: String, sourceLabel: String) {
+        val lCtx = context.localizedContext()
         viewModelScope.launch {
             _uiState.update { state ->
                 state.copy(
                     batchInFlightCount = state.batchInFlightCount + 1,
-                    lastFeedbackText = "Rafale ($sourceLabel) : $isbn13",
+                    lastFeedbackText = lCtx.getString(R.string.scanner_batch_feedback, sourceLabel, isbn13),
                     batchEntries = listOf(
                         BatchScannedEntry(
                             isbn = isbn13,
-                            title = "Recherche $isbn13...",
+                            title = lCtx.getString(R.string.scanner_batch_searching, isbn13),
                             coverUrl = null,
                             isDuplicate = false,
                             isPendingMetadata = true
@@ -395,7 +403,7 @@ class ScannerViewModel @Inject constructor(
                     isbn13,
                     BatchScannedEntry(
                         isbn = isbn13,
-                        title = "${existing.title} (Déjà présent)",
+                        title = lCtx.getString(R.string.scanner_batch_duplicate, existing.title),
                         coverUrl = existing.coverUrl,
                         isDuplicate = true,
                         isPendingMetadata = false
@@ -450,13 +458,13 @@ class ScannerViewModel @Inject constructor(
                 isbn13 = isbn13,
                 isbn10 = candidate?.isbn10 ?: IsbnUtils.isbn13ToIsbn10(isbn13),
                 asin = candidate?.asin,
-                title = candidate?.title ?: "Livre ISBN $isbn13",
+                title = candidate?.title ?: lCtx.getString(R.string.scanner_batch_fallback_title, isbn13),
                 subtitle = candidate?.subtitle,
                 authors = candidate?.authors.orEmpty(),
                 publisher = candidate?.publisher,
                 publishedYear = candidate?.publishedYear,
                 pageCount = candidate?.pageCount,
-                language = candidate?.language ?: "fr",
+                language = candidate?.language ?: LocaleFormatter.activeLocale(context).language.ifBlank { "en" },
                 description = candidate?.description,
                 coverUrl = resolvedCover?.sourceUrl ?: candidate?.coverUrl,
                 localCoverPath = resolvedCover?.localPath,

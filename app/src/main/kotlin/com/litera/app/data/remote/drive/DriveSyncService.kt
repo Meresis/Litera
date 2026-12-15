@@ -1,7 +1,9 @@
 package com.litera.app.data.remote.drive
 
 import android.content.Context
+import com.litera.app.R
 import com.litera.app.data.backup.BackupRestoreHelper
+import com.litera.app.domain.util.localizedContext
 import com.litera.app.data.backup.BackupSerializer
 import com.litera.app.data.backup.BackupWorker
 import com.litera.app.data.backup.LiteraBackupBundle
@@ -47,7 +49,7 @@ class DriveSyncService @Inject constructor(
     private val coverDownloadManager: CoverDownloadManager
 ) {
     private suspend fun <T> withValidAuth(
-        notConnectedMessage: String = "Compte Google non authentifié",
+        notConnectedMessage: String = context.localizedContext().getString(R.string.drive_not_authenticated),
         block: suspend (String) -> T
     ): T {
         val token = driveAuthManager.getValidAccessTokenSilently()
@@ -58,7 +60,7 @@ class DriveSyncService @Inject constructor(
             if (e.code() != 401) throw e
             driveAuthManager.invalidateCachedToken()
             val refreshed = driveAuthManager.getValidAccessTokenSilently()
-                ?: error("Session Google expirée. Reconnectez votre compte Drive dans les réglages.")
+                ?: error(context.localizedContext().getString(R.string.drive_session_expired))
             block("Bearer $refreshed")
         }
     }
@@ -118,7 +120,7 @@ class DriveSyncService @Inject constructor(
     suspend fun listAvailableDriveBackups(): Result<List<DriveBackupFileInfo>> = withContext(Dispatchers.IO) {
         try {
             val list = withValidAuth(
-                notConnectedMessage = "Connectez d'abord votre compte Google Drive dans les paramètres."
+                notConnectedMessage = context.localizedContext().getString(R.string.drive_connect_first)
             ) { auth ->
                 val rootId = getOrCreateUserRootFolderId(auth)
                 val rootFiles = driveApi.listFiles(
@@ -252,8 +254,9 @@ class DriveSyncService @Inject constructor(
     suspend fun restoreLibraryAndCoversFromDrive(backupFileId: String? = null): Result<Int> =
         withContext(Dispatchers.IO) {
             try {
+                val ctx = context.localizedContext()
                 val count = withValidAuth(
-                    notConnectedMessage = "Connectez d'abord votre compte Google Drive dans les paramètres."
+                    notConnectedMessage = ctx.getString(R.string.drive_connect_first)
                 ) { auth ->
                     val rootId = getOrCreateUserRootFolderId(auth)
                     val rootFiles = driveApi.listFiles(
@@ -277,18 +280,18 @@ class DriveSyncService @Inject constructor(
                         val json = driveApi.downloadFile(authHeader = auth, fileId = backupFileId).string()
                         val parsedBundle = BackupSerializer.fromJsonBundle(json)
                         if (parsedBundle.books.isEmpty()) {
-                            throw IllegalStateException("Cette sauvegarde ne contient aucun livre.")
+                            throw IllegalStateException(ctx.getString(R.string.drive_backup_empty_books))
                         }
                         parsedBundle
                     } else {
                         val candidates = sortDriveBackupCandidates(backupFolderFiles, rootFiles)
                         if (candidates.isEmpty()) {
-                            throw IllegalStateException("Aucune sauvegarde Litera trouvée dans le dossier Google Drive.")
+                            throw IllegalStateException(ctx.getString(R.string.drive_backup_not_found))
                         }
                         selectAndDownloadNonEmptyBundle(candidates) { id ->
                             driveApi.downloadFile(authHeader = auth, fileId = id).string()
                         }?.second
-                            ?: throw IllegalStateException("Aucune sauvegarde contenant des livres n'a été trouvée sur Google Drive.")
+                            ?: throw IllegalStateException(ctx.getString(R.string.drive_backup_no_valid_books))
                     }
 
                     val coversDir = File(context.filesDir, "covers").apply { mkdirs() }
@@ -361,7 +364,7 @@ class DriveSyncService @Inject constructor(
 
                     preferencesManager.updateBackupProgress(
                         isSyncing = false,
-                        message = "Restauration Google Drive réussie (${sanitizedBooks.size} livres)",
+                        message = ctx.getString(R.string.drive_restore_ok, sanitizedBooks.size),
                         driveAt = System.currentTimeMillis()
                     )
                     sanitizedBooks.size
