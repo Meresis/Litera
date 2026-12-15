@@ -66,6 +66,15 @@ class BookRepositoryImpl private constructor(
         return bookDao.observeAllBooks().map { list -> list.map { it.toDomain() } }
     }
 
+    override fun observeOwnedBooks(): Flow<List<Book>> {
+        return bookDao.observeAllBooks().map { list ->
+            list.mapNotNull { entity ->
+                val domain = entity.toDomain()
+                if (domain.readingStatus == com.litera.app.domain.model.ReadingStatus.WISHLIST) null else domain
+            }
+        }
+    }
+
     override fun observeBookById(id: String): Flow<Book?> {
         return bookDao.observeById(id).map { it?.toDomain() }
     }

@@ -842,7 +842,9 @@ private fun FilterAndSortSheet(
 
             Text("Statut de lecture", style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ReadingStatus.entries.forEach { status ->
+                ReadingStatus.entries
+                    .filter { it != ReadingStatus.WISHLIST }
+                    .forEach { status ->
                     FilterChip(
                         selected = filter.readingStatus == status,
                         onClick = {

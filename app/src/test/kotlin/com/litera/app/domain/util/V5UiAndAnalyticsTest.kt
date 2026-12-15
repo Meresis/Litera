@@ -5,10 +5,13 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.litera.app.data.local.BookDao
 import com.litera.app.data.local.BookEntity
 import com.litera.app.data.local.BookMappers.toEntity
+import com.litera.app.data.local.BookQueryBuilder
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.di.DatabaseModule
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
+import com.litera.app.domain.model.BookFilter
+import com.litera.app.domain.model.BookSort
 import com.litera.app.domain.model.DigitalFormat
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.PhysicalFormat
@@ -405,11 +408,145 @@ class V5UiAndAnalyticsTest {
         }
     }
 
-    private class FakeSagaRepository : SagaRepository {
-        override fun observeAllSagas(): Flow<List<Saga>> = MutableStateFlow(emptyList())
-        override suspend fun getAllSagasOnce(): List<Saga> = emptyList()
-        override fun observeSagaById(id: Long): Flow<Saga?> = MutableStateFlow(null)
-        override suspend fun getSagaById(id: Long): Saga? = null
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `wishlist items are strictly isolated from sagas shelves biblio and pal toRead until purchased`() = runBlocking {
+        Dispatchers.setMain(Dispatchers.Unconfined)
+        try {
+            val sagaOnlyWishlist = Saga(id = 10L, name = "Saga Envie Pure", mediaType = BookCategory.COMIC, totalExpectedVolumes = 3)
+            val sagaMixed = Saga(id = 20L, name = "Saga Mixte", mediaType = BookCategory.BOOK, totalExpectedVolumes = 3)
+
+            val wishlistOnlyComic = Book(
+                id = "w-comic",
+                title = "BD Envie Tome 1",
+                category = BookCategory.COMIC,
+                sagaId = 10L,
+                seriesName = "Saga Envie Pure",
+                seriesVolume = 1.0,
+                location = "BD / Manga",
+                readingStatus = ReadingStatus.WISHLIST,
+                publisherPrice = 15.0
+            )
+            val ownedVol1 = Book(
+                id = "owned-1",
+                title = "Roman Mixte T1",
+                category = BookCategory.BOOK,
+                sagaId = 20L,
+                seriesName = "Saga Mixte",
+                seriesVolume = 1.0,
+                location = "Fantasy",
+                readingStatus = ReadingStatus.TO_READ,
+                publisherPrice = 20.0
+            )
+            val wishlistVol2 = Book(
+                id = "w-roman-2",
+                title = "Roman Mixte T2",
+                category = BookCategory.BOOK,
+                sagaId = 20L,
+                seriesName = "Saga Mixte",
+                seriesVolume = 2.0,
+                location = "Fantasy",
+                readingStatus = ReadingStatus.WISHLIST,
+                publisherPrice = 20.0
+            )
+            val ownedVol3 = Book(
+                id = "owned-3",
+                title = "Roman Mixte T3",
+                category = BookCategory.BOOK,
+                sagaId = 20L,
+                seriesName = "Saga Mixte",
+                seriesVolume = 3.0,
+                location = "Fantasy",
+                readingStatus = ReadingStatus.READ,
+                publisherPrice = 20.0
+            )
+            val wishlistAudio = Book(
+                id = "w-audio",
+                title = "Audio Envie",
+                category = BookCategory.AUDIOBOOK,
+                sagaId = 10L,
+                seriesName = "Saga Envie Pure",
+                seriesVolume = 2.0,
+                durationMinutes = 300,
+                readingStatus = ReadingStatus.WISHLIST
+            )
+
+            val all = listOf(wishlistOnlyComic, ownedVol1, wishlistVol2, ownedVol3, wishlistAudio)
+
+            // 1. Sagas : Saga Envie Pure totalement masquée, Saga Mixte n'affiche que T1 et T3, T2 reste manquant
+            val groupedSeries = LibraryAnalytics.groupBySeries(all, listOf(sagaOnlyWishlist, sagaMixed))
+            assertEquals(listOf("Saga Mixte"), groupedSeries.map { it.seriesName })
+            val mixedSummary = groupedSeries.first()
+            assertEquals(listOf("owned-1", "owned-3"), mixedSummary.books.map { it.id })
+            assertEquals(listOf(1.0, 3.0), mixedSummary.ownedVolumes)
+            assertEquals(listOf(2), mixedSummary.missingIntegerVolumes)
+
+            // 2. Étagères : aucun item WISHLIST présent
+            val shelfBooks = LibraryAnalytics.groupByShelf(all).flatMap { it.second }.map { it.id }
+            assertFalse("w-comic" in shelfBooks)
+            assertFalse("w-roman-2" in shelfBooks)
+            assertFalse("w-audio" in shelfBooks)
+            assertTrue("owned-1" in shelfBooks)
+
+            // 3. Stats : exclut strictement WISHLIST des totaux possédés et du temps d'écoute
+            val stats = LibraryAnalytics.computeStats(all)
+            assertEquals(2, stats.totalBooks)
+            assertEquals(3, stats.wishlistCount)
+            assertEquals(0, stats.audiobookCount)
+            assertEquals(0, stats.comicCount)
+            assertEquals(40.0, stats.totalPublisherValue, 0.01)
+
+            // 4. Requête SQL Biblio : exclut toujours WISHLIST même si statut passé en filtre
+            val sqlDefault = BookQueryBuilder.build(BookFilter(), BookSort.DATE_ADDED_DESC).sql
+            val sqlForcedStatus = BookQueryBuilder.build(BookFilter(readingStatus = ReadingStatus.WISHLIST), BookSort.DATE_ADDED_DESC).sql
+            assertTrue(sqlDefault.contains("readingStatus != 'WISHLIST'"))
+            assertTrue(sqlForcedStatus.contains("readingStatus != 'WISHLIST'"))
+
+            // 5. ViewModels PAL & Sagas + transition hors WISHLIST -> réapparition immédiate
+            val repo = FakeBookRepository(all)
+            val sagaRepo = FakeSagaRepository(listOf(sagaOnlyWishlist, sagaMixed))
+            val palVm = PalViewModel(repo, DummyResaleEstimator())
+            val seriesVm = SeriesViewModel(repo, sagaRepo)
+
+            val jPal1 = launch { palVm.toReadBooks.collect {} }
+            val jPal2 = launch { palVm.wishlistBooks.collect {} }
+            val jSer = launch { seriesVm.seriesSummaries.collect {} }
+
+            val initialToRead = withTimeout(3000) { palVm.toReadBooks.first { it.isNotEmpty() } }
+            assertEquals(listOf("owned-1"), initialToRead.map { it.id })
+
+            val initialWishlist = withTimeout(3000) { palVm.wishlistBooks.first { it.size == 3 } }
+            assertTrue(initialWishlist.map { it.id }.containsAll(listOf("w-comic", "w-roman-2", "w-audio")))
+
+            val initialSagas = withTimeout(3000) { seriesVm.seriesSummaries.first { it.size == 1 } }
+            assertEquals(listOf("Saga Mixte"), initialSagas.map { it.seriesName })
+
+            // Transition de wishlistOnlyComic -> TO_READ : quitte la Wishlist et réapparaît en Sagas & PAL À lire
+            repo.upsertBook(wishlistOnlyComic.copy(readingStatus = ReadingStatus.TO_READ), triggerBackup = false)
+
+            val updatedSagas = withTimeout(3000) { seriesVm.seriesSummaries.first { it.size == 2 } }
+            assertEquals(listOf("Saga Envie Pure", "Saga Mixte"), updatedSagas.map { it.seriesName })
+
+            val updatedToRead = withTimeout(3000) { palVm.toReadBooks.first { it.size == 2 } }
+            assertTrue("w-comic" in updatedToRead.map { it.id })
+
+            val updatedWishlist = withTimeout(3000) { palVm.wishlistBooks.first { it.size == 2 } }
+            assertFalse("w-comic" in updatedWishlist.map { it.id })
+
+            jPal1.cancel()
+            jPal2.cancel()
+            jSer.cancel()
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    private class FakeSagaRepository(initialSagas: List<Saga> = emptyList()) : SagaRepository {
+        private val flow = MutableStateFlow(initialSagas)
+        override fun observeAllSagas(): Flow<List<Saga>> = flow
+        override suspend fun getAllSagasOnce(): List<Saga> = flow.value
+        override fun observeSagaById(id: Long): Flow<Saga?> = MutableStateFlow(flow.value.firstOrNull { it.id == id })
+        override suspend fun getSagaById(id: Long): Saga? = flow.value.firstOrNull { it.id == id }
         override suspend fun findOrCreateSaga(name: String, mediaType: BookCategory, totalExpectedVolumes: Int?, coverUrl: String?): Saga =
             Saga(id = 1L, name = name, mediaType = mediaType)
         override suspend fun createSagaWithBooks(name: String, mediaType: BookCategory, totalExpectedVolumes: Int?, description: String?, selectedBooksWithVolumes: List<Pair<String, Double?>>): Saga =

@@ -201,8 +201,25 @@ object LibraryAnalytics {
         books: List<Book>,
         sagas: List<Saga> = emptyList()
     ): List<SeriesSummary> {
+        val ownedBooks = books.filter { it.readingStatus != ReadingStatus.WISHLIST }
+        val wishlistBooks = books.filter { it.readingStatus == ReadingStatus.WISHLIST }
+
         val sagaById = sagas.associateBy { it.id }
         val sagaByKey = sagas.associateBy { SagaNameNormalizer.normalizeKey(it.name) }
+
+        val wishlistSagaKeys = mutableSetOf<String>()
+        for (wb in wishlistBooks) {
+            val byId = wb.sagaId?.let { sagaById[it] }
+            val cleanSeries = wb.seriesName?.trim()?.takeIf { it.isNotEmpty() }
+            val byKey = cleanSeries?.let { sagaByKey[SagaNameNormalizer.normalizeKey(it)] }
+            val matched = byId ?: byKey
+            val gk = when {
+                matched != null -> "id:${matched.id}"
+                cleanSeries != null -> "name:${SagaNameNormalizer.normalizeKey(cleanSeries)}"
+                else -> null
+            }
+            if (gk != null) wishlistSagaKeys.add(gk)
+        }
 
         val groupedBooks = linkedMapOf<String, MutableList<Book>>()
         val resolvedSagaForGroup = linkedMapOf<String, Saga?>()
@@ -213,7 +230,7 @@ object LibraryAnalytics {
             resolvedSagaForGroup[key] = saga
         }
 
-        for (book in books) {
+        for (book in ownedBooks) {
             val byId = book.sagaId?.let { sagaById[it] }
             val cleanSeries = book.seriesName?.trim()?.takeIf { it.isNotEmpty() }
             val byKey = cleanSeries?.let { sagaByKey[SagaNameNormalizer.normalizeKey(it)] }
@@ -233,6 +250,10 @@ object LibraryAnalytics {
 
         return groupedBooks.entries
             .mapNotNull { (key, groupBooks) ->
+                // Exclure une saga si elle ne contient que des items en WISHLIST (aucun livre possédé)
+                if (groupBooks.isEmpty() && key in wishlistSagaKeys) {
+                    return@mapNotNull null
+                }
                 val saga = resolvedSagaForGroup[key]
                 val seriesName = saga?.name
                     ?: groupBooks.firstNotNullOfOrNull { it.seriesName?.trim()?.takeIf { s -> s.isNotEmpty() } }
@@ -280,8 +301,9 @@ object LibraryAnalytics {
      * les étagères contenant des livres apparaissent en premier, puis « Sans étagère » si nécessaire.
      */
     fun groupByShelf(books: List<Book>): List<Pair<String, List<Book>>> {
-        val shelves = GenreShelfCatalog.availableShelves(books.map { it.location })
-        val booksByKey = books
+        val ownedBooks = books.filter { it.readingStatus != ReadingStatus.WISHLIST }
+        val shelves = GenreShelfCatalog.availableShelves(ownedBooks.map { it.location })
+        val booksByKey = ownedBooks
             .filter { !it.location.isNullOrBlank() }
             .groupBy { SagaNameNormalizer.normalizeKey(it.location!!.trim()) }
         val groups = shelves.map { shelf ->
@@ -290,7 +312,7 @@ object LibraryAnalytics {
         }
         val filled = groups.filter { it.second.isNotEmpty() }
         val empty = groups.filter { it.second.isEmpty() }
-        val unassigned = books.filter { it.location.isNullOrBlank() }
+        val unassigned = ownedBooks.filter { it.location.isNullOrBlank() }
             .sortedBy { it.title.lowercase(Locale.FRENCH) }
         return buildList {
             addAll(filled)

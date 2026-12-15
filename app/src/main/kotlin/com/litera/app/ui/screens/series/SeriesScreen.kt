@@ -129,7 +129,12 @@ class SeriesViewModel @Inject constructor(
     private val _sortMode = MutableStateFlow(SeriesSortMode.NAME_ASC)
     val sortMode: StateFlow<SeriesSortMode> = _sortMode
 
-    val allBooks: StateFlow<List<Book>> = bookRepository.observeAllBooks()
+    private val rawBooks: StateFlow<List<Book>> = bookRepository.observeAllBooks()
+        .distinctUntilChanged()
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+    val allBooks: StateFlow<List<Book>> = bookRepository.observeOwnedBooks()
         .distinctUntilChanged()
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
@@ -140,7 +145,7 @@ class SeriesViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     val seriesSummaries: StateFlow<List<SeriesSummary>> = combine(
-        allBooks,
+        rawBooks,
         allSagas,
         _selectedCategory,
         _sortMode

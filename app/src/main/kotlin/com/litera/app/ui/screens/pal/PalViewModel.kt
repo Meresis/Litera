@@ -44,8 +44,7 @@ enum class PalStatusFilter(val label: String) {
     AVAILABLE_ONLY("Disponibles (non prêtés)"),
     INCLUDE_READING("À lire + En cours"),
     READING_ONLY("En cours"),
-    LENT_ONLY("Prêtés"),
-    WISHLIST_ONLY("À acheter")
+    LENT_ONLY("Prêtés")
 }
 
 enum class PalFormatFilter(val label: String) {
@@ -182,7 +181,6 @@ class PalViewModel @Inject constructor(
                 PalStatusFilter.READING_ONLY -> book.readingStatus == ReadingStatus.READING
                 PalStatusFilter.LENT_ONLY ->
                     book.isLent && (book.readingStatus == ReadingStatus.TO_READ || book.readingStatus == ReadingStatus.READING)
-                PalStatusFilter.WISHLIST_ONLY -> book.readingStatus == ReadingStatus.WISHLIST
             }
         }
         val filtered = statusFiltered.filter { matchesCommonFilters(it, f) }

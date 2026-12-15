@@ -95,6 +95,7 @@ data class SagaDetailUiState(
     val saga: Saga? = null,
     val books: List<Book> = emptyList(),
     val missingVolumes: List<Int> = emptyList(),
+    val wishlistMissingVolumes: Set<Int> = emptySet(),
     val availableOtherBooks: List<Book> = emptyList(),
     val readCount: Int = 0
 )
@@ -122,11 +123,22 @@ class SagaDetailViewModel @Inject constructor(
             val summary = summaries.firstOrNull { it.sagaId == saga.id }
             val attachedBooks = summary?.books.orEmpty()
             val attachedIds = attachedBooks.map { it.id }.toSet()
+            val sagaKey = SagaNameNormalizer.normalizeKey(saga.name)
+            val wishlistVols = allBooks
+                .filter { b ->
+                    b.readingStatus == ReadingStatus.WISHLIST &&
+                        (b.sagaId == saga.id || b.seriesName?.let { SagaNameNormalizer.normalizeKey(it) == sagaKey } == true)
+                }
+                .mapNotNull { it.seriesVolume?.toInt() }
+                .toSet()
             SagaDetailUiState(
                 saga = saga,
                 books = attachedBooks,
                 missingVolumes = summary?.missingIntegerVolumes.orEmpty(),
-                availableOtherBooks = allBooks.filter { it.id !in attachedIds }.sortedBy { it.title.lowercase() },
+                wishlistMissingVolumes = wishlistVols,
+                availableOtherBooks = allBooks
+                    .filter { it.readingStatus != ReadingStatus.WISHLIST && it.id !in attachedIds }
+                    .sortedBy { it.title.lowercase() },
                 readCount = attachedBooks.count { it.readingStatus == ReadingStatus.READ }
             )
         }
@@ -338,6 +350,7 @@ fun SagaDetailScreen(
                 items(state.missingVolumes, key = { "missing_$it" }) { missingVol ->
                     MissingVolumeCard(
                         volumeNumber = missingVol,
+                        alreadyInWishlist = missingVol in state.wishlistMissingVolumes,
                         onAddWishlist = { viewModel.addMissingToWishlist(missingVol) }
                     )
                 }
@@ -462,6 +475,7 @@ private fun SagaVolumeCard(
 @Composable
 private fun MissingVolumeCard(
     volumeNumber: Int,
+    alreadyInWishlist: Boolean,
     onAddWishlist: () -> Unit
 ) {
     Card(
@@ -485,18 +499,23 @@ private fun MissingVolumeCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Non présent dans votre bibliothèque",
+                    text = if (alreadyInWishlist) {
+                        "Déjà dans votre Wishlist (À acheter)"
+                    } else {
+                        "Non présent dans votre bibliothèque"
+                    },
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             OutlinedButton(
                 onClick = onAddWishlist,
+                enabled = !alreadyInWishlist,
                 shape = RoundedCornerShape(50)
             ) {
                 Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Wishlist")
+                Text(if (alreadyInWishlist) "En Wishlist" else "Wishlist")
             }
         }
     }

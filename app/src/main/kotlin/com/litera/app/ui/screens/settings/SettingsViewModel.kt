@@ -135,6 +135,14 @@ class SettingsViewModel @Inject constructor(
 
     val changelog = listOf(
         VersionChangelogEntry(
+            version = "v5.8",
+            date = "2026-12-15",
+            changes = listOf(
+                "Isolation stricte de la Wishlist : les livres, BD et livres audio en statut « À acheter (Wishlist) » n'apparaissent plus dans l'onglet Sagas, les Étagères, Biblio ni dans la file À lire",
+                "Dans le détail d'une saga, les tomes manquants ajoutés en Wishlist ne sont pas comptés comme possédés et conservent l'indication « En Wishlist » jusqu'à leur achat"
+            )
+        ),
+        VersionChangelogEntry(
             version = "v5.7",
             date = "2026-12-15",
             changes = listOf(

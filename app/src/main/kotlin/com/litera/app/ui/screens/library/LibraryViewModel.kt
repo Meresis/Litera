@@ -49,7 +49,7 @@ class LibraryViewModel @Inject constructor(
     val viewMode: StateFlow<LibraryViewMode> = preferencesManager.viewMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), LibraryViewMode.GRID)
 
-    private val allBooks = bookRepository.observeAllBooks()
+    private val allBooks = bookRepository.observeOwnedBooks()
         .distinctUntilChanged()
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
@@ -115,7 +115,8 @@ class LibraryViewModel @Inject constructor(
     }
 
     fun setReadingStatus(status: ReadingStatus?) {
-        _filter.update { it.copy(readingStatus = status) }
+        val safeStatus = if (status == ReadingStatus.WISHLIST) null else status
+        _filter.update { it.copy(readingStatus = safeStatus) }
     }
 
     fun setGenre(genre: String?) {

@@ -8,13 +8,17 @@ import com.litera.app.domain.model.BookFilter
 import com.litera.app.domain.model.BookSort
 import com.litera.app.domain.model.DriveBackupFileInfo
 import com.litera.app.domain.model.MetadataSearchCandidate
+import com.litera.app.domain.model.ReadingStatus
 import com.litera.app.domain.model.ResaleEstimate
 import com.litera.app.domain.model.Saga
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 interface BookRepository {
     fun getPagedBooks(filter: BookFilter, sort: BookSort): Flow<PagingData<Book>>
     fun observeAllBooks(): Flow<List<Book>>
+    fun observeOwnedBooks(): Flow<List<Book>> =
+        observeAllBooks().map { list -> list.filter { it.readingStatus != ReadingStatus.WISHLIST } }
     fun observeBookById(id: String): Flow<Book?>
     suspend fun getBookById(id: String): Book?
     suspend fun findDuplicateByIsbn(isbn: String): Book?

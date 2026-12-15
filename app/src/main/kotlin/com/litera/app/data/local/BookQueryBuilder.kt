@@ -51,13 +51,12 @@ object BookQueryBuilder {
             sb.append("AND books.rating >= ? ")
             args.add(minRating)
         }
+        if (filter.excludeWishlistByDefault) {
+            sb.append("AND books.readingStatus != 'WISHLIST' ")
+        }
         filter.readingStatus?.let { status ->
             sb.append("AND books.readingStatus = ? ")
             args.add(status.name)
-        } ?: run {
-            if (filter.excludeWishlistByDefault) {
-                sb.append("AND books.readingStatus != 'WISHLIST' ")
-            }
         }
         if (filter.isLentOnly) {
             sb.append("AND books.isLent = 1 ")

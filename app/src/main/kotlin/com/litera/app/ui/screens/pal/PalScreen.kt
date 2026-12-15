@@ -146,12 +146,6 @@ fun PalScreen(
     var ratingTarget by remember { mutableStateOf<Book?>(null) }
     var purchaseTarget by remember { mutableStateOf<Book?>(null) }
 
-    LaunchedEffect(filterState.statusFilter) {
-        if (filterState.statusFilter == PalStatusFilter.WISHLIST_ONLY) {
-            selectedTab = 1
-        }
-    }
-
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val toReadListState = rememberLazyListState()
     val wishlistListState = rememberLazyListState()
@@ -255,12 +249,7 @@ fun PalScreen(
                 ) {
                     Tab(
                         selected = selectedTab == 0,
-                        onClick = {
-                            selectedTab = 0
-                            if (filterState.statusFilter == PalStatusFilter.WISHLIST_ONLY) {
-                                viewModel.setStatusFilter(PalStatusFilter.DEFAULT)
-                            }
-                        },
+                        onClick = { selectedTab = 0 },
                         text = { Text("À lire (${toReadBooks.size})", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                     Tab(
