@@ -1,0 +1,93 @@
+package com.litera.app.domain.repository
+
+import androidx.paging.PagingData
+import com.litera.app.domain.model.BackupStatusInfo
+import com.litera.app.domain.model.Book
+import com.litera.app.domain.model.BookCategory
+import com.litera.app.domain.model.BookFilter
+import com.litera.app.domain.model.BookSort
+import com.litera.app.domain.model.DriveBackupFileInfo
+import com.litera.app.domain.model.MetadataSearchCandidate
+import com.litera.app.domain.model.ResaleEstimate
+import com.litera.app.domain.model.Saga
+import kotlinx.coroutines.flow.Flow
+
+interface BookRepository {
+    fun getPagedBooks(filter: BookFilter, sort: BookSort): Flow<PagingData<Book>>
+    fun observeAllBooks(): Flow<List<Book>>
+    fun observeBookById(id: String): Flow<Book?>
+    suspend fun getBookById(id: String): Book?
+    suspend fun findDuplicateByIsbn(isbn: String): Book?
+    suspend fun findDuplicateByAsin(asin: String): Book?
+    suspend fun findDuplicateByTitleAndAuthor(title: String, author: String?): Book?
+    suspend fun upsertBook(book: Book, triggerBackup: Boolean = true)
+    suspend fun upsertBooks(books: List<Book>, triggerBackup: Boolean = true)
+    suspend fun updatePalPriority(id: String, priority: Int)
+    suspend fun deleteBook(id: String)
+    suspend fun getBookCount(): Int
+}
+
+interface MetadataRepository {
+    suspend fun fetchByIsbn(rawIsbn: String, preferredCategory: BookCategory? = null): MetadataSearchCandidate?
+    suspend fun searchByQuery(
+        query: String,
+        includeAmazon: Boolean = false,
+        preferredCategory: BookCategory? = null
+    ): List<MetadataSearchCandidate>
+    suspend fun enrichCandidate(
+        candidate: MetadataSearchCandidate,
+        preferredCategory: BookCategory? = null
+    ): MetadataSearchCandidate
+    suspend fun findBestMatchForTitleAuthor(
+        cleanTitle: String,
+        cleanAuthor: String? = null,
+        preferredCategory: BookCategory = BookCategory.BOOK
+    ): MetadataSearchCandidate? = null
+}
+
+interface ResalePriceEstimator {
+    suspend fun estimateResalePrice(book: Book): ResaleEstimate
+}
+
+interface BackupRepository {
+    fun observeBackupStatus(): Flow<BackupStatusInfo>
+    fun scheduleAppOpenBackup()
+    fun scheduleIncrementalBackup()
+    fun triggerManualBackupNow()
+    suspend fun exportJson(): String
+    suspend fun importJson(json: String, replaceExisting: Boolean = false): Int
+    suspend fun exportCsv(): String
+    suspend fun importCsv(csv: String): Int
+    suspend fun exportZipToStream(outputStream: java.io.OutputStream)
+    suspend fun importZipFromStream(inputStream: java.io.InputStream): Int
+    suspend fun listAvailableDriveBackups(): Result<List<DriveBackupFileInfo>>
+    suspend fun restoreLatestFromDrive(backupFileId: String? = null): Result<Int>
+}
+
+interface SagaRepository {
+    fun observeAllSagas(): Flow<List<Saga>>
+    suspend fun getAllSagasOnce(): List<Saga>
+    fun observeSagaById(id: Long): Flow<Saga?>
+    suspend fun getSagaById(id: Long): Saga?
+    suspend fun findOrCreateSaga(
+        name: String,
+        mediaType: BookCategory = BookCategory.BOOK,
+        totalExpectedVolumes: Int? = null,
+        coverUrl: String? = null
+    ): Saga
+    suspend fun createSagaWithBooks(
+        name: String,
+        mediaType: BookCategory,
+        totalExpectedVolumes: Int?,
+        description: String?,
+        selectedBooksWithVolumes: List<Pair<String, Double?>>
+    ): Saga
+    suspend fun updateSaga(saga: Saga): Saga
+    suspend fun attachBooksToSaga(
+        sagaId: Long,
+        selectedBooksWithVolumes: List<Pair<String, Double?>>
+    )
+    suspend fun removeBookFromSaga(bookId: String)
+    suspend fun addMissingVolumeToWishlist(sagaId: Long, volumeNumber: Int): Book
+    suspend fun deleteSaga(sagaId: Long)
+}

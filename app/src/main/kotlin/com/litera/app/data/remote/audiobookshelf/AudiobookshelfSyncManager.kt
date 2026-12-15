@@ -1,0 +1,336 @@
+package com.litera.app.data.remote.audiobookshelf
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import com.litera.app.data.backup.BackupScheduler
+import com.litera.app.data.local.AudiobookshelfSecretStore
+import com.litera.app.data.local.PreferencesManager
+import com.litera.app.domain.model.AudiobookshelfConfig
+import com.litera.app.domain.model.AudiobookshelfConnectionResult
+import com.litera.app.domain.model.AudiobookshelfLibrary
+import com.litera.app.domain.model.AudiobookshelfSyncResult
+import com.litera.app.domain.model.AudiobookshelfSyncState
+import com.litera.app.domain.model.BookCategory
+import com.litera.app.domain.repository.BookRepository
+import com.litera.app.domain.repository.SagaRepository
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class AudiobookshelfSyncManager private constructor(
+    private val client: AudiobookshelfClient,
+    private val secretStore: AudiobookshelfSecretStore,
+    private val bookRepository: BookRepository,
+    private val sagaRepository: SagaRepository,
+    private val coversDirProvider: () -> File,
+    private val isNetworkAvailableProvider: () -> Boolean,
+    private val readConfig: suspend () -> AudiobookshelfConfig,
+    private val saveConnectionInfo: suspend (String, String?, List<AudiobookshelfLibrary>, Set<String>) -> Unit,
+    private val saveLastSync: suspend (Long, String) -> Unit,
+    private val triggerDriveAndLocalBackup: () -> Unit
+) {
+
+    @Inject
+    constructor(
+        @ApplicationContext context: Context,
+        client: AudiobookshelfClient,
+        secretStore: AudiobookshelfSecretStore,
+        preferencesManager: PreferencesManager,
+        bookRepository: BookRepository,
+        sagaRepository: SagaRepository,
+        backupScheduler: BackupScheduler
+    ) : this(
+        client = client,
+        secretStore = secretStore,
+        bookRepository = bookRepository,
+        sagaRepository = sagaRepository,
+        coversDirProvider = { File(context.filesDir, "covers").apply { mkdirs() } },
+        isNetworkAvailableProvider = { checkNetworkAvailable(context) },
+        readConfig = { preferencesManager.getAudiobookshelfConfigOnce() },
+        saveConnectionInfo = { url, username, libs, selectedIds ->
+            preferencesManager.setAbsConnectionInfo(url, username, libs, selectedIds)
+        },
+        saveLastSync = { at, summary -> preferencesManager.updateAbsLastSync(at, summary) },
+        triggerDriveAndLocalBackup = { backupScheduler.scheduleIncrementalBackup() }
+    )
+
+    companion object {
+        private const val ITEMS_PAGE_LIMIT = 100
+
+        fun forTesting(
+            client: AudiobookshelfClient,
+            secretStore: AudiobookshelfSecretStore,
+            bookRepository: BookRepository,
+            sagaRepository: SagaRepository,
+            coversDir: File,
+            configProvider: suspend () -> AudiobookshelfConfig,
+            saveConnectionInfo: suspend (String, String?, List<AudiobookshelfLibrary>, Set<String>) -> Unit = { _, _, _, _ -> },
+            saveLastSync: suspend (Long, String) -> Unit = { _, _ -> },
+            isNetworkAvailable: () -> Boolean = { true },
+            onBackup: () -> Unit = {}
+        ): AudiobookshelfSyncManager = AudiobookshelfSyncManager(
+            client = client,
+            secretStore = secretStore,
+            bookRepository = bookRepository,
+            sagaRepository = sagaRepository,
+            coversDirProvider = { coversDir.apply { mkdirs() } },
+            isNetworkAvailableProvider = isNetworkAvailable,
+            readConfig = configProvider,
+            saveConnectionInfo = saveConnectionInfo,
+            saveLastSync = saveLastSync,
+            triggerDriveAndLocalBackup = onBackup
+        )
+
+        private fun checkNetworkAvailable(context: Context): Boolean {
+            val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                ?: return false
+            val network = cm.activeNetwork ?: return false
+            val caps = cm.getNetworkCapabilities(network) ?: return false
+            return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        }
+    }
+
+    private val syncMutex = Mutex()
+    private val _syncState = MutableStateFlow(AudiobookshelfSyncState())
+    val syncState: StateFlow<AudiobookshelfSyncState> = _syncState
+
+    fun syncOnAppLaunch(scope: CoroutineScope) {
+        scope.launch(Dispatchers.IO) {
+            runCatching { sync(isAutoLaunch = true) }
+        }
+    }
+
+    suspend fun testConnection(
+        serverUrl: String,
+        apiKey: String
+    ): Result<AudiobookshelfConnectionResult> = withContext(Dispatchers.IO) {
+        try {
+            val cleanUrl = PreferencesManager.normalizeServerUrl(serverUrl)
+            val effectiveKey = apiKey.trim().ifBlank { secretStore.getApiKey().orEmpty() }
+            if (cleanUrl.isBlank()) error("Renseignez l'URL du serveur Audiobookshelf.")
+            if (effectiveKey.isBlank()) error("Renseignez votre clé API (Token Bearer).")
+
+            val me = client.fetchMe(cleanUrl, effectiveKey)
+            val libraries = client.fetchBookLibraries(cleanUrl, effectiveKey)
+            secretStore.setApiKey(effectiveKey)
+
+            val prevConfig = readConfig()
+            val availableIds = libraries.map { it.id }.toSet()
+            val keptSelected = prevConfig.selectedLibraryIds.intersect(availableIds)
+            val nextSelected = if (keptSelected.isNotEmpty()) keptSelected else availableIds
+
+            saveConnectionInfo(cleanUrl, me.username, libraries, nextSelected)
+            Result.success(AudiobookshelfConnectionResult(username = me.username, libraries = libraries))
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (t: Throwable) {
+            Result.failure(t)
+        }
+    }
+
+    suspend fun sync(isAutoLaunch: Boolean = false): Result<AudiobookshelfSyncResult> = withContext(Dispatchers.IO) {
+        if (isAutoLaunch && syncMutex.isLocked) {
+            return@withContext Result.failure(IllegalStateException("Synchronisation déjà en cours"))
+        }
+        syncMutex.withLock {
+            try {
+                val config = readConfig()
+                val cleanUrl = PreferencesManager.normalizeServerUrl(config.serverUrl)
+                val apiKey = secretStore.getApiKey()?.trim().orEmpty()
+
+                if (cleanUrl.isBlank() || apiKey.isEmpty()) {
+                    if (isAutoLaunch) {
+                        return@withLock Result.failure(IllegalStateException("Audiobookshelf non configuré"))
+                    }
+                    error("Configurez d'abord l'URL et la clé API Audiobookshelf.")
+                }
+
+                if (isAutoLaunch && (!config.autoSyncOnLaunch || !isNetworkAvailableProvider())) {
+                    return@withLock Result.failure(IllegalStateException("Synchro auto ignorée (désactivée ou hors-ligne)"))
+                }
+
+                _syncState.value = AudiobookshelfSyncState(
+                    isSyncing = true,
+                    progressMessage = "Connexion à Audiobookshelf..."
+                )
+
+                val me = client.fetchMe(cleanUrl, apiKey)
+                val progressByItemId = me.mediaProgress.associateBy { it.libraryItemId }
+
+                val bookLibraries = config.availableLibraries.ifEmpty {
+                    client.fetchBookLibraries(cleanUrl, apiKey)
+                }
+                val targetLibraryIds = config.selectedLibraryIds
+                    .intersect(bookLibraries.map { it.id }.toSet())
+                    .ifEmpty { bookLibraries.map { it.id }.toSet() }
+
+                if (targetLibraryIds.isEmpty()) {
+                    error("Aucune bibliothèque de livres audio trouvée sur ce serveur Audiobookshelf.")
+                }
+
+                val collectedItems = linkedMapOf<String, AbsLibraryItem>()
+                for (libraryId in targetLibraryIds) {
+                    var page = 0
+                    while (true) {
+                        val pageResp = client.fetchLibraryItemsPage(
+                            serverUrl = cleanUrl,
+                            apiKey = apiKey,
+                            libraryId = libraryId,
+                            page = page,
+                            limit = ITEMS_PAGE_LIMIT
+                        )
+                        pageResp.results.forEach { item ->
+                            collectedItems[item.id] = item
+                        }
+                        val fetchedCount = (page + 1) * pageResp.limit
+                        if (pageResp.results.isEmpty() || fetchedCount >= pageResp.total || pageResp.results.size < pageResp.limit) {
+                            break
+                        }
+                        page++
+                    }
+                }
+
+                val itemsList = collectedItems.values.toList()
+                val totalCount = itemsList.size
+                _syncState.value = AudiobookshelfSyncState(
+                    isSyncing = true,
+                    progressMessage = "Synchronisation de $totalCount livre(s) audio...",
+                    progressCurrent = 0,
+                    progressTotal = totalCount
+                )
+
+                val existingBooks = bookRepository.observeAllBooks().first().toMutableList()
+                val coversDir = coversDirProvider()
+                val now = System.currentTimeMillis()
+                var addedCount = 0
+                var updatedCount = 0
+                var coversDownloaded = 0
+                val booksToUpsert = mutableListOf<com.litera.app.domain.model.Book>()
+
+                itemsList.forEachIndexed { index, item ->
+                    _syncState.value = AudiobookshelfSyncState(
+                        isSyncing = true,
+                        progressMessage = "Importation ${index + 1}/$totalCount : ${item.title}",
+                        progressCurrent = index + 1,
+                        progressTotal = totalCount
+                    )
+
+                    val existing = AudiobookshelfSyncMapper.findMatchingBook(item, existingBooks)
+                    val targetBookId = existing?.id ?: UUID.randomUUID().toString()
+
+                    // Sagas depuis ABS (sans jamais utiliser l'éditeur comme nom de saga)
+                    val safeSeries = AudiobookshelfSyncMapper.extractSafeSeries(item)
+                    var resolvedSagaId: Long? = null
+                    var resolvedSagaName: String? = null
+                    var resolvedVolume: Double? = safeSeries?.sequence
+                    if (safeSeries != null) {
+                        val saga = sagaRepository.findOrCreateSaga(
+                            name = safeSeries.name,
+                            mediaType = BookCategory.AUDIOBOOK
+                        )
+                        resolvedSagaId = saga.id
+                        resolvedSagaName = saga.name
+                        if (resolvedVolume == null) {
+                            resolvedVolume = existing?.seriesVolume
+                        }
+                    }
+
+                    // Couverture ABS téléchargée avec le token Bearer
+                    var localCoverPath: String? = existing?.localCoverPath
+                    var coverUrl: String? = existing?.coverUrl
+                    if (item.hasCover) {
+                        val absCoverUrl = "$cleanUrl/api/items/${item.id}/cover"
+                        coverUrl = absCoverUrl
+                        val coverFile = File(coversDir, "$targetBookId.jpg")
+                        val coverBytes = client.downloadItemCover(cleanUrl, apiKey, item.id)
+                        if (coverBytes != null && coverBytes.isNotEmpty()) {
+                            runCatching {
+                                coverFile.writeBytes(coverBytes)
+                                localCoverPath = coverFile.absolutePath
+                                coversDownloaded++
+                            }
+                        }
+                    }
+
+                    val merged = AudiobookshelfSyncMapper.mergeAbsItem(
+                        item = item,
+                        progress = progressByItemId[item.id],
+                        existing = existing,
+                        resolvedSagaId = resolvedSagaId,
+                        resolvedSagaName = resolvedSagaName,
+                        resolvedSeriesVolume = resolvedVolume,
+                        localCoverPath = localCoverPath,
+                        coverUrl = coverUrl,
+                        now = now
+                    )
+
+                    booksToUpsert.add(merged)
+                    if (existing == null) {
+                        addedCount++
+                        existingBooks.add(merged)
+                    } else {
+                        updatedCount++
+                        val idx = existingBooks.indexOfFirst { it.id == existing.id }
+                        if (idx >= 0) existingBooks[idx] = merged
+                    }
+                }
+
+                if (booksToUpsert.isNotEmpty()) {
+                    bookRepository.upsertBooks(booksToUpsert, triggerBackup = false)
+                    triggerDriveAndLocalBackup()
+                }
+
+                val summary = buildSummaryText(totalCount, addedCount, updatedCount)
+                saveLastSync(now, summary)
+                _syncState.value = AudiobookshelfSyncState(
+                    isSyncing = false,
+                    progressMessage = summary,
+                    progressCurrent = totalCount,
+                    progressTotal = totalCount
+                )
+
+                Result.success(
+                    AudiobookshelfSyncResult(
+                        totalSynced = totalCount,
+                        addedCount = addedCount,
+                        updatedCount = updatedCount,
+                        coversDownloaded = coversDownloaded,
+                        syncedAt = now,
+                        summaryText = summary
+                    )
+                )
+            } catch (ce: CancellationException) {
+                _syncState.value = AudiobookshelfSyncState(isSyncing = false)
+                throw ce
+            } catch (t: Throwable) {
+                val err = t.localizedMessage ?: "Erreur lors de la synchronisation Audiobookshelf."
+                _syncState.value = AudiobookshelfSyncState(
+                    isSyncing = false,
+                    lastError = if (isAutoLaunch) null else err
+                )
+                Result.failure(t)
+            }
+        }
+    }
+
+    private fun buildSummaryText(total: Int, added: Int, updated: Int): String {
+        val totalLabel = if (total > 1) "livres synchronisés" else "livre synchronisé"
+        val addedLabel = if (added > 1) "ajoutés" else "ajouté"
+        val updatedLabel = if (updated > 1) "mis à jour" else "mis à jour"
+        return "$total $totalLabel • $added $addedLabel • $updated $updatedLabel"
+    }
+}
