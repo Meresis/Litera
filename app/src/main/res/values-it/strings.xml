@@ -1160,4 +1160,10 @@
         <item>Viste salvate in Biblioteca: salva combinazioni personalizzate di filtri e ordinamento con accesso immediato</item>
         <item>Workflow CI su GitHub Actions (Lint, test unitari e compilazione test) e documentazione completa nel README.md</item>
     </string-array>
+    <string-array name="changelog_v5_13">
+        <item>Rafforzamento contro Google Play Protect: firma APK v2 e v3 (oltre a v1) con il keystore ufficiale e rimozione del codice morto tramite R8 senza offuscamento (-dontobfuscate)</item>
+        <item>Politica di sicurezza di rete HTTPS rigorosa a livello Android che blocca il traffico remoto in chiaro mantenendo il supporto agli indirizzi locali</item>
+        <item>Sincronizzazione Kindle più pulita senza hook di rete permanenti né JavascriptInterface, preservando la paginazione di Store e Documenti personali su richiesta</item>
+        <item>Conformità Android 14/15 del servizio dataSync di WorkManager mantenendo il sistema di aggiornamento OTA in-app verificato e i backup compatibili</item>
+    </string-array>
 </resources>

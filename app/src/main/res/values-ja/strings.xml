@@ -1116,4 +1116,10 @@
         <item>保存済みライブラリ表示：お気に入りの絞り込み・並び替え条件を保存して即呼び出し</item>
         <item>GitHub Actions CI ワークフロー（Lint・単体テスト・テストコンパイル）および README.md を整備</item>
     </string-array>
+    <string-array name="changelog_v5_13">
+        <item>Google Play Protect 対策強化：公式キーストアで APK 署名 v2・v3（v1 併用）を有効化し、難読化なしの R8 (-dontobfuscate) により不要コードを削減</item>
+        <item>Android OS レベルの厳格な HTTPS ポリシーにより外部の平文 HTTP 通信を遮断しつつローカルネットワーク接続を維持</item>
+        <item>常駐ネットワークフックと JavascriptInterface を廃止し、オンデマンド評価のみで Kindle ストア・パーソナルドキュメントのページネーション同期を完全維持</item>
+        <item>Android 14/15 対応の WorkManager dataSync フォアグラウンドサービス準拠に加え、安全なアプリ内 OTA 更新とバックアップ互換性を維持</item>
+    </string-array>
 </resources>

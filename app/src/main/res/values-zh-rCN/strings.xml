@@ -1116,4 +1116,10 @@
         <item>已保存的书库视图：收藏常用筛选与排序组合以便快速切换</item>
         <item>新增 GitHub Actions CI 自动检查工作流及完整的 README.md 项目文档</item>
     </string-array>
+    <string-array name="changelog_v5_13">
+        <item>Google Play Protect 安全加固：使用官方密钥启用 v1/v2/v3 全套 APK 签名方案，并通过无混淆的 R8 (-dontobfuscate) 精简冗余代码</item>
+        <item>系统级严格 HTTPS 网络安全策略：默认禁止外部明文 HTTP 流量，同时保留局域网地址支持</item>
+        <item>优化 Kindle 同步：移除后台网络钩子与 JavascriptInterface 桥接，在按需扫描中完整保留商店图书与个人文档分页抓取</item>
+        <item>符合 Android 14/15 WorkManager dataSync 前台服务规范，同时完整保留应用内 OTA 安全更新与备份兼容性</item>
+    </string-array>
 </resources>

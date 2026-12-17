@@ -5,7 +5,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.view.ViewGroup
 import android.webkit.CookieManager
-import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -71,6 +70,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,9 +94,11 @@ import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.AmazonHtmlParser
 import com.litera.app.data.remote.kindle.KindlePortal
+import com.litera.app.data.remote.kindle.KindleScraperMessages
 import com.litera.app.data.remote.kindle.KindleSyncManager
 import com.litera.app.data.remote.kindle.KindleSyncMapper
 import com.litera.app.data.remote.kindle.KindleWebScraper
+import com.litera.app.data.remote.kindle.KindleWebSecurity
 import com.litera.app.domain.model.KindleReviewItem
 import com.litera.app.domain.model.KindleSource
 import com.litera.app.domain.model.KindleSyncConfig
@@ -106,13 +108,16 @@ import com.litera.app.ui.i18n.localizedBadgeLabel
 import com.litera.app.ui.i18n.localizedLabel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
+import kotlin.coroutines.resume
 
 private enum class KindleReviewFilter {
     ALL,
@@ -357,6 +362,8 @@ private fun KindleSyncScreenContent(
         val wv = webViewRef
         if (!hasActiveSource) {
             statusText = lCtx.getString(R.string.kindle_no_source_error)
+        } else if (isAuthPage) {
+            statusText = lCtx.getString(R.string.kindle_js_session_expired)
         } else if (wv != null && !isBusy) {
             isExtractingJs = true
             statusText = lCtx.getString(
@@ -366,26 +373,72 @@ private fun KindleSyncScreenContent(
                     R.string.kindle_scanning_cloud
                 }
             )
+            val msgs = KindleScraperMessages.fromContext(context)
             val js = when (activePortal) {
                 KindlePortal.KINDLE_CLOUD -> KindleWebScraper.buildExtractionJs(
                     includeStore = true,
-                    includePdocs = false
+                    includePdocs = false,
+                    messages = msgs
                 )
                 KindlePortal.AMAZON_PDOCS -> KindleWebScraper.buildExtractionJs(
                     includeStore = false,
-                    includePdocs = true
+                    includePdocs = true,
+                    messages = msgs
                 )
             }
             wv.evaluateJavascript(js, null)
         }
     }
 
+    LaunchedEffect(isExtractingJs) {
+        if (!isExtractingJs) return@LaunchedEffect
+        var attempts = 0
+        while (isExtractingJs && attempts < 400) {
+            delay(220L)
+            val wv = webViewRef ?: break
+            val raw = suspendCancellableCoroutine<String?> { cont ->
+                wv.evaluateJavascript(KindleWebScraper.POLL_SCAN_JOB_JS) { value ->
+                    if (cont.isActive) cont.resume(value)
+                }
+            }
+            val poll = KindleWebScraper.parsePollResultJson(raw)
+            when (poll.status) {
+                "running" -> {
+                    val prog = poll.progress?.trim()
+                    if (!prog.isNullOrEmpty()) statusText = prog
+                }
+                "error" -> {
+                    isExtractingJs = false
+                    statusText = poll.error ?: lCtx.getString(R.string.error_unknown)
+                    break
+                }
+                "done" -> {
+                    isExtractingJs = false
+                    val payload = poll.booksJson
+                    if (!KindleWebSecurity.validateBridgePayload(payload)) {
+                        statusText = lCtx.getString(R.string.kindle_bridge_blocked)
+                    } else {
+                        statusText = null
+                        viewModel.prepareReviewList(payload!!) { errMsg ->
+                            statusText = errMsg
+                        }
+                    }
+                    break
+                }
+            }
+            attempts++
+        }
+        if (isExtractingJs) {
+            isExtractingJs = false
+        }
+    }
+
     DisposableEffect(Unit) {
         onDispose {
+            isExtractingJs = false
             runCatching { CookieManager.getInstance().flush() }
             webViewRef?.apply {
                 stopLoading()
-                removeJavascriptInterface("LiteraKindleBridge")
                 destroy()
             }
             webViewRef = null
@@ -749,60 +802,30 @@ private fun KindleSyncScreenContent(
 
                             settings.javaScriptEnabled = true
                             settings.domStorageEnabled = true
-                            settings.javaScriptCanOpenWindowsAutomatically = true
+                            settings.javaScriptCanOpenWindowsAutomatically = false
                             settings.setSupportMultipleWindows(false)
-                            settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                            settings.allowFileAccess = false
+                            settings.allowContentAccess = false
+                            settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                             settings.loadWithOverviewMode = true
                             settings.useWideViewPort = true
                             settings.userAgentString = AmazonHtmlParser.DESKTOP_USER_AGENT
 
                             webChromeClient = WebChromeClient()
 
-                            val bridge = object {
-                                @JavascriptInterface
-                                fun onProgress(message: String) {
-                                    post { statusText = message }
-                                }
-
-                                @JavascriptInterface
-                                fun onError(message: String) {
-                                    post {
-                                        isExtractingJs = false
-                                        statusText = message
-                                    }
-                                }
-
-                                @JavascriptInterface
-                                fun onBooksExtracted(json: String) {
-                                    post {
-                                        isExtractingJs = false
-                                        statusText = null
-                                        viewModel.prepareReviewList(json) { errMsg ->
-                                            statusText = errMsg
-                                        }
-                                    }
-                                }
-                            }
-                            addJavascriptInterface(bridge, "LiteraKindleBridge")
-
                             webViewClient = object : WebViewClient() {
                                 override fun shouldOverrideUrlLoading(
                                     view: WebView?,
                                     request: WebResourceRequest?
                                 ): Boolean {
-                                    val scheme = request?.url?.scheme?.lowercase()
-                                    return scheme != "http" && scheme != "https"
+                                    return !KindleWebSecurity.isAllowedNavigationUrl(request?.url?.toString())
                                 }
 
                                 override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                                     isPageLoading = true
+                                    isExtractingJs = false
                                     if (!url.isNullOrBlank()) {
                                         currentUrl = url
-                                        if (url.contains("amazon.", ignoreCase = true) &&
-                                            url.contains("/hz/mycd", ignoreCase = true)
-                                        ) {
-                                            view?.evaluateJavascript(KindleWebScraper.MYCD_NETWORK_HOOK_JS, null)
-                                        }
                                     }
                                 }
 
@@ -810,11 +833,6 @@ private fun KindleSyncScreenContent(
                                     isPageLoading = false
                                     if (!url.isNullOrBlank()) {
                                         currentUrl = url
-                                        if (url.contains("amazon.", ignoreCase = true) &&
-                                            url.contains("/hz/mycd", ignoreCase = true)
-                                        ) {
-                                            view?.evaluateJavascript(KindleWebScraper.MYCD_NETWORK_HOOK_JS, null)
-                                        }
                                     }
                                     runCatching { CookieManager.getInstance().flush() }
                                 }

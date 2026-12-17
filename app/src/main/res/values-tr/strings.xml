@@ -1138,4 +1138,10 @@
         <item>Kayıtlı kitaplık görünümleri: özel filtre ve sıralama kombinasyonlarını kaydedip anında uygulayın</item>
         <item>GitHub Actions CI iş akışı (Lint, birim testleri ve test derleme) ve eksiksiz README.md belgesi</item>
     </string-array>
+    <string-array name="changelog_v5_13">
+        <item>Google Play Protect güçlendirmesi: resmi keystore ile APK v2 ve v3 imzalama şemaları (v1 ile birlikte) etkinleştirildi ve karartmasız R8 (-dontobfuscate) ile ölü kodlar temizlendi</item>
+        <item>Yerel ağ adreslerini desteklerken dış ağda şifresiz HTTP trafiğini engelleyen sıkı Android sistem düzeyi HTTPS güvenlik politikası</item>
+        <item>Kalıcı ağ kancaları ve JavascriptInterface olmadan temizlenen Kindle senkronizasyonu: Mağaza ve Kişisel Belgeler sayfalama akışı tam olarak korundu</item>
+        <item>Uygulama içi güvenli OTA güncelleme doğrulaması ve yedekleme uyumluluğu korunarak Android 14/15 WorkManager dataSync ön plan hizmeti uyumu sağlandı</item>
+    </string-array>
 </resources>

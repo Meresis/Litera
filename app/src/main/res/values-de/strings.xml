@@ -1138,4 +1138,10 @@
         <item>Gespeicherte Bibliotheksansichten: benutzerdefinierte Filter- und Sortierkombinationen dauerhaft ablegen</item>
         <item>GitHub Actions CI-Workflow (Lint, Unit-Tests &amp; Testkompilierung) sowie vollständige Projektdokumentation in README.md</item>
     </string-array>
+    <string-array name="changelog_v5_13">
+        <item>Play-Protect-Härtung: APK-Signaturschemata v2 &amp; v3 (zusätzlich zu v1) mit dem offiziellen Keystore sowie R8-Codebereinigung ohne Obfuskation (-dontobfuscate)</item>
+        <item>Strikte systemweite HTTPS-Netzwerksicherheit, die unverschlüsselten externen Datenverkehr blockiert und lokale LAN-Adressen weiterhin erlaubt</item>
+        <item>Bereinigter Kindle-Sync ohne dauerhaften Netzwerk-Hook und ohne JavascriptInterface bei vollem Erhalt der Store- &amp; Dokument-Paginierung auf Abruf</item>
+        <item>Android-14/15-Konformität des WorkManager-dataSync-Vordergrunddienstes bei vollständigem Erhalt des geprüften In-App-OTA-Updates und aller Backups</item>
+    </string-array>
 </resources>

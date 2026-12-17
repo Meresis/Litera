@@ -1160,4 +1160,10 @@
         <item>Vues de bibliothèque enregistrées : sauvegardez vos combinaisons favorites de filtres et de tris en un geste</item>
         <item>Intégration continue GitHub Actions (Lint, tests unitaires et compilation des tests) et documentation complète du projet dans README.md</item>
     </string-array>
+    <string-array name="changelog_v5_13">
+        <item>Durcissement Google Play Protect : signature APK v2 &amp; v3 (avec v1) via le keystore officiel et nettoyage du code mort par R8 sans obfuscation (-dontobfuscate)</item>
+        <item>Politique réseau HTTPS stricte au niveau Android bloquant tout trafic en clair hors réseau local</item>
+        <item>Assainissement de la synchro Kindle : suppression du hook réseau permanent et du JavascriptInterface tout en préservant la pagination Store et Documents personnels à la demande</item>
+        <item>Conformité Android 14/15 du service WorkManager dataSync tout en conservant le système de mise à jour OTA in-app sécurisé et la compatibilité des sauvegardes</item>
+    </string-array>
 </resources>

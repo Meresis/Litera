@@ -65,7 +65,9 @@ fun UpdatePromptSheet(
         if (current is UpdateUiState.ReadyToInstall && appUpdateManager.canRequestPackageInstalls()) {
             needsUnknownSourcePermission = false
             lastLaunchedFile = current.apkFile.absolutePath
-            context.startActivity(appUpdateManager.buildInstallIntent(current.apkFile))
+            runCatching {
+                context.startActivity(appUpdateManager.buildInstallIntent(current.apkFile))
+            }
         }
     }
 
@@ -76,7 +78,9 @@ fun UpdatePromptSheet(
                 needsUnknownSourcePermission = false
                 if (lastLaunchedFile != ready.apkFile.absolutePath) {
                     lastLaunchedFile = ready.apkFile.absolutePath
-                    context.startActivity(appUpdateManager.buildInstallIntent(ready.apkFile))
+                    runCatching {
+                        context.startActivity(appUpdateManager.buildInstallIntent(ready.apkFile))
+                    }
                 }
             } else {
                 needsUnknownSourcePermission = true
@@ -268,9 +272,13 @@ fun UpdatePromptSheet(
                     Button(
                         onClick = {
                             if (needsUnknownSourcePermission) {
-                                unknownSourcesLauncher.launch(appUpdateManager.buildManageUnknownSourcesIntent())
+                                runCatching {
+                                    unknownSourcesLauncher.launch(appUpdateManager.buildManageUnknownSourcesIntent())
+                                }
                             } else {
-                                context.startActivity(appUpdateManager.buildInstallIntent(s.apkFile))
+                                runCatching {
+                                    context.startActivity(appUpdateManager.buildInstallIntent(s.apkFile))
+                                }
                             }
                         },
                         shape = RoundedCornerShape(50)

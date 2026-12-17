@@ -616,16 +616,31 @@ class KindleSyncTest {
             KindleWebScraper.defaultMycdUrl(includeStore = true, includePdocs = true)
         )
 
-        val hookJs = KindleWebScraper.MYCD_NETWORK_HOOK_JS
-        assertTrue(hookJs.contains("__literaMycdState"))
-        assertTrue(hookJs.contains("GetContentOwnershipData"))
-        assertTrue(hookJs.contains("csrfToken"))
-
         val extractionJs = KindleWebScraper.buildExtractionJs(includeStore = false, includePdocs = true)
+        assertTrue(extractionJs.contains("window.__literaScanJob"))
         assertTrue(extractionJs.contains("GetContentOwnershipData"))
+        assertTrue(extractionJs.contains("KindlePDoc"))
         assertTrue(extractionJs.contains("digital_entity_title"))
         assertTrue(extractionJs.contains("information_row"))
-        assertTrue(extractionJs.contains("window.__literaMycdState"))
+        assertTrue(extractionJs.contains("resolveMycdCsrfToken"))
+        assertFalse(extractionJs.contains("LiteraKindleBridge"))
+        assertFalse(extractionJs.contains("window.fetch ="))
+        assertFalse(extractionJs.contains("XMLHttpRequest.prototype"))
+
+        val runningPoll = KindleWebScraper.parsePollResultJson(
+            "\"{\\\"status\\\":\\\"running\\\",\\\"progress\\\":\\\"Scan en cours...\\\"}\""
+        )
+        assertEquals("running", runningPoll.status)
+        assertEquals("Scan en cours...", runningPoll.progress)
+
+        val donePoll = KindleWebScraper.parsePollResultJson(
+            "\"{\\\"status\\\":\\\"done\\\",\\\"booksJson\\\":\\\"[{\\\\\\\"title\\\\\\\":\\\\\\\"Dune\\\\\\\"}]\\\"}\""
+        )
+        assertEquals("done", donePoll.status)
+        assertEquals("[{\"title\":\"Dune\"}]", donePoll.booksJson)
+
+        val idlePoll = KindleWebScraper.parsePollResultJson("null")
+        assertEquals("idle", idlePoll.status)
     }
 
     @Test

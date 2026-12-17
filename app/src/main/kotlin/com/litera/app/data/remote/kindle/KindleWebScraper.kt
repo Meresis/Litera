@@ -46,12 +46,21 @@ data class KindleScraperMessages(
     }
 }
 
+data class KindleScanPollState(
+    val status: String = "idle",
+    val progress: String? = null,
+    val booksJson: String? = null,
+    val error: String? = null
+)
+
 enum class KindlePortal(val label: String) {
     KINDLE_CLOUD("Kindle Cloud"),
     AMAZON_PDOCS("Contenu Amazon")
 }
 
 object KindleWebScraper {
+
+    private val scraperGson = Gson()
 
     const val KINDLE_READER_URL = "https://lire.amazon.fr/kindle-library"
     const val KINDLE_READER_COM_URL = "https://read.amazon.com/kindle-library"
@@ -101,124 +110,36 @@ object KindleWebScraper {
         )
     }
 
-    /**
-     * Observateur réseau passif en lecture seule injecté sur les pages Amazon MYCD
-     * (/hz/mycd/...) pour capturer le csrfToken, le clientId et les réponses JSON
-     * GetContentOwnershipData / OwnershipData déjà chargées par la console Amazon.
-     */
-    val MYCD_NETWORK_HOOK_JS: String = """
+    const val POLL_SCAN_JOB_JS: String = """
         (function() {
-          if (window.__literaMycdHookInstalled) return;
-          window.__literaMycdHookInstalled = true;
-          window.__literaMycdState = window.__literaMycdState || {
-            csrfToken: null,
-            clientId: null,
-            ajaxUrl: null,
-            captured: { kindle_store: [], kindle_pdoc: [] }
-          };
-
-          function inferSourceFromPayload(payloadStr, pagePath) {
-            var lower = String(payloadStr || '').toLowerCase();
-            if (lower.indexOf('kindlepdoc') !== -1 || lower.indexOf('"pdocs"') !== -1 || lower.indexOf('pdocs') !== -1) {
-              return 'kindle_pdoc';
-            }
-            if (lower.indexOf('kindleebook') !== -1 || lower.indexOf('"ebook"') !== -1 || lower.indexOf('booksall') !== -1) {
-              return 'kindle_store';
-            }
-            return String(pagePath || '').toLowerCase().indexOf('/pdocs') !== -1 ? 'kindle_pdoc' : 'kindle_store';
+          var j = window.__literaScanJob;
+          if (!j) return JSON.stringify({ status: 'idle' });
+          var out = JSON.stringify({
+            status: String(j.status || 'running'),
+            progress: j.progress || null,
+            booksJson: j.booksJson || null,
+            error: j.error || null
+          });
+          if (j.status === 'done' || j.status === 'error') {
+            try { delete window.__literaScanJob; } catch (e) { window.__literaScanJob = null; }
           }
-
-          function inspectRequestMeta(url, body) {
-            try {
-              var u = String(url || '');
-              if (u.indexOf('/hz/mycd/') === -1) return null;
-              var state = window.__literaMycdState;
-              if (u.indexOf('/ajax') !== -1) {
-                state.ajaxUrl = u.split('?')[0];
-              }
-              var bodyStr = '';
-              if (typeof body === 'string') {
-                bodyStr = body;
-              } else if (body && typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) {
-                bodyStr = body.toString();
-              } else if (body && typeof FormData !== 'undefined' && body instanceof FormData) {
-                var parts = [];
-                body.forEach(function(v, k) { parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v))); });
-                bodyStr = parts.join('&');
-              }
-              var params = new URLSearchParams(bodyStr);
-              var csrf = params.get('csrfToken');
-              if (csrf) state.csrfToken = csrf;
-              var cid = params.get('clientId');
-              if (cid) state.clientId = cid;
-              var act = params.get('activityInput') || params.get('data') || bodyStr;
-              return inferSourceFromPayload(act, window.location.pathname);
-            } catch (e) {
-              return null;
-            }
-          }
-
-          function captureOwnershipJson(data, sourceTag) {
-            try {
-              if (!data || typeof data !== 'object') return;
-              var payload = data.GetContentOwnershipData || data.OwnershipData || data;
-              var items = (payload && (payload.items || payload.contentItems)) || (data.items || null);
-              if (!Array.isArray(items) || items.length === 0) return;
-              var bucket = window.__literaMycdState.captured[sourceTag] || [];
-              items.forEach(function(item) {
-                if (bucket.length < 2000) bucket.push(item);
-              });
-              window.__literaMycdState.captured[sourceTag] = bucket;
-            } catch (e) {}
-          }
-
-          if (typeof window.fetch === 'function') {
-            var origFetch = window.fetch;
-            window.fetch = function(input, init) {
-              var url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
-              var body = init && init.body ? init.body : null;
-              var sourceTag = inspectRequestMeta(url, body);
-              var promise = origFetch.apply(this, arguments);
-              if (sourceTag && String(url).indexOf('/ajax') !== -1) {
-                promise.then(function(res) {
-                  try {
-                    if (res && res.ok && res.clone) {
-                      res.clone().json().then(function(json) {
-                        captureOwnershipJson(json, sourceTag);
-                      }).catch(function() {});
-                    }
-                  } catch (e) {}
-                }).catch(function() {});
-              }
-              return promise;
-            };
-          }
-
-          if (typeof XMLHttpRequest !== 'undefined' && XMLHttpRequest.prototype) {
-            var origOpen = XMLHttpRequest.prototype.open;
-            var origSend = XMLHttpRequest.prototype.send;
-            XMLHttpRequest.prototype.open = function(method, url) {
-              this.__literaUrl = url;
-              return origOpen.apply(this, arguments);
-            };
-            XMLHttpRequest.prototype.send = function(body) {
-              var url = this.__literaUrl || '';
-              var sourceTag = inspectRequestMeta(url, body);
-              if (sourceTag && String(url).indexOf('/ajax') !== -1) {
-                this.addEventListener('load', function() {
-                  try {
-                    if (this.status >= 200 && this.status < 300 && this.responseText) {
-                      var json = JSON.parse(this.responseText);
-                      captureOwnershipJson(json, sourceTag);
-                    }
-                  } catch (e) {}
-                });
-              }
-              return origSend.apply(this, arguments);
-            };
-          }
+          return out;
         })();
-    """.trimIndent()
+    """
+
+    fun parsePollResultJson(rawEvaluateJsResult: String?): KindleScanPollState {
+        val trimmed = rawEvaluateJsResult?.trim().orEmpty()
+        if (trimmed.isEmpty() || trimmed == "null") return KindleScanPollState(status = "idle")
+        val unwrapped = if (trimmed.startsWith("\"")) {
+            runCatching { scraperGson.fromJson(trimmed, String::class.java) }.getOrNull().orEmpty()
+        } else {
+            trimmed
+        }
+        if (unwrapped.isBlank() || unwrapped == "null") return KindleScanPollState(status = "idle")
+        return runCatching {
+            scraperGson.fromJson(unwrapped, KindleScanPollState::class.java) ?: KindleScanPollState(status = "idle")
+        }.getOrElse { KindleScanPollState(status = "idle") }
+    }
 
     val KINDLE_EXTRACTION_JS: String
         get() = buildExtractionJs(includeStore = true, includePdocs = true)
@@ -227,7 +148,7 @@ object KindleWebScraper {
      * Génère le script d'extraction Kindle mutualisé (livres achetés + documents personnels) :
      * - Sur amazon.fr/hz/mycd ou amazon.com/hz/mycd :
      *   1. Appels paginés à /hz/mycd/digital-console/ajax (GetContentOwnershipData puis repli OwnershipData)
-     *      pour Ebook/KindleEBook et/ou KindlePDoc + items capturés passivement par le hook réseau.
+     *      pour Ebook/KindleEBook et/ou KindlePDoc.
      *   2. Repli automatique sur l'extraction DOM multi-stratégies de la page courante (React Digital Console + classique).
      * - Sur lire.amazon.fr / read.amazon.com :
      *   1. API interne paginée (/kindle-library/search) pour BOOKS (kindle_store) et/ou PDOC (kindle_pdoc).
@@ -238,10 +159,15 @@ object KindleWebScraper {
         includePdocs: Boolean = true,
         messages: KindleScraperMessages = KindleScraperMessages()
     ): String {
-        val msgJson = Gson().toJson(messages)
+        val msgJson = scraperGson.toJson(messages)
         return """
         (function() {
-          if (!window.LiteraKindleBridge) { return; }
+          window.__literaScanJob = {
+            status: 'running',
+            progress: '',
+            booksJson: null,
+            error: null
+          };
           var INCLUDE_STORE = $includeStore;
           var INCLUDE_PDOCS = $includePdocs;
           var __L = $msgJson;
@@ -253,13 +179,19 @@ object KindleWebScraper {
           }
 
           function reportProgress(msg) {
-            try { window.LiteraKindleBridge.onProgress(msg); } catch(e) {}
+            if (window.__literaScanJob) window.__literaScanJob.progress = String(msg || '');
           }
           function reportError(msg) {
-            try { window.LiteraKindleBridge.onError(msg); } catch(e) {}
+            if (window.__literaScanJob) {
+              window.__literaScanJob.error = String(msg || '');
+              window.__literaScanJob.status = 'error';
+            }
           }
           function finishWith(list) {
-            window.LiteraKindleBridge.onBooksExtracted(JSON.stringify(list || []));
+            if (window.__literaScanJob) {
+              window.__literaScanJob.booksJson = JSON.stringify(list || []);
+              window.__literaScanJob.status = 'done';
+            }
           }
 
           if (!INCLUDE_STORE && !INCLUDE_PDOCS) {
@@ -404,14 +336,14 @@ object KindleWebScraper {
             };
           }
 
-          function findMycdCsrfToken() {
-            var state = window.__literaMycdState;
-            if (state && state.csrfToken) return String(state.csrfToken);
+          async function resolveMycdCsrfToken() {
             if (window.csrfToken) return String(window.csrfToken);
             var inputEl = document.querySelector('input[name="csrfToken"]');
             if (inputEl && inputEl.value) return String(inputEl.value);
             var metaEl = document.querySelector('meta[name="csrf-token"]');
             if (metaEl && metaEl.getAttribute('content')) return String(metaEl.getAttribute('content'));
+            var attrEl = document.querySelector('[data-csrf-token]');
+            if (attrEl && attrEl.getAttribute('data-csrf-token')) return String(attrEl.getAttribute('data-csrf-token'));
 
             var aStates = document.querySelectorAll('script[type="a-state"]');
             for (var s = 0; s < aStates.length; s++) {
@@ -427,6 +359,17 @@ object KindleWebScraper {
               var m = txt.match(/(?:csrfToken|CSRF_TOKEN)["']?\s*[:=]\s*["']([^"']{8,})["']/);
               if (m && m[1]) return m[1];
             }
+
+            try {
+              var pageRes = await fetch(window.location.href, { credentials: 'include' });
+              if (pageRes && pageRes.ok) {
+                var html = await pageRes.text();
+                var m2 = html.match(/(?:csrfToken|CSRF_TOKEN)["']?\s*[:=]\s*["']([^"']{8,})["']/);
+                if (m2 && m2[1]) return m2[1];
+                var m3 = html.match(/name=["']csrfToken["'][^>]*value=["']([^"']{8,})["']/i);
+                if (m3 && m3[1]) return m3[1];
+              }
+            } catch (e) {}
             return null;
           }
 
@@ -590,25 +533,14 @@ object KindleWebScraper {
           async function tryMycdAjax() {
             var acc = {};
             var authExpired = false;
-            var state = window.__literaMycdState || {};
 
-            // Fusionner d'abord d'éventuelles réponses capturées passivement pendant le chargement de la page
-            if (state.captured) {
-              if (INCLUDE_STORE && Array.isArray(state.captured.kindle_store)) {
-                state.captured.kindle_store.forEach(function(it) { normalizeApiItem(it, acc, 'kindle_store'); });
-              }
-              if (INCLUDE_PDOCS && Array.isArray(state.captured.kindle_pdoc)) {
-                state.captured.kindle_pdoc.forEach(function(it) { normalizeApiItem(it, acc, 'kindle_pdoc'); });
-              }
-            }
-
-            var csrfToken = findMycdCsrfToken();
+            var csrfToken = await resolveMycdCsrfToken();
             if (!csrfToken) {
-              return { authExpired: false, books: Object.keys(acc).map(function(k) { return acc[k]; }) };
+              return { authExpired: false, books: [] };
             }
 
-            var clientId = state.clientId || 'MYCD_WebService';
-            var endpoint = state.ajaxUrl || '/hz/mycd/digital-console/ajax';
+            var clientId = 'MYCD_WebService';
+            var endpoint = '/hz/mycd/digital-console/ajax';
 
             if (INCLUDE_STORE) {
               reportProgress(__L.scanMycdStore);

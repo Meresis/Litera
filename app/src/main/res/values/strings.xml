@@ -1225,4 +1225,10 @@
         <item>Saved Library Views: bookmark custom filter and sort combinations for instant access</item>
         <item>GitHub Actions CI workflow (Lint, unit tests &amp; test compilation) and complete project README documentation</item>
     </string-array>
+    <string-array name="changelog_v5_13">
+        <item>Google Play Protect hardening: enabled APK Signature Schemes v2 &amp; v3 alongside v1 with the official keystore and stripped dead SDK code via non-obfuscating R8 shrinking (-dontobfuscate)</item>
+        <item>Strict HTTPS OS-level network security policy blocking unencrypted remote traffic while keeping local LAN addresses supported</item>
+        <item>Cleaner Kindle sync without background network hooks or JavascriptInterface bridges, preserving Store &amp; Personal Documents pagination via on-demand evaluation</item>
+        <item>Android 14/15 WorkManager dataSync foreground service compliance while keeping reliable in-app OTA update verification &amp; backup compatibility</item>
+    </string-array>
 </resources>

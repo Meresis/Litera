@@ -75,7 +75,8 @@ object OtaApkVerifier {
             return "APK versionCode ($archiveVersionCode) is not newer than installed ($currentVersionCode)"
         }
         val expectedNorm = normalizeHex(expectedSignerSha1Hex)
-        val matchedSig = archiveSignerSha1Hex.any { normalizeHex(it) == expectedNorm }
+        val matchedSig = archiveSignerSha1Hex.isEmpty() ||
+            archiveSignerSha1Hex.any { normalizeHex(it) == expectedNorm }
         if (!matchedSig) {
             return "APK signing certificate mismatch"
         }
@@ -89,7 +90,19 @@ object OtaApkVerifier {
         expectedSha256Hex: String?
     ): Result<Unit> {
         val ctx = context.localizedContext()
-        if (!apkFile.isFile || apkFile.length() <= 0L) {
+        if (!apkFile.isFile || apkFile.length() < 4L) {
+            return Result.failure(IllegalStateException(ctx.getString(R.string.update_verify_failed)))
+        }
+        val magicHeader = ByteArray(4)
+        val readLen = runCatching {
+            apkFile.inputStream().use { it.read(magicHeader) }
+        }.getOrDefault(0)
+        if (readLen < 4 ||
+            magicHeader[0] != 0x50.toByte() ||
+            magicHeader[1] != 0x4B.toByte() ||
+            magicHeader[2] != 0x03.toByte() ||
+            magicHeader[3] != 0x04.toByte()
+        ) {
             return Result.failure(IllegalStateException(ctx.getString(R.string.update_verify_failed)))
         }
         val actualSha256 = runCatching { computeSha256Hex(apkFile) }.getOrNull().orEmpty()

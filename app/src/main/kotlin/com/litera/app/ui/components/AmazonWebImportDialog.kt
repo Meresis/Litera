@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +52,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.litera.app.data.remote.AmazonHtmlParser
+import com.litera.app.data.remote.kindle.KindleWebSecurity
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.DigitalFormat
 import com.litera.app.domain.model.MediaType
@@ -65,7 +68,14 @@ internal fun buildAmazonStartUrl(
 ): String {
     val trimmed = initialCodeOrQuery.trim()
     if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
-        return trimmed
+        val candidateUrl = if (trimmed.startsWith("http://", ignoreCase = true)) {
+            "https://" + trimmed.substring(7)
+        } else {
+            trimmed
+        }
+        if (KindleWebSecurity.isAllowedNavigationUrl(candidateUrl)) {
+            return candidateUrl
+        }
     }
     val parsed = IsbnUtils.parseIdentifier(trimmed)
     val dpCode = parsed.asin ?: parsed.isbn10
@@ -108,6 +118,16 @@ fun AmazonWebImportDialog(
     val titleNotFoundMsg = stringResource(R.string.amazon_web_title_not_found)
     var statusMessage by remember {
         mutableStateOf<String?>(initialHint)
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            webViewRef?.apply {
+                stopLoading()
+                destroy()
+            }
+            webViewRef = null
+        }
     }
 
     Dialog(
@@ -240,6 +260,11 @@ fun AmazonWebImportDialog(
                             WebView(ctx).apply {
                                 settings.javaScriptEnabled = true
                                 settings.domStorageEnabled = true
+                                settings.allowFileAccess = false
+                                settings.allowContentAccess = false
+                                settings.javaScriptCanOpenWindowsAutomatically = false
+                                settings.setSupportMultipleWindows(false)
+                                settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                                 settings.loadWithOverviewMode = true
                                 settings.useWideViewPort = true
                                 webViewClient = object : WebViewClient() {
@@ -247,8 +272,7 @@ fun AmazonWebImportDialog(
                                         view: WebView?,
                                         request: WebResourceRequest?
                                     ): Boolean {
-                                        val scheme = request?.url?.scheme?.lowercase()
-                                        return scheme != "http" && scheme != "https"
+                                        return !KindleWebSecurity.isAllowedNavigationUrl(request?.url?.toString())
                                     }
 
                                     override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {

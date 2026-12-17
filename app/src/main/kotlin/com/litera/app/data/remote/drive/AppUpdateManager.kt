@@ -198,6 +198,9 @@ class AppUpdateManager @Inject constructor(
                     .build()
 
                 downloadClient.newCall(request).execute().use { response ->
+                    if (!OtaApkVerifier.isAllowedDownloadUrl(response.request.url.toString())) {
+                        error(ctx.getString(R.string.update_untrusted_url))
+                    }
                     if (!response.isSuccessful) {
                         error(ctx.getString(R.string.update_download_http_error, response.code))
                     }

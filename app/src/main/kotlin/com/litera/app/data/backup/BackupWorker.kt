@@ -1,9 +1,15 @@
 package com.litera.app.data.backup
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
+import android.content.pm.ServiceInfo
+import android.os.Build
+import androidx.core.app.NotificationCompat
 import androidx.hilt.work.HiltWorker
 import androidx.room.withTransaction
 import androidx.work.CoroutineWorker
+import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import com.litera.app.R
 import com.litera.app.data.local.BookDao
@@ -52,6 +58,35 @@ class BackupWorker @AssistedInject constructor(
         ) : DriveSyncOutcome()
 
         data class BlockedConflict(val message: String) : DriveSyncOutcome()
+    }
+
+    override suspend fun getForegroundInfo(): ForegroundInfo {
+        val channelId = BACKUP_CHANNEL_ID
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            if (nm != null && nm.getNotificationChannel(channelId) == null) {
+                nm.createNotificationChannel(
+                    NotificationChannel(
+                        channelId,
+                        applicationContext.getString(R.string.app_name),
+                        NotificationManager.IMPORTANCE_LOW
+                    )
+                )
+            }
+        }
+        val lCtx = applicationContext.localizedContext()
+        val notification = NotificationCompat.Builder(applicationContext, channelId)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(lCtx.getString(R.string.app_name))
+            .setContentText(lCtx.getString(R.string.worker_backup_running))
+            .setOngoing(true)
+            .setSilent(true)
+            .build()
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ForegroundInfo(BACKUP_NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        } else {
+            ForegroundInfo(BACKUP_NOTIFICATION_ID, notification)
+        }
     }
 
     override suspend fun doWork(): Result {
@@ -339,6 +374,8 @@ class BackupWorker @AssistedInject constructor(
         const val KEY_FORCE_OVERWRITE = "force_overwrite"
         const val KEY_RETRY_PENDING_DRIVE = "retry_pending_drive"
         private const val MAX_ROTATION_FILES = 10
+        private const val BACKUP_CHANNEL_ID = "litera_backup_sync"
+        private const val BACKUP_NOTIFICATION_ID = 4101
 
         internal fun shouldSkipAppOpenBackup(isAppOpen: Boolean, booksCount: Int): Boolean {
             return isAppOpen && booksCount == 0
