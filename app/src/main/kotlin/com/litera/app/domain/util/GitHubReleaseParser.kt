@@ -6,7 +6,8 @@ import com.google.gson.annotations.SerializedName
 data class GitHubReleaseAsset(
     val name: String,
     val downloadUrl: String,
-    val sizeBytes: Long
+    val sizeBytes: Long,
+    val sha256: String? = null
 )
 
 data class GitHubReleaseInfo(
@@ -29,12 +30,26 @@ private data class GitHubReleaseJsonDto(
 private data class GitHubAssetJsonDto(
     @SerializedName("name") val name: String? = null,
     @SerializedName("browser_download_url") val browserDownloadUrl: String? = null,
-    @SerializedName("size") val size: Long = 0L
+    @SerializedName("size") val size: Long = 0L,
+    @SerializedName("digest") val digest: String? = null
 )
 
 object GitHubReleaseParser {
 
     private val gson = Gson()
+    private val APK_NAME_REGEX = Regex("""^Litera_v\d+(?:\.\d+)*\.apk$""", RegexOption.IGNORE_CASE)
+
+    fun extractSha256Hex(rawDigest: String?): String? {
+        val raw = rawDigest?.trim().orEmpty()
+        if (raw.isEmpty()) return null
+        val hex = if (raw.startsWith("sha256:", ignoreCase = true)) {
+            raw.substringAfter(':').trim()
+        } else {
+            raw
+        }
+        return hex.takeIf { it.length == 64 && it.all { ch -> ch in '0'..'9' || ch in 'a'..'f' || ch in 'A'..'F' } }
+            ?.lowercase()
+    }
 
     fun normalizeTagVersion(tagName: String?): String? {
         val raw = tagName?.trim()?.removePrefix("v")?.removePrefix("V")?.trim().orEmpty()
@@ -54,12 +69,13 @@ object GitHubReleaseParser {
         val apk = dto.assets.orEmpty().firstOrNull { asset ->
             val assetName = asset.name?.trim().orEmpty()
             val url = asset.browserDownloadUrl?.trim().orEmpty()
-            assetName.endsWith(".apk", ignoreCase = true) && url.isNotEmpty()
+            APK_NAME_REGEX.matches(assetName) && url.startsWith("https://", ignoreCase = true)
         }?.let { asset ->
             GitHubReleaseAsset(
                 name = asset.name!!.trim(),
                 downloadUrl = asset.browserDownloadUrl!!.trim(),
-                sizeBytes = asset.size.coerceAtLeast(0L)
+                sizeBytes = asset.size.coerceAtLeast(0L),
+                sha256 = extractSha256Hex(asset.digest)
             )
         }
 

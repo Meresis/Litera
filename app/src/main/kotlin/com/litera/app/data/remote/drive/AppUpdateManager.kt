@@ -38,7 +38,8 @@ sealed class UpdateUiState {
         val downloadUrl: String,
         val fileName: String,
         val sizeBytes: Long,
-        val changelog: String = ""
+        val changelog: String = "",
+        val sha256: String? = null
     ) : UpdateUiState()
     data class Downloading(
         val version: String,
@@ -134,7 +135,8 @@ class AppUpdateManager @Inject constructor(
                                 downloadUrl = apkAsset.downloadUrl,
                                 fileName = apkAsset.name,
                                 sizeBytes = apkAsset.sizeBytes,
-                                changelog = release.changelog
+                                changelog = release.changelog,
+                                sha256 = apkAsset.sha256
                             )
                         }
                     } else {
@@ -177,13 +179,18 @@ class AppUpdateManager @Inject constructor(
                 totalBytes = available.sizeBytes
             )
 
+            val ctx = context.localizedContext()
+            if (!OtaApkVerifier.isAllowedDownloadUrl(available.downloadUrl)) {
+                _updateState.value = UpdateUiState.Error(ctx.getString(R.string.update_untrusted_url))
+                return@launch
+            }
+
             val updatesDir = File(context.cacheDir, UPDATES_DIR).apply { mkdirs() }
             val partFile = File(updatesDir, "${available.fileName}.part")
             val finalFile = File(updatesDir, available.fileName)
             if (partFile.exists()) partFile.delete()
             if (finalFile.exists()) finalFile.delete()
 
-            val ctx = context.localizedContext()
             val result = runCatching {
                 val request = Request.Builder()
                     .url(available.downloadUrl)
@@ -229,6 +236,15 @@ class AppUpdateManager @Inject constructor(
                 if (!partFile.renameTo(finalFile)) {
                     partFile.copyTo(finalFile, overwrite = true)
                     partFile.delete()
+                }
+                OtaApkVerifier.verifyDownloadedApk(
+                    context = context,
+                    apkFile = finalFile,
+                    expectedSizeBytes = available.sizeBytes,
+                    expectedSha256Hex = available.sha256
+                ).onFailure { err ->
+                    finalFile.delete()
+                    throw err
                 }
                 finalFile
             }

@@ -1104,4 +1104,16 @@
         <item>Affidabilità Audiobookshelf: UUID univoco delle copertine al primo import con autoriparazione, chiave API legata all’origine e paginazione su conteggio grezzo</item>
         <item>Firma release obbligatoria con keystore ufficiale, importazione ZIP validata in staging, ottimizzazione batch saghe, ordinamento stabile, riprova Paging ed esclusioni Auto Backup</item>
     </string-array>
+    <string name="update_verify_failed">Verifica del file di aggiornamento non riuscita.</string>
+    <string name="update_verify_failed_detail">Pacchetto di aggiornamento non valido: %1$s</string>
+    <string name="update_untrusted_url">URL di download non attendibile bloccato.</string>
+    <string name="abs_err_https_required">HTTPS è obbligatorio per i server remoti. HTTP è consentito solo sulla rete locale.</string>
+    <string name="abs_http_local_warning">Connessione HTTP non crittografata: consentita solo per indirizzi di rete locale.</string>
+    <string name="kindle_bridge_blocked">Dati di scansione Kindle non validi o imprevisti rifiutati.</string>
+    <string-array name="changelog_v5_11">
+        <item>Aggiornamenti OTA verificati: controllo rigoroso di certificato ufficiale, ID pacchetto, versionCode, SHA-256 e host HTTPS GitHub</item>
+        <item>Sicurezza di rete e WebView Kindle rafforzate: HTTPS obbligatorio fuori dalla rete locale, whitelist di navigazione e bridge JS protetto</item>
+        <item>Deduplicazione MD5 delle copertine e download limitati su Google Drive, più indice O(1) e sincronizzazione differenziale Audiobookshelf</item>
+        <item>Prestazioni e integrità Room: proiezioni SQL per contatori e filtri, flussi ottimizzati e schema Room v9 esportato e testato</item>
+    </string-array>
 </resources>

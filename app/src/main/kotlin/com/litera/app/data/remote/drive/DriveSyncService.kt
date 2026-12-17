@@ -41,8 +41,39 @@ data class DriveInitResult(
 
 data class DriveCoverSyncSummary(
     val uploadedCount: Int = 0,
-    val deletedCount: Int = 0
+    val deletedCount: Int = 0,
+    val failedCount: Int = 0
 )
+
+internal object DriveCoverIntegrity {
+    const val MAX_COVER_DOWNLOAD_BYTES: Long = 15L * 1024L * 1024L
+
+    fun computeMd5Hex(file: File): String {
+        val digest = java.security.MessageDigest.getInstance("MD5")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(16 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read == -1) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    fun shouldSkipCoverUpload(
+        file: File,
+        remote: DriveFileItem,
+        localMd5Hex: String = computeMd5Hex(file)
+    ): Boolean {
+        val remoteMd5 = remote.md5Checksum?.trim()
+        return if (!remoteMd5.isNullOrEmpty()) {
+            remoteMd5.equals(localMd5Hex, ignoreCase = true)
+        } else {
+            remote.size?.toLongOrNull() == file.length()
+        }
+    }
+}
 
 @Singleton
 class DriveSyncService @Inject constructor(
@@ -212,6 +243,7 @@ class DriveSyncService @Inject constructor(
         val remoteByName = remoteFiles.associateBy { it.name }
 
         var uploadedCount = 0
+        var failedCount = 0
         for (book in books) {
             currentCoroutineContext().ensureActive()
             val path = book.localCoverPath ?: continue
@@ -219,7 +251,7 @@ class DriveSyncService @Inject constructor(
             if (!file.exists() || file.length() <= 100L) continue
             val remoteName = "${book.id}.jpg"
             val existingRemote = remoteByName[remoteName]
-            if (existingRemote != null && existingRemote.size?.toLongOrNull() == file.length()) {
+            if (existingRemote != null && DriveCoverIntegrity.shouldSkipCoverUpload(file, existingRemote)) {
                 continue
             }
 
@@ -251,12 +283,12 @@ class DriveSyncService @Inject constructor(
             } catch (_: Throwable) {
                 false
             }
-            if (uploaded) uploadedCount++
+            if (uploaded) uploadedCount++ else failedCount++
         }
 
         // D03 : Aucune suppression automatique des couvertures distantes ou locales lors de la sauvegarde
         // pour préserver l'historique multi-instantanés et multi-appareils.
-        DriveCoverSyncSummary(uploadedCount = uploadedCount, deletedCount = 0)
+        DriveCoverSyncSummary(uploadedCount = uploadedCount, deletedCount = 0, failedCount = failedCount)
     }
 
     suspend fun restoreLibraryAndCoversFromDrive(backupFileId: String? = null): Result<Int> =
@@ -347,24 +379,54 @@ class DriveSyncService @Inject constructor(
                             if (bookId !in importedBookIds) continue
                             val localTarget = File(coversDir, remoteCover.name)
                             if (!localTarget.exists() || localTarget.length() <= 100L) {
-                                val bytes = try {
-                                    driveApi.downloadFile(authHeader = auth, fileId = remoteCover.id).bytes()
+                                val remoteDeclaredSize = remoteCover.size?.toLongOrNull()
+                                if (remoteDeclaredSize != null && remoteDeclaredSize > DriveCoverIntegrity.MAX_COVER_DOWNLOAD_BYTES) {
+                                    continue
+                                }
+                                val tmp = File(coversDir, ".${remoteCover.name}.${UUID.randomUUID()}.tmp")
+                                val savedOk = try {
+                                    var totalRead = 0L
+                                    var overflow = false
+                                    driveApi.downloadFile(authHeader = auth, fileId = remoteCover.id).use { body ->
+                                        body.byteStream().use { input ->
+                                            tmp.outputStream().use { output ->
+                                                val buffer = ByteArray(16 * 1024)
+                                                while (true) {
+                                                    currentCoroutineContext().ensureActive()
+                                                    val read = input.read(buffer)
+                                                    if (read == -1) break
+                                                    totalRead += read
+                                                    if (totalRead > DriveCoverIntegrity.MAX_COVER_DOWNLOAD_BYTES) {
+                                                        overflow = true
+                                                        break
+                                                    }
+                                                    output.write(buffer, 0, read)
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (!overflow && tmp.exists() && tmp.length() > 100L) {
+                                        val isValidImage = com.litera.app.data.remote.CoverImageValidator.isValidImage(tmp.readBytes())
+                                        if (isValidImage) {
+                                            if (!tmp.renameTo(localTarget)) {
+                                                tmp.copyTo(localTarget, overwrite = true)
+                                            }
+                                            true
+                                        } else {
+                                            false
+                                        }
+                                    } else {
+                                        false
+                                    }
                                 } catch (ce: CancellationException) {
                                     throw ce
                                 } catch (_: Throwable) {
-                                    null
+                                    false
+                                } finally {
+                                    tmp.delete()
                                 }
-                                if (bytes != null && bytes.size > 100) {
-                                    val tmp = File(coversDir, ".${remoteCover.name}.${UUID.randomUUID()}.tmp")
-                                    try {
-                                        tmp.writeBytes(bytes)
-                                        if (!tmp.renameTo(localTarget)) {
-                                            tmp.copyTo(localTarget, overwrite = true)
-                                            tmp.delete()
-                                        }
-                                    } finally {
-                                        tmp.delete()
-                                    }
+                                if (!savedOk && localTarget.exists()) {
+                                    localTarget.delete()
                                 }
                             }
                             if (localTarget.exists() && localTarget.length() > 100L) {

@@ -5,6 +5,7 @@ import com.litera.app.R
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.CoverImageValidator
 import com.litera.app.domain.model.AudiobookshelfLibrary
+import com.litera.app.domain.util.HttpsEnforcementPolicy
 import com.litera.app.domain.util.localizedContext
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -73,7 +74,22 @@ class OkHttpAudiobookshelfClient @Inject constructor(
             runCatching {
                 okHttpClient.newCall(request).execute().use { response ->
                     val contentType = response.header("Content-Type")
-                    val bytes = response.body?.bytes() ?: return@use null
+                    val body = response.body ?: return@use null
+                    val declaredLen = body.contentLength()
+                    if (declaredLen > MAX_ABS_COVER_BYTES) return@use null
+                    val bufferOut = java.io.ByteArrayOutputStream()
+                    val chunk = ByteArray(16 * 1024)
+                    var total = 0L
+                    body.byteStream().use { input ->
+                        while (true) {
+                            val read = input.read(chunk)
+                            if (read == -1) break
+                            total += read
+                            if (total > MAX_ABS_COVER_BYTES) return@use null
+                            bufferOut.write(chunk, 0, read)
+                        }
+                    }
+                    val bytes = bufferOut.toByteArray()
                     if (CoverImageValidator.isValidHttpImage(response.code, contentType, bytes)) {
                         bytes
                     } else {
@@ -82,6 +98,10 @@ class OkHttpAudiobookshelfClient @Inject constructor(
                 }
             }.getOrNull()
         }
+
+    private companion object {
+        const val MAX_ABS_COVER_BYTES = 15L * 1024L * 1024L
+    }
 
     private suspend fun executeGetText(serverUrl: String, apiKey: String, path: String): String =
         withContext(Dispatchers.IO) {
@@ -119,6 +139,9 @@ class OkHttpAudiobookshelfClient @Inject constructor(
         val clean = PreferencesManager.normalizeServerUrl(raw)
         if (!clean.startsWith("http://", ignoreCase = true) && !clean.startsWith("https://", ignoreCase = true)) {
             throw IOException(ctx.getString(R.string.abs_err_invalid_url))
+        }
+        if (!HttpsEnforcementPolicy.isUrlAllowed(clean)) {
+            throw IOException(ctx.getString(R.string.abs_err_https_required))
         }
         return clean
     }

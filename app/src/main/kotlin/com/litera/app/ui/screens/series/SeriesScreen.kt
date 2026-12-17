@@ -140,17 +140,17 @@ class SeriesViewModel @Inject constructor(
     private val rawBooks: StateFlow<List<Book>> = bookRepository.observeAllBooks()
         .distinctUntilChanged()
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val allBooks: StateFlow<List<Book>> = bookRepository.observeOwnedBooks()
         .distinctUntilChanged()
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val allSagas = sagaRepository.observeAllSagas()
         .distinctUntilChanged()
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val seriesSummaries: StateFlow<List<SeriesSummary>> = combine(
         rawBooks,
@@ -163,7 +163,7 @@ class SeriesViewModel @Inject constructor(
         sortSeriesSummaries(filtered, sort)
     }
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** Étagères paramétrées (physiques & numériques), indépendantes des Sagas. */
     val shelfGroups: StateFlow<List<Pair<String, List<Book>>>> = combine(
@@ -176,7 +176,7 @@ class SeriesViewModel @Inject constructor(
         sortShelfGroups(grouped, sort)
     }
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun setSelectedCategory(category: BookCategory?) {
         _selectedCategory.value = category

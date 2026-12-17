@@ -9,6 +9,7 @@ import com.litera.app.data.local.BookDao
 import com.litera.app.data.local.BookMappers.toDomain
 import com.litera.app.data.local.BookMappers.toEntity
 import com.litera.app.data.local.BookQueryBuilder
+import com.litera.app.data.local.LibraryProjectionDao
 import com.litera.app.data.local.SagaDao
 import com.litera.app.data.local.SagaEntity
 import com.litera.app.domain.model.Book
@@ -28,23 +29,29 @@ import javax.inject.Singleton
 class BookRepositoryImpl private constructor(
     private val bookDao: BookDao,
     private val sagaDao: SagaDao?,
+    private val projectionDao: LibraryProjectionDao?,
     private val scheduleBackup: () -> Unit
 ) : BookRepository {
+
+    private val gson = com.google.gson.Gson()
+    private val stringListType = object : com.google.gson.reflect.TypeToken<List<String>>() {}.type
 
     @Inject
     constructor(
         bookDao: BookDao,
         sagaDao: SagaDao,
+        projectionDao: LibraryProjectionDao,
         backupScheduler: BackupScheduler
-    ) : this(bookDao, sagaDao, { backupScheduler.scheduleIncrementalBackup() })
+    ) : this(bookDao, sagaDao, projectionDao, { backupScheduler.scheduleIncrementalBackup() })
 
     companion object {
         fun forTesting(
             bookDao: BookDao,
             sagaDao: SagaDao? = null,
+            projectionDao: LibraryProjectionDao? = null,
             onBackup: () -> Unit = {}
         ): BookRepositoryImpl {
-            return BookRepositoryImpl(bookDao, sagaDao, onBackup)
+            return BookRepositoryImpl(bookDao, sagaDao, projectionDao, onBackup)
         }
     }
 
@@ -72,6 +79,35 @@ class BookRepositoryImpl private constructor(
                 val domain = entity.toDomain()
                 if (domain.readingStatus == com.litera.app.domain.model.ReadingStatus.WISHLIST) null else domain
             }
+        }
+    }
+
+    override fun observeOwnedBookCount(): Flow<Int> {
+        return projectionDao?.observeOwnedBookCount() ?: super.observeOwnedBookCount()
+    }
+
+    override fun observeAvailableOwnedYears(): Flow<List<Int>> {
+        return projectionDao?.observeAvailableOwnedYears() ?: super.observeAvailableOwnedYears()
+    }
+
+    override fun observeAvailableOwnedShelves(): Flow<List<String>> {
+        return projectionDao?.observeAvailableOwnedShelves() ?: super.observeAvailableOwnedShelves()
+    }
+
+    override fun observeAvailableOwnedGenres(): Flow<List<String>> {
+        val dao = projectionDao ?: return super.observeAvailableOwnedGenres()
+        return dao.observeOwnedGenresJson().map { jsonRows ->
+            val set = sortedSetOf<String>()
+            for (raw in jsonRows) {
+                val parsed: List<String> = runCatching {
+                    gson.fromJson<List<String>>(raw, stringListType) ?: emptyList()
+                }.getOrDefault(emptyList())
+                for (g in parsed) {
+                    val trimmed = g.trim()
+                    if (trimmed.isNotEmpty()) set.add(trimmed)
+                }
+            }
+            set.toList()
         }
     }
 

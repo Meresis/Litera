@@ -1060,4 +1060,16 @@
         <item>提升 Audiobookshelf 可靠性：修复首次导入封面 UUID 不一致并自动修复、API 密钥绑定服务器源以及按原始条数分页</item>
         <item>强制使用正式发布密钥签名、ZIP 隔离校验导入、系列批量匹配优化、稳定排序、分页重试界面及 Android 自动备份排除规则</item>
     </string-array>
+    <string name="update_verify_failed">更新文件校验失败。</string>
+    <string name="update_verify_failed_detail">无效的更新安装包：%1$s</string>
+    <string name="update_untrusted_url">已拦截不受信任的更新下载地址。</string>
+    <string name="abs_err_https_required">远程服务器必须使用 HTTPS，仅局域网地址允许使用 HTTP。</string>
+    <string name="abs_http_local_warning">未加密的 HTTP 连接：仅限本地局域网地址使用。</string>
+    <string name="kindle_bridge_blocked">已拦截无效或异常的 Kindle 扫描数据。</string>
+    <string-array name="changelog_v5_11">
+        <item>可信 OTA 更新验证：严格校验官方签名证书、应用包名、版本号、SHA-256 哈希与 GitHub HTTPS 域名</item>
+        <item>网络安全与 Kindle WebView 加固：公网强制 HTTPS、严格导航白名单及受控 JS 通信桥</item>
+        <item>Google Drive 封面 MD5 校验去重与受限安全下载，以及 Audiobookshelf O(1) 索引和增量差异同步</item>
+        <item>性能与 Room 架构完善：统计与筛选改用 SQL 直接投影、优化流生命周期，并导出测试 Room v9 数据库架构</item>
+    </string-array>
 </resources>

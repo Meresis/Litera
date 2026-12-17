@@ -1126,4 +1126,16 @@
         <item>Надёжность Audiobookshelf: единый UUID для обложек при первом импорте и автоисправление, привязка ключа API к серверу и пагинация по исходному числу записей</item>
         <item>Обязательная подпись релизов официальным keystore, проверка ZIP во временной папке, пакетный поиск циклов, стабильная сортировка, кнопка повтора и исключения Auto Backup</item>
     </string-array>
+    <string name="update_verify_failed">Не удалось проверить файл обновления.</string>
+    <string name="update_verify_failed_detail">Некорректный пакет обновления: %1$s</string>
+    <string name="update_untrusted_url">Загрузка с недоверенного URL заблокирована.</string>
+    <string name="abs_err_https_required">Для удалённых серверов обязателен HTTPS. HTTP разрешён только в локальной сети.</string>
+    <string name="abs_http_local_warning">Незашифрованное соединение HTTP: разрешено только для адресов локальной сети.</string>
+    <string name="kindle_bridge_blocked">Отклонены некорректные или неожиданные данные сканирования Kindle.</string>
+    <string-array name="changelog_v5_11">
+        <item>Проверенные OTA-обновления: строгая проверка подписи сертификата, ID пакета, versionCode, SHA-256 и доверенных HTTPS-доменов GitHub</item>
+        <item>Усиление сетевой безопасности и Kindle WebView: обязательный HTTPS вне локальной сети, строгий белый список URL и защищённый JS-мост</item>
+        <item>MD5-дедупликация и ограниченные загрузки обложек на Google Drive, а также O(1)-индексация и дифференциальная синхронизация Audiobookshelf</item>
+        <item>Производительность и целостность Room: прямые SQL-проекции счётчиков/фильтров, оптимизация потоков и экспорт схемы Room v9 с тестами</item>
+    </string-array>
 </resources>

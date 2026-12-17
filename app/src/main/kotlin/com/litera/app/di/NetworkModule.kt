@@ -15,6 +15,7 @@ import com.litera.app.data.remote.drive.GoogleDriveApi
 import com.litera.app.data.repository.BackupRepositoryImpl
 import com.litera.app.data.repository.BookRepositoryImpl
 import com.litera.app.data.repository.SagaRepositoryImpl
+import com.litera.app.domain.util.HttpsEnforcementPolicy
 import com.litera.app.domain.repository.BackupRepository
 import com.litera.app.domain.repository.BookRepository
 import com.litera.app.domain.repository.MetadataRepository
@@ -50,6 +51,10 @@ object NetworkModule {
             .writeTimeout(30, TimeUnit.SECONDS)
             .addInterceptor { chain ->
                 val original = chain.request()
+                val reqUrl = original.url.toString()
+                if (!HttpsEnforcementPolicy.isUrlAllowed(reqUrl)) {
+                    throw java.io.IOException("Cleartext HTTP blocked for non-local host: ${original.url.host}")
+                }
                 val reqBuilder = original.newBuilder()
                 if (original.header("User-Agent") == null) {
                     reqBuilder.header("User-Agent", "LiteraAndroid/${BuildConfig.VERSION_NAME} (Personal Library App)")

@@ -1082,4 +1082,16 @@
         <item>Audiobookshelf güvenilirliği: ilk içe aktarmada kapak UUID uyuşmazlığı düzeltmesi ve otomatik onarım, sunucuya bağlı API anahtarı ve ham sayfa sayımı</item>
         <item>Zorunlu resmi sürüm keystore imzası, doğrulanmış geçici ZIP içe aktarma, toplu seri eşleştirme optimizasyonu, kararlı sıralama, yeniden deneme arayüzü ve Android Auto Backup hariç tutmaları</item>
     </string-array>
+    <string name="update_verify_failed">Güncelleme dosyası doğrulanamadı.</string>
+    <string name="update_verify_failed_detail">Geçersiz güncelleme paketi: %1$s</string>
+    <string name="update_untrusted_url">Güvenilmeyen güncelleme indirme bağlantısı engellendi.</string>
+    <string name="abs_err_https_required">Uzak sunucular için HTTPS zorunludur. HTTP yalnızca yerel ağınızda kullanılabilir.</string>
+    <string name="abs_http_local_warning">Şifrelenmemiş HTTP bağlantısı: yalnızca yerel ağ adresleri için izin verilir.</string>
+    <string name="kindle_bridge_blocked">Geçersiz veya beklenmeyen Kindle tarama verileri engellendi.</string>
+    <string-array name="changelog_v5_11">
+        <item>Doğrulanmış OTA güncellemeleri: resmi imza sertifikası, paket kimliği, sürüm kodu, SHA-256 ve GitHub HTTPS alan adı denetimleri</item>
+        <item>Güçlendirilmiş ağ güvenliği ve Kindle WebView: yerel ağ dışında zorunlu HTTPS, sıkı yönlendirme izin listesi ve korumalı JS köprüsü</item>
+        <item>Google Drive MD5 kapak tekilleştirme ve sınırlı güvenli indirmeler; Audiobookshelf O(1) dizinleme ve fark senkronizasyonu</item>
+        <item>Ölçeklenebilirlik ve Room bütünlüğü: sayaç/filtreler için SQL projeksiyonları, yaşam döngüsü uyumlu akışlar ve dışa aktarılan Room v9 şema testleri</item>
+    </string-array>
 </resources>

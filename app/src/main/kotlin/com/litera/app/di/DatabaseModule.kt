@@ -6,6 +6,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.litera.app.data.local.BookDao
 import com.litera.app.data.local.BookMappers
+import com.litera.app.data.local.LibraryProjectionDao
 import com.litera.app.data.local.LiteraDatabase
 import com.litera.app.data.local.SagaDao
 import com.litera.app.domain.model.BookCategory
@@ -219,4 +220,8 @@ object DatabaseModule {
 
     @Provides
     fun provideSagaDao(database: LiteraDatabase): SagaDao = database.sagaDao()
+
+    @Provides
+    fun provideLibraryProjectionDao(database: LiteraDatabase): LibraryProjectionDao =
+        database.libraryProjectionDao()
 }

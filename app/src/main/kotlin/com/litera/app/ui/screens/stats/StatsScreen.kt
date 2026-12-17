@@ -94,7 +94,7 @@ class StatsViewModel @Inject constructor(
             )
         }
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, StatsUiState(isLoading = true))
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StatsUiState(isLoading = true))
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

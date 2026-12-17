@@ -1060,4 +1060,16 @@
         <item>Audiobookshelf の信頼性向上：初回取込時の表紙 UUID 不一致修正と自動修復、サーバーオリジン紐付け API キー、生件数ベースのページング</item>
         <item>公式キーストア署名の必須化、一時検証付き ZIP 取込、シリーズ一括解決の最適化、安定ソート、再試行 UI、Android 自動バックアップ除外設定</item>
     </string-array>
+    <string name="update_verify_failed">更新ファイルの検証に失敗しました。</string>
+    <string name="update_verify_failed_detail">無効な更新パッケージ: %1$s</string>
+    <string name="update_untrusted_url">信頼されていない更新ダウンロード URL をブロックしました。</string>
+    <string name="abs_err_https_required">リモートサーバーには HTTPS が必須です。HTTP はローカルネットワークでのみ許可されます。</string>
+    <string name="abs_http_local_warning">暗号化されていない HTTP 接続：ローカルネットワークアドレスでのみ使用できます。</string>
+    <string name="kindle_bridge_blocked">無効または予期しない Kindle スキャンデータを拒否しました。</string>
+    <string-array name="changelog_v5_11">
+        <item>検証済み OTA 更新：公式署名証明書・パッケージ名・バージョンコード・SHA-256・GitHub HTTPS ホストを厳格検証</item>
+        <item>ネットワークと Kindle WebView の強化：外部サーバーへの HTTPS 強制、厳格な遷移ホワイトリスト、制御付き JS ブリッジを実装</item>
+        <item>Google Drive 表紙の MD5 重複排除と上限付き安全ダウンロード、Audiobookshelf の O(1) 索引と差分同期を導入</item>
+        <item>性能と Room の整合性向上：件数・フィルターの SQL 直接射影、ライフサイクル連動フロー、Room v9 スキーマ出力と検証テストを追加</item>
+    </string-array>
 </resources>

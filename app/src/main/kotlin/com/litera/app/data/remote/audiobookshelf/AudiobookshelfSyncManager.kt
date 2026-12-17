@@ -251,7 +251,8 @@ class AudiobookshelfSyncManager private constructor(
                     progressTotal = totalCount
                 )
 
-                val existingBooks = bookRepository.observeAllBooks().first().toMutableList()
+                val existingBooks = bookRepository.observeAllBooks().first()
+                val bookIndex = AudiobookshelfBookIndex(existingBooks)
                 val coversDir = coversDirProvider()
                 val now = System.currentTimeMillis()
                 var addedCount = 0
@@ -273,7 +274,7 @@ class AudiobookshelfSyncManager private constructor(
                         progressTotal = totalCount
                     )
 
-                    val existing = AudiobookshelfSyncMapper.findMatchingBook(item, existingBooks)
+                    val existing = bookIndex.findMatchingBook(item)
                     val targetBookId = existing?.id ?: UUID.randomUUID().toString()
 
                     // Sagas depuis ABS (sans jamais utiliser l'éditeur comme nom de saga)
@@ -306,10 +307,7 @@ class AudiobookshelfSyncManager private constructor(
                                 }
                                 if (canonicalCoverFile.exists() && canonicalCoverFile.length() > 100L) {
                                     localCoverPath = canonicalCoverFile.absolutePath
-                                    val isStillReferenced = existingBooks.any {
-                                        it.id != existing.id && it.localCoverPath == currentCoverFile.absolutePath
-                                    }
-                                    if (!isStillReferenced) {
+                                    if (!bookIndex.isCoverPathUsedByOther(existing.id, currentCoverFile.absolutePath)) {
                                         currentCoverFile.delete()
                                     }
                                 }
@@ -317,21 +315,26 @@ class AudiobookshelfSyncManager private constructor(
                         }
                     }
 
-                    // Couverture ABS téléchargée avec le token Bearer
+                    // Couverture ABS téléchargée avec le token Bearer (uniquement si manquante ou URL modifiée)
                     if (item.hasCover) {
                         val absCoverUrl = "$cleanUrl/api/items/${item.id}/cover"
+                        val hasValidLocalCover = !localCoverPath.isNullOrBlank() &&
+                            File(localCoverPath!!).let { it.exists() && it.length() > 100L }
+                        val coverChanged = existing?.coverUrl != absCoverUrl
                         coverUrl = absCoverUrl
-                        val coverBytes = client.downloadItemCover(cleanUrl, apiKey, item.id)
-                        if (coverBytes != null && coverBytes.isNotEmpty()) {
-                            runCatching {
-                                val tmpFile = File(coversDir, ".${targetBookId}.${UUID.randomUUID()}.tmp")
-                                tmpFile.writeBytes(coverBytes)
-                                if (!tmpFile.renameTo(canonicalCoverFile)) {
-                                    tmpFile.copyTo(canonicalCoverFile, overwrite = true)
-                                    tmpFile.delete()
+                        if (!hasValidLocalCover || coverChanged) {
+                            val coverBytes = client.downloadItemCover(cleanUrl, apiKey, item.id)
+                            if (coverBytes != null && coverBytes.isNotEmpty()) {
+                                runCatching {
+                                    val tmpFile = File(coversDir, ".${targetBookId}.${UUID.randomUUID()}.tmp")
+                                    tmpFile.writeBytes(coverBytes)
+                                    if (!tmpFile.renameTo(canonicalCoverFile)) {
+                                        tmpFile.copyTo(canonicalCoverFile, overwrite = true)
+                                        tmpFile.delete()
+                                    }
+                                    localCoverPath = canonicalCoverFile.absolutePath
+                                    coversDownloaded++
                                 }
-                                localCoverPath = canonicalCoverFile.absolutePath
-                                coversDownloaded++
                             }
                         }
                     }
@@ -349,14 +352,16 @@ class AudiobookshelfSyncManager private constructor(
                         bookId = targetBookId
                     )
 
-                    booksToUpsert.add(merged)
-                    if (existing == null) {
-                        addedCount++
-                        existingBooks.add(merged)
-                    } else {
-                        updatedCount++
-                        val idx = existingBooks.indexOfFirst { it.id == existing.id }
-                        if (idx >= 0) existingBooks[idx] = merged
+                    val hasChanged = existing == null ||
+                        merged.copy(lastAbsSyncAt = existing.lastAbsSyncAt) != existing
+                    if (hasChanged) {
+                        booksToUpsert.add(merged)
+                        if (existing == null) {
+                            addedCount++
+                        } else {
+                            updatedCount++
+                        }
+                        bookIndex.indexBook(merged)
                     }
                 }
 

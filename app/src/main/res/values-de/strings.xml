@@ -1082,4 +1082,16 @@
         <item>Audiobookshelf-Zuverlässigkeit: einheitliche Cover-UUID beim Erstimport samt Reparatur, ursprungsgebundener API-Schlüssel und präzise Rohseiten-Paginierung</item>
         <item>Verpflichtende Release-Keystore-Signatur, validierter Staging-ZIP-Import, optimierte Serien-Zuordnung, stabile Sortierung, Paging-Wiederholung und Android-Backup-Ausschlüsse</item>
     </string-array>
+    <string name="update_verify_failed">Die Überprüfung der Update-Datei ist fehlgeschlagen.</string>
+    <string name="update_verify_failed_detail">Ungültiges Update-Paket: %1$s</string>
+    <string name="update_untrusted_url">Nicht vertrauenswürdige Download-URL blockiert.</string>
+    <string name="abs_err_https_required">Für entfernte Server ist HTTPS erforderlich. HTTP ist nur im lokalen Netzwerk zulässig.</string>
+    <string name="abs_http_local_warning">Unverschlüsselte HTTP-Verbindung: nur für lokale Netzwerkadressen zulässig.</string>
+    <string name="kindle_bridge_blocked">Ungültige oder unerwartete Kindle-Scandaten abgelehnt.</string>
+    <string-array name="changelog_v5_11">
+        <item>Verifizierte OTA-Updates: strenge Prüfung von Signaturzertifikat, Paket-ID, Versionscode, SHA-256 und GitHub-HTTPS-Hosts</item>
+        <item>Gehärtete Netzwerksicherheit &amp; Kindle-WebView: HTTPS-Pflicht außerhalb des LANs, strenge URL-Whitelist und abgesicherte JS-Brücke</item>
+        <item>Google-Drive-MD5-Abgleich &amp; begrenzte Cover-Downloads sowie O(1)-Indexierung und differenzieller Sync für Audiobookshelf</item>
+        <item>Skalierbarkeit &amp; Room-Integrität: direkte SQL-Projektionen für Zähler/Filter, lebenszyklusbewusste Flows und exportiertes Room-Schema v9</item>
+    </string-array>
 </resources>

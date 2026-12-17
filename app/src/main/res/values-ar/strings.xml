@@ -1170,4 +1170,16 @@
         <item>موثوقية Audiobookshelf: توحيد معرّف UUID للغلاف عند الاستيراد الأول مع الإصلاح التلقائي، ربط مفتاح API بعنوان الخادم، والترقيم وفق العدد الخام</item>
         <item>إلزامية التوقيع بمفتاح الإصدار الرسمي، استيراد ZIP عبر مجلد مؤقت متحقق منه، تسريع مطابقة السلاسل دفعة واحدة، فرز مستقر، زر إعادة المحاولة واستثناءات النسخ الاحتياطي التلقائي</item>
     </string-array>
+    <string name="update_verify_failed">فشل التحقق من ملف التحديث.</string>
+    <string name="update_verify_failed_detail">حزمة تحديث غير صالحة: %1$s</string>
+    <string name="update_untrusted_url">تم حظر رابط تنزيل تحديث غير موثوق.</string>
+    <string name="abs_err_https_required">بروتوكول HTTPS إلزامي للخوادم البعيدة. يُسمح بـ HTTP فقط على شبكتك المحلية.</string>
+    <string name="abs_http_local_warning">اتصال HTTP غير مشفر: مسموح به فقط لعناوين الشبكة المحلية.</string>
+    <string name="kindle_bridge_blocked">تم رفض بيانات مسح Kindle غير صالحة أو غير متوقعة.</string>
+    <string-array name="changelog_v5_11">
+        <item>تحديثات OTA موثقة: التحقق الصارم من شهادة التوقيع الرسمية ومعرف الحزمة ورقم الإصدار وSHA-256 ونطاقات GitHub عبر HTTPS</item>
+        <item>تعزيز أمان الشبكة ومتصفح Kindle: إلزامية HTTPS خارج الشبكة المحلية وقائمة بيضاء صارمة للتنقل وجسر JS محمي</item>
+        <item>تجنب تكرار أغلفة Google Drive عبر MD5 وتنزيلات محمية بحجم أقصى، مع فهرسة O(1) ومزامنة تفاضلية لـ Audiobookshelf</item>
+        <item>الأداء وسلامة Room: استعلامات SQL مباشرة للعدادات والفلاتر، تدفقات متكيفة مع دورة الحياة، وتصدير واختبار مخطط Room v9</item>
+    </string-array>
 </resources>

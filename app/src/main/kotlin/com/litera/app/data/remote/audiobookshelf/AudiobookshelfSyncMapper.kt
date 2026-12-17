@@ -22,6 +22,73 @@ data class AbsProgressResolution(
     val dateFinished: Long?
 )
 
+class AudiobookshelfBookIndex(initialBooks: List<Book>) {
+    private val byAbsItemId = LinkedHashMap<String, Book>(initialBooks.size)
+    private val byAsin = LinkedHashMap<String, Book>()
+    private val byIsbn13 = LinkedHashMap<String, Book>()
+    private val byIsbn10 = LinkedHashMap<String, Book>()
+    private val byNormalizedTitle = LinkedHashMap<String, MutableList<Book>>()
+    private val byId = LinkedHashMap<String, Book>(initialBooks.size)
+
+    init {
+        initialBooks.forEach { indexBook(it) }
+    }
+
+    fun indexBook(book: Book) {
+        val previous = byId.put(book.id, book)
+        if (previous != null && previous.localCoverPath != book.localCoverPath) {
+            // Rien de plus requis, byId garde la référence la plus récente
+        }
+        book.absItemId?.takeIf { it.isNotBlank() }?.let { byAbsItemId[it] = book }
+        if (book.category == BookCategory.AUDIOBOOK) {
+            book.asin?.trim()?.takeIf { it.isNotEmpty() }?.lowercase()?.let { byAsin[it] = book }
+            book.isbn13?.takeIf { it.isNotBlank() }?.let { byIsbn13[it] = book }
+            book.isbn10?.takeIf { it.isNotBlank() }?.let { byIsbn10[it] = book }
+            val titleKey = SagaNameNormalizer.normalizeKey(book.title)
+            if (titleKey.isNotBlank()) {
+                val bucket = byNormalizedTitle.getOrPut(titleKey) { mutableListOf() }
+                bucket.removeAll { it.id == book.id }
+                bucket.add(book)
+            }
+        }
+    }
+
+    fun isCoverPathUsedByOther(bookId: String, coverPath: String): Boolean {
+        return byId.values.any { it.id != bookId && it.localCoverPath == coverPath }
+    }
+
+    fun findMatchingBook(item: AbsLibraryItem): Book? {
+        byAbsItemId[item.id]?.let { return it }
+
+        val cleanAsin = item.asin?.let { IsbnUtils.extractAsin(it) }?.lowercase()
+        if (cleanAsin != null) {
+            byAsin[cleanAsin]?.let { return it }
+        }
+        val parsedIsbn = item.isbn?.let { IsbnUtils.parseIdentifier(it) }
+        parsedIsbn?.isbn13?.let { isbn13 ->
+            byIsbn13[isbn13]?.let { return it }
+        }
+        parsedIsbn?.isbn10?.let { isbn10 ->
+            byIsbn10[isbn10]?.let { return it }
+        }
+
+        val normTitle = SagaNameNormalizer.normalizeKey(item.title)
+        if (normTitle.isBlank()) return null
+        val candidates = byNormalizedTitle[normTitle].orEmpty()
+        if (candidates.isEmpty()) return null
+        val itemAuthorKeys = item.authors.map { SagaNameNormalizer.normalizeKey(it) }
+            .filter { it.isNotEmpty() }
+            .toSet()
+
+        return candidates.firstOrNull { book ->
+            if (itemAuthorKeys.isEmpty() || book.authors.isEmpty()) return@firstOrNull true
+            val bookAuthorKeys = book.authors.map { SagaNameNormalizer.normalizeKey(it) }
+                .filter { it.isNotEmpty() }
+            bookAuthorKeys.any { it in itemAuthorKeys }
+        }
+    }
+}
+
 object AudiobookshelfSyncMapper {
 
     const val AUDIO_SOURCE_AUDIOBOOKSHELF = "Audiobookshelf"

@@ -49,34 +49,22 @@ class LibraryViewModel @Inject constructor(
     val viewMode: StateFlow<LibraryViewMode> = preferencesManager.viewMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), LibraryViewMode.GRID)
 
-    private val allBooks = bookRepository.observeOwnedBooks()
+    val totalCount: StateFlow<Int> = bookRepository.observeOwnedBookCount()
         .distinctUntilChanged()
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
-    val totalCount: StateFlow<Int> = allBooks
-        .map { list -> list.count { it.readingStatus != ReadingStatus.WISHLIST } }
+    val availableGenres: StateFlow<List<String>> = bookRepository.observeAvailableOwnedGenres()
         .distinctUntilChanged()
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, 0)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    val availableGenres: StateFlow<List<String>> = allBooks
-        .map { books -> books.flatMap { it.genres }.map { it.trim() }.filter { it.isNotEmpty() }.distinct().sorted() }
+    val availableShelves: StateFlow<List<String>> = bookRepository.observeAvailableOwnedShelves()
         .distinctUntilChanged()
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    val availableShelves: StateFlow<List<String>> = allBooks
-        .map { books -> books.mapNotNull { it.location?.trim()?.takeIf { loc -> loc.isNotEmpty() } }.distinct().sorted() }
+    val availableYears: StateFlow<List<Int>> = bookRepository.observeAvailableOwnedYears()
         .distinctUntilChanged()
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-
-    val availableYears: StateFlow<List<Int>> = allBooks
-        .map { books -> books.mapNotNull { it.publishedYear }.distinct().sortedDescending() }
-        .distinctUntilChanged()
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     val pagedBooks: Flow<PagingData<Book>> = combine(

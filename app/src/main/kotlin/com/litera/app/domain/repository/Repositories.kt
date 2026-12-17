@@ -19,6 +19,26 @@ interface BookRepository {
     fun observeAllBooks(): Flow<List<Book>>
     fun observeOwnedBooks(): Flow<List<Book>> =
         observeAllBooks().map { list -> list.filter { it.readingStatus != ReadingStatus.WISHLIST } }
+    fun observeOwnedBookCount(): Flow<Int> =
+        observeOwnedBooks().map { it.size }
+    fun observeAvailableOwnedYears(): Flow<List<Int>> =
+        observeOwnedBooks().map { books ->
+            books.mapNotNull { it.publishedYear }.distinct().sortedDescending()
+        }
+    fun observeAvailableOwnedShelves(): Flow<List<String>> =
+        observeOwnedBooks().map { books ->
+            books.mapNotNull { it.location?.trim()?.takeIf { loc -> loc.isNotEmpty() } }
+                .distinct()
+                .sorted()
+        }
+    fun observeAvailableOwnedGenres(): Flow<List<String>> =
+        observeOwnedBooks().map { books ->
+            books.flatMap { it.genres }
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+                .sorted()
+        }
     fun observeBookById(id: String): Flow<Book?>
     suspend fun getBookById(id: String): Book?
     suspend fun findDuplicateByIsbn(isbn: String): Book?

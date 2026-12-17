@@ -1169,4 +1169,16 @@
     <string-array name="changelog_v1_0">
         <item>Offline-First Room + FTS4 + Paging 3 architecture, CameraX + ML Kit ISBN scanner, metadata cascade, and Google Drive + JSON/CSV/ZIP backup</item>
     </string-array>
+    <string name="update_verify_failed">Update file verification failed.</string>
+    <string name="update_verify_failed_detail">Invalid update package: %1$s</string>
+    <string name="update_untrusted_url">Blocked untrusted update download URL.</string>
+    <string name="abs_err_https_required">HTTPS is required for remote servers. HTTP is only allowed on your local network.</string>
+    <string name="abs_http_local_warning">Unencrypted HTTP connection: only allowed for local network addresses.</string>
+    <string name="kindle_bridge_blocked">Rejected invalid or unexpected Kindle scan data.</string>
+    <string-array name="changelog_v5_11">
+        <item>Verified OTA updates: strict official signing certificate, package ID, version code, SHA-256, and GitHub HTTPS host checks</item>
+        <item>Hardened network security &amp; Kindle WebView: HTTPS enforcement for remote hosts (local HTTP only on LAN), strict navigation whitelist, and gated JS bridge</item>
+        <item>Google Drive MD5 cover deduplication &amp; bounded verified downloads, plus Audiobookshelf O(1) matching and differential sync</item>
+        <item>Scalability &amp; Room integrity: SQL count/filter projections, lifecycle-aware flows, and exported Room schema v9 with migration tests</item>
+    </string-array>
 </resources>

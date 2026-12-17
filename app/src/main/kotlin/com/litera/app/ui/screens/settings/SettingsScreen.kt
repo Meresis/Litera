@@ -1305,6 +1305,13 @@ private fun AudiobookshelfBottomSheet(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
+            if (serverUrl.trim().startsWith("http://", ignoreCase = true)) {
+                Text(
+                    text = stringResource(R.string.abs_http_local_warning),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.tertiary
+                )
+            }
 
             OutlinedTextField(
                 value = apiKey,
