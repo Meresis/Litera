@@ -1094,4 +1094,48 @@
         <item>Google-Drive-MD5-Abgleich &amp; begrenzte Cover-Downloads sowie O(1)-Indexierung und differenzieller Sync für Audiobookshelf</item>
         <item>Skalierbarkeit &amp; Room-Integrität: direkte SQL-Projektionen für Zähler/Filter, lebenszyklusbewusste Flows und exportiertes Room-Schema v9</item>
     </string-array>
+    <string name="health_screen_title">Katalog-Gesundheit</string>
+    <string name="health_filter_all">Alle</string>
+    <string name="health_filter_duplicates">Duplikate (%1$d)</string>
+    <string name="health_filter_covers">Cover (%1$d)</string>
+    <string name="health_filter_metadata">Metadaten (%1$d)</string>
+    <string name="health_all_clean_title">Deine Bibliothek ist in Bestform</string>
+    <string name="health_all_clean_body">Keine Duplikate oder fehlenden Pflichtfelder in deinem Bestand gefunden.</string>
+    <string name="health_section_duplicates">Mögliche Duplikate (%1$d)</string>
+    <string name="health_section_missing_covers">Fehlende Cover (%1$d)</string>
+    <string name="health_section_missing_synopsis">Fehlende Inhaltsangaben (%1$d)</string>
+    <string name="health_section_missing_genres">Fehlende Genres (%1$d)</string>
+    <string name="health_section_missing_identifiers">Fehlende ISBN / ASIN (%1$d)</string>
+    <string name="health_section_missing_prices">Fehlende Preise (%1$d)</string>
+    <string name="health_score_title">Katalog-Qualitätswert</string>
+    <string name="health_score_sub">%1$d vorhandene Bücher geprüft</string>
+    <string name="health_dup_reason_isbn">Doppelte ISBN-13</string>
+    <string name="health_dup_reason_asin">Doppelte ASIN</string>
+    <string name="health_dup_reason_title_author">Übereinstimmender Titel &amp; Autor</string>
+    <string name="health_more_items">+%1$d weitere Einträge</string>
+    <string name="settings_library_health_title">Katalog-Gesundheitszentrum</string>
+    <string name="settings_library_health_sub">Duplikate, fehlende Cover und unvollständige Metadaten finden</string>
+    <string name="restore_diff_analyzing_title">Sicherung wird analysiert…</string>
+    <string name="restore_diff_analyzing_body">Eingehende Bücher werden mit deinem lokalen Bestand verglichen.</string>
+    <string name="restore_diff_title">Vorschau der Wiederherstellung</string>
+    <string name="restore_diff_source">Quelle: %1$s</string>
+    <string name="restore_diff_counts">Lokal: %1$d Bücher • Sicherung: %2$d Bücher</string>
+    <string name="restore_diff_added">+%1$d neue(s) Buch/Bücher hinzufügen</string>
+    <string name="restore_diff_updated">~%1$d bestehende(s) Buch/Bücher aktualisieren</string>
+    <string name="restore_diff_unchanged">=%1$d unveränderte(s) Buch/Bücher</string>
+    <string name="restore_diff_removed">-%1$d lokale(s) Buch/Bücher durch Ersetzung entfernt</string>
+    <string name="restore_diff_sample_added">Neu: %1$s</string>
+    <string name="restore_diff_sample_removed">Entfernt: %1$s</string>
+    <string name="restore_diff_confirm_btn">Wiederherstellung bestätigen</string>
+    <string name="library_save_filter_btn">Ansicht speichern</string>
+    <string name="library_save_filter_dialog_title">Filteransicht speichern</string>
+    <string name="library_save_filter_name_label">Name der Ansicht</string>
+    <string name="library_save_filter_name_hint">z. B. Ungelesene Sci-Fi</string>
+    <string name="library_delete_saved_filter_cd">Gespeicherte Ansicht %1$s löschen</string>
+    <string-array name="changelog_v5_12">
+        <item>Neues Katalog-Gesundheitszentrum: Qualitätswert, Duplikaterkennung (ISBN, ASIN, Titel/Autor) und Direktkorrektur fehlender Daten</item>
+        <item>Diff-Vorschau vor Google-Drive- und ZIP-Wiederherstellung mit Übersicht zu neuen, aktualisierten und entfernten Büchern</item>
+        <item>Gespeicherte Bibliotheksansichten: benutzerdefinierte Filter- und Sortierkombinationen dauerhaft ablegen</item>
+        <item>GitHub Actions CI-Workflow (Lint, Unit-Tests &amp; Testkompilierung) sowie vollständige Projektdokumentation in README.md</item>
+    </string-array>
 </resources>

@@ -14,8 +14,10 @@ import com.litera.app.domain.model.LibraryViewMode
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.PhysicalFormat
 import com.litera.app.domain.model.ReadingStatus
+import com.litera.app.domain.model.SavedLibraryFilter
 import com.litera.app.domain.repository.BookRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -65,6 +67,18 @@ class LibraryViewModel @Inject constructor(
     val availableYears: StateFlow<List<Int>> = bookRepository.observeAvailableOwnedYears()
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val savedFilters: StateFlow<List<SavedLibraryFilter>> = preferencesManager.savedLibraryFilters
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val activeSavedFilterId: StateFlow<String?> = combine(
+        _filter,
+        _sort,
+        savedFilters
+    ) { curFilter, curSort, list ->
+        list.firstOrNull { it.filter == curFilter && it.sort == curSort }?.id
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     val pagedBooks: Flow<PagingData<Book>> = combine(
@@ -133,6 +147,31 @@ class LibraryViewModel @Inject constructor(
 
     fun resetFilters() {
         _filter.update { BookFilter(query = it.query) }
+    }
+
+    fun applySavedFilter(saved: SavedLibraryFilter) {
+        _filter.value = saved.filter
+        _sort.value = saved.sort
+    }
+
+    fun saveCurrentFilter(name: String) {
+        val clean = name.trim()
+        if (clean.isEmpty()) return
+        val snapshot = SavedLibraryFilter(
+            id = UUID.randomUUID().toString(),
+            name = clean,
+            filter = _filter.value,
+            sort = _sort.value
+        )
+        viewModelScope.launch {
+            preferencesManager.saveLibraryFilter(snapshot)
+        }
+    }
+
+    fun deleteSavedFilter(id: String) {
+        viewModelScope.launch {
+            preferencesManager.deleteLibraryFilter(id)
+        }
     }
 
     fun toggleViewMode() {

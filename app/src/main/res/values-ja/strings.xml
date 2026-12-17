@@ -1072,4 +1072,48 @@
         <item>Google Drive 表紙の MD5 重複排除と上限付き安全ダウンロード、Audiobookshelf の O(1) 索引と差分同期を導入</item>
         <item>性能と Room の整合性向上：件数・フィルターの SQL 直接射影、ライフサイクル連動フロー、Room v9 スキーマ出力と検証テストを追加</item>
     </string-array>
+    <string name="health_screen_title">蔵書ヘルス</string>
+    <string name="health_filter_all">すべて</string>
+    <string name="health_filter_duplicates">重複 (%1$d)</string>
+    <string name="health_filter_covers">表紙 (%1$d)</string>
+    <string name="health_filter_metadata">メタデータ (%1$d)</string>
+    <string name="health_all_clean_title">蔵書データは良好な状態です</string>
+    <string name="health_all_clean_body">所有書籍に重複や主要項目の不足は見つかりませんでした。</string>
+    <string name="health_section_duplicates">重複の可能性 (%1$d)</string>
+    <string name="health_section_missing_covers">表紙未設定 (%1$d)</string>
+    <string name="health_section_missing_synopsis">あらすじ未入力 (%1$d)</string>
+    <string name="health_section_missing_genres">ジャンル未設定 (%1$d)</string>
+    <string name="health_section_missing_identifiers">ISBN / ASIN 未設定 (%1$d)</string>
+    <string name="health_section_missing_prices">価格未設定 (%1$d)</string>
+    <string name="health_score_title">カタログ完成度スコア</string>
+    <string name="health_score_sub">所有書籍 %1$d 冊を解析</string>
+    <string name="health_dup_reason_isbn">ISBN-13 の重複</string>
+    <string name="health_dup_reason_asin">ASIN の重複</string>
+    <string name="health_dup_reason_title_author">書名と著者が一致</string>
+    <string name="health_more_items">ほか %1$d 件</string>
+    <string name="settings_library_health_title">蔵書ヘルスセンター</string>
+    <string name="settings_library_health_sub">重複・表紙なし・不足メタデータを一括確認</string>
+    <string name="restore_diff_analyzing_title">バックアップを解析中…</string>
+    <string name="restore_diff_analyzing_body">復元データとローカル蔵書を比較しています。</string>
+    <string name="restore_diff_title">復元プレビュー</string>
+    <string name="restore_diff_source">ソース: %1$s</string>
+    <string name="restore_diff_counts">ローカル: %1$d 冊 • バックアップ: %2$d 冊</string>
+    <string name="restore_diff_added">+%1$d 冊を新規追加</string>
+    <string name="restore_diff_updated">~%1$d 冊の既存データを更新</string>
+    <string name="restore_diff_unchanged">=%1$d 冊は変更なし</string>
+    <string name="restore_diff_removed">-%1$d 冊のローカル書籍が置換で削除</string>
+    <string name="restore_diff_sample_added">追加例: %1$s</string>
+    <string name="restore_diff_sample_removed">削除例: %1$s</string>
+    <string name="restore_diff_confirm_btn">復元を実行</string>
+    <string name="library_save_filter_btn">この表示を保存</string>
+    <string name="library_save_filter_dialog_title">フィルター表示を保存</string>
+    <string name="library_save_filter_name_label">表示名</string>
+    <string name="library_save_filter_name_hint">例: 未読の SF</string>
+    <string name="library_delete_saved_filter_cd">保存済み表示 %1$s を削除</string>
+    <string-array name="changelog_v5_12">
+        <item>新機能「蔵書ヘルスセンター」：完成度スコア、重複検出（ISBN・ASIN・書名/著者）、不足項目へのワンタップ移動</item>
+        <item>Google Drive・ZIP 復元前の差分プレビュー：データベース変更前に追加・更新・削除件数を確認可能</item>
+        <item>保存済みライブラリ表示：お気に入りの絞り込み・並び替え条件を保存して即呼び出し</item>
+        <item>GitHub Actions CI ワークフロー（Lint・単体テスト・テストコンパイル）および README.md を整備</item>
+    </string-array>
 </resources>

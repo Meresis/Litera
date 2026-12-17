@@ -11,6 +11,7 @@ import com.litera.app.domain.model.MetadataSearchCandidate
 import com.litera.app.domain.model.ReadingStatus
 import com.litera.app.domain.model.ResaleEstimate
 import com.litera.app.domain.model.Saga
+import com.litera.app.domain.util.BackupRestorePreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -86,6 +87,10 @@ interface BackupRepository {
     suspend fun importZipFromStream(inputStream: java.io.InputStream): Int
     suspend fun listAvailableDriveBackups(): Result<List<DriveBackupFileInfo>>
     suspend fun restoreLatestFromDrive(backupFileId: String? = null): Result<Int>
+    suspend fun previewDriveRestore(backupFileId: String? = null): Result<BackupRestorePreview> =
+        Result.failure(UnsupportedOperationException())
+    suspend fun previewZipRestore(inputStream: java.io.InputStream, sourceLabel: String): Result<BackupRestorePreview> =
+        Result.failure(UnsupportedOperationException())
 }
 
 interface SagaRepository {

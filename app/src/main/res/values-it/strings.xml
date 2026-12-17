@@ -1116,4 +1116,48 @@
         <item>Deduplicazione MD5 delle copertine e download limitati su Google Drive, più indice O(1) e sincronizzazione differenziale Audiobookshelf</item>
         <item>Prestazioni e integrità Room: proiezioni SQL per contatori e filtri, flussi ottimizzati e schema Room v9 esportato e testato</item>
     </string-array>
+    <string name="health_screen_title">Salute del catalogo</string>
+    <string name="health_filter_all">Tutti</string>
+    <string name="health_filter_duplicates">Duplicati (%1$d)</string>
+    <string name="health_filter_covers">Copertine (%1$d)</string>
+    <string name="health_filter_metadata">Metadati (%1$d)</string>
+    <string name="health_all_clean_title">La tua biblioteca è in ottima forma</string>
+    <string name="health_all_clean_body">Nessun duplicato o campo chiave mancante rilevato nei tuoi titoli.</string>
+    <string name="health_section_duplicates">Possibili duplicati (%1$d)</string>
+    <string name="health_section_missing_covers">Copertine mancanti (%1$d)</string>
+    <string name="health_section_missing_synopsis">Sinossi mancanti (%1$d)</string>
+    <string name="health_section_missing_genres">Generi mancanti (%1$d)</string>
+    <string name="health_section_missing_identifiers">ISBN / ASIN mancanti (%1$d)</string>
+    <string name="health_section_missing_prices">Prezzi mancanti (%1$d)</string>
+    <string name="health_score_title">Indice di qualità del catalogo</string>
+    <string name="health_score_sub">%1$d libri posseduti analizzati</string>
+    <string name="health_dup_reason_isbn">ISBN-13 duplicato</string>
+    <string name="health_dup_reason_asin">ASIN duplicato</string>
+    <string name="health_dup_reason_title_author">Stesso titolo e autore</string>
+    <string name="health_more_items">+%1$d altri elementi</string>
+    <string name="settings_library_health_title">Centro salute catalogo</string>
+    <string name="settings_library_health_sub">Individua duplicati, copertine mancanti e schede incomplete</string>
+    <string name="restore_diff_analyzing_title">Analisi del backup…</string>
+    <string name="restore_diff_analyzing_body">Confronto tra i libri in arrivo e il catalogo locale.</string>
+    <string name="restore_diff_title">Anteprima ripristino</string>
+    <string name="restore_diff_source">Origine: %1$s</string>
+    <string name="restore_diff_counts">Catalogo locale: %1$d libri • Backup: %2$d libri</string>
+    <string name="restore_diff_added">+%1$d nuovo/i libro/i da aggiungere</string>
+    <string name="restore_diff_updated">~%1$d libro/i esistente/i aggiornato/i</string>
+    <string name="restore_diff_unchanged">=%1$d libro/i invariato/i</string>
+    <string name="restore_diff_removed">-%1$d libro/i locale/i rimosso/i con la sostituzione</string>
+    <string name="restore_diff_sample_added">Aggiunte: %1$s</string>
+    <string name="restore_diff_sample_removed">Rimozioni: %1$s</string>
+    <string name="restore_diff_confirm_btn">Conferma ripristino</string>
+    <string name="library_save_filter_btn">Salva questa vista</string>
+    <string name="library_save_filter_dialog_title">Salva vista filtri</string>
+    <string name="library_save_filter_name_label">Nome della vista</string>
+    <string name="library_save_filter_name_hint">es. Fantascienza da leggere</string>
+    <string name="library_delete_saved_filter_cd">Elimina vista salvata %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>Nuovo Centro salute catalogo: indice di completezza, rilevamento duplicati (ISBN, ASIN, titolo/autore) e modifica rapida delle schede</item>
+        <item>Anteprima comparativa (diff) prima del ripristino da Google Drive e ZIP con aggiunte, aggiornamenti e rimozioni</item>
+        <item>Viste salvate in Biblioteca: salva combinazioni personalizzate di filtri e ordinamento con accesso immediato</item>
+        <item>Workflow CI su GitHub Actions (Lint, test unitari e compilazione test) e documentazione completa nel README.md</item>
+    </string-array>
 </resources>

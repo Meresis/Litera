@@ -1116,4 +1116,48 @@
         <item>Google Drive MD5 &amp; téléchargements bornés vérifiés, indexation O(1) et synchronisation différentielle Audiobookshelf</item>
         <item>Fluidité &amp; intégrité Room : projections SQL directes pour compteurs/filtres, flux optimisés et schéma Room v9 exporté et testé</item>
     </string-array>
+    <string name="health_screen_title">Santé du catalogue</string>
+    <string name="health_filter_all">Tout</string>
+    <string name="health_filter_duplicates">Doublons (%1$d)</string>
+    <string name="health_filter_covers">Couvertures (%1$d)</string>
+    <string name="health_filter_metadata">Métadonnées (%1$d)</string>
+    <string name="health_all_clean_title">Votre bibliothèque est impeccable</string>
+    <string name="health_all_clean_body">Aucun doublon ni champ clé manquant détecté parmi vos ouvrages possédés.</string>
+    <string name="health_section_duplicates">Doublons potentiels (%1$d)</string>
+    <string name="health_section_missing_covers">Couvertures manquantes (%1$d)</string>
+    <string name="health_section_missing_synopsis">Résumés manquants (%1$d)</string>
+    <string name="health_section_missing_genres">Genres manquants (%1$d)</string>
+    <string name="health_section_missing_identifiers">ISBN / ASIN manquants (%1$d)</string>
+    <string name="health_section_missing_prices">Prix manquants (%1$d)</string>
+    <string name="health_score_title">Indice de qualité du catalogue</string>
+    <string name="health_score_sub">%1$d ouvrages possédés analysés</string>
+    <string name="health_dup_reason_isbn">Doublon ISBN-13</string>
+    <string name="health_dup_reason_asin">Doublon ASIN</string>
+    <string name="health_dup_reason_title_author">Même titre et auteur</string>
+    <string name="health_more_items">+%1$d autres ouvrages</string>
+    <string name="settings_library_health_title">Centre de santé du catalogue</string>
+    <string name="settings_library_health_sub">Détecter les doublons, couvertures absentes et fiches incomplètes</string>
+    <string name="restore_diff_analyzing_title">Analyse de la sauvegarde…</string>
+    <string name="restore_diff_analyzing_body">Comparaison des livres entrants avec votre bibliothèque locale.</string>
+    <string name="restore_diff_title">Aperçu avant restauration</string>
+    <string name="restore_diff_source">Source : %1$s</string>
+    <string name="restore_diff_counts">Catalogue local : %1$d livres • Sauvegarde : %2$d livres</string>
+    <string name="restore_diff_added">+%1$d nouveau(x) livre(s) ajouté(s)</string>
+    <string name="restore_diff_updated">~%1$d livre(s) existant(s) mis à jour</string>
+    <string name="restore_diff_unchanged">=%1$d livre(s) inchangé(s)</string>
+    <string name="restore_diff_removed">-%1$d livre(s) local(aux) supprimé(s) par le remplacement</string>
+    <string name="restore_diff_sample_added">Ajouts : %1$s</string>
+    <string name="restore_diff_sample_removed">Suppressions : %1$s</string>
+    <string name="restore_diff_confirm_btn">Confirmer la restauration</string>
+    <string name="library_save_filter_btn">Enregistrer cette vue</string>
+    <string name="library_save_filter_dialog_title">Enregistrer la vue de filtres</string>
+    <string name="library_save_filter_name_label">Nom de la vue</string>
+    <string name="library_save_filter_name_hint">ex. SF à lire</string>
+    <string name="library_delete_saved_filter_cd">Supprimer la vue %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>Nouveau Centre de santé du catalogue : indice de complétude, détection des doublons (ISBN, ASIN, titre/auteur) et accès direct à la correction des fiches</item>
+        <item>Aperçu comparatif (diff) avant restauration Google Drive et ZIP détaillant ajouts, mises à jour et suppressions</item>
+        <item>Vues de bibliothèque enregistrées : sauvegardez vos combinaisons favorites de filtres et de tris en un geste</item>
+        <item>Intégration continue GitHub Actions (Lint, tests unitaires et compilation des tests) et documentation complète du projet dans README.md</item>
+    </string-array>
 </resources>

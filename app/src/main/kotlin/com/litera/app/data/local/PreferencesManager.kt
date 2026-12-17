@@ -20,6 +20,7 @@ import com.litera.app.domain.model.AudiobookshelfLibrary
 import com.litera.app.domain.model.BackupStatusInfo
 import com.litera.app.domain.model.KindleSyncConfig
 import com.litera.app.domain.model.LibraryViewMode
+import com.litera.app.domain.model.SavedLibraryFilter
 import com.litera.app.domain.model.ThemeMode
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -69,11 +70,13 @@ class PreferencesManager @Inject constructor(
         val UPDATE_LAST_AUTO_CHECK_AT = longPreferencesKey("update_last_auto_check_at")
         val UPDATE_POSTPONED_UNTIL_AT = longPreferencesKey("update_postponed_until_at")
         val UPDATE_AVAILABLE_VERSION = stringPreferencesKey("update_available_version")
+        val SAVED_LIBRARY_FILTERS = stringPreferencesKey("saved_library_filters")
     }
 
     private val gson = Gson()
     private val libraryListType = object : TypeToken<List<AudiobookshelfLibrary>>() {}.type
     private val stringSetType = object : TypeToken<Set<String>>() {}.type
+    private val savedFilterListType = object : TypeToken<List<SavedLibraryFilter>>() {}.type
 
     val onboardingCompleted: Flow<Boolean> = context.literaDataStore.data.map { prefs ->
         prefs[Keys.ONBOARDING_COMPLETED] ?: false
@@ -408,6 +411,48 @@ class PreferencesManager @Inject constructor(
             } else {
                 prefs[Keys.UPDATE_AVAILABLE_VERSION] = version
             }
+        }
+    }
+
+    val savedLibraryFilters: Flow<List<SavedLibraryFilter>> = context.literaDataStore.data.map { prefs ->
+        val raw = prefs[Keys.SAVED_LIBRARY_FILTERS] ?: return@map emptyList()
+        runCatching {
+            gson.fromJson<List<SavedLibraryFilter>>(raw, savedFilterListType).orEmpty()
+        }.getOrDefault(emptyList())
+    }
+
+    suspend fun saveLibraryFilter(item: SavedLibraryFilter) {
+        val cleanName = item.name.trim()
+        if (cleanName.isEmpty()) return
+        val normalizedItem = item.copy(name = cleanName)
+        context.literaDataStore.edit { prefs ->
+            val current = prefs[Keys.SAVED_LIBRARY_FILTERS]?.let { raw ->
+                runCatching {
+                    gson.fromJson<List<SavedLibraryFilter>>(raw, savedFilterListType).orEmpty()
+                }.getOrDefault(emptyList())
+            }.orEmpty().toMutableList()
+
+            val existingIdx = current.indexOfFirst {
+                it.name.equals(cleanName, ignoreCase = true) || it.id == normalizedItem.id
+            }
+            if (existingIdx >= 0) {
+                current[existingIdx] = normalizedItem
+            } else {
+                current.add(0, normalizedItem)
+            }
+            prefs[Keys.SAVED_LIBRARY_FILTERS] = gson.toJson(current.take(12))
+        }
+    }
+
+    suspend fun deleteLibraryFilter(id: String) {
+        context.literaDataStore.edit { prefs ->
+            val current = prefs[Keys.SAVED_LIBRARY_FILTERS]?.let { raw ->
+                runCatching {
+                    gson.fromJson<List<SavedLibraryFilter>>(raw, savedFilterListType).orEmpty()
+                }.getOrDefault(emptyList())
+            }.orEmpty()
+            val updated = current.filterNot { it.id == id }
+            prefs[Keys.SAVED_LIBRARY_FILTERS] = gson.toJson(updated)
         }
     }
 

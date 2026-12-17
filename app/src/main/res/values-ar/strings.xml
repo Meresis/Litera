@@ -1182,4 +1182,48 @@
         <item>تجنب تكرار أغلفة Google Drive عبر MD5 وتنزيلات محمية بحجم أقصى، مع فهرسة O(1) ومزامنة تفاضلية لـ Audiobookshelf</item>
         <item>الأداء وسلامة Room: استعلامات SQL مباشرة للعدادات والفلاتر، تدفقات متكيفة مع دورة الحياة، وتصدير واختبار مخطط Room v9</item>
     </string-array>
+    <string name="health_screen_title">صحة الفهرس</string>
+    <string name="health_filter_all">الكل</string>
+    <string name="health_filter_duplicates">التكرارات (%1$d)</string>
+    <string name="health_filter_covers">الأغلفة (%1$d)</string>
+    <string name="health_filter_metadata">البيانات (%1$d)</string>
+    <string name="health_all_clean_title">مكتبتك في حالة ممتازة</string>
+    <string name="health_all_clean_body">لم يتم العثور على تكرارات أو حقول أساسية مفقودة في كتبك المملوكة.</string>
+    <string name="health_section_duplicates">تكرارات محتملة (%1$d)</string>
+    <string name="health_section_missing_covers">أغلفة مفقودة (%1$d)</string>
+    <string name="health_section_missing_synopsis">ملخصات مفقودة (%1$d)</string>
+    <string name="health_section_missing_genres">تصنيفات مفقودة (%1$d)</string>
+    <string name="health_section_missing_identifiers">ISBN / ASIN مفقود (%1$d)</string>
+    <string name="health_section_missing_prices">أسعار مفقودة (%1$d)</string>
+    <string name="health_score_title">مؤشر جودة الفهرس</string>
+    <string name="health_score_sub">تم تحليل %1$d كتاب مملوك</string>
+    <string name="health_dup_reason_isbn">تطابق ISBN-13</string>
+    <string name="health_dup_reason_asin">تطابق ASIN</string>
+    <string name="health_dup_reason_title_author">نفس العنوان والمؤلف</string>
+    <string name="health_more_items">+%1$d عناصر أخرى</string>
+    <string name="settings_library_health_title">مركز صحة الفهرس</string>
+    <string name="settings_library_health_sub">اكتشاف التكرارات والأغلفة المفقودة والبطاقات الناقصة</string>
+    <string name="restore_diff_analyzing_title">جارٍ تحليل النسخة الاحتياطية…</string>
+    <string name="restore_diff_analyzing_body">جارٍ مقارنة الكتب الواردة مع فهرسك المحلي.</string>
+    <string name="restore_diff_title">معاينة الاستعادة</string>
+    <string name="restore_diff_source">المصدر: %1$s</string>
+    <string name="restore_diff_counts">الفهرس المحلي: %1$d كتاب • النسخة: %2$d كتاب</string>
+    <string name="restore_diff_added">+%1$d كتاب جديد ستتم إضافته</string>
+    <string name="restore_diff_updated">~%1$d كتاب موجود سيتم تحديثه</string>
+    <string name="restore_diff_unchanged">=%1$d كتاب دون تغيير</string>
+    <string name="restore_diff_removed">-%1$d كتاب محلي سيتم حذفه عند الاستبدال</string>
+    <string name="restore_diff_sample_added">إضافات: %1$s</string>
+    <string name="restore_diff_sample_removed">محذوفات: %1$s</string>
+    <string name="restore_diff_confirm_btn">تأكيد الاستعادة</string>
+    <string name="library_save_filter_btn">حفظ هذا العرض</string>
+    <string name="library_save_filter_dialog_title">حفظ عرض التصفية الحالي</string>
+    <string name="library_save_filter_name_label">اسم العرض</string>
+    <string name="library_save_filter_name_hint">مثال: خيال علمي غير مقروء</string>
+    <string name="library_delete_saved_filter_cd">حذف العرض المحفوظ %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>مركز صحة الفهرس الجديد: مؤشر الاكتمال، كشف التكرارات (ISBN وASIN والعنوان/المؤلف) والوصول المباشر لتعديل البطاقات الناقصة</item>
+        <item>معاينة الفروقات (diff) قبل الاستعادة من Google Drive وZIP مع عرض الإضافات والتحديثات والمحذوفات</item>
+        <item>عروض التصفية المحفوظة في المكتبة: احفظ مجموعات التصفية والفرز المفضلة لديك للوصول السريع</item>
+        <item>سير عمل GitHub Actions CI للفحص والاختبار وتوثيق المشروع في README.md</item>
+    </string-array>
 </resources>

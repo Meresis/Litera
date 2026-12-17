@@ -281,6 +281,23 @@ object BackupSerializer {
         }
     }
 
+    fun readZipJsonOnly(inputStream: InputStream): LiteraBackupBundle {
+        val maxJsonBytes = 32L * 1024L * 1024L
+        var jsonContent: String? = null
+        ZipInputStream(BufferedInputStream(inputStream)).use { zip ->
+            var entry = zip.nextEntry
+            while (entry != null) {
+                if (!entry.isDirectory && entry.name == "litera_backup.json") {
+                    jsonContent = readStreamBounded(zip, maxJsonBytes).toString(StandardCharsets.UTF_8)
+                    break
+                }
+                zip.closeEntry()
+                entry = zip.nextEntry
+            }
+        }
+        return jsonContent?.let { fromJsonBundle(it) } ?: LiteraBackupBundle(emptyList(), emptyList())
+    }
+
     fun readZipArchive(inputStream: InputStream, coversDir: File): List<Book> =
         readZipBundle(inputStream, coversDir).books
 

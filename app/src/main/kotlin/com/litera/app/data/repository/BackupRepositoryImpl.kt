@@ -14,6 +14,8 @@ import com.litera.app.data.remote.drive.DriveSyncService
 import com.litera.app.domain.model.BackupStatusInfo
 import com.litera.app.domain.model.DriveBackupFileInfo
 import com.litera.app.domain.repository.BackupRepository
+import com.litera.app.domain.util.BackupDiffAnalyzer
+import com.litera.app.domain.util.BackupRestorePreview
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import java.io.File
@@ -124,5 +126,28 @@ class BackupRepositoryImpl @Inject constructor(
             backupScheduler.scheduleIncrementalBackup()
         }
         return result
+    }
+
+    override suspend fun previewDriveRestore(backupFileId: String?): Result<BackupRestorePreview> {
+        return driveSyncService.previewDriveBackup(backupFileId)
+    }
+
+    override suspend fun previewZipRestore(
+        inputStream: InputStream,
+        sourceLabel: String
+    ): Result<BackupRestorePreview> {
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                val bundle = BackupSerializer.readZipJsonOnly(inputStream)
+                val currentBooks = bookDao.getAllBooksOnce().map { it.toDomain() }
+                BackupDiffAnalyzer.computePreview(
+                    currentBooks = currentBooks,
+                    incomingBooks = bundle.books,
+                    incomingSagaCount = bundle.sagas.size,
+                    sourceLabel = sourceLabel,
+                    replaceExisting = false
+                )
+            }
+        }
     }
 }

@@ -38,11 +38,13 @@ import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
@@ -58,6 +60,8 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -101,6 +105,8 @@ import com.litera.app.domain.model.LibraryViewMode
 import com.litera.app.domain.model.MediaType
 import com.litera.app.domain.model.PhysicalFormat
 import com.litera.app.domain.model.ReadingStatus
+import com.litera.app.domain.model.SavedLibraryFilter
+import com.litera.app.domain.model.hasActiveCriteria
 import com.litera.app.domain.util.LocaleFormatter
 import com.litera.app.ui.components.AdaptiveCoverBox
 import com.litera.app.ui.components.AudiobookProgressSection
@@ -132,11 +138,15 @@ fun LibraryScreen(
     val availableGenres by viewModel.availableGenres.collectAsStateWithLifecycle()
     val availableShelves by viewModel.availableShelves.collectAsStateWithLifecycle()
     val availableYears by viewModel.availableYears.collectAsStateWithLifecycle()
+    val savedFilters by viewModel.savedFilters.collectAsStateWithLifecycle()
+    val activeSavedFilterId by viewModel.activeSavedFilterId.collectAsStateWithLifecycle()
     val pagedBooks: LazyPagingItems<Book> = viewModel.pagedBooks.collectAsLazyPagingItems()
 
     var showFilterSheet by remember { mutableStateOf(false) }
     var showTypeSheet by remember { mutableStateOf(false) }
     var showSupportSheet by remember { mutableStateOf(false) }
+    var showSaveFilterDialog by remember { mutableStateOf(false) }
+    var newSavedFilterName by remember { mutableStateOf("") }
 
     val focusManager = LocalFocusManager.current
     val gridState = rememberLazyGridState()
@@ -294,6 +304,22 @@ fun LibraryScreen(
                     onOpenSupportSheet = { showSupportSheet = true },
                     onSelectStatus = viewModel::setReadingStatus
                 )
+                if (savedFilters.isNotEmpty()) {
+                    SavedLibraryFilterRow(
+                        savedFilters = savedFilters,
+                        activeSavedFilterId = activeSavedFilterId,
+                        onSelectSaved = { saved ->
+                            if (activeSavedFilterId == saved.id) {
+                                viewModel.resetFilters()
+                                viewModel.updateQuery("")
+                                viewModel.setSort(BookSort.DATE_ADDED_DESC)
+                            } else {
+                                viewModel.applySavedFilter(saved)
+                            }
+                        },
+                        onDeleteSaved = viewModel::deleteSavedFilter
+                    )
+                }
             }
         }
     ) { innerPadding ->
@@ -433,8 +459,95 @@ fun LibraryScreen(
             onReset = {
                 viewModel.resetFilters()
                 viewModel.setSort(BookSort.DATE_ADDED_DESC)
+            },
+            onSaveViewClick = {
+                newSavedFilterName = ""
+                showSaveFilterDialog = true
             }
         )
+    }
+
+    if (showSaveFilterDialog) {
+        AlertDialog(
+            onDismissRequest = { showSaveFilterDialog = false },
+            title = { Text(stringResource(R.string.library_save_filter_dialog_title)) },
+            text = {
+                OutlinedTextField(
+                    value = newSavedFilterName,
+                    onValueChange = { newSavedFilterName = it },
+                    label = { Text(stringResource(R.string.library_save_filter_name_label)) },
+                    placeholder = { Text(stringResource(R.string.library_save_filter_name_hint)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        viewModel.saveCurrentFilter(newSavedFilterName)
+                        showSaveFilterDialog = false
+                    },
+                    enabled = newSavedFilterName.trim().isNotEmpty()
+                ) {
+                    Text(stringResource(R.string.action_save))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSaveFilterDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun SavedLibraryFilterRow(
+    savedFilters: List<SavedLibraryFilter>,
+    activeSavedFilterId: String?,
+    onSelectSaved: (SavedLibraryFilter) -> Unit,
+    onDeleteSaved: (String) -> Unit
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 4.dp)
+    ) {
+        items(savedFilters.size, key = { idx -> savedFilters[idx].id }) { idx ->
+            val saved = savedFilters[idx]
+            val selected = saved.id == activeSavedFilterId
+            FilterChip(
+                selected = selected,
+                onClick = { onSelectSaved(saved) },
+                label = {
+                    Text(
+                        text = saved.name,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                trailingIcon = {
+                    IconButton(
+                        onClick = { onDeleteSaved(saved.id) },
+                        modifier = Modifier.size(18.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = stringResource(R.string.library_delete_saved_filter_cd, saved.name),
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
+                },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer
+                ),
+                border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            )
+        }
     }
 }
 
@@ -846,7 +959,8 @@ private fun FilterAndSortSheet(
     onSelectYear: (Int?) -> Unit,
     onSelectMinRating: (Float?) -> Unit,
     onToggleLent: (Boolean) -> Unit,
-    onReset: () -> Unit
+    onReset: () -> Unit,
+    onSaveViewClick: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val activeLocale = LocaleFormatter.activeLocale(LocalContext.current)
@@ -1002,6 +1116,21 @@ private fun FilterAndSortSheet(
                             label = { Text("$year") }
                         )
                     }
+                }
+            }
+
+            if (filter.hasActiveCriteria() || sort != BookSort.DATE_ADDED_DESC) {
+                OutlinedButton(
+                    onClick = onSaveViewClick,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.BookmarkAdd,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.library_save_filter_btn))
                 }
             }
 

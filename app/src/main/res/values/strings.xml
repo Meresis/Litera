@@ -1181,4 +1181,48 @@
         <item>Google Drive MD5 cover deduplication &amp; bounded verified downloads, plus Audiobookshelf O(1) matching and differential sync</item>
         <item>Scalability &amp; Room integrity: SQL count/filter projections, lifecycle-aware flows, and exported Room schema v9 with migration tests</item>
     </string-array>
+    <string name="health_screen_title">Library Health</string>
+    <string name="health_filter_all">All</string>
+    <string name="health_filter_duplicates">Duplicates (%1$d)</string>
+    <string name="health_filter_covers">Covers (%1$d)</string>
+    <string name="health_filter_metadata">Metadata (%1$d)</string>
+    <string name="health_all_clean_title">Your library is in great shape</string>
+    <string name="health_all_clean_body">No duplicates or missing key fields detected across your owned items.</string>
+    <string name="health_section_duplicates">Potential duplicates (%1$d)</string>
+    <string name="health_section_missing_covers">Missing covers (%1$d)</string>
+    <string name="health_section_missing_synopsis">Missing synopsis (%1$d)</string>
+    <string name="health_section_missing_genres">Missing genres (%1$d)</string>
+    <string name="health_section_missing_identifiers">Missing ISBN / ASIN (%1$d)</string>
+    <string name="health_section_missing_prices">Missing prices (%1$d)</string>
+    <string name="health_score_title">Catalog quality score</string>
+    <string name="health_score_sub">%1$d owned books analyzed</string>
+    <string name="health_dup_reason_isbn">Duplicate ISBN-13</string>
+    <string name="health_dup_reason_asin">Duplicate ASIN</string>
+    <string name="health_dup_reason_title_author">Matching title &amp; author</string>
+    <string name="health_more_items">+%1$d more items</string>
+    <string name="settings_library_health_title">Library Health Center</string>
+    <string name="settings_library_health_sub">Find duplicates, missing covers and incomplete metadata</string>
+    <string name="restore_diff_analyzing_title">Analyzing backup…</string>
+    <string name="restore_diff_analyzing_body">Comparing incoming library items with your local catalog.</string>
+    <string name="restore_diff_title">Restore preview</string>
+    <string name="restore_diff_source">Source: %1$s</string>
+    <string name="restore_diff_counts">Local catalog: %1$d books • Incoming backup: %2$d books</string>
+    <string name="restore_diff_added">+%1$d new book(s) to add</string>
+    <string name="restore_diff_updated">~%1$d existing book(s) updated</string>
+    <string name="restore_diff_unchanged">=%1$d unchanged book(s)</string>
+    <string name="restore_diff_removed">-%1$d local book(s) removed after replacement</string>
+    <string name="restore_diff_sample_added">Additions: %1$s</string>
+    <string name="restore_diff_sample_removed">Removals: %1$s</string>
+    <string name="restore_diff_confirm_btn">Confirm restore</string>
+    <string name="library_save_filter_btn">Save this view</string>
+    <string name="library_save_filter_dialog_title">Save current filter view</string>
+    <string name="library_save_filter_name_label">View name</string>
+    <string name="library_save_filter_name_hint">e.g. Unread Sci-Fi</string>
+    <string name="library_delete_saved_filter_cd">Delete saved view %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>New Library Health Center: completeness score, duplicate detection (ISBN, ASIN, title/author) and one-tap editing for missing metadata</item>
+        <item>Diff preview before Google Drive &amp; ZIP restore showing additions, updates and removals prior to modifying your database</item>
+        <item>Saved Library Views: bookmark custom filter and sort combinations for instant access</item>
+        <item>GitHub Actions CI workflow (Lint, unit tests &amp; test compilation) and complete project README documentation</item>
+    </string-array>
 </resources>

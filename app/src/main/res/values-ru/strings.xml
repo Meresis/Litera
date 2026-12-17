@@ -1138,4 +1138,48 @@
         <item>MD5-дедупликация и ограниченные загрузки обложек на Google Drive, а также O(1)-индексация и дифференциальная синхронизация Audiobookshelf</item>
         <item>Производительность и целостность Room: прямые SQL-проекции счётчиков/фильтров, оптимизация потоков и экспорт схемы Room v9 с тестами</item>
     </string-array>
+    <string name="health_screen_title">Состояние каталога</string>
+    <string name="health_filter_all">Все</string>
+    <string name="health_filter_duplicates">Дубликаты (%1$d)</string>
+    <string name="health_filter_covers">Обложки (%1$d)</string>
+    <string name="health_filter_metadata">Метаданные (%1$d)</string>
+    <string name="health_all_clean_title">Ваша библиотека в отличном состоянии</string>
+    <string name="health_all_clean_body">Дубликатов или пропущенных ключевых полей не обнаружено.</string>
+    <string name="health_section_duplicates">Возможные дубликаты (%1$d)</string>
+    <string name="health_section_missing_covers">Без обложки (%1$d)</string>
+    <string name="health_section_missing_synopsis">Без аннотации (%1$d)</string>
+    <string name="health_section_missing_genres">Без жанра (%1$d)</string>
+    <string name="health_section_missing_identifiers">Без ISBN / ASIN (%1$d)</string>
+    <string name="health_section_missing_prices">Без цены (%1$d)</string>
+    <string name="health_score_title">Оценка полноты каталога</string>
+    <string name="health_score_sub">Проверено книг в наличии: %1$d</string>
+    <string name="health_dup_reason_isbn">Совпадение ISBN-13</string>
+    <string name="health_dup_reason_asin">Совпадение ASIN</string>
+    <string name="health_dup_reason_title_author">Совпадение названия и автора</string>
+    <string name="health_more_items">+ ещё %1$d</string>
+    <string name="settings_library_health_title">Центр состояния каталога</string>
+    <string name="settings_library_health_sub">Поиск дубликатов, отсутствующих обложек и неполных карточек</string>
+    <string name="restore_diff_analyzing_title">Анализ резервной копии…</string>
+    <string name="restore_diff_analyzing_body">Сравнение входящих книг с локальным каталогом.</string>
+    <string name="restore_diff_title">Предпросмотр восстановления</string>
+    <string name="restore_diff_source">Источник: %1$s</string>
+    <string name="restore_diff_counts">Локально: %1$d книг • В копии: %2$d книг</string>
+    <string name="restore_diff_added">+%1$d новых книг будет добавлено</string>
+    <string name="restore_diff_updated">~%1$d существующих книг будет обновлено</string>
+    <string name="restore_diff_unchanged">=%1$d книг без изменений</string>
+    <string name="restore_diff_removed">-%1$d локальных книг будет удалено при замене</string>
+    <string name="restore_diff_sample_added">Добавления: %1$s</string>
+    <string name="restore_diff_sample_removed">Удаления: %1$s</string>
+    <string name="restore_diff_confirm_btn">Подтвердить восстановление</string>
+    <string name="library_save_filter_btn">Сохранить вид</string>
+    <string name="library_save_filter_dialog_title">Сохранить текущий фильтр</string>
+    <string name="library_save_filter_name_label">Название вида</string>
+    <string name="library_save_filter_name_hint">напр., Непрочитанная фантастика</string>
+    <string name="library_delete_saved_filter_cd">Удалить сохранённый вид %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>Новый центр состояния каталога: индекс полноты, поиск дубликатов (ISBN, ASIN, название/автор) и быстрое редактирование</item>
+        <item>Предпросмотр изменений (diff) перед восстановлением из Google Drive и ZIP с подсчётом добавлений, правок и удалений</item>
+        <item>Сохранённые виды библиотеки: закрепляйте собственные сочетания фильтров и сортировки</item>
+        <item>GitHub Actions CI (Lint, модульные тесты и сборка тестов) и полная документация в README.md</item>
+    </string-array>
 </resources>

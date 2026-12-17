@@ -32,6 +32,7 @@ import com.litera.app.domain.model.VersionChangelogEntry
 import com.litera.app.domain.repository.BackupRepository
 import com.litera.app.domain.repository.BookRepository
 import com.litera.app.domain.repository.ResalePriceEstimator
+import com.litera.app.domain.util.BackupRestorePreview
 import com.litera.app.domain.util.GoogleAuthErrorFormatter
 import com.litera.app.domain.util.RetailPriceDefaults
 import com.litera.app.domain.util.localizedContext
@@ -132,6 +133,22 @@ class SettingsViewModel @Inject constructor(
 
     private val _availableDriveBackups = MutableStateFlow<List<DriveBackupFileInfo>?>(null)
     val availableDriveBackups: StateFlow<List<DriveBackupFileInfo>?> = _availableDriveBackups
+
+    sealed class PendingRestoreTarget {
+        data class Drive(val backupFileId: String) : PendingRestoreTarget()
+        data class Zip(val uri: Uri) : PendingRestoreTarget()
+    }
+
+    data class RestoreDiffPreviewState(
+        val target: PendingRestoreTarget,
+        val preview: BackupRestorePreview
+    )
+
+    private val _isPreparingRestorePreview = MutableStateFlow(false)
+    val isPreparingRestorePreview: StateFlow<Boolean> = _isPreparingRestorePreview
+
+    private val _restorePreviewState = MutableStateFlow<RestoreDiffPreviewState?>(null)
+    val restorePreviewState: StateFlow<RestoreDiffPreviewState?> = _restorePreviewState
 
     private val _feedbackMessage = MutableSharedFlow<String>()
     val feedbackMessage: SharedFlow<String> = _feedbackMessage
@@ -625,6 +642,75 @@ class SettingsViewModel @Inject constructor(
 
     fun dismissDriveRestorePicker() {
         _availableDriveBackups.value = null
+    }
+
+    fun requestDriveRestorePreview(backupFileId: String) {
+        if (_isPreparingRestorePreview.value || _isRestoringFromDrive.value) return
+        _availableDriveBackups.value = null
+        viewModelScope.launch {
+            _isPreparingRestorePreview.value = true
+            val lCtx = loc()
+            val result = backupRepository.previewDriveRestore(backupFileId)
+            _isPreparingRestorePreview.value = false
+            result.fold(
+                onSuccess = { preview ->
+                    _restorePreviewState.value = RestoreDiffPreviewState(
+                        target = PendingRestoreTarget.Drive(backupFileId),
+                        preview = preview
+                    )
+                },
+                onFailure = { err ->
+                    _feedbackMessage.emit(
+                        err.localizedMessage ?: lCtx.getString(R.string.settings_vm_restore_failed)
+                    )
+                }
+            )
+        }
+    }
+
+    fun requestZipRestorePreview(uri: Uri, displayName: String) {
+        if (_isPreparingRestorePreview.value) return
+        viewModelScope.launch {
+            _isPreparingRestorePreview.value = true
+            val lCtx = loc()
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.use { input ->
+                        backupRepository.previewZipRestore(input, displayName).getOrThrow()
+                    } ?: error(lCtx.getString(R.string.settings_vm_read_zip_error))
+                }
+            }
+            _isPreparingRestorePreview.value = false
+            result.fold(
+                onSuccess = { preview ->
+                    _restorePreviewState.value = RestoreDiffPreviewState(
+                        target = PendingRestoreTarget.Zip(uri),
+                        preview = preview
+                    )
+                },
+                onFailure = { err ->
+                    _feedbackMessage.emit(
+                        lCtx.getString(
+                            R.string.settings_vm_import_zip_err,
+                            err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                        )
+                    )
+                }
+            )
+        }
+    }
+
+    fun dismissRestorePreview() {
+        _restorePreviewState.value = null
+    }
+
+    fun confirmPendingRestore() {
+        val pending = _restorePreviewState.value ?: return
+        _restorePreviewState.value = null
+        when (val t = pending.target) {
+            is PendingRestoreTarget.Drive -> restoreFromDriveBackup(t.backupFileId)
+            is PendingRestoreTarget.Zip -> importZipFromUri(t.uri)
+        }
     }
 
     fun restoreFromDriveBackup(backupFileId: String) {

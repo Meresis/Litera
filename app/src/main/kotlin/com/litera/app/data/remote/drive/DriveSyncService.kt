@@ -16,6 +16,8 @@ import com.litera.app.data.local.SagaDao
 import com.litera.app.data.remote.CoverDownloadManager
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.DriveBackupFileInfo
+import com.litera.app.domain.util.BackupDiffAnalyzer
+import com.litera.app.domain.util.BackupRestorePreview
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -290,6 +292,70 @@ class DriveSyncService @Inject constructor(
         // pour préserver l'historique multi-instantanés et multi-appareils.
         DriveCoverSyncSummary(uploadedCount = uploadedCount, deletedCount = 0, failedCount = failedCount)
     }
+
+    suspend fun previewDriveBackup(backupFileId: String? = null): Result<BackupRestorePreview> =
+        withContext(Dispatchers.IO) {
+            try {
+                val ctx = context.localizedContext()
+                val preview = withValidAuth(
+                    notConnectedMessage = ctx.getString(R.string.drive_connect_first)
+                ) { auth ->
+                    val rootId = getOrCreateUserRootFolderId(auth)
+                    val rootFiles = listAllFiles(
+                        auth = auth,
+                        query = "'$rootId' in parents and trashed = false",
+                        pageSize = 1000
+                    )
+                    val backupsFolder = rootFiles.firstOrNull { it.name == BACKUPS_FOLDER_NAME }
+                    val backupFolderFiles = if (backupsFolder != null) {
+                        listAllFiles(
+                            auth = auth,
+                            query = "'${backupsFolder.id}' in parents and trashed = false",
+                            pageSize = 1000
+                        )
+                    } else {
+                        emptyList()
+                    }
+                    val candidates = sortDriveBackupCandidates(backupFolderFiles, rootFiles)
+                    val chosen = if (backupFileId != null) {
+                        candidates.firstOrNull { it.id == backupFileId }
+                    } else {
+                        candidates.firstOrNull { !it.isLikelyEmpty } ?: candidates.firstOrNull()
+                    }
+
+                    val bundle: LiteraBackupBundle = if (backupFileId != null) {
+                        val json = driveApi.downloadFile(authHeader = auth, fileId = backupFileId).string()
+                        val parsedBundle = BackupSerializer.fromJsonBundle(json)
+                        if (parsedBundle.books.isEmpty()) {
+                            throw IllegalStateException(ctx.getString(R.string.drive_backup_empty_books))
+                        }
+                        parsedBundle
+                    } else {
+                        if (candidates.isEmpty()) {
+                            throw IllegalStateException(ctx.getString(R.string.drive_backup_not_found))
+                        }
+                        selectAndDownloadNonEmptyBundle(candidates) { id ->
+                            driveApi.downloadFile(authHeader = auth, fileId = id).string()
+                        }?.second
+                            ?: throw IllegalStateException(ctx.getString(R.string.drive_backup_no_valid_books))
+                    }
+
+                    val currentBooks = bookDao.getAllBooksOnce().map { it.toDomain() }
+                    BackupDiffAnalyzer.computePreview(
+                        currentBooks = currentBooks,
+                        incomingBooks = bundle.books,
+                        incomingSagaCount = bundle.sagas.size,
+                        sourceLabel = chosen?.name ?: BackupWorker.MASTER_FILE_NAME,
+                        replaceExisting = true
+                    )
+                }
+                Result.success(preview)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                Result.failure(t)
+            }
+        }
 
     suspend fun restoreLibraryAndCoversFromDrive(backupFileId: String? = null): Result<Int> =
         withContext(Dispatchers.IO) {

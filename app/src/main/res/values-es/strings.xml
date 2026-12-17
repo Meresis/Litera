@@ -1116,4 +1116,48 @@
         <item>Deduplicación MD5 y descargas limitadas en Google Drive, junto con coincidencia O(1) y sincronización diferencial en Audiobookshelf</item>
         <item>Fluidez e integridad de Room: proyecciones SQL para contadores y filtros, flujos optimizados y esquema Room v9 exportado con pruebas de migración</item>
     </string-array>
+    <string name="health_screen_title">Salud del catálogo</string>
+    <string name="health_filter_all">Todo</string>
+    <string name="health_filter_duplicates">Duplicados (%1$d)</string>
+    <string name="health_filter_covers">Portadas (%1$d)</string>
+    <string name="health_filter_metadata">Metadatos (%1$d)</string>
+    <string name="health_all_clean_title">Tu biblioteca está impecable</string>
+    <string name="health_all_clean_body">No se detectaron duplicados ni campos clave vacíos en tu colección.</string>
+    <string name="health_section_duplicates">Posibles duplicados (%1$d)</string>
+    <string name="health_section_missing_covers">Sin portada (%1$d)</string>
+    <string name="health_section_missing_synopsis">Sin sinopsis (%1$d)</string>
+    <string name="health_section_missing_genres">Sin géneros (%1$d)</string>
+    <string name="health_section_missing_identifiers">Sin ISBN / ASIN (%1$d)</string>
+    <string name="health_section_missing_prices">Sin precios (%1$d)</string>
+    <string name="health_score_title">Índice de calidad del catálogo</string>
+    <string name="health_score_sub">%1$d libros en propiedad analizados</string>
+    <string name="health_dup_reason_isbn">ISBN-13 duplicado</string>
+    <string name="health_dup_reason_asin">ASIN duplicado</string>
+    <string name="health_dup_reason_title_author">Título y autor coincidentes</string>
+    <string name="health_more_items">+%1$d elementos más</string>
+    <string name="settings_library_health_title">Centro de salud del catálogo</string>
+    <string name="settings_library_health_sub">Detectar duplicados, portadas ausentes y fichas incompletas</string>
+    <string name="restore_diff_analyzing_title">Analizando copia de seguridad…</string>
+    <string name="restore_diff_analyzing_body">Comparando los libros entrantes con tu catálogo local.</string>
+    <string name="restore_diff_title">Vista previa de restauración</string>
+    <string name="restore_diff_source">Origen: %1$s</string>
+    <string name="restore_diff_counts">Catálogo local: %1$d libros • Copia: %2$d libros</string>
+    <string name="restore_diff_added">+%1$d libro(s) nuevo(s) por añadir</string>
+    <string name="restore_diff_updated">~%1$d libro(s) existente(s) actualizado(s)</string>
+    <string name="restore_diff_unchanged">=%1$d libro(s) sin cambios</string>
+    <string name="restore_diff_removed">-%1$d libro(s) local(es) eliminado(s) al reemplazar</string>
+    <string name="restore_diff_sample_added">Altas: %1$s</string>
+    <string name="restore_diff_sample_removed">Bajas: %1$s</string>
+    <string name="restore_diff_confirm_btn">Confirmar restauración</string>
+    <string name="library_save_filter_btn">Guardar esta vista</string>
+    <string name="library_save_filter_dialog_title">Guardar vista de filtros</string>
+    <string name="library_save_filter_name_label">Nombre de la vista</string>
+    <string name="library_save_filter_name_hint">ej. Ciencia ficción pendiente</string>
+    <string name="library_delete_saved_filter_cd">Eliminar vista guardada %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>Nuevo Centro de salud del catálogo: índice de calidad, detección de duplicados (ISBN, ASIN, título/autor) y acceso directo a fichas incompletas</item>
+        <item>Vista previa comparativa (diff) antes de restaurar desde Google Drive o ZIP con detalle de altas, cambios y bajas</item>
+        <item>Vistas guardadas en Biblioteca: guarda combinaciones personalizadas de filtros y ordenación para acceso rápido</item>
+        <item>Integración continua con GitHub Actions (Lint, pruebas unitarias y compilación de pruebas) y documentación completa en README.md</item>
+    </string-array>
 </resources>

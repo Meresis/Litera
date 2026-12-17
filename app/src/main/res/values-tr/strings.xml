@@ -1094,4 +1094,48 @@
         <item>Google Drive MD5 kapak tekilleştirme ve sınırlı güvenli indirmeler; Audiobookshelf O(1) dizinleme ve fark senkronizasyonu</item>
         <item>Ölçeklenebilirlik ve Room bütünlüğü: sayaç/filtreler için SQL projeksiyonları, yaşam döngüsü uyumlu akışlar ve dışa aktarılan Room v9 şema testleri</item>
     </string-array>
+    <string name="health_screen_title">Katalog Sağlığı</string>
+    <string name="health_filter_all">Tümü</string>
+    <string name="health_filter_duplicates">Yinelenenler (%1$d)</string>
+    <string name="health_filter_covers">Kapaklar (%1$d)</string>
+    <string name="health_filter_metadata">Üst Veriler (%1$d)</string>
+    <string name="health_all_clean_title">Kitaplığınız mükemmel durumda</string>
+    <string name="health_all_clean_body">Sahip olunan kitaplarınızda yinelenen kayıt veya eksik temel alan bulunmadı.</string>
+    <string name="health_section_duplicates">Olası yinelenenler (%1$d)</string>
+    <string name="health_section_missing_covers">Eksik kapaklar (%1$d)</string>
+    <string name="health_section_missing_synopsis">Eksik özetler (%1$d)</string>
+    <string name="health_section_missing_genres">Eksik türler (%1$d)</string>
+    <string name="health_section_missing_identifiers">Eksik ISBN / ASIN (%1$d)</string>
+    <string name="health_section_missing_prices">Eksik fiyatlar (%1$d)</string>
+    <string name="health_score_title">Katalog kalite puanı</string>
+    <string name="health_score_sub">%1$d sahip olunan kitap incelendi</string>
+    <string name="health_dup_reason_isbn">Yinelenen ISBN-13</string>
+    <string name="health_dup_reason_asin">Yinelenen ASIN</string>
+    <string name="health_dup_reason_title_author">Eşleşen başlık ve yazar</string>
+    <string name="health_more_items">+%1$d öğe daha</string>
+    <string name="settings_library_health_title">Katalog Sağlık Merkezi</string>
+    <string name="settings_library_health_sub">Yinelenenleri, eksik kapakları ve yarım kayıtları bulun</string>
+    <string name="restore_diff_analyzing_title">Yedek analiz ediliyor…</string>
+    <string name="restore_diff_analyzing_body">Gelen kitaplar yerel kitaplığınızla karşılaştırılıyor.</string>
+    <string name="restore_diff_title">Geri yükleme önizlemesi</string>
+    <string name="restore_diff_source">Kaynak: %1$s</string>
+    <string name="restore_diff_counts">Yerel katalog: %1$d kitap • Yedek: %2$d kitap</string>
+    <string name="restore_diff_added">+%1$d yeni kitap eklenecek</string>
+    <string name="restore_diff_updated">~%1$d mevcut kitap güncellenecek</string>
+    <string name="restore_diff_unchanged">=%1$d kitap değişmeyecek</string>
+    <string name="restore_diff_removed">-%1$d yerel kitap değiştirme sırasında kaldırılacak</string>
+    <string name="restore_diff_sample_added">Eklenecekler: %1$s</string>
+    <string name="restore_diff_sample_removed">Kaldırılacaklar: %1$s</string>
+    <string name="restore_diff_confirm_btn">Geri yüklemeyi onayla</string>
+    <string name="library_save_filter_btn">Bu görünümü kaydet</string>
+    <string name="library_save_filter_dialog_title">Filtre görünümünü kaydet</string>
+    <string name="library_save_filter_name_label">Görünüm adı</string>
+    <string name="library_save_filter_name_hint">örn. Okunmamış Bilim Kurgu</string>
+    <string name="library_delete_saved_filter_cd">Kayıtlı görünümü sil %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>Yeni Katalog Sağlık Merkezi: bütünlük puanı, yinelenen kaydı bulma (ISBN, ASIN, başlık/yazar) ve eksik alanlara tek dokunuşla erişim</item>
+        <item>Google Drive ve ZIP geri yüklemeleri öncesi ekleme, güncelleme ve kaldırmaları gösteren karşılaştırmalı önizleme</item>
+        <item>Kayıtlı kitaplık görünümleri: özel filtre ve sıralama kombinasyonlarını kaydedip anında uygulayın</item>
+        <item>GitHub Actions CI iş akışı (Lint, birim testleri ve test derleme) ve eksiksiz README.md belgesi</item>
+    </string-array>
 </resources>

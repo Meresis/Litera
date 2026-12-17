@@ -1072,4 +1072,48 @@
         <item>Google Drive 封面 MD5 校验去重与受限安全下载，以及 Audiobookshelf O(1) 索引和增量差异同步</item>
         <item>性能与 Room 架构完善：统计与筛选改用 SQL 直接投影、优化流生命周期，并导出测试 Room v9 数据库架构</item>
     </string-array>
+    <string name="health_screen_title">书库健康状态</string>
+    <string name="health_filter_all">全部</string>
+    <string name="health_filter_duplicates">重复项 (%1$d)</string>
+    <string name="health_filter_covers">缺封面 (%1$d)</string>
+    <string name="health_filter_metadata">元数据 (%1$d)</string>
+    <string name="health_all_clean_title">你的藏书状态极佳</string>
+    <string name="health_all_clean_body">在现有藏书中未检测到重复条目或缺失的关键字段。</string>
+    <string name="health_section_duplicates">疑似重复书籍 (%1$d)</string>
+    <string name="health_section_missing_covers">缺少封面 (%1$d)</string>
+    <string name="health_section_missing_synopsis">缺少简介 (%1$d)</string>
+    <string name="health_section_missing_genres">缺少分类 (%1$d)</string>
+    <string name="health_section_missing_identifiers">缺少 ISBN / ASIN (%1$d)</string>
+    <string name="health_section_missing_prices">缺少价格 (%1$d)</string>
+    <string name="health_score_title">书库完整度评分</string>
+    <string name="health_score_sub">已分析 %1$d 本藏书</string>
+    <string name="health_dup_reason_isbn">ISBN-13 重复</string>
+    <string name="health_dup_reason_asin">ASIN 重复</string>
+    <string name="health_dup_reason_title_author">书名与作者相同</string>
+    <string name="health_more_items">另有 %1$d 项</string>
+    <string name="settings_library_health_title">书库健康中心</string>
+    <string name="settings_library_health_sub">检查重复书籍、缺失封面和待完善的条目</string>
+    <string name="restore_diff_analyzing_title">正在分析备份…</string>
+    <string name="restore_diff_analyzing_body">正在将备份数据与本地书库进行对比。</string>
+    <string name="restore_diff_title">恢复差异预览</string>
+    <string name="restore_diff_source">来源：%1$s</string>
+    <string name="restore_diff_counts">本地书库：%1$d 本 • 备份包含：%2$d 本</string>
+    <string name="restore_diff_added">+%1$d 本待新增书籍</string>
+    <string name="restore_diff_updated">~%1$d 本已存在书籍将被更新</string>
+    <string name="restore_diff_unchanged">=%1$d 本保持不变</string>
+    <string name="restore_diff_removed">-%1$d 本本地书籍将在覆盖后移除</string>
+    <string name="restore_diff_sample_added">新增示例：%1$s</string>
+    <string name="restore_diff_sample_removed">移除示例：%1$s</string>
+    <string name="restore_diff_confirm_btn">确认恢复</string>
+    <string name="library_save_filter_btn">保存此视图</string>
+    <string name="library_save_filter_dialog_title">保存当前筛选视图</string>
+    <string name="library_save_filter_name_label">视图名称</string>
+    <string name="library_save_filter_name_hint">例如：未读科幻</string>
+    <string name="library_delete_saved_filter_cd">删除已保存视图 %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>新增书库健康中心：完整度评分、重复检测（ISBN、ASIN、书名与作者）及一键跳转完善资料</item>
+        <item>Google Drive 与 ZIP 恢复前差异预览：修改数据库前先查看新增、更新与移除统计</item>
+        <item>已保存的书库视图：收藏常用筛选与排序组合以便快速切换</item>
+        <item>新增 GitHub Actions CI 自动检查工作流及完整的 README.md 项目文档</item>
+    </string-array>
 </resources>

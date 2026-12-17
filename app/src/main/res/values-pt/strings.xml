@@ -1116,4 +1116,48 @@
         <item>Deduplicação MD5 e transferências limitadas no Google Drive, mais indexação O(1) e sincronização diferencial no Audiobookshelf</item>
         <item>Desempenho e integridade Room: projeções SQL diretas para contadores/filtros, fluxos otimizados e esquema Room v9 exportado com testes</item>
     </string-array>
+    <string name="health_screen_title">Saúde do catálogo</string>
+    <string name="health_filter_all">Todos</string>
+    <string name="health_filter_duplicates">Duplicados (%1$d)</string>
+    <string name="health_filter_covers">Capas (%1$d)</string>
+    <string name="health_filter_metadata">Metadados (%1$d)</string>
+    <string name="health_all_clean_title">A sua biblioteca está impecável</string>
+    <string name="health_all_clean_body">Sem duplicados nem campos essenciais em falta na sua coleção.</string>
+    <string name="health_section_duplicates">Possíveis duplicados (%1$d)</string>
+    <string name="health_section_missing_covers">Sem capa (%1$d)</string>
+    <string name="health_section_missing_synopsis">Sem sinopse (%1$d)</string>
+    <string name="health_section_missing_genres">Sem géneros (%1$d)</string>
+    <string name="health_section_missing_identifiers">Sem ISBN / ASIN (%1$d)</string>
+    <string name="health_section_missing_prices">Sem preços (%1$d)</string>
+    <string name="health_score_title">Índice de qualidade do catálogo</string>
+    <string name="health_score_sub">%1$d livros na coleção analisados</string>
+    <string name="health_dup_reason_isbn">ISBN-13 duplicado</string>
+    <string name="health_dup_reason_asin">ASIN duplicado</string>
+    <string name="health_dup_reason_title_author">Mesmo título e autor</string>
+    <string name="health_more_items">+%1$d itens adicionais</string>
+    <string name="settings_library_health_title">Centro de saúde do catálogo</string>
+    <string name="settings_library_health_sub">Detetar duplicados, capas em falta e fichas incompletas</string>
+    <string name="restore_diff_analyzing_title">A analisar cópia de segurança…</string>
+    <string name="restore_diff_analyzing_body">A comparar os livros recebidos com o catálogo local.</string>
+    <string name="restore_diff_title">Pré-visualização do restauro</string>
+    <string name="restore_diff_source">Origem: %1$s</string>
+    <string name="restore_diff_counts">Catálogo local: %1$d livros • Cópia: %2$d livros</string>
+    <string name="restore_diff_added">+%1$d livro(s) novo(s) a adicionar</string>
+    <string name="restore_diff_updated">~%1$d livro(s) existente(s) atualizado(s)</string>
+    <string name="restore_diff_unchanged">=%1$d livro(s) sem alterações</string>
+    <string name="restore_diff_removed">-%1$d livro(s) local(is) removido(s) ao substituir</string>
+    <string name="restore_diff_sample_added">Adições: %1$s</string>
+    <string name="restore_diff_sample_removed">Remoções: %1$s</string>
+    <string name="restore_diff_confirm_btn">Confirmar restauro</string>
+    <string name="library_save_filter_btn">Guardar esta vista</string>
+    <string name="library_save_filter_dialog_title">Guardar vista de filtros</string>
+    <string name="library_save_filter_name_label">Nome da vista</string>
+    <string name="library_save_filter_name_hint">ex. Ficção por ler</string>
+    <string name="library_delete_saved_filter_cd">Eliminar vista guardada %1$s</string>
+    <string-array name="changelog_v5_12">
+        <item>Novo Centro de saúde do catálogo: índice de qualidade, deteção de duplicados (ISBN, ASIN, título/autor) e acesso direto para corrigir fichas</item>
+        <item>Pré-visualização comparativa (diff) antes de restaurar do Google Drive ou ZIP com adições, atualizações e remoções</item>
+        <item>Vistas guardadas na Biblioteca: guarde combinações personalizadas de filtros e ordenação para acesso imediato</item>
+        <item>Workflow CI no GitHub Actions (Lint, testes unitários e compilação de testes) e documentação completa em README.md</item>
+    </string-array>
 </resources>

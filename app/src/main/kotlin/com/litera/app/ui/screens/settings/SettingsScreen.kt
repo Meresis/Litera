@@ -47,6 +47,7 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.ImportExport
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
@@ -144,6 +145,7 @@ private val StatusConnectedGreen = Color(0xFF2E7D32)
 @Composable
 fun SettingsScreen(
     onOpenKindleSync: () -> Unit = {},
+    onOpenLibraryHealth: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
@@ -168,6 +170,8 @@ fun SettingsScreen(
 
     val kindleConfig by viewModel.kindleConfig.collectAsStateWithLifecycle()
     val isRecalculatingResale by viewModel.isRecalculatingResale.collectAsStateWithLifecycle()
+    val restorePreviewState by viewModel.restorePreviewState.collectAsStateWithLifecycle()
+    val isPreparingRestorePreview by viewModel.isPreparingRestorePreview.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
     val activity = context.findActivity()
@@ -263,7 +267,12 @@ fun SettingsScreen(
 
     val importZipLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
-    ) { uri -> uri?.let(viewModel::importZipFromUri) }
+    ) { uri ->
+        uri?.let {
+            val label = it.lastPathSegment?.substringAfterLast('/')?.takeIf { seg -> seg.isNotBlank() } ?: "backup.zip"
+            viewModel.requestZipRestorePreview(it, label)
+        }
+    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -343,6 +352,15 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_import_export_title),
                         subtitle = stringResource(R.string.settings_import_export_sub),
                         onClick = { showImportExportSheet = true }
+                    )
+
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+
+                    SettingsActionRow(
+                        icon = Icons.Rounded.HealthAndSafety,
+                        title = stringResource(R.string.settings_library_health_title),
+                        subtitle = stringResource(R.string.settings_library_health_sub),
+                        onClick = onOpenLibraryHealth
                     )
 
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
@@ -858,7 +876,7 @@ fun SettingsScreen(
                                 .fillMaxWidth()
                                 .let { mod ->
                                     if (!backup.isLikelyEmpty) {
-                                        mod.clickable { viewModel.restoreFromDriveBackup(backup.id) }
+                                        mod.clickable { viewModel.requestDriveRestorePreview(backup.id) }
                                     } else {
                                         mod
                                     }
@@ -897,6 +915,113 @@ fun SettingsScreen(
             confirmButton = {},
             dismissButton = {
                 TextButton(onClick = viewModel::dismissDriveRestorePicker) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    if (isPreparingRestorePreview) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(R.string.restore_diff_analyzing_title)) },
+            text = {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                    Text(
+                        text = stringResource(R.string.restore_diff_analyzing_body),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            },
+            confirmButton = {}
+        )
+    }
+
+    restorePreviewState?.let { state ->
+        val preview = state.preview
+        AlertDialog(
+            onDismissRequest = viewModel::dismissRestorePreview,
+            title = { Text(stringResource(R.string.restore_diff_title)) },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.restore_diff_source, preview.sourceLabel),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.restore_diff_counts,
+                            preview.currentBookCount,
+                            preview.incomingBookCount
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    HorizontalDivider()
+                    Text(
+                        text = stringResource(R.string.restore_diff_added, preview.addedCount),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = StatusConnectedGreen
+                    )
+                    Text(
+                        text = stringResource(R.string.restore_diff_updated, preview.updatedCount),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = stringResource(R.string.restore_diff_unchanged, preview.unchangedCount),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (preview.isReplaceMode) {
+                        Text(
+                            text = stringResource(R.string.restore_diff_removed, preview.removedCount),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = if (preview.removedCount > 0) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                        )
+                    }
+                    if (preview.sampleAddedTitles.isNotEmpty()) {
+                        Text(
+                            text = stringResource(
+                                R.string.restore_diff_sample_added,
+                                preview.sampleAddedTitles.joinToString(", ")
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (preview.sampleRemovedTitles.isNotEmpty()) {
+                        Text(
+                            text = stringResource(
+                                R.string.restore_diff_sample_removed,
+                                preview.sampleRemovedTitles.joinToString(", ")
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                Button(onClick = viewModel::confirmPendingRestore) {
+                    Text(stringResource(R.string.restore_diff_confirm_btn))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismissRestorePreview) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }

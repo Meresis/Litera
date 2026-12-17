@@ -63,6 +63,7 @@ import com.litera.app.ui.screens.scanner.ScannerScreen
 import com.litera.app.ui.screens.series.SagaDetailScreen
 import com.litera.app.ui.screens.series.SeriesScreen
 import com.litera.app.ui.screens.settings.KindleSyncScreen
+import com.litera.app.ui.screens.settings.LibraryHealthScreen
 import com.litera.app.ui.screens.settings.SettingsScreen
 import com.litera.app.ui.screens.stats.StatsScreen
 import com.litera.app.ui.theme.LiteraTheme
@@ -269,7 +270,14 @@ private fun LiteraAppShell(
                 }
                 composable(TopTab.SETTINGS.route) {
                     SettingsScreen(
-                        onOpenKindleSync = { navController.navigate("kindle_sync") }
+                        onOpenKindleSync = { navController.navigate("kindle_sync") },
+                        onOpenLibraryHealth = { navController.navigate("library_health") }
+                    )
+                }
+                composable("library_health") {
+                    LibraryHealthScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpenBook = { bookId -> navController.navigate("book_detail/$bookId") }
                     )
                 }
                 composable("kindle_sync") {
