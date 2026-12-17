@@ -1113,4 +1113,17 @@
     <string-array name="changelog_v1_0">
         <item>Архитектура Offline-First на Room + FTS4 + Paging 3, сканер ISBN на CameraX + ML Kit, каскад метаданных и резервирование в Google Drive + JSON/CSV/ZIP</item>
     </string-array>
+    <string name="library_paging_error_title">Не удалось загрузить библиотеку</string>
+    <string name="library_paging_error_more">Ошибка загрузки следующих книг</string>
+    <string name="library_retry_btn">Повторить</string>
+    <string name="drive_conflict_force_btn">Перезаписать с устройства</string>
+    <string name="worker_backup_drive_conflict">Конфликт Drive: резервная копия на Google Drive изменена на другом устройстве. Откройте настройки Drive для восстановления или принудительной перезаписи.</string>
+    <string name="worker_backup_drive_drop_guard">Синхронизация с Drive приостановлена: в локальной библиотеке (%1$d) намного меньше книг, чем в последней копии (%2$d).</string>
+    <string name="abs_err_origin_changed">Адрес сервера изменён. Введите ключ API заново для нового сервера.</string>
+    <string-array name="changelog_v5_10">
+        <item>Атомарное восстановление Room в одной транзакции с автоматическим локальным снимком безопасности перед заменой</item>
+        <item>Надёжная синхронизация Google Drive: полная пагинация, защита от конфликтов и резкой потери книг, повтор при появлении сети, единая очередь и строгое отключение</item>
+        <item>Надёжность Audiobookshelf: единый UUID для обложек при первом импорте и автоисправление, привязка ключа API к серверу и пагинация по исходному числу записей</item>
+        <item>Обязательная подпись релизов официальным keystore, проверка ZIP во временной папке, пакетный поиск циклов, стабильная сортировка, кнопка повтора и исключения Auto Backup</item>
+    </string-array>
 </resources>

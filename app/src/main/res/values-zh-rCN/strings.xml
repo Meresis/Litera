@@ -1047,4 +1047,17 @@
     <string-array name="changelog_v1_0">
         <item>离线优先的 Room + FTS4 + Paging 3 架构、CameraX + ML Kit ISBN 扫描仪、多源元数据级联及 Google Drive + JSON/CSV/ZIP 备份</item>
     </string-array>
+    <string name="library_paging_error_title">无法加载书库</string>
+    <string name="library_paging_error_more">加载更多书籍时出错</string>
+    <string name="library_retry_btn">重试</string>
+    <string name="drive_conflict_force_btn">强制覆盖本地备份</string>
+    <string name="worker_backup_drive_conflict">云端硬盘冲突：Google Drive 上的备份已被其他设备修改。请打开 Drive 设置选择恢复或强制覆盖。</string>
+    <string name="worker_backup_drive_drop_guard">已暂停云端备份：本地书库（%1$d 本）明显少于上次云端备份（%2$d 本）。</string>
+    <string name="abs_err_origin_changed">服务器地址已更改。请重新输入新服务器的 API 密钥。</string>
+    <string-array name="changelog_v5_10">
+        <item>单一事务内原子化执行 Room 恢复，并在覆盖前自动创建本地安全快照</item>
+        <item>加固 Google Drive 同步：完整分页拉取、版本与数量骤降冲突拦截、联网自动重试、串行队列及严格断开机制</item>
+        <item>提升 Audiobookshelf 可靠性：修复首次导入封面 UUID 不一致并自动修复、API 密钥绑定服务器源以及按原始条数分页</item>
+        <item>强制使用正式发布密钥签名、ZIP 隔离校验导入、系列批量匹配优化、稳定排序、分页重试界面及 Android 自动备份排除规则</item>
+    </string-array>
 </resources>

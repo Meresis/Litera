@@ -621,11 +621,7 @@ fun SettingsScreen(
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
                     // Mises à jour OTA + Easter Egg 7 appuis rapides pour Diagnostic
-                    val displayVersion = if (BuildConfig.VERSION_NAME.count { it == '.' } == 1) {
-                        "${BuildConfig.VERSION_NAME}.0"
-                    } else {
-                        BuildConfig.VERSION_NAME
-                    }
+                    val displayVersion = BuildConfig.VERSION_NAME
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -708,7 +704,8 @@ fun SettingsScreen(
             locale = activeLocale,
             onConnect = { viewModel.connectGoogleDrive(activity) },
             onDisconnect = viewModel::disconnectGoogleDrive,
-            onBackupNow = viewModel::backupNow,
+            onBackupNow = { viewModel.backupNow(forceOverwrite = false) },
+            onForceBackupNow = { viewModel.backupNow(forceOverwrite = true) },
             onOpenRestorePicker = viewModel::openDriveRestorePicker,
             onDismiss = { showDriveSheet = false }
         )
@@ -1104,6 +1101,7 @@ private fun GoogleDriveBottomSheet(
     onConnect: () -> Unit,
     onDisconnect: () -> Unit,
     onBackupNow: () -> Unit,
+    onForceBackupNow: () -> Unit,
     onOpenRestorePicker: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -1191,6 +1189,32 @@ private fun GoogleDriveBottomSheet(
                         Icon(Icons.Rounded.CloudDownload, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(stringResource(R.string.drive_restore_btn))
+                    }
+                }
+            }
+
+            backupStatus.driveConflictMessage?.let { conflictMsg ->
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = conflictMsg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(onClick = onOpenRestorePicker) {
+                                Text(stringResource(R.string.drive_restore_btn))
+                            }
+                            OutlinedButton(onClick = onForceBackupNow) {
+                                Text(stringResource(R.string.drive_conflict_force_btn))
+                            }
+                        }
                     }
                 }
             }

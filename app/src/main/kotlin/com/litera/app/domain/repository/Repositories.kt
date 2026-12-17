@@ -57,7 +57,7 @@ interface BackupRepository {
     fun observeBackupStatus(): Flow<BackupStatusInfo>
     fun scheduleAppOpenBackup()
     fun scheduleIncrementalBackup()
-    fun triggerManualBackupNow()
+    fun triggerManualBackupNow(forceOverwrite: Boolean = false)
     suspend fun exportJson(): String
     suspend fun importJson(json: String, replaceExisting: Boolean = false): Int
     suspend fun exportCsv(): String

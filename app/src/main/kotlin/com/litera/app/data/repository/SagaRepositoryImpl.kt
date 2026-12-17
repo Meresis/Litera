@@ -1,11 +1,13 @@
 package com.litera.app.data.repository
 
 import android.content.Context
+import androidx.room.withTransaction
 import com.litera.app.R
 import com.litera.app.data.backup.BackupScheduler
 import com.litera.app.data.local.BookDao
 import com.litera.app.data.local.BookMappers.toDomain
 import com.litera.app.data.local.BookMappers.toEntity
+import com.litera.app.data.local.LiteraDatabase
 import com.litera.app.data.local.SagaDao
 import com.litera.app.data.local.SagaEntity
 import com.litera.app.domain.model.Book
@@ -28,23 +30,32 @@ class SagaRepositoryImpl private constructor(
     private val sagaDao: SagaDao,
     private val bookDao: BookDao,
     private val scheduleBackup: () -> Unit,
-    private val appContext: Context? = null
+    private val appContext: Context? = null,
+    private val runInTransaction: suspend (suspend () -> Any?) -> Any? = { block -> block() }
 ) : SagaRepository {
 
     @Inject
     constructor(
         @ApplicationContext context: Context,
+        database: LiteraDatabase,
         sagaDao: SagaDao,
         bookDao: BookDao,
         backupScheduler: BackupScheduler
-    ) : this(sagaDao, bookDao, { backupScheduler.scheduleIncrementalBackup() }, context)
+    ) : this(
+        sagaDao = sagaDao,
+        bookDao = bookDao,
+        scheduleBackup = { backupScheduler.scheduleIncrementalBackup() },
+        appContext = context,
+        runInTransaction = { block -> database.withTransaction { block() } }
+    )
 
     companion object {
         fun forTesting(
             sagaDao: SagaDao,
             bookDao: BookDao,
-            onBackup: () -> Unit = {}
-        ): SagaRepositoryImpl = SagaRepositoryImpl(sagaDao, bookDao, onBackup)
+            onBackup: () -> Unit = {},
+            runInTransaction: suspend (suspend () -> Any?) -> Any? = { block -> block() }
+        ): SagaRepositoryImpl = SagaRepositoryImpl(sagaDao, bookDao, onBackup, null, runInTransaction)
     }
 
     override fun observeAllSagas(): Flow<List<Saga>> =
@@ -97,77 +108,95 @@ class SagaRepositoryImpl private constructor(
     ): Saga {
         val cleanName = SagaNameNormalizer.cleanSeriesName(name).ifBlank { name.trim() }
         val key = SagaNameNormalizer.normalizeKey(cleanName)
-        val existing = sagaDao.getAllSagasOnce().firstOrNull {
-            SagaNameNormalizer.normalizeKey(it.name) == key
-        }
-        val saga = if (existing != null) {
-            val updated = existing.copy(
-                name = cleanName,
-                mediaType = mediaType.name,
-                totalExpectedVolumes = totalExpectedVolumes ?: existing.totalExpectedVolumes,
-                description = description?.takeIf { it.isNotBlank() } ?: existing.description
-            )
-            sagaDao.update(updated)
-            updated.toDomain()
-        } else {
-            val firstCover = selectedBooksWithVolumes.firstNotNullOfOrNull { (bookId, _) ->
-                bookDao.getById(bookId)?.coverUrl
+        @Suppress("UNCHECKED_CAST")
+        val saga = runInTransaction {
+            val existing = sagaDao.getAllSagasOnce().firstOrNull {
+                SagaNameNormalizer.normalizeKey(it.name) == key
             }
-            val entity = SagaEntity(
-                name = cleanName,
-                mediaType = mediaType.name,
-                totalExpectedVolumes = totalExpectedVolumes?.takeIf { it > 0 },
-                description = description?.takeIf { it.isNotBlank() },
-                coverUrl = firstCover
-            )
-            val newId = sagaDao.insert(entity)
-            entity.copy(id = newId).toDomain()
-        }
+            val created = if (existing != null) {
+                val updated = existing.copy(
+                    name = cleanName,
+                    mediaType = mediaType.name,
+                    totalExpectedVolumes = totalExpectedVolumes ?: existing.totalExpectedVolumes,
+                    description = description?.takeIf { it.isNotBlank() } ?: existing.description
+                )
+                sagaDao.update(updated)
+                updated.toDomain()
+            } else {
+                val firstCover = selectedBooksWithVolumes.firstNotNullOfOrNull { (bookId, _) ->
+                    bookDao.getById(bookId)?.coverUrl
+                }
+                val entity = SagaEntity(
+                    name = cleanName,
+                    mediaType = mediaType.name,
+                    totalExpectedVolumes = totalExpectedVolumes?.takeIf { it > 0 },
+                    description = description?.takeIf { it.isNotBlank() },
+                    coverUrl = firstCover
+                )
+                val newId = sagaDao.insert(entity)
+                entity.copy(id = newId).toDomain()
+            }
 
-        if (selectedBooksWithVolumes.isNotEmpty()) {
-            attachBooksToSaga(saga.id, selectedBooksWithVolumes)
-        } else {
-            scheduleBackup()
-        }
+            if (selectedBooksWithVolumes.isNotEmpty()) {
+                attachBooksInternal(created.id, selectedBooksWithVolumes)
+            }
+            created
+        } as Saga
+        scheduleBackup()
         return saga
     }
 
     override suspend fun updateSaga(saga: Saga): Saga {
         val cleanName = SagaNameNormalizer.cleanSeriesName(saga.name).ifBlank { saga.name.trim() }
         val key = SagaNameNormalizer.normalizeKey(cleanName)
-        val duplicateTarget = sagaDao.getAllSagasOnce().firstOrNull {
-            it.id != saga.id && SagaNameNormalizer.normalizeKey(it.name) == key
-        }
-        if (duplicateTarget != null) {
-            bookDao.reassignBooksToSaga(
-                sourceSagaId = saga.id,
-                targetSagaId = duplicateTarget.id,
-                targetSeriesName = duplicateTarget.name
-            )
-            val mergedTarget = duplicateTarget.copy(
-                totalExpectedVolumes = duplicateTarget.totalExpectedVolumes ?: saga.totalExpectedVolumes,
-                description = duplicateTarget.description?.takeIf { it.isNotBlank() } ?: saga.description,
-                coverUrl = duplicateTarget.coverUrl?.takeIf { it.isNotBlank() } ?: saga.coverUrl
-            )
-            if (mergedTarget != duplicateTarget) {
-                sagaDao.update(mergedTarget)
+        val result = runInTransaction {
+            val duplicateTarget = sagaDao.getAllSagasOnce().firstOrNull {
+                it.id != saga.id && SagaNameNormalizer.normalizeKey(it.name) == key
             }
-            sagaDao.deleteById(saga.id)
-            scheduleBackup()
-            return mergedTarget.toDomain()
-        }
-        val updatedSaga = saga.copy(name = cleanName)
-        sagaDao.update(updatedSaga.toEntity())
-        bookDao.updateSeriesNameForSaga(saga.id, cleanName)
+            if (duplicateTarget != null) {
+                bookDao.reassignBooksToSaga(
+                    sourceSagaId = saga.id,
+                    targetSagaId = duplicateTarget.id,
+                    targetSeriesName = duplicateTarget.name
+                )
+                val mergedTarget = duplicateTarget.copy(
+                    totalExpectedVolumes = duplicateTarget.totalExpectedVolumes ?: saga.totalExpectedVolumes,
+                    description = duplicateTarget.description?.takeIf { it.isNotBlank() } ?: saga.description,
+                    coverUrl = duplicateTarget.coverUrl?.takeIf { it.isNotBlank() } ?: saga.coverUrl
+                )
+                if (mergedTarget != duplicateTarget) {
+                    sagaDao.update(mergedTarget)
+                }
+                sagaDao.deleteById(saga.id)
+                mergedTarget.toDomain()
+            } else {
+                val updatedSaga = saga.copy(name = cleanName)
+                sagaDao.update(updatedSaga.toEntity())
+                bookDao.updateSeriesNameForSaga(saga.id, cleanName)
+                updatedSaga
+            }
+        } as Saga
         scheduleBackup()
-        return updatedSaga
+        return result
     }
 
     override suspend fun attachBooksToSaga(
         sagaId: Long,
         selectedBooksWithVolumes: List<Pair<String, Double?>>
     ) {
-        val saga = sagaDao.getSagaById(sagaId) ?: return
+        val changed = runInTransaction {
+            attachBooksInternal(sagaId, selectedBooksWithVolumes)
+        } as Boolean
+        if (changed) {
+            scheduleBackup()
+        }
+    }
+
+    private suspend fun attachBooksInternal(
+        sagaId: Long,
+        selectedBooksWithVolumes: List<Pair<String, Double?>>
+    ): Boolean {
+        val saga = sagaDao.getSagaById(sagaId) ?: return false
         var coverCandidate = saga.coverUrl
         for ((bookId, volume) in selectedBooksWithVolumes) {
             val book = bookDao.getById(bookId) ?: continue
@@ -180,7 +209,7 @@ class SagaRepositoryImpl private constructor(
         if (coverCandidate != saga.coverUrl && !coverCandidate.isNullOrBlank()) {
             sagaDao.update(saga.copy(coverUrl = coverCandidate))
         }
-        scheduleBackup()
+        return true
     }
 
     override suspend fun removeBookFromSaga(bookId: String) {
@@ -225,8 +254,10 @@ class SagaRepositoryImpl private constructor(
     }
 
     override suspend fun deleteSaga(sagaId: Long) {
-        bookDao.clearSagaReference(sagaId)
-        sagaDao.deleteById(sagaId)
+        runInTransaction {
+            bookDao.clearSagaReference(sagaId)
+            sagaDao.deleteById(sagaId)
+        }
         scheduleBackup()
     }
 }

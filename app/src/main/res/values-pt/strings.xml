@@ -1091,4 +1091,17 @@
     <string-array name="changelog_v1_0">
         <item>Arquitetura Offline-First Room + FTS4 + Paging 3, leitor ISBN CameraX + ML Kit, cascata de metadados e cópia no Google Drive + JSON/CSV/ZIP</item>
     </string-array>
+    <string name="library_paging_error_title">Não foi possível carregar a biblioteca</string>
+    <string name="library_paging_error_more">Erro ao carregar mais livros</string>
+    <string name="library_retry_btn">Tentar novamente</string>
+    <string name="drive_conflict_force_btn">Forçar envio local</string>
+    <string name="worker_backup_drive_conflict">Conflito no Drive: a cópia no Google Drive foi alterada noutro dispositivo. Abra as definições do Drive para restaurar ou forçar a substituição.</string>
+    <string name="worker_backup_drive_drop_guard">Envio ao Drive em pausa: a biblioteca local (%1$d livros) é muito menor que a última cópia no Drive (%2$d livros).</string>
+    <string name="abs_err_origin_changed">O endereço do servidor mudou. Introduza novamente a chave API para o novo servidor.</string>
+    <string-array name="changelog_v5_10">
+        <item>Restauro atómico no Room numa única transação com cópia local de segurança antes da substituição</item>
+        <item>Sincronização Google Drive reforçada: paginação completa, proteção contra conflitos e quedas bruscas, nova tentativa automática, fila única e desconexão estrita</item>
+        <item>Fiabilidade Audiobookshelf: UUID único de capa na primeira importação com reparação automática, chave API associada à origem e paginação pelo tamanho bruto</item>
+        <item>Assinatura obrigatória com keystore oficial, importação ZIP validada em pasta temporária, resolução em lote de sagas, ordenação estável, botão Tentar novamente e exclusões Auto Backup</item>
+    </string-array>
 </resources>

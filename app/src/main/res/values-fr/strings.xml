@@ -1091,4 +1091,17 @@
     <string-array name="changelog_v1_0">
         <item>Architecture Offline-First Room + FTS4 + Paging 3, scanner ISBN CameraX + ML Kit, cascade de métadonnées et sauvegarde Google Drive + JSON/CSV/ZIP</item>
     </string-array>
+    <string name="library_paging_error_title">Impossible de charger la bibliothèque</string>
+    <string name="library_paging_error_more">Erreur lors du chargement des livres suivants</string>
+    <string name="library_retry_btn">Réessayer</string>
+    <string name="drive_conflict_force_btn">Forcer l’envoi local</string>
+    <string name="worker_backup_drive_conflict">Conflit Drive : la sauvegarde sur Google Drive a été modifiée depuis un autre appareil. Ouvrez les réglages Drive pour restaurer ou forcer l’écrasement.</string>
+    <string name="worker_backup_drive_drop_guard">Synchro Drive suspendue : la bibliothèque locale (%1$d livres) est nettement plus petite que la dernière sauvegarde Drive (%2$d livres).</string>
+    <string name="abs_err_origin_changed">L’adresse du serveur a changé. Saisissez à nouveau la clé API pour ce nouveau serveur.</string>
+    <string-array name="changelog_v5_10">
+        <item>Restauration Room atomique dans une transaction unique avec instantané local de sécurité avant remplacement</item>
+        <item>Fiabilisation Google Drive : pagination complète, garde-fous contre les conflits de révision et les pertes massives, reprise réseau automatique, file unique et déconnexion stricte</item>
+        <item>Fiabilité Audiobookshelf : correction du double UUID de couverture à l’import et réparation auto, clé API chiffrée liée à l’origine et pagination sur taille brute</item>
+        <item>Signature release obligatoire avec le keystore officiel, import ZIP isolé et validé, suppression du N+1 sur les sagas, tris stables, bouton Réessayer et exclusions Auto Backup Android</item>
+    </string-array>
 </resources>

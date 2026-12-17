@@ -11,6 +11,7 @@ import com.google.android.gms.common.api.Scope
 import com.google.android.gms.tasks.Task
 import com.litera.app.BuildConfig
 import com.litera.app.R
+import com.litera.app.data.backup.BackupScheduler
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.domain.util.GoogleAuthErrorFormatter
 import com.litera.app.domain.util.localizedContext
@@ -33,7 +34,8 @@ sealed class DriveAuthState {
 @Singleton
 class GoogleDriveAuthManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val preferencesManager: PreferencesManager
+    private val preferencesManager: PreferencesManager,
+    private val backupScheduler: BackupScheduler
 ) {
     private val driveScope = Scope("https://www.googleapis.com/auth/drive")
 
@@ -110,6 +112,7 @@ class GoogleDriveAuthManager @Inject constructor(
     }
 
     suspend fun getValidAccessTokenSilently(): String? {
+        if (!preferencesManager.isDriveConnectedOnce()) return null
         cachedToken?.let { return it }
         return when (val state = requestAuthorization(activity = null)) {
             is DriveAuthState.Authorized -> state.accessToken
@@ -123,7 +126,9 @@ class GoogleDriveAuthManager @Inject constructor(
 
     suspend fun disconnect() {
         cachedToken = null
+        backupScheduler.cancelPendingDriveWork()
         preferencesManager.setDriveAccount(connected = false, email = null)
+        preferencesManager.clearDriveSyncMetadata()
     }
 
     private suspend fun handleAuthorizationResult(result: AuthorizationResult): DriveAuthState {

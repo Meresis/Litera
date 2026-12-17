@@ -28,7 +28,7 @@ Additionner les points correspondant aux changements réellement effectués dans
 
 ## 2. Règles techniques & trace obligatoire
 1. **`versionCode` :** Toujours incrémenté de **`+1`** à chaque build, que la version soit mineure ou majeure (ex. `30` → `31`).
-2. **`versionName` :** Suit strictement le verdict `Majeur.Mineur` et s'affiche dynamiquement à droite de **"Litera"** dans la `TopAppBar`.
+2. **`versionName` :** Suit strictement le verdict `Majeur.Mineur` (sans `.0` artificiel) et s'affiche dans *Réglages → Mises à jour*, tout en restant masqué dans l'en-tête principal des écrans grand public.
 3. **Trace obligatoire avant compilation :** Afficher systématiquement dans le résumé de fin de tâche :
    > **Calcul de versionning :** Déclencheur auto : Oui/Non | Score : X pts (détail) → **Version MINEURE/MAJEURE : `vA.B` → `vC.D`**
 

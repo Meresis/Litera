@@ -13,14 +13,16 @@ object BackupRestoreHelper {
         sagaDao: SagaDao,
         bookDao: BookDao,
         bundle: LiteraBackupBundle,
-        replaceExisting: Boolean
+        replaceExisting: Boolean,
+        runInTransaction: suspend (suspend () -> List<Book>) -> List<Book> = { block -> block() }
     ): List<Book> {
         if (bundle.books.isEmpty()) return emptyList()
 
-        if (replaceExisting) {
-            bookDao.deleteAll()
-            sagaDao.deleteAll()
-        }
+        return runInTransaction {
+            if (replaceExisting) {
+                bookDao.deleteAll()
+                sagaDao.deleteAll()
+            }
 
         val existingSagas = sagaDao.getAllSagasOnce().toMutableList()
         val oldToNewSagaId = mutableMapOf<Long, Long>()
@@ -80,6 +82,7 @@ object BackupRestoreHelper {
         }
 
         bookDao.upsertAll(resolvedBooks.map { it.toEntity() })
-        return resolvedBooks
+        resolvedBooks
+        }
     }
 }

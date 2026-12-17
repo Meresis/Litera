@@ -1069,4 +1069,17 @@
     <string-array name="changelog_v1_0">
         <item>Çevrimdışı öncelikli Room + FTS4 + Paging 3 mimarisi, CameraX + ML Kit ISBN tarayıcı, meta veri zinciri ve Google Drive + JSON/CSV/ZIP yedekleme</item>
     </string-array>
+    <string name="library_paging_error_title">Kitaplık yüklenemedi</string>
+    <string name="library_paging_error_more">Ek kitaplar yüklenirken hata oluştu</string>
+    <string name="library_retry_btn">Yeniden dene</string>
+    <string name="drive_conflict_force_btn">Yerel yedeği zorla</string>
+    <string name="worker_backup_drive_conflict">Drive çakışması: Google Drive üzerindeki yedek başka bir cihazda değiştirilmiş. Geri yüklemek veya üzerine yazmayı zorlamak için Drive ayarlarını açın.</string>
+    <string name="worker_backup_drive_drop_guard">Drive yedeklemesi duraklatıldı: yerel kitaplık (%1$d kitap) son Drive yedeğinden (%2$d kitap) belirgin şekilde küçük.</string>
+    <string name="abs_err_origin_changed">Sunucu adresi değişti. Lütfen yeni sunucu için API anahtarını yeniden girin.</string>
+    <string-array name="changelog_v5_10">
+        <item>Tek işlem içinde atomik Room geri yükleme ve üzerine yazma öncesi otomatik yerel güvenlik anlık görüntüsü</item>
+        <item>Güçlendirilmiş Google Drive eşitlemesi: tam sayfalama, sürüm ve kitap kaybı koruması, otomatik ağ yeniden denemesi, sıralı kuyruk ve kesin bağlantı kesme</item>
+        <item>Audiobookshelf güvenilirliği: ilk içe aktarmada kapak UUID uyuşmazlığı düzeltmesi ve otomatik onarım, sunucuya bağlı API anahtarı ve ham sayfa sayımı</item>
+        <item>Zorunlu resmi sürüm keystore imzası, doğrulanmış geçici ZIP içe aktarma, toplu seri eşleştirme optimizasyonu, kararlı sıralama, yeniden deneme arayüzü ve Android Auto Backup hariç tutmaları</item>
+    </string-array>
 </resources>

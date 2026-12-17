@@ -40,5 +40,6 @@ data class AbsLibraryItemsPage(
     val results: List<AbsLibraryItem> = emptyList(),
     val total: Int = 0,
     val limit: Int = 100,
-    val page: Int = 0
+    val page: Int = 0,
+    val rawResultsCount: Int = results.size
 )

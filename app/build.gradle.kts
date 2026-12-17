@@ -33,8 +33,8 @@ android {
         applicationId = "com.litera.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 67
-        versionName = "5.9"
+        versionCode = 68
+        versionName = "5.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DRIVE_FOLDER_ID", "\"$driveFolderId\"")
@@ -55,12 +55,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            val relFile = signingConfigs.getByName("release").storeFile
-            signingConfig = if (relFile != null && relFile.exists() && keystoreProps.isNotEmpty()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -180,62 +175,20 @@ tasks.register("exportVersionedApk") {
     }
 }
 
-tasks.register("uploadApkToDrive") {
-    group = "litera"
-    description = "Upload Litera_v<versionName>.apk vers le dossier Google Drive configuré"
-    dependsOn("exportVersionedApk")
-    doLast {
-        val vName = android.defaultConfig.versionName ?: "1.0"
-        val apkFile = rootProject.file("dist/Litera_v${vName}.apk")
-        if (!apkFile.exists()) {
-            throw GradleException("APK introuvable : ${apkFile.absolutePath}")
-        }
-        val targetName = apkFile.name
-        val listProc = ProcessBuilder("gdrive", "readonly", "ls", driveFolderId, "--json")
-            .redirectErrorStream(true)
-            .start()
-        val listOut = listProc.inputStream.bufferedReader().readText()
-        if (listProc.waitFor() != 0) {
-            throw GradleException("Échec listing Google Drive : $listOut")
-        }
-        val existingMatch = Regex("""\"id\"\s*:\s*\"([^\"]+)\"[^}]*\"name\"\s*:\s*\"${Regex.escape(targetName)}\"""")
-            .find(listOut)
-            ?: Regex("""\"name\"\s*:\s*\"${Regex.escape(targetName)}\"[^}]*\"id\"\s*:\s*\"([^\"]+)\"""")
-                .find(listOut)
-
-        val cmd = if (existingMatch != null) {
-            val fileId = existingMatch.groupValues[1]
-            listOf("gdrive", "mutate", "update", fileId, apkFile.absolutePath)
-        } else {
-            listOf("gdrive", "mutate", "upload", apkFile.absolutePath, "--parent", driveFolderId)
-        }
-        val upProc = ProcessBuilder(cmd).redirectErrorStream(true).start()
-        val upOut = upProc.inputStream.bufferedReader().readText()
-        if (upProc.waitFor() != 0) {
-            throw GradleException("Échec upload Google Drive : $upOut")
-        }
-        println("Upload Google Drive réussi : $upOut")
-
-        // Suppression automatique des anciens APK (Litera_v*.apk) dans le dossier Drive
-        val oldApkPattern = Regex("""\"id\"\s*:\s*\"([^\"]+)\"[^}]*\"name\"\s*:\s*\"(Litera_v[^\"]+\.apk)\"""")
-        val oldApkPatternAlt = Regex("""\"name\"\s*:\s*\"(Litera_v[^\"]+\.apk)\"[^}]*\"id\"\s*:\s*\"([^\"]+)\"""")
-        val oldIds = mutableListOf<Pair<String, String>>()
-        oldApkPattern.findAll(listOut).forEach { m ->
-            if (m.groupValues[2] != targetName) oldIds.add(m.groupValues[1] to m.groupValues[2])
-        }
-        oldApkPatternAlt.findAll(listOut).forEach { m ->
-            if (m.groupValues[1] != targetName) oldIds.add(m.groupValues[2] to m.groupValues[1])
-        }
-        oldIds.distinctBy { it.first }.forEach { (oldId, oldName) ->
-            val trashProc = ProcessBuilder("gdrive", "mutate", "trash", oldId)
-                .redirectErrorStream(true)
-                .start()
-            val trashOut = trashProc.inputStream.bufferedReader().readText()
-            if (trashProc.waitFor() == 0) {
-                println("Ancien APK supprimé sur Drive : $oldName ($oldId)")
-            } else {
-                println("Avertissement suppression $oldName : $trashOut")
-            }
+tasks.matching {
+    it.name.contains("Release") &&
+        (it.name.startsWith("assemble") || it.name.startsWith("package") || it.name.startsWith("validateSigning"))
+}.configureEach {
+    doFirst {
+        val relFile = android.signingConfigs.getByName("release").storeFile
+        val hasStorePassword = keystoreProps.getProperty("storePassword", "").isNotBlank()
+        val hasKeyAlias = keystoreProps.getProperty("keyAlias", "").isNotBlank()
+        val hasKeyPassword = keystoreProps.getProperty("keyPassword", "").isNotBlank()
+        if (relFile == null || !relFile.exists() || !hasStorePassword || !hasKeyAlias || !hasKeyPassword) {
+            throw GradleException(
+                "Build release refusé : keystore.properties ou le keystore officiel (${relFile?.path}) est absent ou incomplet. " +
+                    "Aucune signature debug de secours n'est autorisée en release."
+            )
         }
     }
 }

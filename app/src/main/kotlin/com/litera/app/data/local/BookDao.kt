@@ -76,6 +76,6 @@ interface BookDao {
     @Query("UPDATE books SET sagaId = :targetSagaId, seriesName = :targetSeriesName WHERE sagaId = :sourceSagaId")
     suspend fun reassignBooksToSaga(sourceSagaId: Long, targetSagaId: Long, targetSeriesName: String)
 
-    @Query("UPDATE books SET sagaId = NULL, seriesName = NULL WHERE sagaId = :sagaId")
+    @Query("UPDATE books SET sagaId = NULL, seriesName = NULL, seriesVolume = NULL WHERE sagaId = :sagaId")
     suspend fun clearSagaReference(sagaId: Long)
 }

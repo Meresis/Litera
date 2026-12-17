@@ -1,6 +1,7 @@
 package com.litera.app.data.remote.drive
 
 import android.content.Context
+import androidx.room.withTransaction
 import com.litera.app.R
 import com.litera.app.data.backup.BackupRestoreHelper
 import com.litera.app.domain.util.localizedContext
@@ -8,6 +9,8 @@ import com.litera.app.data.backup.BackupSerializer
 import com.litera.app.data.backup.BackupWorker
 import com.litera.app.data.backup.LiteraBackupBundle
 import com.litera.app.data.local.BookDao
+import com.litera.app.data.local.BookMappers.toDomain
+import com.litera.app.data.local.LiteraDatabase
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.local.SagaDao
 import com.litera.app.data.remote.CoverDownloadManager
@@ -16,12 +19,15 @@ import com.litera.app.domain.model.DriveBackupFileInfo
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.HttpException
 import java.io.File
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -41,6 +47,7 @@ data class DriveCoverSyncSummary(
 @Singleton
 class DriveSyncService @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val database: LiteraDatabase,
     private val driveApi: GoogleDriveApi,
     private val driveAuthManager: GoogleDriveAuthManager,
     private val bookDao: BookDao,
@@ -65,13 +72,28 @@ class DriveSyncService @Inject constructor(
         }
     }
 
-    suspend fun getOrCreateUserRootFolderId(auth: String): String {
-        val query = buildUserRootFolderQuery()
-        val existing = driveApi.listFiles(
+    suspend fun listAllFiles(
+        auth: String,
+        query: String,
+        orderBy: String = "modifiedTime desc",
+        pageSize: Int = 1000
+    ): List<DriveFileItem> = collectPaginatedFiles { pageToken ->
+        driveApi.listFiles(
             authHeader = auth,
             query = query,
-            pageSize = 10
-        ).files.orEmpty().firstOrNull { it.name == USER_ROOT_FOLDER_NAME }
+            orderBy = orderBy,
+            pageSize = pageSize,
+            pageToken = pageToken
+        )
+    }
+
+    suspend fun getOrCreateUserRootFolderId(auth: String): String {
+        val query = buildUserRootFolderQuery()
+        val existing = listAllFiles(
+            auth = auth,
+            query = query,
+            pageSize = 50
+        ).firstOrNull { it.name == USER_ROOT_FOLDER_NAME }
 
         val folderId = existing?.id
             ?: createFolder(auth, parentId = "root", name = USER_ROOT_FOLDER_NAME).id
@@ -83,20 +105,20 @@ class DriveSyncService @Inject constructor(
         try {
             val result = withValidAuth { auth ->
                 val rootId = getOrCreateUserRootFolderId(auth)
-                val rootItems = driveApi.listFiles(
-                    authHeader = auth,
+                val rootItems = listAllFiles(
+                    auth = auth,
                     query = "'$rootId' in parents and trashed = false",
-                    pageSize = 100
-                ).files.orEmpty()
+                    pageSize = 1000
+                )
 
                 val coversFolderId = getOrCreateCoversFolderId(auth, rootId, rootItems)
                 val backupsFolderId = getOrCreateBackupsFolderId(auth, rootId, rootItems)
 
-                val backupItems = driveApi.listFiles(
-                    authHeader = auth,
+                val backupItems = listAllFiles(
+                    auth = auth,
                     query = "'$backupsFolderId' in parents and trashed = false",
-                    pageSize = 50
-                ).files.orEmpty()
+                    pageSize = 1000
+                )
 
                 val candidates = sortDriveBackupCandidates(backupItems, rootItems)
                 val bestCandidate = candidates.firstOrNull { !it.isLikelyEmpty } ?: candidates.firstOrNull()
@@ -123,19 +145,19 @@ class DriveSyncService @Inject constructor(
                 notConnectedMessage = context.localizedContext().getString(R.string.drive_connect_first)
             ) { auth ->
                 val rootId = getOrCreateUserRootFolderId(auth)
-                val rootFiles = driveApi.listFiles(
-                    authHeader = auth,
+                val rootFiles = listAllFiles(
+                    auth = auth,
                     query = "'$rootId' in parents and trashed = false",
-                    pageSize = 100
-                ).files.orEmpty()
+                    pageSize = 1000
+                )
 
                 val backupsFolder = rootFiles.firstOrNull { it.name == BACKUPS_FOLDER_NAME }
                 val backupFolderFiles = if (backupsFolder != null) {
-                    driveApi.listFiles(
-                        authHeader = auth,
+                    listAllFiles(
+                        auth = auth,
                         query = "'${backupsFolder.id}' in parents and trashed = false",
-                        pageSize = 50
-                    ).files.orEmpty()
+                        pageSize = 1000
+                    )
                 } else {
                     emptyList()
                 }
@@ -154,10 +176,11 @@ class DriveSyncService @Inject constructor(
         rootFolderId: String,
         existingItems: List<DriveFileItem>? = null
     ): String {
-        val items = existingItems ?: driveApi.listFiles(
-            authHeader = auth,
-            query = "'$rootFolderId' in parents and trashed = false and name = '$COVERS_FOLDER_NAME' and mimeType = 'application/vnd.google-apps.folder'"
-        ).files.orEmpty()
+        val items = existingItems ?: listAllFiles(
+            auth = auth,
+            query = "'$rootFolderId' in parents and trashed = false and name = '$COVERS_FOLDER_NAME' and mimeType = 'application/vnd.google-apps.folder'",
+            pageSize = 100
+        )
         return items.firstOrNull { it.name == COVERS_FOLDER_NAME }?.id
             ?: createFolder(auth, rootFolderId, COVERS_FOLDER_NAME).id
     }
@@ -167,10 +190,11 @@ class DriveSyncService @Inject constructor(
         rootFolderId: String,
         existingItems: List<DriveFileItem>? = null
     ): String {
-        val items = existingItems ?: driveApi.listFiles(
-            authHeader = auth,
-            query = "'$rootFolderId' in parents and trashed = false and name = '$BACKUPS_FOLDER_NAME' and mimeType = 'application/vnd.google-apps.folder'"
-        ).files.orEmpty()
+        val items = existingItems ?: listAllFiles(
+            auth = auth,
+            query = "'$rootFolderId' in parents and trashed = false and name = '$BACKUPS_FOLDER_NAME' and mimeType = 'application/vnd.google-apps.folder'",
+            pageSize = 100
+        )
         return items.firstOrNull { it.name == BACKUPS_FOLDER_NAME }?.id
             ?: createFolder(auth, rootFolderId, BACKUPS_FOLDER_NAME).id
     }
@@ -180,16 +204,16 @@ class DriveSyncService @Inject constructor(
         coversFolderId: String,
         books: List<Book>
     ): DriveCoverSyncSummary = withContext(Dispatchers.IO) {
-        val remoteFiles = driveApi.listFiles(
-            authHeader = auth,
+        val remoteFiles = listAllFiles(
+            auth = auth,
             query = "'$coversFolderId' in parents and trashed = false",
             pageSize = 1000
-        ).files.orEmpty()
+        )
         val remoteByName = remoteFiles.associateBy { it.name }
-        val activeBookIds = books.map { it.id }.toSet()
 
         var uploadedCount = 0
         for (book in books) {
+            currentCoroutineContext().ensureActive()
             val path = book.localCoverPath ?: continue
             val file = File(path)
             if (!file.exists() || file.length() <= 100L) continue
@@ -199,8 +223,8 @@ class DriveSyncService @Inject constructor(
                 continue
             }
 
-            val uploadRes = runCatching {
-                val bytes = file.readBytes()
+            val bytes = file.readBytes()
+            val uploaded = try {
                 if (existingRemote != null) {
                     driveApi.updateFileMedia(
                         authHeader = auth,
@@ -221,34 +245,18 @@ class DriveSyncService @Inject constructor(
                     )
                     driveApi.createFile(authHeader = auth, metadata = metadataPart, media = mediaPart)
                 }
+                true
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                false
             }
-            if (uploadRes.isSuccess) uploadedCount++
+            if (uploaded) uploadedCount++
         }
 
-        // Suppression des couvertures orphelines sur Google Drive (livres supprimés localement)
-        var deletedCount = 0
-        val orphanedRemote = findOrphanedRemoteCovers(remoteFiles, activeBookIds)
-        for (orphan in orphanedRemote) {
-            val delRes = runCatching {
-                driveApi.deleteFile(authHeader = auth, fileId = orphan.id)
-            }
-            if (delRes.isSuccess) deletedCount++
-        }
-
-        // Nettoyage local des couvertures orphelines
-        val coversDir = File(context.filesDir, "covers")
-        if (coversDir.exists()) {
-            coversDir.listFiles { file ->
-                file.isFile && file.name.endsWith(".jpg", ignoreCase = true)
-            }?.forEach { localFile ->
-                val bookId = localFile.name.substring(0, localFile.name.length - 4)
-                if (bookId !in activeBookIds) {
-                    localFile.delete()
-                }
-            }
-        }
-
-        DriveCoverSyncSummary(uploadedCount = uploadedCount, deletedCount = deletedCount)
+        // D03 : Aucune suppression automatique des couvertures distantes ou locales lors de la sauvegarde
+        // pour préserver l'historique multi-instantanés et multi-appareils.
+        DriveCoverSyncSummary(uploadedCount = uploadedCount, deletedCount = 0)
     }
 
     suspend fun restoreLibraryAndCoversFromDrive(backupFileId: String? = null): Result<Int> =
@@ -259,19 +267,19 @@ class DriveSyncService @Inject constructor(
                     notConnectedMessage = ctx.getString(R.string.drive_connect_first)
                 ) { auth ->
                     val rootId = getOrCreateUserRootFolderId(auth)
-                    val rootFiles = driveApi.listFiles(
-                        authHeader = auth,
+                    val rootFiles = listAllFiles(
+                        auth = auth,
                         query = "'$rootId' in parents and trashed = false",
-                        pageSize = 100
-                    ).files.orEmpty()
+                        pageSize = 1000
+                    )
 
                     val backupsFolder = rootFiles.firstOrNull { it.name == BACKUPS_FOLDER_NAME }
                     val backupFolderFiles = if (backupsFolder != null) {
-                        driveApi.listFiles(
-                            authHeader = auth,
+                        listAllFiles(
+                            auth = auth,
                             query = "'${backupsFolder.id}' in parents and trashed = false",
-                            pageSize = 50
-                        ).files.orEmpty()
+                            pageSize = 1000
+                        )
                     } else {
                         emptyList()
                     }
@@ -305,33 +313,57 @@ class DriveSyncService @Inject constructor(
                         book.copy(localCoverPath = validLocal)
                     }
 
-                    // Remplacement atomique sagas + livres uniquement après validation réussie
+                    // Instantané local de sécurité avant tout remplacement destructif
+                    val existingLocalBooks = bookDao.getAllBooksOnce().map { it.toDomain() }
+                    if (existingLocalBooks.isNotEmpty()) {
+                        val existingLocalSagas = sagaDao.getAllSagasOnce().map { it.toDomain() }
+                        val safetyJson = BackupSerializer.toJson(existingLocalBooks, pretty = false, sagas = existingLocalSagas)
+                        val safetyFile = File(File(context.filesDir, "backups"), "litera_pre_restore_safety.json")
+                        BackupSerializer.writeTextAtomically(safetyFile, safetyJson)
+                    }
+
+                    // Remplacement atomique sagas + livres dans une transaction Room unique
                     val restoredBooks = BackupRestoreHelper.restoreBundleToDatabase(
                         sagaDao = sagaDao,
                         bookDao = bookDao,
                         bundle = bundle.copy(books = sanitizedBooks),
-                        replaceExisting = true
+                        replaceExisting = true,
+                        runInTransaction = { block -> database.withTransaction { block() } }
                     )
 
                     val importedBookIds = restoredBooks.map { it.id }.toSet()
                     val coversFolder = rootFiles.firstOrNull { it.name == COVERS_FOLDER_NAME }
                     if (coversFolder != null) {
-                        val remoteCovers = driveApi.listFiles(
-                            authHeader = auth,
+                        val remoteCovers = listAllFiles(
+                            auth = auth,
                             query = "'${coversFolder.id}' in parents and trashed = false",
                             pageSize = 1000
-                        ).files.orEmpty()
+                        )
 
                         for (remoteCover in remoteCovers) {
+                            currentCoroutineContext().ensureActive()
                             if (!remoteCover.name.endsWith(".jpg", ignoreCase = true)) continue
                             val bookId = remoteCover.name.substring(0, remoteCover.name.length - 4)
                             if (bookId !in importedBookIds) continue
                             val localTarget = File(coversDir, remoteCover.name)
                             if (!localTarget.exists() || localTarget.length() <= 100L) {
-                                runCatching {
-                                    val bytes = driveApi.downloadFile(authHeader = auth, fileId = remoteCover.id).bytes()
-                                    if (bytes.size > 100) {
-                                        localTarget.writeBytes(bytes)
+                                val bytes = try {
+                                    driveApi.downloadFile(authHeader = auth, fileId = remoteCover.id).bytes()
+                                } catch (ce: CancellationException) {
+                                    throw ce
+                                } catch (_: Throwable) {
+                                    null
+                                }
+                                if (bytes != null && bytes.size > 100) {
+                                    val tmp = File(coversDir, ".${remoteCover.name}.${UUID.randomUUID()}.tmp")
+                                    try {
+                                        tmp.writeBytes(bytes)
+                                        if (!tmp.renameTo(localTarget)) {
+                                            tmp.copyTo(localTarget, overwrite = true)
+                                            tmp.delete()
+                                        }
+                                    } finally {
+                                        tmp.delete()
                                     }
                                 }
                             }
@@ -343,9 +375,10 @@ class DriveSyncService @Inject constructor(
 
                     // Récupération automatique des couvertures manquantes (ex. restaurées depuis un ancien snapshot)
                     for (book in sanitizedBooks) {
+                        currentCoroutineContext().ensureActive()
                         val localTarget = File(coversDir, "${book.id}.jpg")
                         if (!localTarget.exists() || localTarget.length() <= 100L) {
-                            val resolved = runCatching {
+                            val resolved = try {
                                 coverDownloadManager.downloadAndSaveCover(
                                     bookId = book.id,
                                     primaryUrl = book.coverUrl,
@@ -355,13 +388,25 @@ class DriveSyncService @Inject constructor(
                                     title = book.title,
                                     author = book.authors.firstOrNull()
                                 )
-                            }.getOrNull()
+                            } catch (ce: CancellationException) {
+                                throw ce
+                            } catch (_: Throwable) {
+                                null
+                            }
                             if (resolved != null) {
                                 bookDao.updateLocalCoverPath(book.id, resolved.localPath)
                             }
                         }
                     }
 
+                    val remoteMaster = (backupFolderFiles + rootFiles)
+                        .firstOrNull { it.name == BackupWorker.MASTER_FILE_NAME }
+                    preferencesManager.updateDriveSyncMetadata(
+                        masterModified = remoteMaster?.modifiedTime,
+                        bookCount = sanitizedBooks.size,
+                        isPending = false,
+                        clearConflict = true
+                    )
                     preferencesManager.updateBackupProgress(
                         isSyncing = false,
                         message = ctx.getString(R.string.drive_restore_ok, sanitizedBooks.size),
@@ -388,6 +433,34 @@ class DriveSyncService @Inject constructor(
         const val COVERS_FOLDER_NAME = "Couvertures"
         const val BACKUPS_FOLDER_NAME = "Sauvegardes"
         const val EMPTY_BACKUP_MAX_BYTES = 120L
+        private const val MAX_PAGINATION_PAGES = 200
+
+        internal suspend fun collectPaginatedFiles(
+            fetchPage: suspend (String?) -> DriveFileListResponse
+        ): List<DriveFileItem> {
+            val collected = linkedMapOf<String, DriveFileItem>()
+            val fallbackUnnamed = mutableListOf<DriveFileItem>()
+            val seenTokens = mutableSetOf<String>()
+            var nextToken: String? = null
+            var pages = 0
+
+            while (pages < MAX_PAGINATION_PAGES) {
+                currentCoroutineContext().ensureActive()
+                val response = fetchPage(nextToken)
+                response.files.orEmpty().forEach { item ->
+                    if (item.id.isNotBlank()) {
+                        collected[item.id] = item
+                    } else {
+                        fallbackUnnamed.add(item)
+                    }
+                }
+                val incomingToken = response.nextPageToken?.trim()?.takeIf { it.isNotEmpty() } ?: break
+                if (!seenTokens.add(incomingToken)) break
+                nextToken = incomingToken
+                pages++
+            }
+            return collected.values.toList() + fallbackUnnamed
+        }
 
         internal fun buildUserRootFolderQuery(): String {
             return "'root' in parents and name = '$USER_ROOT_FOLDER_NAME' " +

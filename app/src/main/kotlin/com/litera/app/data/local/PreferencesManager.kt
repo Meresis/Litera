@@ -46,6 +46,10 @@ class PreferencesManager @Inject constructor(
         val LAST_DRIVE_BACKUP_AT = longPreferencesKey("last_drive_backup_at")
         val BACKUP_STATUS_MSG = stringPreferencesKey("backup_status_msg")
         val IS_SYNCING = booleanPreferencesKey("is_syncing")
+        val DRIVE_SYNC_PENDING = booleanPreferencesKey("drive_sync_pending")
+        val LAST_KNOWN_DRIVE_MASTER_MODIFIED = stringPreferencesKey("last_known_drive_master_modified")
+        val LAST_KNOWN_DRIVE_BOOK_COUNT = intPreferencesKey("last_known_drive_book_count")
+        val DRIVE_CONFLICT_MESSAGE = stringPreferencesKey("drive_conflict_message")
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         val ABS_SERVER_URL = stringPreferencesKey("abs_server_url")
         val ABS_HAS_API_KEY = booleanPreferencesKey("abs_has_api_key")
@@ -145,7 +149,9 @@ class PreferencesManager @Inject constructor(
             lastLocalBackupAt = prefs[Keys.LAST_LOCAL_BACKUP_AT],
             lastDriveBackupAt = prefs[Keys.LAST_DRIVE_BACKUP_AT],
             lastStatusMessage = prefs[Keys.BACKUP_STATUS_MSG] ?: "",
-            isSyncing = prefs[Keys.IS_SYNCING] ?: false
+            isSyncing = prefs[Keys.IS_SYNCING] ?: false,
+            isDriveSyncPending = prefs[Keys.DRIVE_SYNC_PENDING] ?: false,
+            driveConflictMessage = prefs[Keys.DRIVE_CONFLICT_MESSAGE]
         )
     }
 
@@ -201,6 +207,55 @@ class PreferencesManager @Inject constructor(
             } else {
                 prefs.remove(Keys.USER_DRIVE_FOLDER_ID)
             }
+        }
+    }
+
+    suspend fun isDriveConnectedOnce(): Boolean {
+        return context.literaDataStore.data.map { it[Keys.DRIVE_CONNECTED] ?: false }.first()
+    }
+
+    data class DriveSyncMetadata(
+        val lastKnownMasterModified: String? = null,
+        val lastKnownBookCount: Int = 0,
+        val isSyncPending: Boolean = false,
+        val conflictMessage: String? = null
+    )
+
+    suspend fun getDriveSyncMetadata(): DriveSyncMetadata {
+        val prefs = context.literaDataStore.data.first()
+        return DriveSyncMetadata(
+            lastKnownMasterModified = prefs[Keys.LAST_KNOWN_DRIVE_MASTER_MODIFIED],
+            lastKnownBookCount = prefs[Keys.LAST_KNOWN_DRIVE_BOOK_COUNT] ?: 0,
+            isSyncPending = prefs[Keys.DRIVE_SYNC_PENDING] ?: false,
+            conflictMessage = prefs[Keys.DRIVE_CONFLICT_MESSAGE]
+        )
+    }
+
+    suspend fun updateDriveSyncMetadata(
+        masterModified: String? = null,
+        bookCount: Int? = null,
+        isPending: Boolean? = null,
+        conflictMessage: String? = null,
+        clearConflict: Boolean = false
+    ) {
+        context.literaDataStore.edit { prefs ->
+            if (masterModified != null) prefs[Keys.LAST_KNOWN_DRIVE_MASTER_MODIFIED] = masterModified
+            if (bookCount != null) prefs[Keys.LAST_KNOWN_DRIVE_BOOK_COUNT] = bookCount
+            if (isPending != null) prefs[Keys.DRIVE_SYNC_PENDING] = isPending
+            if (clearConflict) {
+                prefs.remove(Keys.DRIVE_CONFLICT_MESSAGE)
+            } else if (conflictMessage != null) {
+                prefs[Keys.DRIVE_CONFLICT_MESSAGE] = conflictMessage
+            }
+        }
+    }
+
+    suspend fun clearDriveSyncMetadata() {
+        context.literaDataStore.edit { prefs ->
+            prefs.remove(Keys.DRIVE_SYNC_PENDING)
+            prefs.remove(Keys.LAST_KNOWN_DRIVE_MASTER_MODIFIED)
+            prefs.remove(Keys.LAST_KNOWN_DRIVE_BOOK_COUNT)
+            prefs.remove(Keys.DRIVE_CONFLICT_MESSAGE)
         }
     }
 

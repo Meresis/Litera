@@ -71,13 +71,13 @@ object BookQueryBuilder {
         }
 
         val orderClause = when (sort) {
-            BookSort.DATE_ADDED_DESC -> "ORDER BY books.dateAdded DESC"
-            BookSort.TITLE_ASC -> "ORDER BY books.title COLLATE NOCASE ASC"
-            BookSort.AUTHOR_ASC -> "ORDER BY books.authorsJson COLLATE NOCASE ASC, books.title COLLATE NOCASE ASC"
-            BookSort.YEAR_DESC -> "ORDER BY COALESCE(books.publishedYear, 0) DESC, books.title COLLATE NOCASE ASC"
-            BookSort.RATING_DESC -> "ORDER BY books.rating DESC, books.dateAdded DESC"
-            BookSort.PURCHASE_PRICE_DESC -> "ORDER BY COALESCE(books.purchasePrice, 0.0) DESC"
-            BookSort.RESALE_VALUE_DESC -> "ORDER BY COALESCE(books.estimatedResalePrice, 0.0) DESC"
+            BookSort.DATE_ADDED_DESC -> "ORDER BY books.dateAdded DESC, books.id ASC"
+            BookSort.TITLE_ASC -> "ORDER BY books.title COLLATE NOCASE ASC, books.id ASC"
+            BookSort.AUTHOR_ASC -> "ORDER BY books.authorsJson COLLATE NOCASE ASC, books.title COLLATE NOCASE ASC, books.id ASC"
+            BookSort.YEAR_DESC -> "ORDER BY COALESCE(books.publishedYear, 0) DESC, books.title COLLATE NOCASE ASC, books.id ASC"
+            BookSort.RATING_DESC -> "ORDER BY books.rating DESC, books.dateAdded DESC, books.id ASC"
+            BookSort.PURCHASE_PRICE_DESC -> "ORDER BY COALESCE(books.purchasePrice, 0.0) DESC, books.id ASC"
+            BookSort.RESALE_VALUE_DESC -> "ORDER BY COALESCE(books.estimatedResalePrice, 0.0) DESC, books.id ASC"
         }
         sb.append(orderClause)
 

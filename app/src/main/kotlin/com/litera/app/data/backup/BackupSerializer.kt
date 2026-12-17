@@ -281,77 +281,124 @@ object BackupSerializer {
         }
     }
 
-    fun readZipArchive(inputStream: InputStream, coversDir: File): List<Book> {
-        coversDir.mkdirs()
-        var jsonContent: String? = null
-        val restoredCoverMap = mutableMapOf<String, String>()
-
-        ZipInputStream(BufferedInputStream(inputStream)).use { zip ->
-            var entry = zip.nextEntry
-            while (entry != null) {
-                if (!entry.isDirectory) {
-                    when {
-                        entry.name == "litera_backup.json" -> {
-                            jsonContent = zip.readBytes().toString(StandardCharsets.UTF_8)
-                        }
-                        entry.name.startsWith("covers/") -> {
-                            val fileName = File(entry.name).name
-                            if (fileName.isNotBlank()) {
-                                val target = File(coversDir, fileName)
-                                target.outputStream().use { out -> zip.copyTo(out) }
-                                restoredCoverMap[fileName] = target.absolutePath
-                            }
-                        }
-                    }
-                }
-                zip.closeEntry()
-                entry = zip.nextEntry
-            }
-        }
-
-        val books = jsonContent?.let { fromJson(it) }.orEmpty()
-        return books.map { book ->
-            val oldName = book.localCoverPath?.let { File(it).name }
-            val mappedPath = oldName?.let { restoredCoverMap[it] }
-            if (mappedPath != null) book.copy(localCoverPath = mappedPath) else book
-        }
-    }
+    fun readZipArchive(inputStream: InputStream, coversDir: File): List<Book> =
+        readZipBundle(inputStream, coversDir).books
 
     fun readZipBundle(inputStream: InputStream, coversDir: File): LiteraBackupBundle {
         coversDir.mkdirs()
+        val stagingDir = File(
+            coversDir.parentFile ?: coversDir,
+            ".litera_zip_staging_${UUID.randomUUID()}"
+        ).apply { mkdirs() }
         var jsonContent: String? = null
-        val restoredCoverMap = mutableMapOf<String, String>()
+        val stagedFiles = mutableMapOf<String, File>()
+        var totalCoverBytes = 0L
+        val maxEntryBytes = 25L * 1024L * 1024L
+        val maxTotalBytes = 250L * 1024L * 1024L
+        val maxJsonBytes = 32L * 1024L * 1024L
 
-        ZipInputStream(BufferedInputStream(inputStream)).use { zip ->
-            var entry = zip.nextEntry
-            while (entry != null) {
-                if (!entry.isDirectory) {
-                    when {
-                        entry.name == "litera_backup.json" -> {
-                            jsonContent = zip.readBytes().toString(StandardCharsets.UTF_8)
-                        }
-                        entry.name.startsWith("covers/") -> {
-                            val fileName = File(entry.name).name
-                            if (fileName.isNotBlank()) {
-                                val target = File(coversDir, fileName)
-                                target.outputStream().use { out -> zip.copyTo(out) }
-                                restoredCoverMap[fileName] = target.absolutePath
+        try {
+            ZipInputStream(BufferedInputStream(inputStream)).use { zip ->
+                var entry = zip.nextEntry
+                while (entry != null) {
+                    if (!entry.isDirectory) {
+                        when {
+                            entry.name == "litera_backup.json" -> {
+                                jsonContent = readStreamBounded(zip, maxJsonBytes).toString(StandardCharsets.UTF_8)
+                            }
+                            entry.name.startsWith("covers/") -> {
+                                val fileName = File(entry.name).name
+                                if (fileName.isNotBlank()) {
+                                    val stagedTarget = File(stagingDir, fileName)
+                                    val copied = copyStreamBounded(zip, stagedTarget, maxEntryBytes)
+                                    totalCoverBytes += copied
+                                    if (totalCoverBytes > maxTotalBytes) {
+                                        throw IllegalStateException("Archive ZIP trop volumineuse (> 250 Mo)")
+                                    }
+                                    stagedFiles[fileName] = stagedTarget
+                                }
                             }
                         }
                     }
+                    zip.closeEntry()
+                    entry = zip.nextEntry
                 }
-                zip.closeEntry()
-                entry = zip.nextEntry
+            }
+
+            val bundle = jsonContent?.let { fromJsonBundle(it) } ?: LiteraBackupBundle(emptyList(), emptyList())
+            if (bundle.books.isEmpty()) {
+                return LiteraBackupBundle(emptyList(), emptyList())
+            }
+
+            val restoredCoverMap = mutableMapOf<String, String>()
+            for ((fileName, stagedFile) in stagedFiles) {
+                val finalTarget = File(coversDir, fileName)
+                val tmpTarget = File(coversDir, ".$fileName.tmp")
+                stagedFile.copyTo(tmpTarget, overwrite = true)
+                if (!tmpTarget.renameTo(finalTarget)) {
+                    tmpTarget.copyTo(finalTarget, overwrite = true)
+                    tmpTarget.delete()
+                }
+                restoredCoverMap[fileName] = finalTarget.absolutePath
+            }
+
+            val remappedBooks = bundle.books.map { book ->
+                val oldName = book.localCoverPath?.let { File(it).name }
+                val mappedPath = oldName?.let { restoredCoverMap[it] }
+                if (mappedPath != null) book.copy(localCoverPath = mappedPath) else book
+            }
+            return bundle.copy(books = remappedBooks)
+        } finally {
+            stagingDir.deleteRecursively()
+        }
+    }
+
+    fun writeTextAtomically(target: File, content: String) {
+        target.parentFile?.mkdirs()
+        val tmp = File(target.parentFile, ".${target.name}.${UUID.randomUUID()}.tmp")
+        try {
+            tmp.writeText(content, StandardCharsets.UTF_8)
+            if (!tmp.renameTo(target)) {
+                tmp.copyTo(target, overwrite = true)
+                tmp.delete()
+            }
+        } catch (t: Throwable) {
+            tmp.delete()
+            throw t
+        }
+    }
+
+    private fun readStreamBounded(input: InputStream, maxBytes: Long): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(16 * 1024)
+        var total = 0L
+        while (true) {
+            val read = input.read(buffer)
+            if (read == -1) break
+            total += read
+            if (total > maxBytes) {
+                throw IllegalStateException("Contenu JSON ZIP trop volumineux")
+            }
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray()
+    }
+
+    private fun copyStreamBounded(input: InputStream, target: File, maxBytes: Long): Long {
+        val buffer = ByteArray(16 * 1024)
+        var total = 0L
+        target.outputStream().use { out ->
+            while (true) {
+                val read = input.read(buffer)
+                if (read == -1) break
+                total += read
+                if (total > maxBytes) {
+                    throw IllegalStateException("Entrée ZIP trop volumineuse")
+                }
+                out.write(buffer, 0, read)
             }
         }
-
-        val bundle = jsonContent?.let { fromJsonBundle(it) } ?: LiteraBackupBundle(emptyList(), emptyList())
-        val remappedBooks = bundle.books.map { book ->
-            val oldName = book.localCoverPath?.let { File(it).name }
-            val mappedPath = oldName?.let { restoredCoverMap[it] }
-            if (mappedPath != null) book.copy(localCoverPath = mappedPath) else book
-        }
-        return bundle.copy(books = remappedBooks)
+        return total
     }
 
     private fun escapeCsv(value: String): String {

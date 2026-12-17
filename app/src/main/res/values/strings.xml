@@ -350,6 +350,9 @@
     <string name="library_genre">Genre</string>
     <string name="library_shelf">Shelf</string>
     <string name="library_published_year">Publication year</string>
+    <string name="library_paging_error_title">Unable to load library</string>
+    <string name="library_paging_error_more">Error loading additional books</string>
+    <string name="library_retry_btn">Retry</string>
 
     <!-- PAL (TBR) Screen -->
     <string name="pal_title">To Be Read</string>
@@ -835,6 +838,7 @@
     <string name="drive_backup_now_btn">Back up now</string>
     <string name="drive_searching_short">Searching…</string>
     <string name="drive_restore_btn">Restore from Drive</string>
+    <string name="drive_conflict_force_btn">Force local backup</string>
     <string name="drive_picker_title">Choose a Drive backup</string>
     <string name="drive_picker_master_empty">The current primary backup is empty (0 books). Choose a non-empty snapshot below to restore your books.</string>
     <string name="drive_picker_empty_suffix"> • Empty (0 books)</string>
@@ -926,6 +930,8 @@
     <string name="worker_backup_drive_pending">Local OK (%1$d books) • Drive pending: %2$s</string>
     <string name="worker_backup_local_only">Local backup OK (%1$d books) • Drive not connected</string>
     <string name="worker_backup_error">Backup error: %1$s</string>
+    <string name="worker_backup_drive_conflict">Drive conflict: the backup on Google Drive was modified elsewhere. Open Drive settings to restore or force overwrite.</string>
+    <string name="worker_backup_drive_drop_guard">Drive backup paused: local library (%1$d books) is much smaller than the last Drive backup (%2$d books).</string>
 
     <string name="drive_not_authenticated">Google account not signed in</string>
     <string name="drive_session_expired">Google session expired. Reconnect your Drive account in Settings.</string>
@@ -971,6 +977,7 @@
     <!-- Audiobookshelf Client & Sync -->
     <string name="abs_err_missing_key">Missing Audiobookshelf API key.</string>
     <string name="abs_err_auth_rejected">API key rejected (HTTP %1$d). Check your Bearer token.</string>
+    <string name="abs_err_origin_changed">Server address changed. Please re-enter your API key for the new server.</string>
     <string name="abs_err_not_found">Endpoint not found (HTTP 404). Check your Audiobookshelf server URL.</string>
     <string name="abs_err_server">Audiobookshelf server error (HTTP %1$d).</string>
     <string name="abs_err_unexpected">Unexpected response from Audiobookshelf (HTTP %1$d).</string>
@@ -992,6 +999,12 @@
     <string name="abs_sync_summary_text">%1$d synced • %2$d added • %3$d updated</string>
 
     <!-- Localized Changelogs (Newest first) -->
+    <string-array name="changelog_v5_10">
+        <item>Atomic Room restore inside a single transaction with automatic pre-restore local safety snapshot</item>
+        <item>Hardened Google Drive sync: full pagination, revision &amp; book-drop conflict guards, automatic network retry, serialized worker queue, and strict disconnect enforcement</item>
+        <item>Audiobookshelf reliability: fixed first-import cover UUID matching &amp; auto-repair, origin-bound encrypted API key, and raw page-size pagination</item>
+        <item>Mandatory official release keystore signing, validated staging ZIP import, batch saga lookup optimization, stable sorting, Paging retry UI, and Android Auto Backup exclusions</item>
+    </string-array>
     <string-array name="changelog_v5_9">
         <item>Complete internationalization (i18n) of Litera across 11 languages: French, English, German, Spanish, Portuguese, Italian, Russian, Simplified Chinese, Japanese, Turkish, and Arabic (with native RTL layout)</item>
         <item>New “Language” selector in Settings → Appearance &amp; Preferences (System default + instant switching via AppCompat per-app locales)</item>

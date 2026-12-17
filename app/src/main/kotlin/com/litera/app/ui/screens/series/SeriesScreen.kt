@@ -112,17 +112,17 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-enum class SeriesSortMode(val label: String) {
-    NAME_ASC("Nom (A-Z)"),
-    NAME_DESC("Nom (Z-A)"),
-    DATE_ADDED_DESC("Ajout récent"),
-    BOOK_COUNT_DESC("Nombre de livres"),
-    AUTHOR_ASC("Auteur (A-Z)"),
-    YEAR_DESC("Année (récent)"),
-    RATING_DESC("Note (meilleure)"),
-    PURCHASE_PRICE_DESC("Prix d'achat"),
-    RESALE_VALUE_DESC("Valeur de revente"),
-    READ_PROGRESS_DESC("Progression / lus")
+enum class SeriesSortMode {
+    NAME_ASC,
+    NAME_DESC,
+    DATE_ADDED_DESC,
+    BOOK_COUNT_DESC,
+    AUTHOR_ASC,
+    YEAR_DESC,
+    RATING_DESC,
+    PURCHASE_PRICE_DESC,
+    RESALE_VALUE_DESC,
+    READ_PROGRESS_DESC
 }
 
 @HiltViewModel

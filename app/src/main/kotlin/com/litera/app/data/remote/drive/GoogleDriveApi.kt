@@ -19,9 +19,10 @@ interface GoogleDriveApi {
     suspend fun listFiles(
         @Header("Authorization") authHeader: String,
         @Query("q") query: String,
-        @Query("fields") fields: String = "files(id,name,modifiedTime,size)",
+        @Query("fields") fields: String = "nextPageToken,files(id,name,modifiedTime,size,md5Checksum)",
         @Query("orderBy") orderBy: String = "modifiedTime desc",
-        @Query("pageSize") pageSize: Int = 50
+        @Query("pageSize") pageSize: Int = 50,
+        @Query("pageToken") pageToken: String? = null
     ): DriveFileListResponse
 
     @Multipart
@@ -29,7 +30,8 @@ interface GoogleDriveApi {
     suspend fun createFile(
         @Header("Authorization") authHeader: String,
         @Part metadata: MultipartBody.Part,
-        @Part media: MultipartBody.Part
+        @Part media: MultipartBody.Part,
+        @Query("fields") fields: String = "id,name,modifiedTime,size,md5Checksum"
     ): DriveFileItem
 
     @POST("drive/v3/files")
@@ -42,7 +44,8 @@ interface GoogleDriveApi {
     suspend fun updateFileMedia(
         @Header("Authorization") authHeader: String,
         @Path("fileId") fileId: String,
-        @retrofit2.http.Body media: RequestBody
+        @retrofit2.http.Body media: RequestBody,
+        @Query("fields") fields: String = "id,name,modifiedTime,size,md5Checksum"
     ): DriveFileItem
 
     @GET("drive/v3/files/{fileId}?alt=media")
@@ -59,12 +62,14 @@ interface GoogleDriveApi {
 }
 
 data class DriveFileListResponse(
-    val files: List<DriveFileItem>? = null
+    val files: List<DriveFileItem>? = null,
+    val nextPageToken: String? = null
 )
 
 data class DriveFileItem(
     val id: String = "",
     val name: String = "",
     val modifiedTime: String? = null,
-    val size: String? = null
+    val size: String? = null,
+    val md5Checksum: String? = null
 )

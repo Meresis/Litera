@@ -6,6 +6,7 @@ import android.net.NetworkCapabilities
 import com.litera.app.R
 import com.litera.app.data.backup.BackupScheduler
 import com.litera.app.domain.util.localizedContext
+import com.litera.app.data.local.AudiobookshelfOriginNormalizer
 import com.litera.app.data.local.AudiobookshelfSecretStore
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.domain.model.AudiobookshelfConfig
@@ -129,15 +130,27 @@ class AudiobookshelfSyncManager private constructor(
     ): Result<AudiobookshelfConnectionResult> = withContext(Dispatchers.IO) {
         try {
             val cleanUrl = PreferencesManager.normalizeServerUrl(serverUrl)
-            val effectiveKey = apiKey.trim().ifBlank { secretStore.getApiKey().orEmpty() }
+            val prevConfig = readConfig()
+            val targetOrigin = AudiobookshelfOriginNormalizer.extractOrigin(cleanUrl)
+            val storedOrigin = secretStore.getBoundOrigin()
+                ?: AudiobookshelfOriginNormalizer.extractOrigin(prevConfig.serverUrl)
+            val typedKey = apiKey.trim()
+            if (typedKey.isEmpty() && storedOrigin != null && targetOrigin != null && storedOrigin != targetOrigin) {
+                error(
+                    str(
+                        R.string.abs_err_origin_changed,
+                        "Server address changed. Please re-enter your API key."
+                    )
+                )
+            }
+            val effectiveKey = typedKey.ifBlank { secretStore.getApiKey().orEmpty() }
             if (cleanUrl.isBlank()) error(str(R.string.abs_sync_enter_url, "Renseignez l'URL du serveur Audiobookshelf."))
             if (effectiveKey.isBlank()) error(str(R.string.abs_sync_enter_key, "Renseignez votre clé API (Token Bearer)."))
 
             val me = client.fetchMe(cleanUrl, effectiveKey)
             val libraries = client.fetchBookLibraries(cleanUrl, effectiveKey)
-            secretStore.setApiKey(effectiveKey)
+            secretStore.setApiKeyForOrigin(effectiveKey, targetOrigin).getOrThrow()
 
-            val prevConfig = readConfig()
             val availableIds = libraries.map { it.id }.toSet()
             val keptSelected = prevConfig.selectedLibraryIds.intersect(availableIds)
             val nextSelected = if (keptSelected.isNotEmpty()) keptSelected else availableIds
@@ -166,6 +179,17 @@ class AudiobookshelfSyncManager private constructor(
                         return@withLock Result.failure(IllegalStateException(str(R.string.abs_sync_not_configured, "Audiobookshelf non configuré")))
                     }
                     error(str(R.string.abs_sync_configure_first, "Configurez d'abord l'URL et la clé API Audiobookshelf."))
+                }
+
+                val targetOrigin = AudiobookshelfOriginNormalizer.extractOrigin(cleanUrl)
+                val boundOrigin = secretStore.getBoundOrigin()
+                if (boundOrigin != null && targetOrigin != null && boundOrigin != targetOrigin) {
+                    error(
+                        str(
+                            R.string.abs_err_origin_changed,
+                            "Server address changed. Please re-enter your API key."
+                        )
+                    )
                 }
 
                 if (isAutoLaunch && (!config.autoSyncOnLaunch || !isNetworkAvailableProvider())) {
@@ -206,7 +230,7 @@ class AudiobookshelfSyncManager private constructor(
                             collectedItems[item.id] = item
                         }
                         val fetchedCount = (page + 1) * pageResp.limit
-                        if (pageResp.results.isEmpty() || fetchedCount >= pageResp.total || pageResp.results.size < pageResp.limit) {
+                        if (pageResp.rawResultsCount == 0 || fetchedCount >= pageResp.total || pageResp.rawResultsCount < pageResp.limit) {
                             break
                         }
                         page++
@@ -269,18 +293,44 @@ class AudiobookshelfSyncManager private constructor(
                         }
                     }
 
-                    // Couverture ABS téléchargée avec le token Bearer
+                    // Réparation éventuelle d'une ancienne couverture ABS nommée avec un UUID différent
                     var localCoverPath: String? = existing?.localCoverPath
                     var coverUrl: String? = existing?.coverUrl
+                    val canonicalCoverFile = File(coversDir, "$targetBookId.jpg")
+                    if (existing != null && !localCoverPath.isNullOrBlank()) {
+                        val currentCoverFile = File(localCoverPath)
+                        if (currentCoverFile.exists() && currentCoverFile.length() > 100L && currentCoverFile.name != canonicalCoverFile.name) {
+                            runCatching {
+                                if (!canonicalCoverFile.exists() || canonicalCoverFile.length() <= 100L) {
+                                    currentCoverFile.copyTo(canonicalCoverFile, overwrite = true)
+                                }
+                                if (canonicalCoverFile.exists() && canonicalCoverFile.length() > 100L) {
+                                    localCoverPath = canonicalCoverFile.absolutePath
+                                    val isStillReferenced = existingBooks.any {
+                                        it.id != existing.id && it.localCoverPath == currentCoverFile.absolutePath
+                                    }
+                                    if (!isStillReferenced) {
+                                        currentCoverFile.delete()
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Couverture ABS téléchargée avec le token Bearer
                     if (item.hasCover) {
                         val absCoverUrl = "$cleanUrl/api/items/${item.id}/cover"
                         coverUrl = absCoverUrl
-                        val coverFile = File(coversDir, "$targetBookId.jpg")
                         val coverBytes = client.downloadItemCover(cleanUrl, apiKey, item.id)
                         if (coverBytes != null && coverBytes.isNotEmpty()) {
                             runCatching {
-                                coverFile.writeBytes(coverBytes)
-                                localCoverPath = coverFile.absolutePath
+                                val tmpFile = File(coversDir, ".${targetBookId}.${UUID.randomUUID()}.tmp")
+                                tmpFile.writeBytes(coverBytes)
+                                if (!tmpFile.renameTo(canonicalCoverFile)) {
+                                    tmpFile.copyTo(canonicalCoverFile, overwrite = true)
+                                    tmpFile.delete()
+                                }
+                                localCoverPath = canonicalCoverFile.absolutePath
                                 coversDownloaded++
                             }
                         }
@@ -295,7 +345,8 @@ class AudiobookshelfSyncManager private constructor(
                         resolvedSeriesVolume = resolvedVolume,
                         localCoverPath = localCoverPath,
                         coverUrl = coverUrl,
-                        now = now
+                        now = now,
+                        bookId = targetBookId
                     )
 
                     booksToUpsert.add(merged)

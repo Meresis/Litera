@@ -1069,4 +1069,17 @@
     <string-array name="changelog_v1_0">
         <item>Offline-First Room + FTS4 + Paging 3 architecture, CameraX + ML Kit ISBN scanner, metadata cascade, and Google Drive + JSON/CSV/ZIP backup</item>
     </string-array>
+    <string name="library_paging_error_title">Unable to load library</string>
+    <string name="library_paging_error_more">Error loading additional books</string>
+    <string name="library_retry_btn">Retry</string>
+    <string name="drive_conflict_force_btn">Force local backup</string>
+    <string name="worker_backup_drive_conflict">Drive conflict: the backup on Google Drive was modified elsewhere. Open Drive settings to restore or force overwrite.</string>
+    <string name="worker_backup_drive_drop_guard">Drive backup paused: local library (%1$d books) is much smaller than the last Drive backup (%2$d books).</string>
+    <string name="abs_err_origin_changed">Server address changed. Please re-enter your API key for the new server.</string>
+    <string-array name="changelog_v5_10">
+        <item>Atomic Room restore inside a single transaction with automatic pre-restore local safety snapshot</item>
+        <item>Hardened Google Drive sync: full pagination, revision &amp; book-drop conflict guards, automatic network retry, serialized worker queue, and strict disconnect enforcement</item>
+        <item>Audiobookshelf reliability: fixed first-import cover UUID matching &amp; auto-repair, origin-bound encrypted API key, and raw page-size pagination</item>
+        <item>Mandatory official release keystore signing, validated staging ZIP import, batch saga lookup optimization, stable sorting, Paging retry UI, and Android Auto Backup exclusions</item>
+    </string-array>
 </resources>

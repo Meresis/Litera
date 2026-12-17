@@ -52,7 +52,8 @@ object AudiobookshelfJsonParser {
             results = items,
             total = root.intOrNull("total") ?: items.size,
             limit = root.intOrNull("limit") ?: 100,
-            page = root.intOrNull("page") ?: 0
+            page = root.intOrNull("page") ?: 0,
+            rawResultsCount = arr.size()
         )
     }
 

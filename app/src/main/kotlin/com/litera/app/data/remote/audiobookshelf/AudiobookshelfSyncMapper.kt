@@ -136,7 +136,8 @@ object AudiobookshelfSyncMapper {
         resolvedSeriesVolume: Double?,
         localCoverPath: String?,
         coverUrl: String?,
-        now: Long = System.currentTimeMillis()
+        now: Long = System.currentTimeMillis(),
+        bookId: String? = null
     ): Book {
         val normalizedTitles = TitleSubtitleNormalizer.normalize(item.title, item.subtitle)
         val finalTitle = normalizedTitles.title.ifBlank { item.title.trim() }
@@ -179,7 +180,7 @@ object AudiobookshelfSyncMapper {
             ?: GenreShelfCatalog.suggestShelf(mergedGenres, BookCategory.AUDIOBOOK)
 
         return Book(
-            id = existing?.id ?: UUID.randomUUID().toString(),
+            id = existing?.id ?: bookId ?: UUID.randomUUID().toString(),
             isbn13 = isbn13,
             isbn10 = isbn10,
             asin = asin,

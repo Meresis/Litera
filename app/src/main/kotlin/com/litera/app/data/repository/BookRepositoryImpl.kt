@@ -123,7 +123,15 @@ class BookRepositoryImpl private constructor(
     }
 
     override suspend fun upsertBook(book: Book, triggerBackup: Boolean) {
-        val resolved = resolveSagaAssociation(AudiobookCategoryNormalizer.normalize(book))
+        val dao = sagaDao
+        val resolved = if (dao == null) {
+            AudiobookCategoryNormalizer.normalize(book)
+        } else {
+            val allSagas = dao.getAllSagasOnce()
+            val byId = allSagas.associateBy { it.id }.toMutableMap()
+            val byKey = allSagas.associateBy { SagaNameNormalizer.normalizeKey(it.name) }.toMutableMap()
+            resolveSagaAssociation(AudiobookCategoryNormalizer.normalize(book), dao, byId, byKey)
+        }
         bookDao.upsert(resolved.toEntity())
         if (triggerBackup) {
             scheduleBackup()
@@ -132,22 +140,37 @@ class BookRepositoryImpl private constructor(
 
     override suspend fun upsertBooks(books: List<Book>, triggerBackup: Boolean) {
         if (books.isEmpty()) return
-        val resolved = books.map { resolveSagaAssociation(AudiobookCategoryNormalizer.normalize(it)) }
+        val dao = sagaDao
+        val resolved = if (dao == null) {
+            books.map { AudiobookCategoryNormalizer.normalize(it) }
+        } else {
+            val allSagas = dao.getAllSagasOnce()
+            val byId = allSagas.associateBy { it.id }.toMutableMap()
+            val byKey = allSagas.associateBy { SagaNameNormalizer.normalizeKey(it.name) }.toMutableMap()
+            books.map { book ->
+                resolveSagaAssociation(AudiobookCategoryNormalizer.normalize(book), dao, byId, byKey)
+            }
+        }
         bookDao.upsertAll(resolved.map { it.toEntity() })
         if (triggerBackup) {
             scheduleBackup()
         }
     }
 
-    private suspend fun resolveSagaAssociation(book: Book): Book {
-        val dao = sagaDao ?: return book
-        val allSagas = dao.getAllSagasOnce()
-
+    private suspend fun resolveSagaAssociation(
+        book: Book,
+        dao: SagaDao,
+        sagasById: MutableMap<Long, SagaEntity>,
+        sagasByKey: MutableMap<String, SagaEntity>
+    ): Book {
         // Preserve explicit valid sagaId associations (e.g. digital novels linked manually to a Saga)
         book.sagaId?.let { sid ->
-            allSagas.firstOrNull { it.id == sid }?.let { explicitSaga ->
+            sagasById[sid]?.let { explicitSaga ->
                 if (explicitSaga.coverUrl.isNullOrBlank() && !book.coverUrl.isNullOrBlank()) {
-                    dao.update(explicitSaga.copy(coverUrl = book.coverUrl))
+                    val updated = explicitSaga.copy(coverUrl = book.coverUrl)
+                    dao.update(updated)
+                    sagasById[updated.id] = updated
+                    sagasByKey[SagaNameNormalizer.normalizeKey(updated.name)] = updated
                 }
                 return book.copy(sagaId = explicitSaga.id, seriesName = explicitSaga.name)
             }
@@ -162,11 +185,13 @@ class BookRepositoryImpl private constructor(
         val normalizedKey = SagaNameNormalizer.normalizeKey(rawSeries)
         if (normalizedKey.isBlank()) return book
 
-        val matched = allSagas.firstOrNull { SagaNameNormalizer.normalizeKey(it.name) == normalizedKey }
-
+        val matched = sagasByKey[normalizedKey]
         if (matched != null) {
             if (matched.coverUrl.isNullOrBlank() && !book.coverUrl.isNullOrBlank()) {
-                dao.update(matched.copy(coverUrl = book.coverUrl))
+                val updated = matched.copy(coverUrl = book.coverUrl)
+                dao.update(updated)
+                sagasById[updated.id] = updated
+                sagasByKey[normalizedKey] = updated
             }
             return book.copy(sagaId = matched.id, seriesName = matched.name)
         }
@@ -178,6 +203,9 @@ class BookRepositoryImpl private constructor(
             coverUrl = book.coverUrl?.takeIf { it.isNotBlank() }
         )
         val newId = dao.insert(newSaga)
+        val stored = newSaga.copy(id = newId)
+        sagasById[newId] = stored
+        sagasByKey[normalizedKey] = stored
         return book.copy(sagaId = newId, seriesName = cleanName)
     }
 

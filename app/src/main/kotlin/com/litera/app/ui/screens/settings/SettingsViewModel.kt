@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.litera.app.BuildConfig
 import com.litera.app.R
+import com.litera.app.data.local.AudiobookshelfOriginNormalizer
 import com.litera.app.data.local.AudiobookshelfSecretStore
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.remote.audiobookshelf.AudiobookshelfSyncManager
@@ -593,8 +594,8 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun backupNow() {
-        backupRepository.triggerManualBackupNow()
+    fun backupNow(forceOverwrite: Boolean = false) {
+        backupRepository.triggerManualBackupNow(forceOverwrite = forceOverwrite)
         viewModelScope.launch { _feedbackMessage.emit(loc().getString(R.string.settings_vm_backup_started)) }
     }
 
@@ -794,6 +795,12 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun onAbsServerUrlChange(raw: String) {
+        val prevOrigin = AudiobookshelfOriginNormalizer.extractOrigin(absConfig.value.serverUrl)
+            ?: AudiobookshelfOriginNormalizer.extractOrigin(_absServerUrlInput.value)
+        val newOrigin = AudiobookshelfOriginNormalizer.extractOrigin(raw)
+        if (prevOrigin != null && newOrigin != null && prevOrigin != newOrigin) {
+            _absApiKeyInput.value = ""
+        }
         _absServerUrlInput.value = raw
         _absConnectionFeedback.value = null
     }
@@ -857,14 +864,26 @@ class SettingsViewModel @Inject constructor(
         val cleanUrl = PreferencesManager.normalizeServerUrl(_absServerUrlInput.value)
         val rawKey = _absApiKeyInput.value.trim()
         viewModelScope.launch {
+            val lCtx = loc()
             if (cleanUrl.isNotBlank()) {
                 preferencesManager.setAbsServerUrl(cleanUrl)
             }
             if (rawKey.isNotBlank()) {
-                absSecretStore.setApiKey(rawKey)
+                val origin = AudiobookshelfOriginNormalizer.extractOrigin(
+                    cleanUrl.ifBlank { absConfig.value.serverUrl }
+                )
+                val saveRes = absSecretStore.setApiKeyForOrigin(rawKey, origin)
+                if (saveRes.isFailure) {
+                    _feedbackMessage.emit(
+                        lCtx.getString(
+                            R.string.settings_vm_abs_error,
+                            saveRes.exceptionOrNull()?.localizedMessage ?: lCtx.getString(R.string.error_unknown)
+                        )
+                    )
+                    return@launch
+                }
                 preferencesManager.setAbsHasApiKey(true)
             }
-            val lCtx = loc()
             val res = audiobookshelfSyncManager.sync(isAutoLaunch = false)
             _feedbackMessage.emit(
                 res.fold(

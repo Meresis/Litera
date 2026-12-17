@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -302,9 +303,16 @@ fun LibraryScreen(
                 .padding(innerPadding)
         ) {
             val refreshState = pagedBooks.loadState.refresh
+            val appendState = pagedBooks.loadState.append
             when {
                 refreshState is LoadState.Loading && pagedBooks.itemCount == 0 -> {
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                }
+                refreshState is LoadState.Error && pagedBooks.itemCount == 0 -> {
+                    LibraryErrorState(
+                        message = refreshState.error.localizedMessage,
+                        onRetry = { pagedBooks.retry() }
+                    )
                 }
                 pagedBooks.itemCount == 0 && refreshState is LoadState.NotLoading -> {
                     val hasAnyFilter = filter != BookFilter()
@@ -335,6 +343,11 @@ fun LibraryScreen(
                                 BookGridItem(book = book, onClick = { onOpenBook(book.id) })
                             }
                         }
+                        if (appendState is LoadState.Error) {
+                            item(span = { GridItemSpan(maxLineSpan) }) {
+                                LibraryAppendErrorBanner(onRetry = { pagedBooks.retry() })
+                            }
+                        }
                     }
                 }
                 else -> {
@@ -351,6 +364,11 @@ fun LibraryScreen(
                             val book = pagedBooks[index]
                             if (book != null) {
                                 BookLibraryCard(book = book, onClick = { onOpenBook(book.id) })
+                            }
+                        }
+                        if (appendState is LoadState.Error) {
+                            item {
+                                LibraryAppendErrorBanner(onRetry = { pagedBooks.retry() })
                             }
                         }
                     }
@@ -697,6 +715,66 @@ private fun BookGridItem(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
+    }
+}
+
+@Composable
+private fun LibraryErrorState(
+    message: String?,
+    onRetry: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = stringResource(R.string.library_paging_error_title),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center
+        )
+        if (!message.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
+        Spacer(modifier = Modifier.height(14.dp))
+        Button(onClick = onRetry, shape = RoundedCornerShape(50)) {
+            Text(stringResource(R.string.library_retry_btn))
+        }
+    }
+}
+
+@Composable
+private fun LibraryAppendErrorBanner(onRetry: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.errorContainer,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.library_paging_error_more),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+                modifier = Modifier.weight(1f)
+            )
+            TextButton(onClick = onRetry) {
+                Text(stringResource(R.string.library_retry_btn))
+            }
+        }
     }
 }
 

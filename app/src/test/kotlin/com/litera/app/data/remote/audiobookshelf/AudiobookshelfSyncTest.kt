@@ -211,9 +211,19 @@ class AudiobookshelfSyncTest {
 
             val fakeSecretStore = object : AudiobookshelfSecretStore {
                 private var token: String? = "abs_secret_token_123"
+                private var origin: String? = null
                 override fun getApiKey(): String? = token
-                override fun setApiKey(apiKey: String?) { token = apiKey }
+                override fun setApiKey(apiKey: String?): Result<Unit> {
+                    token = apiKey
+                    return Result.success(Unit)
+                }
                 override fun hasApiKey(): Boolean = !token.isNullOrBlank()
+                override fun getBoundOrigin(): String? = origin
+                override fun setApiKeyForOrigin(apiKey: String?, origin: String?): Result<Unit> {
+                    token = apiKey
+                    this.origin = origin
+                    return Result.success(Unit)
+                }
             }
 
             val fakeClient = object : AudiobookshelfClient {

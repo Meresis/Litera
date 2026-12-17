@@ -1,11 +1,13 @@
 package com.litera.app.data.repository
 
 import android.content.Context
+import androidx.room.withTransaction
 import com.litera.app.data.backup.BackupRestoreHelper
 import com.litera.app.data.backup.BackupScheduler
 import com.litera.app.data.backup.BackupSerializer
 import com.litera.app.data.local.BookDao
 import com.litera.app.data.local.BookMappers.toDomain
+import com.litera.app.data.local.LiteraDatabase
 import com.litera.app.data.local.PreferencesManager
 import com.litera.app.data.local.SagaDao
 import com.litera.app.data.remote.drive.DriveSyncService
@@ -23,6 +25,7 @@ import javax.inject.Singleton
 @Singleton
 class BackupRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val database: LiteraDatabase,
     private val bookDao: BookDao,
     private val sagaDao: SagaDao,
     private val preferencesManager: PreferencesManager,
@@ -36,7 +39,8 @@ class BackupRepositoryImpl @Inject constructor(
 
     override fun scheduleIncrementalBackup() = backupScheduler.scheduleIncrementalBackup()
 
-    override fun triggerManualBackupNow() = backupScheduler.triggerManualBackupNow()
+    override fun triggerManualBackupNow(forceOverwrite: Boolean) =
+        backupScheduler.triggerManualBackupNow(forceOverwrite = forceOverwrite)
 
     override suspend fun exportJson(): String {
         val books = bookDao.getAllBooksOnce().map { it.toDomain() }
@@ -47,11 +51,15 @@ class BackupRepositoryImpl @Inject constructor(
     override suspend fun importJson(json: String, replaceExisting: Boolean): Int {
         val bundle = BackupSerializer.fromJsonBundle(json)
         if (bundle.books.isEmpty()) return 0
+        if (replaceExisting) {
+            writePreRestoreSafetySnapshot()
+        }
         val restored = BackupRestoreHelper.restoreBundleToDatabase(
             sagaDao = sagaDao,
             bookDao = bookDao,
             bundle = bundle,
-            replaceExisting = replaceExisting
+            replaceExisting = replaceExisting,
+            runInTransaction = { block -> database.withTransaction { block() } }
         )
         backupScheduler.scheduleIncrementalBackup()
         return restored.size
@@ -69,7 +77,8 @@ class BackupRepositoryImpl @Inject constructor(
             sagaDao = sagaDao,
             bookDao = bookDao,
             bundle = com.litera.app.data.backup.LiteraBackupBundle(books = books),
-            replaceExisting = false
+            replaceExisting = false,
+            runInTransaction = { block -> database.withTransaction { block() } }
         )
         backupScheduler.scheduleIncrementalBackup()
         return restored.size
@@ -89,10 +98,20 @@ class BackupRepositoryImpl @Inject constructor(
             sagaDao = sagaDao,
             bookDao = bookDao,
             bundle = bundle,
-            replaceExisting = false
+            replaceExisting = false,
+            runInTransaction = { block -> database.withTransaction { block() } }
         )
         backupScheduler.scheduleIncrementalBackup()
         return restored.size
+    }
+
+    private suspend fun writePreRestoreSafetySnapshot() {
+        val existingBooks = bookDao.getAllBooksOnce().map { it.toDomain() }
+        if (existingBooks.isEmpty()) return
+        val existingSagas = sagaDao.getAllSagasOnce().map { it.toDomain() }
+        val json = BackupSerializer.toJson(existingBooks, pretty = false, sagas = existingSagas)
+        val safetyFile = File(File(context.filesDir, "backups"), "litera_pre_restore_safety.json")
+        BackupSerializer.writeTextAtomically(safetyFile, json)
     }
 
     override suspend fun listAvailableDriveBackups(): Result<List<DriveBackupFileInfo>> {

@@ -111,7 +111,9 @@ data class BackupStatusInfo(
     val lastLocalBackupAt: Long? = null,
     val lastDriveBackupAt: Long? = null,
     val lastStatusMessage: String = "",
-    val isSyncing: Boolean = false
+    val isSyncing: Boolean = false,
+    val isDriveSyncPending: Boolean = false,
+    val driveConflictMessage: String? = null
 )
 
 data class DriveBackupFileInfo(

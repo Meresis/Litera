@@ -1047,4 +1047,17 @@
     <string-array name="changelog_v1_0">
         <item>オフラインファーストの Room + FTS4 + Paging 3 構成、CameraX + ML Kit ISBN スキャナー、メタデータ取得カスケード、Google Drive + JSON/CSV/ZIP バックアップを搭載</item>
     </string-array>
+    <string name="library_paging_error_title">ライブラリを読み込めませんでした</string>
+    <string name="library_paging_error_more">追加の書籍の読み込み中にエラーが発生しました</string>
+    <string name="library_retry_btn">再試行</string>
+    <string name="drive_conflict_force_btn">ローカルのバックアップで上書き</string>
+    <string name="worker_backup_drive_conflict">Drive の競合：Google Drive 上のバックアップが他の端末で変更されています。Drive 設定から復元するか上書きを実行してください。</string>
+    <string name="worker_backup_drive_drop_guard">Drive バックアップを一時停止しました：ローカルの蔵書数（%1$d 冊）が前回のバックアップ（%2$d 冊）より大幅に減少しています。</string>
+    <string name="abs_err_origin_changed">サーバーアドレスが変更されました。新しいサーバーの API キーを再入力してください。</string>
+    <string-array name="changelog_v5_10">
+        <item>単一トランザクションでの Room アトミック復元と上書き前のローカル安全スナップショット自動保存</item>
+        <item>Google Drive 同期を強化：完全ページネーション、リビジョン・冊数急減ガード、ネットワーク復帰時の自動再試行、直列キュー、厳格な切断処理</item>
+        <item>Audiobookshelf の信頼性向上：初回取込時の表紙 UUID 不一致修正と自動修復、サーバーオリジン紐付け API キー、生件数ベースのページング</item>
+        <item>公式キーストア署名の必須化、一時検証付き ZIP 取込、シリーズ一括解決の最適化、安定ソート、再試行 UI、Android 自動バックアップ除外設定</item>
+    </string-array>
 </resources>

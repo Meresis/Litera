@@ -1091,4 +1091,17 @@
     <string-array name="changelog_v1_0">
         <item>Architettura Offline-First Room + FTS4 + Paging 3, scanner ISBN CameraX + ML Kit, cascata metadati e backup Google Drive + JSON/CSV/ZIP</item>
     </string-array>
+    <string name="library_paging_error_title">Impossibile caricare la libreria</string>
+    <string name="library_paging_error_more">Errore durante il caricamento di altri libri</string>
+    <string name="library_retry_btn">Riprova</string>
+    <string name="drive_conflict_force_btn">Forza backup locale</string>
+    <string name="worker_backup_drive_conflict">Conflitto Drive: il backup su Google Drive è stato modificato altrove. Apri le impostazioni Drive per ripristinare o forzare la sovrascrittura.</string>
+    <string name="worker_backup_drive_drop_guard">Backup Drive in pausa: la libreria locale (%1$d libri) è molto più piccola dell’ultimo backup Drive (%2$d libri).</string>
+    <string name="abs_err_origin_changed">Indirizzo del server modificato. Reinserisci la chiave API per il nuovo server.</string>
+    <string-array name="changelog_v5_10">
+        <item>Ripristino atomico Room in una singola transazione con snapshot locale di sicurezza prima della sostituzione</item>
+        <item>Sincronizzazione Google Drive più sicura: paginazione completa, blocchi anti-conflitto e calo anomalo, riprova automatica di rete, coda serializzata e disconnessione rigorosa</item>
+        <item>Affidabilità Audiobookshelf: UUID univoco delle copertine al primo import con autoriparazione, chiave API legata all’origine e paginazione su conteggio grezzo</item>
+        <item>Firma release obbligatoria con keystore ufficiale, importazione ZIP validata in staging, ottimizzazione batch saghe, ordinamento stabile, riprova Paging ed esclusioni Auto Backup</item>
+    </string-array>
 </resources>

@@ -1091,4 +1091,17 @@
     <string-array name="changelog_v1_0">
         <item>Arquitectura Offline-First Room + FTS4 + Paging 3, escáner ISBN con CameraX + ML Kit, cascada de metadatos y copia en Google Drive + JSON/CSV/ZIP</item>
     </string-array>
+    <string name="library_paging_error_title">No se pudo cargar la biblioteca</string>
+    <string name="library_paging_error_more">Error al cargar más libros</string>
+    <string name="library_retry_btn">Reintentar</string>
+    <string name="drive_conflict_force_btn">Forzar copia local</string>
+    <string name="worker_backup_drive_conflict">Conflicto de Drive: la copia en Google Drive fue modificada en otro dispositivo. Abre los ajustes de Drive para restaurar o forzar el reemplazo.</string>
+    <string name="worker_backup_drive_drop_guard">Copia en Drive en pausa: la biblioteca local (%1$d libros) es mucho menor que la última copia en Drive (%2$d libros).</string>
+    <string name="abs_err_origin_changed">La dirección del servidor cambió. Vuelve a introducir tu clave API para el nuevo servidor.</string>
+    <string-array name="changelog_v5_10">
+        <item>Restauración atómica en Room dentro de una sola transacción con instantánea local de seguridad previa</item>
+        <item>Sincronización con Google Drive reforzada: paginación completa, protección frente a conflictos y pérdidas bruscas, reintento automático de red, cola única y desconexión estricta</item>
+        <item>Fiabilidad en Audiobookshelf: UUID unificado para portadas al importar con autorreparación, clave API vinculada al origen y paginación por tamaño bruto</item>
+        <item>Firma obligatoria con keystore oficial de lanzamiento, importación ZIP aislada, optimización por lotes de sagas, orden estable, reintento Paging y exclusiones de Auto Backup</item>
+    </string-array>
 </resources>

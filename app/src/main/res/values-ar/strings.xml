@@ -1157,4 +1157,17 @@
     <string-array name="changelog_v1_0">
         <item>بنية تعمل دون اتصال أولًا عبر Room + FTS4 + Paging 3، وماسح ISBN عبر CameraX + ML Kit، وسلسلة البيانات الوصفية، والنسخ الاحتياطي عبر Google Drive وJSON/CSV/ZIP</item>
     </string-array>
+    <string name="library_paging_error_title">تعذّر تحميل المكتبة</string>
+    <string name="library_paging_error_more">حدث خطأ أثناء تحميل بقية الكتب</string>
+    <string name="library_retry_btn">إعادة المحاولة</string>
+    <string name="drive_conflict_force_btn">فرض النسخة المحلية</string>
+    <string name="worker_backup_drive_conflict">تعارض في Drive: تم تعديل النسخة الاحتياطية على Google Drive من جهاز آخر. افتح إعدادات Drive للاستعادة أو فرض الاستبدال.</string>
+    <string name="worker_backup_drive_drop_guard">تم إيقاف المزامنة مؤقتًا: المكتبة المحلية (%1$d كتابًا) أصغر بكثير من آخر نسخة على Drive (%2$d كتابًا).</string>
+    <string name="abs_err_origin_changed">تغيّر عنوان الخادم. يُرجى إعادة إدخال مفتاح API للخادم الجديد.</string>
+    <string-array name="changelog_v5_10">
+        <item>استعادة Room ذرية ضمن معاملة واحدة مع حفظ نسخة أمان محلية تلقائيًا قبل الاستبدال</item>
+        <item>تعزيز مزامنة Google Drive: ترقيم صفحات كامل، حماية ضد تعارض الإصدار والانخفاض المفاجئ، إعادة محاولة تلقائية عند عودة الشبكة، طابور موحّد وفصل صارم</item>
+        <item>موثوقية Audiobookshelf: توحيد معرّف UUID للغلاف عند الاستيراد الأول مع الإصلاح التلقائي، ربط مفتاح API بعنوان الخادم، والترقيم وفق العدد الخام</item>
+        <item>إلزامية التوقيع بمفتاح الإصدار الرسمي، استيراد ZIP عبر مجلد مؤقت متحقق منه، تسريع مطابقة السلاسل دفعة واحدة، فرز مستقر، زر إعادة المحاولة واستثناءات النسخ الاحتياطي التلقائي</item>
+    </string-array>
 </resources>

@@ -1069,4 +1069,17 @@
     <string-array name="changelog_v1_0">
         <item>Offline-First-Architektur mit Room + FTS4 + Paging 3, CameraX + ML Kit ISBN-Scanner, Metadatenkaskade und Sicherung über Google Drive + JSON/CSV/ZIP</item>
     </string-array>
+    <string name="library_paging_error_title">Bibliothek konnte nicht geladen werden</string>
+    <string name="library_paging_error_more">Fehler beim Laden weiterer Bücher</string>
+    <string name="library_retry_btn">Erneut versuchen</string>
+    <string name="drive_conflict_force_btn">Lokale Sicherung erzwingen</string>
+    <string name="worker_backup_drive_conflict">Drive-Konflikt: Die Sicherung auf Google Drive wurde von einem anderen Gerät geändert. Öffne die Drive-Einstellungen zum Wiederherstellen oder Überschreiben.</string>
+    <string name="worker_backup_drive_drop_guard">Drive-Sicherung pausiert: Die lokale Bibliothek (%1$d Bücher) ist deutlich kleiner als die letzte Drive-Sicherung (%2$d Bücher).</string>
+    <string name="abs_err_origin_changed">Serveradresse geändert. Bitte gib den API-Schlüssel für den neuen Server erneut ein.</string>
+    <string-array name="changelog_v5_10">
+        <item>Atomare Room-Wiederherstellung in einer einzigen Transaktion mit automatischem lokalem Sicherheits-Schnappschuss vor dem Überschreiben</item>
+        <item>Abgesicherte Google-Drive-Synchronisierung: vollständige Paginierung, Konflikt- und Mengenverlustschutz, automatische Netzwerkwiederholung, serielle Warteschlange und strikte Abmeldung</item>
+        <item>Audiobookshelf-Zuverlässigkeit: einheitliche Cover-UUID beim Erstimport samt Reparatur, ursprungsgebundener API-Schlüssel und präzise Rohseiten-Paginierung</item>
+        <item>Verpflichtende Release-Keystore-Signatur, validierter Staging-ZIP-Import, optimierte Serien-Zuordnung, stabile Sortierung, Paging-Wiederholung und Android-Backup-Ausschlüsse</item>
+    </string-array>
 </resources>

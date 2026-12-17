@@ -5,6 +5,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.net.URI
 import java.nio.charset.StandardCharsets
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -14,10 +15,26 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.inject.Inject
 import javax.inject.Singleton
 
+object AudiobookshelfOriginNormalizer {
+    fun extractOrigin(rawUrl: String): String? {
+        val trimmed = rawUrl.trim()
+        if (trimmed.isEmpty()) return null
+        val uri = runCatching { URI(trimmed) }.getOrNull() ?: return null
+        val scheme = uri.scheme?.lowercase()?.takeIf { it == "http" || it == "https" } ?: return null
+        val host = uri.host?.lowercase()?.takeIf { it.isNotBlank() } ?: return null
+        val port = uri.port
+        val includePort = port > 0 &&
+            !((scheme == "http" && port == 80) || (scheme == "https" && port == 443))
+        return if (includePort) "$scheme://$host:$port" else "$scheme://$host"
+    }
+}
+
 interface AudiobookshelfSecretStore {
     fun getApiKey(): String?
-    fun setApiKey(apiKey: String?)
+    fun setApiKey(apiKey: String?): Result<Unit>
     fun hasApiKey(): Boolean
+    fun getBoundOrigin(): String? = null
+    fun setApiKeyForOrigin(apiKey: String?, origin: String?): Result<Unit> = setApiKey(apiKey)
 }
 
 /**
@@ -46,13 +63,26 @@ class AndroidKeystoreAudiobookshelfSecretStore @Inject constructor(
         }.getOrNull()
     }
 
-    override fun setApiKey(apiKey: String?) {
+    override fun getBoundOrigin(): String? {
+        return prefs.getString(KEY_BOUND_ORIGIN, null)?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    override fun setApiKey(apiKey: String?): Result<Unit> = setApiKeyForOrigin(apiKey, getBoundOrigin())
+
+    override fun setApiKeyForOrigin(apiKey: String?, origin: String?): Result<Unit> {
         val clean = apiKey?.trim()?.takeIf { it.isNotEmpty() }
         if (clean == null) {
-            prefs.edit().remove(KEY_ENCRYPTED_API_TOKEN).apply()
-            return
+            val committed = prefs.edit()
+                .remove(KEY_ENCRYPTED_API_TOKEN)
+                .remove(KEY_BOUND_ORIGIN)
+                .commit()
+            return if (committed) {
+                Result.success(Unit)
+            } else {
+                Result.failure(IllegalStateException("Impossible d'effacer la clé API chiffrée."))
+            }
         }
-        val encrypted = runCatching {
+        return runCatching {
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.ENCRYPT_MODE, getOrCreateSecretKey())
             val ivB64 = Base64.encodeToString(cipher.iv, Base64.NO_WRAP)
@@ -60,9 +90,18 @@ class AndroidKeystoreAudiobookshelfSecretStore @Inject constructor(
                 cipher.doFinal(clean.toByteArray(StandardCharsets.UTF_8)),
                 Base64.NO_WRAP
             )
-            "$ivB64:$cipherB64"
-        }.getOrNull() ?: return
-        prefs.edit().putString(KEY_ENCRYPTED_API_TOKEN, encrypted).apply()
+            val encoded = "$ivB64:$cipherB64"
+            val editor = prefs.edit().putString(KEY_ENCRYPTED_API_TOKEN, encoded)
+            val cleanOrigin = origin?.trim()?.takeIf { it.isNotEmpty() }
+            if (cleanOrigin != null) {
+                editor.putString(KEY_BOUND_ORIGIN, cleanOrigin)
+            } else {
+                editor.remove(KEY_BOUND_ORIGIN)
+            }
+            if (!editor.commit()) {
+                error("Échec d'enregistrement sécurisé de la clé API Audiobookshelf.")
+            }
+        }
     }
 
     override fun hasApiKey(): Boolean = !getApiKey().isNullOrBlank()
@@ -92,5 +131,6 @@ class AndroidKeystoreAudiobookshelfSecretStore @Inject constructor(
         const val GCM_TAG_BITS = 128
         const val PREFS_NAME = "litera_abs_secure_prefs"
         const val KEY_ENCRYPTED_API_TOKEN = "abs_api_token_enc"
+        const val KEY_BOUND_ORIGIN = "abs_api_token_origin"
     }
 }
