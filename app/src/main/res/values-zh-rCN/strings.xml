@@ -1122,4 +1122,8 @@
         <item>优化 Kindle 同步：移除后台网络钩子与 JavascriptInterface 桥接，在按需扫描中完整保留商店图书与个人文档分页抓取</item>
         <item>符合 Android 14/15 WorkManager dataSync 前台服务规范，同时完整保留应用内 OTA 安全更新与备份兼容性</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>移除 REQUEST_INSTALL_PACKAGES 权限与应用内 APK 安装器，以解决 Google Play Protect 误报问题</item>
+        <item>保留 GitHub Releases 自动与手动更新检查及更新日志预览，点击更新后在系统浏览器中打开经过验证的 HTTPS 下载链接</item>
+    </string-array>
 </resources>

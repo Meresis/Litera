@@ -51,13 +51,21 @@ class PlayProtectHardeningTest {
     }
 
     @Test
-    fun `manifest declares foreground service dataSync type and preserves updater permission`() {
+    fun `manifest removes REQUEST_INSTALL_PACKAGES and keeps foreground service dataSync`() {
         val manifest = resolveAppFile("src/main/AndroidManifest.xml").readText(Charsets.UTF_8)
-        assertTrue(manifest.contains("android.permission.REQUEST_INSTALL_PACKAGES"))
+        assertFalse(manifest.contains("android.permission.REQUEST_INSTALL_PACKAGES"))
         assertTrue(manifest.contains("android.permission.FOREGROUND_SERVICE"))
         assertTrue(manifest.contains("android.permission.FOREGROUND_SERVICE_DATA_SYNC"))
         assertTrue(manifest.contains("androidx.work.impl.foreground.SystemForegroundService"))
         assertTrue(manifest.contains("""android:foregroundServiceType="dataSync""""))
+
+        val filePaths = resolveAppFile("src/main/res/xml/file_paths.xml").readText(Charsets.UTF_8)
+        assertFalse(filePaths.contains("apk_updates"))
+
+        val updater = resolveAppFile("src/main/kotlin/com/litera/app/data/remote/drive/AppUpdateManager.kt").readText(Charsets.UTF_8)
+        assertFalse(updater.contains("canRequestPackageInstalls"))
+        assertFalse(updater.contains("ACTION_MANAGE_UNKNOWN_APP_SOURCES"))
+        assertFalse(updater.contains("application/vnd.android.package-archive"))
     }
 
     @Test

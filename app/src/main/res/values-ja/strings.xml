@@ -1122,4 +1122,8 @@
         <item>常駐ネットワークフックと JavascriptInterface を廃止し、オンデマンド評価のみで Kindle ストア・パーソナルドキュメントのページネーション同期を完全維持</item>
         <item>Android 14/15 対応の WorkManager dataSync フォアグラウンドサービス準拠に加え、安全なアプリ内 OTA 更新とバックアップ互換性を維持</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>Google Play Protect の誤検知を解消するため、REQUEST_INSTALL_PACKAGES 権限とアプリ内 APK インストーラーを削除</item>
+        <item>GitHub Releases の自動・手動更新チェックと更新内容プレビューは維持し、検証済み HTTPS ダウンロードリンクをシステムブラウザで開く方式に変更</item>
+    </string-array>
 </resources>

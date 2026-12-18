@@ -1144,4 +1144,8 @@
         <item>Bereinigter Kindle-Sync ohne dauerhaften Netzwerk-Hook und ohne JavascriptInterface bei vollem Erhalt der Store- &amp; Dokument-Paginierung auf Abruf</item>
         <item>Android-14/15-Konformität des WorkManager-dataSync-Vordergrunddienstes bei vollständigem Erhalt des geprüften In-App-OTA-Updates und aller Backups</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>REQUEST_INSTALL_PACKAGES und den internen APK-Installer entfernt, um Google-Play-Protect-Fehlalarme zu beheben</item>
+        <item>Automatische und manuelle Update-Prüfung über GitHub Releases samt Changelog bleibt erhalten; Updates öffnen sich direkt per verifiziertem HTTPS im Systembrowser</item>
+    </string-array>
 </resources>

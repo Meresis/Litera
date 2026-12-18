@@ -1232,4 +1232,8 @@
         <item>تنظيف مزامنة Kindle بإزالة خطافات الشبكة الدائمة وJavascriptInterface مع الحفاظ الكامل على تصفح صفحات المتجر والمستندات الشخصية عند الطلب</item>
         <item>توافق خدمة WorkManager dataSync مع أندرويد 14 و15 مع الإبقاء على نظام التحديث التلقائي الآمن داخل التطبيق وتوافق النسخ الاحتياطية</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>إزالة إذن REQUEST_INSTALL_PACKAGES ومثبّت APK الداخلي لتجنب الإنذارات الخاطئة من Google Play Protect</item>
+        <item>الاحتفاظ بفحص التحديثات التلقائي واليدوي عبر GitHub Releases مع عرض سجل التغييرات، وفتح رابط التنزيل HTTPS الموثّق مباشرة في متصفح النظام</item>
+    </string-array>
 </resources>

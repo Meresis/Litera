@@ -1166,4 +1166,8 @@
         <item>Assainissement de la synchro Kindle : suppression du hook réseau permanent et du JavascriptInterface tout en préservant la pagination Store et Documents personnels à la demande</item>
         <item>Conformité Android 14/15 du service WorkManager dataSync tout en conservant le système de mise à jour OTA in-app sécurisé et la compatibilité des sauvegardes</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>Suppression de la permission REQUEST_INSTALL_PACKAGES et de l\’installeur APK interne pour éliminer les faux positifs Google Play Protect</item>
+        <item>La vérification automatique et manuelle sur GitHub Releases avec aperçu des nouveautés est conservée ; le bouton Mettre à jour ouvre désormais le téléchargement HTTPS vérifié dans votre navigateur</item>
+    </string-array>
 </resources>

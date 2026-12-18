@@ -695,7 +695,7 @@ fun SettingsScreen(
                         }
                         OutlinedButton(
                             onClick = viewModel::checkForUpdatesManually,
-                            enabled = updateState !is UpdateUiState.Checking && updateState !is UpdateUiState.Downloading,
+                            enabled = updateState !is UpdateUiState.Checking,
                             shape = RoundedCornerShape(50)
                         ) {
                             if (updateState is UpdateUiState.Checking) {

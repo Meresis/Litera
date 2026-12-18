@@ -1166,4 +1166,8 @@
         <item>Sincronização Kindle limpa sem intercetores de rede permanentes nem JavascriptInterface, preservando toda a paginação da Loja e Documentos pessoais sob pedido</item>
         <item>Conformidade Android 14/15 do serviço dataSync do WorkManager mantendo as atualizações OTA na aplicação e a compatibilidade total das cópias de segurança</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>Removido REQUEST_INSTALL_PACKAGES e o instalador interno de APK para eliminar falsos positivos do Google Play Protect</item>
+        <item>A verificação automática e manual no GitHub Releases com pré-visualização das novidades mantém-se, abrindo o link HTTPS verificado no navegador do sistema</item>
+    </string-array>
 </resources>

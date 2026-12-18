@@ -1188,4 +1188,8 @@
         <item>Очищенная синхронизация Kindle без фоновых сетевых перехватчиков и JavascriptInterface с сохранением постраничной загрузки Store и личных документов</item>
         <item>Соответствие службы dataSync WorkManager стандартам Android 14/15 при сохранении проверенных встроенных OTA-обновлений и резервных копий</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>Удалены разрешение REQUEST_INSTALL_PACKAGES и встроенный установщик APK для устранения ложных срабатываний Google Play Protect</item>
+        <item>Автоматическая и ручная проверка обновлений на GitHub Releases с журналом изменений сохранены; загрузка открывается по проверенному HTTPS в системном браузере</item>
+    </string-array>
 </resources>

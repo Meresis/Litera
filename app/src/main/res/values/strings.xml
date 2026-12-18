@@ -1231,4 +1231,8 @@
         <item>Cleaner Kindle sync without background network hooks or JavascriptInterface bridges, preserving Store &amp; Personal Documents pagination via on-demand evaluation</item>
         <item>Android 14/15 WorkManager dataSync foreground service compliance while keeping reliable in-app OTA update verification &amp; backup compatibility</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>Removed REQUEST_INSTALL_PACKAGES and internal APK installer to resolve Google Play Protect false positives</item>
+        <item>Updates are still checked automatically and manually on GitHub Releases with changelog preview, then opened directly over verified HTTPS in your system browser</item>
+    </string-array>
 </resources>

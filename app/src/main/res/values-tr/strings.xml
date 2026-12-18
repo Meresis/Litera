@@ -1144,4 +1144,8 @@
         <item>Kalıcı ağ kancaları ve JavascriptInterface olmadan temizlenen Kindle senkronizasyonu: Mağaza ve Kişisel Belgeler sayfalama akışı tam olarak korundu</item>
         <item>Uygulama içi güvenli OTA güncelleme doğrulaması ve yedekleme uyumluluğu korunarak Android 14/15 WorkManager dataSync ön plan hizmeti uyumu sağlandı</item>
     </string-array>
+    <string-array name="changelog_v5_14">
+        <item>Google Play Protect yanlış uyarılarını önlemek için REQUEST_INSTALL_PACKAGES izni ve dahili APK yükleyici kaldırıldı</item>
+        <item>GitHub Releases üzerinde otomatik ve manuel güncelleme denetimi ile sürüm notları önizlemesi korundu; güncelleme bağlantısı doğrulanmış HTTPS ile sistem tarayıcısında açılır</item>
+    </string-array>
 </resources>
