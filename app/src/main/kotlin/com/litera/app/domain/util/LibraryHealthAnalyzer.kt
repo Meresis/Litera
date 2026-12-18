@@ -47,7 +47,10 @@ data class LibraryHealthReport(
 
 object LibraryHealthAnalyzer {
 
-    fun analyze(allBooks: List<Book>): LibraryHealthReport {
+    fun analyze(
+        allBooks: List<Book>,
+        ignoredDuplicateKeys: Set<String> = emptySet()
+    ): LibraryHealthReport {
         val ownedBooks = allBooks.filter { it.readingStatus != ReadingStatus.WISHLIST }
         if (ownedBooks.isEmpty()) {
             return LibraryHealthReport(
@@ -57,6 +60,7 @@ object LibraryHealthAnalyzer {
         }
 
         val duplicateGroups = detectDuplicateGroups(ownedBooks)
+            .filterNot { it.matchKey in ignoredDuplicateKeys }
         val duplicateBookIds = duplicateGroups.flatMap { group -> group.books.map { it.id } }.toSet()
 
         val missingCovers = ownedBooks.filter {

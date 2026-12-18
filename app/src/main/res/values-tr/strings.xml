@@ -1148,4 +1148,13 @@
         <item>Google Play Protect yanlış uyarılarını önlemek için REQUEST_INSTALL_PACKAGES izni ve dahili APK yükleyici kaldırıldı</item>
         <item>GitHub Releases üzerinde otomatik ve manuel güncelleme denetimi ile sürüm notları önizlemesi korundu; güncelleme bağlantısı doğrulanmış HTTPS ile sistem tarayıcısında açılır</item>
     </string-array>
+    <string name="stats_finance_resale_na">Uygulanmaz (dijital)</string>
+    <string name="health_ignore_duplicate">Yoksay</string>
+    <string name="health_reset_ignored_duplicates">Yoksayılanları sıfırla (%1$d)</string>
+    <string-array name="changelog_v5_15">
+        <item>Arayüz iyileştirmeleri: alt menü etiketleri kısaltıldı, Sağlık puanı rozeti tek satıra alındı ve Google Drive tarihi tam gösteriliyor</item>
+        <item>İstatistikler: grafik yüzdeleri %100 olarak yuvarlandı, tam açıklama metinleri eklendi, genel etiketler (Livres/Books) türlerden hariç tutuldu ve dijital yeniden satış bilgisi netleştirildi</item>
+        <item>Katalog sağlığı: yanlış pozitif kopyaları kalıcı olarak yoksayma ve geri yükleme eklendi</item>
+        <item>Audiobookshelf: içe aktarılan başlıklardaki ham ayırıcılar (_ ve --) temizlendi</item>
+    </string-array>
 </resources>

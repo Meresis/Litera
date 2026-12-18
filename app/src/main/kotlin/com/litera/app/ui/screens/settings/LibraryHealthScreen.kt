@@ -35,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -53,6 +54,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.litera.app.R
+import com.litera.app.data.local.PreferencesManager
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.repository.BookRepository
 import com.litera.app.domain.util.DuplicateBookGroup
@@ -64,22 +66,44 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class LibraryHealthViewModel @Inject constructor(
-    bookRepository: BookRepository
+    bookRepository: BookRepository,
+    private val preferencesManager: PreferencesManager
 ) : ViewModel() {
 
-    val report: StateFlow<LibraryHealthReport> = bookRepository.observeOwnedBooks()
+    val ignoredCount: StateFlow<Int> = preferencesManager.healthIgnoredDuplicateKeys
         .distinctUntilChanged()
-        .map { books -> LibraryHealthAnalyzer.analyze(books) }
+        .combine(bookRepository.observeOwnedBooks()) { ignoredKeys, _ -> ignoredKeys.size }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    val report: StateFlow<LibraryHealthReport> = combine(
+        bookRepository.observeOwnedBooks().distinctUntilChanged(),
+        preferencesManager.healthIgnoredDuplicateKeys.distinctUntilChanged()
+    ) { books, ignoredKeys ->
+        LibraryHealthAnalyzer.analyze(books, ignoredKeys)
+    }
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LibraryHealthReport())
+
+    fun ignoreDuplicateGroup(matchKey: String) {
+        viewModelScope.launch {
+            preferencesManager.ignoreDuplicateGroup(matchKey)
+        }
+    }
+
+    fun resetIgnoredDuplicates() {
+        viewModelScope.launch {
+            preferencesManager.clearIgnoredDuplicateGroups()
+        }
+    }
 }
 
 private enum class HealthFilterTab {
@@ -94,6 +118,7 @@ fun LibraryHealthScreen(
     viewModel: LibraryHealthViewModel = hiltViewModel()
 ) {
     val report by viewModel.report.collectAsStateWithLifecycle()
+    val ignoredCount by viewModel.ignoredCount.collectAsStateWithLifecycle()
     var activeFilter by remember { mutableStateOf(HealthFilterTab.ALL) }
 
     val showDuplicates = activeFilter == HealthFilterTab.ALL || activeFilter == HealthFilterTab.DUPLICATES
@@ -210,14 +235,36 @@ fun LibraryHealthScreen(
             } else {
                 if (showDuplicates && report.duplicateGroups.isNotEmpty()) {
                     item {
-                        Text(
-                            text = stringResource(R.string.health_section_duplicates, report.duplicateGroups.size),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.health_section_duplicates, report.duplicateGroups.size),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (ignoredCount > 0) {
+                                TextButton(onClick = viewModel::resetIgnoredDuplicates) {
+                                    Text(stringResource(R.string.health_reset_ignored_duplicates, ignoredCount))
+                                }
+                            }
+                        }
                     }
                     items(report.duplicateGroups, key = { it.matchKey }) { group ->
-                        DuplicateGroupCard(group = group, onOpenBook = onOpenBook)
+                        DuplicateGroupCard(
+                            group = group,
+                            onOpenBook = onOpenBook,
+                            onIgnore = { viewModel.ignoreDuplicateGroup(group.matchKey) }
+                        )
+                    }
+                } else if (showDuplicates && ignoredCount > 0) {
+                    item {
+                        TextButton(onClick = viewModel::resetIgnoredDuplicates) {
+                            Text(stringResource(R.string.health_reset_ignored_duplicates, ignoredCount))
+                        }
                     }
                 }
 
@@ -296,10 +343,11 @@ private fun HealthScoreSummaryCard(report: LibraryHealthReport) {
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -308,16 +356,20 @@ private fun HealthScoreSummaryCard(report: LibraryHealthReport) {
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.health_score_title),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = stringResource(R.string.health_score_sub, report.totalOwnedBooks),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -330,6 +382,8 @@ private fun HealthScoreSummaryCard(report: LibraryHealthReport) {
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        maxLines = 1,
+                        softWrap = false,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                     )
                 }
@@ -345,7 +399,8 @@ private fun HealthScoreSummaryCard(report: LibraryHealthReport) {
 @Composable
 private fun DuplicateGroupCard(
     group: DuplicateBookGroup,
-    onOpenBook: (String) -> Unit
+    onOpenBook: (String) -> Unit,
+    onIgnore: () -> Unit
 ) {
     val reasonText = when (group.reasonType) {
         DuplicateMatchReason.ISBN -> stringResource(R.string.health_dup_reason_isbn)
@@ -360,7 +415,7 @@ private fun DuplicateGroupCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                    .padding(start = 14.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -373,8 +428,18 @@ private fun DuplicateGroupCard(
                 Text(
                     text = reasonText,
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.error
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
+                TextButton(onClick = onIgnore) {
+                    Text(
+                        text = stringResource(R.string.health_ignore_duplicate),
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
             }
             group.books.forEachIndexed { idx, book ->
                 if (idx > 0) {

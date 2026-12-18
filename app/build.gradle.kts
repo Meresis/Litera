@@ -33,8 +33,8 @@ android {
         applicationId = "com.litera.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 72
-        versionName = "5.14"
+        versionCode = 73
+        versionName = "5.15"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DRIVE_FOLDER_ID", "\"$driveFolderId\"")

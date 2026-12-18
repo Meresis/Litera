@@ -30,6 +30,18 @@ object TitleSubtitleNormalizer {
         RegexOption.IGNORE_CASE
     )
 
+    /**
+     * Nettoie les séparateurs bruts fréquents dans les fichiers/imports (ex. `_`, `--`)
+     * sans altérer les titres normaux ni les traits d'union composés.
+     */
+    fun cleanImportedSeparators(raw: String): String {
+        return raw
+            .replace(Regex("""\s*--\s*"""), " - ")
+            .replace(Regex("""_+"""), " ")
+            .replace(Regex("""\s+"""), " ")
+            .trim()
+    }
+
     fun normalize(rawTitle: String, rawSubtitle: String? = null): NormalizedTitlePair {
         val cleanTitle = rawTitle.replace(Regex("\\s+"), " ").trim()
         val cleanSub = rawSubtitle

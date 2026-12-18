@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_library">Biblio</string>
     <string name="nav_pal">PAL</string>
     <string name="nav_series">Sagas</string>
     <string name="nav_stats">Stats</string>
-    <string name="nav_settings">Paramètres</string>
+    <string name="nav_settings">Réglages</string>
     <string name="action_add">Ajouter</string>
     <string name="action_save">Enregistrer</string>
     <string name="action_save_changes">Enregistrer les modifications</string>
@@ -463,9 +463,9 @@
     <string name="add_media_subtitle">Ajouter à votre bibliothèque</string>
     <string name="add_media_step1">1. Choisissez le type de média</string>
     <string name="add_media_novel_title">Livre</string>
-    <string name="add_media_novel_sub">Poche, broché, ebook</string>
+    <string name="add_media_novel_sub">Poche, broché, Kindle</string>
     <string name="add_media_comic_title">BD</string>
-    <string name="add_media_comic_sub">BD, Comics, Manga</string>
+    <string name="add_media_comic_sub">BD, comics, manga</string>
     <string name="add_media_audio_title">Audio</string>
     <string name="add_media_audio_sub">Audible, M4B, CD</string>
     <string name="add_media_step2">2. Recherchez un titre ou collez un lien / code</string>
@@ -1169,5 +1169,14 @@
     <string-array name="changelog_v5_14">
         <item>Suppression de la permission REQUEST_INSTALL_PACKAGES et de l\’installeur APK interne pour éliminer les faux positifs Google Play Protect</item>
         <item>La vérification automatique et manuelle sur GitHub Releases avec aperçu des nouveautés est conservée ; le bouton Mettre à jour ouvre désormais le téléchargement HTTPS vérifié dans votre navigateur</item>
+    </string-array>
+    <string name="stats_finance_resale_na">Non applicable (numérique)</string>
+    <string name="health_ignore_duplicate">Ignorer</string>
+    <string name="health_reset_ignored_duplicates">Réafficher ignorés (%1$d)</string>
+    <string-array name="changelog_v5_15">
+        <item>Ergonomie : libellés de navigation raccourcis (Biblio, Réglages), pastille du score Santé sur une ligne et date Drive complète</item>
+        <item>Statistiques : arrondi des pourcentages à 100 %, légendes complètes, exclusion des tags génériques (Livres) des genres et mention claire pour la revente numérique</item>
+        <item>Santé du catalogue : option persistante pour ignorer les faux doublons (ex. traductions différentes) avec réinitialisation possible</item>
+        <item>Audiobookshelf : nettoyage des séparateurs bruts (_ et --) dans les titres importés</item>
     </string-array>
 </resources>

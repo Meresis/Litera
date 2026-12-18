@@ -71,6 +71,7 @@ class PreferencesManager @Inject constructor(
         val UPDATE_POSTPONED_UNTIL_AT = longPreferencesKey("update_postponed_until_at")
         val UPDATE_AVAILABLE_VERSION = stringPreferencesKey("update_available_version")
         val SAVED_LIBRARY_FILTERS = stringPreferencesKey("saved_library_filters")
+        val HEALTH_IGNORED_DUPLICATE_KEYS = stringSetPreferencesKey("health_ignored_duplicate_keys")
     }
 
     private val gson = Gson()
@@ -453,6 +454,25 @@ class PreferencesManager @Inject constructor(
             }.orEmpty()
             val updated = current.filterNot { it.id == id }
             prefs[Keys.SAVED_LIBRARY_FILTERS] = gson.toJson(updated)
+        }
+    }
+
+    val healthIgnoredDuplicateKeys: Flow<Set<String>> = context.literaDataStore.data.map { prefs ->
+        prefs[Keys.HEALTH_IGNORED_DUPLICATE_KEYS] ?: emptySet()
+    }
+
+    suspend fun ignoreDuplicateGroup(matchKey: String) {
+        val cleanKey = matchKey.trim()
+        if (cleanKey.isEmpty()) return
+        context.literaDataStore.edit { prefs ->
+            val current = prefs[Keys.HEALTH_IGNORED_DUPLICATE_KEYS] ?: emptySet()
+            prefs[Keys.HEALTH_IGNORED_DUPLICATE_KEYS] = current + cleanKey
+        }
+    }
+
+    suspend fun clearIgnoredDuplicateGroups() {
+        context.literaDataStore.edit { prefs ->
+            prefs.remove(Keys.HEALTH_IGNORED_DUPLICATE_KEYS)
         }
     }
 

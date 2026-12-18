@@ -73,6 +73,7 @@ import kotlinx.coroutines.flow.stateIn
 import java.time.YearMonth
 import java.util.Locale
 import javax.inject.Inject
+import kotlin.math.roundToInt
 
 data class StatsUiState(
     val isLoading: Boolean = true,
@@ -109,18 +110,25 @@ fun StatsScreen(
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val listState = rememberLazyListState()
 
+    val resaleNaLabel = stringResource(R.string.stats_finance_resale_na)
     val formattedFinance = remember(
         stats.totalPublisherValue,
         stats.totalPurchaseSpent,
         stats.totalSavings,
         stats.totalEstimatedResale,
+        stats.physicalCount,
+        resaleNaLabel,
         activeLocale
     ) {
         FinanceFormattedValues(
             publisher = LocaleFormatter.formatCurrency(stats.totalPublisherValue, activeLocale),
             spent = LocaleFormatter.formatCurrency(stats.totalPurchaseSpent, activeLocale),
             savings = LocaleFormatter.formatCurrency(stats.totalSavings, activeLocale),
-            resale = LocaleFormatter.formatCurrency(stats.totalEstimatedResale, activeLocale)
+            resale = if (stats.physicalCount == 0) {
+                resaleNaLabel
+            } else {
+                LocaleFormatter.formatCurrency(stats.totalEstimatedResale, activeLocale)
+            }
         )
     }
 
@@ -542,7 +550,9 @@ private fun MonthlyReadingBarChart(data: List<MonthlyReadStat>, locale: Locale) 
             }
         }
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             data.forEach { item ->
@@ -555,6 +565,7 @@ private fun MonthlyReadingBarChart(data: List<MonthlyReadStat>, locale: Locale) 
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
+                    softWrap = false,
                     overflow = TextOverflow.Clip,
                     modifier = Modifier.weight(1f)
                 )
@@ -574,7 +585,7 @@ private fun DonutBreakdownChart(stats: List<CategoryStat>, locale: Locale) {
             val slice = DonutSlice(
                 label = item.label,
                 count = item.count,
-                pct = ((item.count * 100f) / total.toFloat()).toInt(),
+                pct = ((item.count * 100f) / total.toFloat()).roundToInt(),
                 startAngle = angle,
                 sweepAngle = (sweep - 2f).coerceAtLeast(1f),
                 color = palette[idx % palette.size]
@@ -639,11 +650,18 @@ private fun DonutBreakdownChart(stats: List<CategoryStat>, locale: Locale) {
                             .background(slice.color, CircleShape)
                     )
                     Text(
-                        text = "${slice.label} (${slice.count} • ${slice.pct}%)",
+                        text = slice.label,
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        text = "(${slice.count} • ${slice.pct}%)",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }

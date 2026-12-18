@@ -1192,4 +1192,13 @@
         <item>Удалены разрешение REQUEST_INSTALL_PACKAGES и встроенный установщик APK для устранения ложных срабатываний Google Play Protect</item>
         <item>Автоматическая и ручная проверка обновлений на GitHub Releases с журналом изменений сохранены; загрузка открывается по проверенному HTTPS в системном браузере</item>
     </string-array>
+    <string name="stats_finance_resale_na">Неприменимо (цифровые)</string>
+    <string name="health_ignore_duplicate">Игнорировать</string>
+    <string name="health_reset_ignored_duplicates">Сбросить скрытые (%1$d)</string>
+    <string-array name="changelog_v5_15">
+        <item>Полировка UI: укорочены подписи навигации, исправлен перенос бейджа здоровья и полностью отображается дата Google Drive</item>
+        <item>Статистика: округление процентов до 100%, полные легенды, исключение общих тегов (Livres/Books) из жанров и понятная пометка для перепродажи цифровых книг</item>
+        <item>Здоровье каталога: сохраняемое скрытие ложных дубликатов с возможностью восстановления</item>
+        <item>Audiobookshelf: очистка лишних разделителей (_ и --) в импортированных названиях</item>
+    </string-array>
 </resources>

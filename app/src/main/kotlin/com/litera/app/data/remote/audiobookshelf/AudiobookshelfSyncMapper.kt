@@ -206,8 +206,10 @@ object AudiobookshelfSyncMapper {
         now: Long = System.currentTimeMillis(),
         bookId: String? = null
     ): Book {
-        val normalizedTitles = TitleSubtitleNormalizer.normalize(item.title, item.subtitle)
-        val finalTitle = normalizedTitles.title.ifBlank { item.title.trim() }
+        val cleanedRawTitle = TitleSubtitleNormalizer.cleanImportedSeparators(item.title)
+        val cleanedRawSubtitle = item.subtitle?.let { TitleSubtitleNormalizer.cleanImportedSeparators(it) }
+        val normalizedTitles = TitleSubtitleNormalizer.normalize(cleanedRawTitle, cleanedRawSubtitle)
+        val finalTitle = normalizedTitles.title.ifBlank { cleanedRawTitle.ifBlank { item.title.trim() } }
         val finalSubtitle = normalizedTitles.subtitle
 
         val parsedIsbn = item.isbn?.let { IsbnUtils.parseIdentifier(it) }

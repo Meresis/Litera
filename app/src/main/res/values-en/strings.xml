@@ -1148,4 +1148,13 @@
         <item>Removed REQUEST_INSTALL_PACKAGES and internal APK installer to resolve Google Play Protect false positives</item>
         <item>Updates are still checked automatically and manually on GitHub Releases with changelog preview, then opened directly over verified HTTPS in your system browser</item>
     </string-array>
+    <string name="stats_finance_resale_na">N/A (digital)</string>
+    <string name="health_ignore_duplicate">Ignore</string>
+    <string name="health_reset_ignored_duplicates">Reset ignored (%1$d)</string>
+    <string-array name="changelog_v5_15">
+        <item>UI polish: shortened bottom bar labels, fixed Health score pill wrapping, and improved Google Drive date visibility</item>
+        <item>Stats: rounded donut percentages to 100%, full legend counts/percentages, excluded generic tokens (Livres/Books) from genres, and clearer digital resale label</item>
+        <item>Library Health: added persistent Ignore action for false-positive duplicate groups with restore option</item>
+        <item>Audiobookshelf: cleaned raw filename separators (_ and --) in imported titles</item>
+    </string-array>
 </resources>

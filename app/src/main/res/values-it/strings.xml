@@ -1170,4 +1170,13 @@
         <item>Rimossi REQUEST_INSTALL_PACKAGES e il programma di installazione APK interno per risolvere i falsi positivi di Google Play Protect</item>
         <item>Il controllo automatico e manuale su GitHub Releases con anteprima delle novità resta attivo e apre il link HTTPS verificato nel browser di sistema</item>
     </string-array>
+    <string name="stats_finance_resale_na">Non applicabile (digitale)</string>
+    <string name="health_ignore_duplicate">Ignora</string>
+    <string name="health_reset_ignored_duplicates">Ripristina ignorati (%1$d)</string>
+    <string-array name="changelog_v5_15">
+        <item>Rifiniture UI: etichette barra inferiore più brevi, badge Salute su una riga e data completa di Google Drive</item>
+        <item>Statistiche: percentuali arrotondate al 100%, legende complete, esclusione dei tag generici (Livres/Books) dai generi e dicitura chiara per la rivendita digitale</item>
+        <item>Salute del catalogo: opzione persistente per ignorare i falsi duplicati con ripristino</item>
+        <item>Audiobookshelf: pulizia dei separatori grezzi (_ e --) nei titoli importati</item>
+    </string-array>
 </resources>

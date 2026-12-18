@@ -1126,4 +1126,13 @@
         <item>移除 REQUEST_INSTALL_PACKAGES 权限与应用内 APK 安装器，以解决 Google Play Protect 误报问题</item>
         <item>保留 GitHub Releases 自动与手动更新检查及更新日志预览，点击更新后在系统浏览器中打开经过验证的 HTTPS 下载链接</item>
     </string-array>
+    <string name="stats_finance_resale_na">不适用（电子版）</string>
+    <string name="health_ignore_duplicate">忽略</string>
+    <string name="health_reset_ignored_duplicates">恢复已忽略（%1$d）</string>
+    <string-array name="changelog_v5_15">
+        <item>界面优化：精简底部导航标签，修复健康评分徽章换行，完整显示 Google 云端硬盘同步日期</item>
+        <item>统计：环形图百分比四舍五入至 100%，完整图例计数与占比，排除通用标签（Livres/Books），并明确标注电子书不适用转售估价</item>
+        <item>书库健康：支持持久忽略误报的重复条目并提供恢复入口</item>
+        <item>Audiobookshelf：自动清理导入标题中的原始分隔符（_ 与 --）</item>
+    </string-array>
 </resources>

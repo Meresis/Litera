@@ -1126,4 +1126,13 @@
         <item>Google Play Protect の誤検知を解消するため、REQUEST_INSTALL_PACKAGES 権限とアプリ内 APK インストーラーを削除</item>
         <item>GitHub Releases の自動・手動更新チェックと更新内容プレビューは維持し、検証済み HTTPS ダウンロードリンクをシステムブラウザで開く方式に変更</item>
     </string-array>
+    <string name="stats_finance_resale_na">対象外（デジタル）</string>
+    <string name="health_ignore_duplicate">無視</string>
+    <string name="health_reset_ignored_duplicates">無視を解除（%1$d）</string>
+    <string-array name="changelog_v5_15">
+        <item>UI改善：下部ナビラベルを短縮し、ヘルススコアの折り返し修正と Google ドライブ同期日時の完全表示に対応</item>
+        <item>統計：円グラフの割合を 100% に四捨五入し、凡例の件数・割合を完全表示、汎用タグ（Livres/Books）を除外しデジタル再販表記を明確化</item>
+        <item>ライブラリ診断：誤検出の重複を永続的に無視し、後から復元可能に</item>
+        <item>Audiobookshelf：取り込みタイトルに含まれる生の区切り文字（_・--）を自動整形</item>
+    </string-array>
 </resources>

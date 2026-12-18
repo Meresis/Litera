@@ -136,7 +136,13 @@ object GenreShelfCatalog {
         "broche",
         "relie",
         "papier",
-        "numerique"
+        "numerique",
+        "livre",
+        "livres",
+        "book",
+        "books",
+        "roman",
+        "romans"
     )
 
     private fun cleanSeparatorKey(raw: String?): String {
@@ -185,6 +191,7 @@ object GenreShelfCatalog {
             .trim()
         if (trimmed.isBlank() || isExcludedFormatGenre(trimmed)) return null
         normalizeGenre(trimmed)?.let { return it }
+        val lowercaseConnectors = setOf("de", "du", "des", "la", "le", "les", "et", "pour", "en", "au", "aux", "par", "sur", "dans")
         return trimmed
             .replace('-', ' ')
             .replace(Regex("\\s+"), " ")
@@ -192,9 +199,14 @@ object GenreShelfCatalog {
             .lowercase()
             .split(" ")
             .filter { it.isNotBlank() }
-            .joinToString(" ") { word ->
-                word.replaceFirstChar { c -> if (c.isLowerCase()) c.titlecase() else c.toString() }
+            .mapIndexed { idx, word ->
+                if (idx > 0 && word in lowercaseConnectors) {
+                    word
+                } else {
+                    word.replaceFirstChar { c -> if (c.isLowerCase()) c.titlecase() else c.toString() }
+                }
             }
+            .joinToString(" ")
             .takeIf { it.isNotBlank() }
     }
 
