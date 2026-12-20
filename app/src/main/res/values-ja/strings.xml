@@ -1172,4 +1172,15 @@
     <string name="book_edit_change_cover_btn">別の表紙を選ぶ</string>
     <string name="scanner_no_camera_fallback_btn">カメラを使わずに検索または ISBN を入力</string>
     <string name="scanner_open_app_settings_btn">アプリの設定を開く</string>
+    <string name="health_section_wishlist_duplicates">欲しい本の重複（%1$d）</string>
+    <string name="health_badge_wishlist">欲しい本</string>
+    <string name="health_badge_owned">所有済み</string>
+    <string name="library_active_filters_prefix">適用中の条件：%1$s</string>
+    <string name="library_sort_prefix">並び順：%1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">すべて欲しい本に追加（%1$d）</string>
+    <string name="detail_offline_enrich_title">書誌情報が不完全です</string>
+    <string name="detail_offline_enrich_body">ISBN または ASIN で書名、著者、概要、表紙を補完します。</string>
+    <string name="detail_offline_enrich_btn">書誌情報を補完</string>
+    <string name="detail_offline_enrich_offline_err">補完にはインターネット接続が必要です。</string>
+    <string name="detail_offline_enrich_success">書誌情報を更新しました。</string>
 </resources>

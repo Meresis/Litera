@@ -34,10 +34,12 @@ data class LibraryHealthReport(
     val missingSynopsis: List<Book> = emptyList(),
     val missingGenres: List<Book> = emptyList(),
     val missingIdentifiers: List<Book> = emptyList(),
-    val missingPrices: List<Book> = emptyList()
+    val missingPrices: List<Book> = emptyList(),
+    val wishlistDuplicateGroups: List<DuplicateBookGroup> = emptyList()
 ) {
     val totalIssueItems: Int
         get() = duplicateGroups.sumOf { it.books.size } +
+            wishlistDuplicateGroups.sumOf { it.books.size } +
             missingCovers.size +
             missingSynopsis.size +
             missingGenres.size +
@@ -52,12 +54,11 @@ object LibraryHealthAnalyzer {
         ignoredDuplicateKeys: Set<String> = emptySet()
     ): LibraryHealthReport {
         val ownedBooks = allBooks.filter { it.readingStatus != ReadingStatus.WISHLIST }
-        if (ownedBooks.isEmpty()) {
-            return LibraryHealthReport(
-                totalOwnedBooks = 0,
-                healthScorePercent = 100
-            )
-        }
+        val wishlistGroups = if (ownedBooks.size == allBooks.size) emptyList() else detectDuplicateGroups(allBooks)
+            .filter { group -> group.books.any { it.readingStatus == ReadingStatus.WISHLIST } }
+            .map { it.copy(matchKey = "WL:" + it.matchKey) }
+            .filterNot { it.matchKey in ignoredDuplicateKeys }
+        if (ownedBooks.isEmpty()) return LibraryHealthReport(wishlistDuplicateGroups = wishlistGroups)
 
         val duplicateGroups = detectDuplicateGroups(ownedBooks)
             .filterNot { it.matchKey in ignoredDuplicateKeys }
@@ -91,6 +92,7 @@ object LibraryHealthAnalyzer {
             totalOwnedBooks = ownedBooks.size,
             healthScorePercent = score,
             duplicateGroups = duplicateGroups,
+            wishlistDuplicateGroups = wishlistGroups,
             missingCovers = missingCovers,
             missingSynopsis = missingSynopsis,
             missingGenres = missingGenres,

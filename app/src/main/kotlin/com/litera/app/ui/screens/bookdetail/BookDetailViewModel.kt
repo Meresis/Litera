@@ -1,5 +1,9 @@
 package com.litera.app.ui.screens.bookdetail
 
+import com.litera.app.domain.model.MetadataSearchCandidate
+import com.litera.app.domain.util.NetworkConnectivityChecker
+import com.litera.app.data.remote.ResolvedCover
+import kotlinx.coroutines.flow.Flow
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
@@ -31,21 +35,54 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+internal val Book.canEnrichFromIdentifier: Boolean
+    get() = primaryIdentifier != null && (authors.isEmpty() ||
+        (description.isNullOrBlank() && coverUrl.isNullOrBlank() && localCoverPath.isNullOrBlank()))
+
 @HiltViewModel
-class BookDetailViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
+class BookDetailViewModel internal constructor(
     savedStateHandle: SavedStateHandle,
     private val bookRepository: BookRepository,
     private val resalePriceEstimator: ResalePriceEstimator,
     private val metadataRepository: MetadataRepository,
-    private val coverResolver: CoverResolver,
-    preferencesManager: PreferencesManager
+    private val covers: dagger.Lazy<CoverResolver>,
+    private val connectivityChecker: NetworkConnectivityChecker,
+    serverUrl: Flow<String>,
+    private val message: (Int) -> String,
+    private val resolveCover: suspend (Book, MetadataSearchCandidate?) -> ResolvedCover?
 ) : ViewModel() {
+    @Inject constructor(
+        @ApplicationContext context: Context,
+        savedStateHandle: SavedStateHandle,
+        bookRepository: BookRepository,
+        resalePriceEstimator: ResalePriceEstimator,
+        metadataRepository: MetadataRepository,
+        covers: dagger.Lazy<CoverResolver>,
+        preferencesManager: PreferencesManager,
+        connectivityChecker: NetworkConnectivityChecker
+    ) : this(
+        savedStateHandle, bookRepository, resalePriceEstimator, metadataRepository, covers, connectivityChecker,
+        preferencesManager.audiobookshelfConfig.map { it.serverUrl },
+        { context.localizedContext().getString(it) },
+        { current, candidate ->
+            covers.get().resolveAndSaveCover(
+                bookId = current.id,
+                primaryUrl = candidate?.coverUrl ?: current.coverUrl,
+                fallbackUrls = candidate?.fallbackCoverUrls.orEmpty(),
+                bnfArk = candidate?.bnfArk,
+                isbn13 = candidate?.isbn13 ?: current.isbn13,
+                isbn10 = candidate?.isbn10 ?: current.isbn10,
+                asin = candidate?.asin ?: current.asin,
+                title = candidate?.title ?: current.title,
+                author = candidate?.authors?.firstOrNull() ?: current.authors.firstOrNull()
+            )
+        }
+    )
 
+    private val coverResolver get() = covers.get()
     private val bookId: String = checkNotNull(savedStateHandle["bookId"])
 
-    val absServerUrl: StateFlow<String> = preferencesManager.audiobookshelfConfig
-        .map { it.serverUrl }
+    val absServerUrl: StateFlow<String> = serverUrl
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 
     val book: StateFlow<Book?> = bookRepository.observeBookById(bookId)
@@ -122,6 +159,60 @@ class BookDetailViewModel @Inject constructor(
         }
     }
 
+    fun enrichIncompleteBookFromIdentifier() {
+        val current = book.value?.takeIf { it.canEnrichFromIdentifier } ?: return
+        val identifier = current.primaryIdentifier ?: return
+        if (!_isRefreshingMetadata.compareAndSet(false, true)) return
+        viewModelScope.launch {
+            _refreshMessage.value = null
+            try {
+                if (!connectivityChecker.isOnline()) {
+                    _refreshMessage.value = message(R.string.detail_offline_enrich_offline_err)
+                    return@launch
+                }
+                val candidate = metadataRepository.fetchByIsbn(identifier, preferredCategory = current.category)
+                val beforeCover = bookRepository.getBookById(bookId) ?: return@launch
+                if (beforeCover.primaryIdentifier != identifier) return@launch
+                val cover = if (beforeCover.coverUrl.isNullOrBlank() && beforeCover.localCoverPath.isNullOrBlank()) {
+                    resolveCover(beforeCover, candidate)
+                } else null
+
+                // Personal fields may have changed while the network requests were running.
+                val latest = bookRepository.getBookById(bookId) ?: return@launch
+                if (latest.primaryIdentifier != identifier) return@launch
+                val identifiers = listOfNotNull(latest.isbn13, latest.isbn10, latest.asin)
+                val replaceTitle = latest.title.isBlank() || identifiers.any { it.equals(latest.title.trim(), true) }
+                val missingCover = latest.coverUrl.isNullOrBlank() && latest.localCoverPath.isNullOrBlank()
+                val updated = latest.copy(
+                    title = if (replaceTitle) candidate?.title?.takeIf { it.isNotBlank() } ?: latest.title else latest.title,
+                    authors = latest.authors.ifEmpty { candidate?.authors.orEmpty() },
+                    description = latest.description?.takeIf { it.isNotBlank() } ?: candidate?.description,
+                    subtitle = latest.subtitle?.takeIf { it.isNotBlank() } ?: candidate?.subtitle,
+                    publisher = latest.publisher?.takeIf { it.isNotBlank() } ?: candidate?.publisher,
+                    publishedYear = latest.publishedYear ?: candidate?.publishedYear,
+                    pageCount = latest.pageCount ?: candidate?.pageCount,
+                    genres = latest.genres.ifEmpty { candidate?.genres.orEmpty() },
+                    coverUrl = if (missingCover) cover?.sourceUrl ?: candidate?.coverUrl else latest.coverUrl,
+                    localCoverPath = if (missingCover) cover?.localPath else latest.localCoverPath
+                )
+                if (updated != latest) {
+                    bookRepository.upsertBook(updated, triggerBackup = true)
+                    _refreshMessage.value = message(R.string.detail_offline_enrich_success)
+                } else {
+                    _refreshMessage.value = message(if (connectivityChecker.isOnline()) R.string.edit_vm_not_found_generic
+                        else R.string.detail_offline_enrich_offline_err)
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _refreshMessage.value = message(if (connectivityChecker.isOnline()) R.string.add_media_vm_search_error
+                    else R.string.detail_offline_enrich_offline_err)
+            } finally {
+                _isRefreshingMetadata.value = false
+            }
+        }
+    }
+
     fun refreshMetadataAndCover() {
         val current = book.value ?: return
         if (_isRefreshingMetadata.value) return
@@ -140,7 +231,7 @@ class BookDetailViewModel @Inject constructor(
                     val resaleEst = resalePriceEstimator.estimateResalePrice(provisional)
                     val updated = applyPriceOnlyRefresh(current, candidatePrice, resaleEst)
                     bookRepository.upsertBook(updated, triggerBackup = true)
-                    _refreshMessage.value = context.localizedContext().getString(R.string.detail_vm_prices_refreshed)
+                    _refreshMessage.value = message(R.string.detail_vm_prices_refreshed)
                     return@launch
                 }
 
@@ -153,17 +244,7 @@ class BookDetailViewModel @Inject constructor(
                     metadataRepository.searchByQuery(q, includeAmazon = true, preferredCategory = current.category).firstOrNull()
                 }
 
-                val resolvedCover = coverResolver.resolveAndSaveCover(
-                    bookId = current.id,
-                    primaryUrl = candidate?.coverUrl ?: current.coverUrl,
-                    fallbackUrls = candidate?.fallbackCoverUrls.orEmpty(),
-                    bnfArk = candidate?.bnfArk,
-                    isbn13 = candidate?.isbn13 ?: current.isbn13,
-                    isbn10 = candidate?.isbn10 ?: current.isbn10,
-                    asin = candidate?.asin ?: current.asin,
-                    title = candidate?.title ?: current.title,
-                    author = candidate?.authors?.firstOrNull() ?: current.authors.firstOrNull()
-                )
+                val resolvedCover = resolveCover(current, candidate)
 
                 val updatedGenres = current.genres.ifEmpty { candidate?.genres.orEmpty() }
                 val safeSeriesName = current.seriesName?.takeIf { it.isNotBlank() }
@@ -198,7 +279,7 @@ class BookDetailViewModel @Inject constructor(
                 val resaleEst = resalePriceEstimator.estimateResalePrice(provisionalUpdated)
                 val updated = applyPriceOnlyRefresh(provisionalUpdated, candidate?.publisherPrice, resaleEst)
                 bookRepository.upsertBook(updated, triggerBackup = true)
-                _refreshMessage.value = context.localizedContext().getString(R.string.detail_vm_all_refreshed)
+                _refreshMessage.value = message(R.string.detail_vm_all_refreshed)
             } finally {
                 _isRefreshingMetadata.value = false
             }
@@ -264,17 +345,21 @@ class BookDetailViewModel @Inject constructor(
         if (_isEstimating.value) return
         viewModelScope.launch {
             _isEstimating.value = true
-            val estimate = resalePriceEstimator.estimateResalePrice(current)
-            _resaleEstimate.value = estimate
-            if (estimate.isResalable) {
-                bookRepository.upsertBook(
-                    current.copy(
-                        estimatedResalePrice = estimate.averagePrice,
-                        resalePriceLastUpdated = estimate.updatedAt
+            try {
+                val estimate = resalePriceEstimator.estimateResalePrice(current)
+                _resaleEstimate.value = estimate
+                if (estimate.isResalable) {
+                    val latest = bookRepository.getBookById(bookId) ?: return@launch
+                    bookRepository.upsertBook(
+                        latest.copy(
+                            estimatedResalePrice = estimate.averagePrice,
+                            resalePriceLastUpdated = estimate.updatedAt
+                        )
                     )
-                )
+                }
+            } finally {
+                _isEstimating.value = false
             }
-            _isEstimating.value = false
         }
     }
 

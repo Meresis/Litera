@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.settings
 
+import com.litera.app.domain.model.ReadingStatus
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -81,11 +82,11 @@ class LibraryHealthViewModel @Inject constructor(
 
     val ignoredCount: StateFlow<Int> = preferencesManager.healthIgnoredDuplicateKeys
         .distinctUntilChanged()
-        .combine(bookRepository.observeOwnedBooks()) { ignoredKeys, _ -> ignoredKeys.size }
+        .combine(bookRepository.observeAllBooks()) { ignoredKeys, _ -> ignoredKeys.size }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     val report: StateFlow<LibraryHealthReport> = combine(
-        bookRepository.observeOwnedBooks().distinctUntilChanged(),
+        bookRepository.observeAllBooks().distinctUntilChanged(),
         preferencesManager.healthIgnoredDuplicateKeys.distinctUntilChanged()
     ) { books, ignoredKeys ->
         LibraryHealthAnalyzer.analyze(books, ignoredKeys)
@@ -162,7 +163,7 @@ fun LibraryHealthScreen(
             }
 
             item {
-                val dupCount = report.duplicateGroups.size
+                val dupCount = report.duplicateGroups.size + report.wishlistDuplicateGroups.size
                 val coverCount = report.missingCovers.size
                 val metaCount = report.missingSynopsis.size +
                     report.missingGenres.size +
@@ -200,6 +201,13 @@ fun LibraryHealthScreen(
                 }
             }
 
+            if (report.totalIssueItems == 0 && ignoredCount > 0) {
+                item {
+                    TextButton(onClick = viewModel::resetIgnoredDuplicates) {
+                        Text(stringResource(R.string.health_reset_ignored_duplicates, ignoredCount))
+                    }
+                }
+            }
             if (report.totalIssueItems == 0) {
                 item {
                     Card(
@@ -265,6 +273,22 @@ fun LibraryHealthScreen(
                         TextButton(onClick = viewModel::resetIgnoredDuplicates) {
                             Text(stringResource(R.string.health_reset_ignored_duplicates, ignoredCount))
                         }
+                    }
+                }
+
+                if (showDuplicates && report.wishlistDuplicateGroups.isNotEmpty()) {
+                    item {
+                        Text(
+                            stringResource(R.string.health_section_wishlist_duplicates, report.wishlistDuplicateGroups.size),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                    items(report.wishlistDuplicateGroups, key = { it.matchKey }) { group ->
+                        DuplicateGroupCard(
+                            group = group,
+                            onOpenBook = onOpenBook,
+                            onIgnore = { viewModel.ignoreDuplicateGroup(group.matchKey) }
+                        )
                     }
                 }
 
@@ -525,6 +549,17 @@ private fun HealthBookRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            val wish = book.readingStatus == ReadingStatus.WISHLIST
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = if (wish) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer
+            ) {
+                Text(
+                    stringResource(if (wish) R.string.health_badge_wishlist else R.string.health_badge_owned),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                    style = MaterialTheme.typography.labelSmall
+                )
+            }
             if (book.authors.isNotEmpty()) {
                 Text(
                     text = book.authors.joinToString(", "),

@@ -1195,4 +1195,15 @@
     <string name="book_edit_change_cover_btn">Anderes Cover wählen</string>
     <string name="scanner_no_camera_fallback_btn">Ohne Kamera suchen oder ISBN eingeben</string>
     <string name="scanner_open_app_settings_btn">App-Einstellungen öffnen</string>
+    <string name="health_section_wishlist_duplicates">Duplikate auf der Wunschliste (%1$d)</string>
+    <string name="health_badge_wishlist">Wunschliste</string>
+    <string name="health_badge_owned">Im Besitz</string>
+    <string name="library_active_filters_prefix">Aktive Filter: %1$s</string>
+    <string name="library_sort_prefix">Sortierung: %1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">Alle zur Wunschliste hinzufügen (%1$d)</string>
+    <string name="detail_offline_enrich_title">Unvollständiger Eintrag</string>
+    <string name="detail_offline_enrich_body">Titel, Autor, Inhalt und Cover über ISBN oder ASIN ergänzen.</string>
+    <string name="detail_offline_enrich_btn">Daten ergänzen</string>
+    <string name="detail_offline_enrich_offline_err">Zum Ergänzen ist eine Internetverbindung erforderlich.</string>
+    <string name="detail_offline_enrich_success">Eintrag aktualisiert.</string>
 </resources>

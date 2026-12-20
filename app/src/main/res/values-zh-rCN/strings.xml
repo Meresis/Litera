@@ -1172,4 +1172,15 @@
     <string name="book_edit_change_cover_btn">选择其他封面</string>
     <string name="scanner_no_camera_fallback_btn">不用相机搜索或输入 ISBN</string>
     <string name="scanner_open_app_settings_btn">打开应用设置</string>
+    <string name="health_section_wishlist_duplicates">心愿单相关重复项（%1$d）</string>
+    <string name="health_badge_wishlist">在心愿单中</string>
+    <string name="health_badge_owned">已拥有</string>
+    <string name="library_active_filters_prefix">当前筛选：%1$s</string>
+    <string name="library_sort_prefix">排序：%1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">全部加入心愿单（%1$d）</string>
+    <string name="detail_offline_enrich_title">图书信息不完整</string>
+    <string name="detail_offline_enrich_body">通过 ISBN 或 ASIN 自动补全书名、作者、简介和封面。</string>
+    <string name="detail_offline_enrich_btn">补全图书信息</string>
+    <string name="detail_offline_enrich_offline_err">请连接网络以补全图书信息。</string>
+    <string name="detail_offline_enrich_success">图书信息已更新。</string>
 </resources>

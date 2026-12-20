@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.library
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -325,6 +326,13 @@ fun LibraryScreen(
                         onDeleteSaved = viewModel::deleteSavedFilter
                     )
                 }
+                if (activeSavedFilterId != null || filter.hasActiveCriteria() || sort != BookSort.DATE_ADDED_DESC) {
+                    ActiveFilterSummaryBar(filter, sort) {
+                        viewModel.updateQuery("")
+                        viewModel.resetFilters()
+                        viewModel.setSort(BookSort.DATE_ADDED_DESC)
+                    }
+                }
             }
         }
     ) { innerPadding ->
@@ -505,6 +513,44 @@ fun LibraryScreen(
                 }
             }
         )
+    }
+}
+
+internal fun formatFilterSummary(criteria: List<String?>, sort: String): String =
+    (criteria.filterNotNull().filter { it.isNotBlank() } + sort).joinToString(" • ")
+
+@Composable
+private fun ActiveFilterSummaryBar(filter: BookFilter, sort: BookSort, onReset: () -> Unit) {
+    val locale = LocaleFormatter.activeLocale(LocalContext.current)
+    val summary = formatFilterSummary(
+        listOf(
+            filter.bookCategory?.localizedLabel(),
+            filter.mediaType?.localizedLabel(),
+            filter.physicalFormat?.localizedLabel(),
+            filter.digitalFormat?.localizedLabel(),
+            filter.readingStatus?.localizedLabel(),
+            filter.location?.let { localizedShelf(it) },
+            filter.seriesName,
+            filter.genre?.let { localizedGenre(it) },
+            filter.publishedYear?.toString(),
+            filter.minRating?.let {
+                stringResource(R.string.library_rating_at_least, LocaleFormatter.formatDecimal(it.toDouble(), 1, locale))
+            },
+            if (filter.isLentOnly) stringResource(R.string.library_lent_only) else null,
+            filter.query.trim()
+        ),
+        stringResource(R.string.library_sort_prefix, sort.localizedLabel())
+    )
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = stringResource(R.string.library_active_filters_prefix, summary),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState())
+        )
+        TextButton(onClick = onReset) { Text(stringResource(R.string.action_reset)) }
     }
 }
 

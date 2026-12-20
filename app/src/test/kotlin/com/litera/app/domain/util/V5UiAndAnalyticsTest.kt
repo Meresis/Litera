@@ -554,6 +554,8 @@ class V5UiAndAnalyticsTest {
         override suspend fun updateSaga(saga: Saga): Saga = saga
         override suspend fun attachBooksToSaga(sagaId: Long, selectedBooksWithVolumes: List<Pair<String, Double?>>) {}
         override suspend fun removeBookFromSaga(bookId: String) {}
+        override suspend fun addMissingVolumesToWishlist(sagaId: Long, volumeNumbers: List<Int>) =
+            volumeNumbers.distinct().map { addMissingVolumeToWishlist(sagaId, it) }
         override suspend fun addMissingVolumeToWishlist(sagaId: Long, volumeNumber: Int): Book = Book(title = "")
         override suspend fun deleteSaga(sagaId: Long) {}
     }

@@ -120,6 +120,7 @@ interface SagaRepository {
         selectedBooksWithVolumes: List<Pair<String, Double?>>
     )
     suspend fun removeBookFromSaga(bookId: String)
+    suspend fun addMissingVolumesToWishlist(sagaId: Long, volumeNumbers: List<Int>): List<Book>
     suspend fun addMissingVolumeToWishlist(sagaId: Long, volumeNumber: Int): Book
     suspend fun deleteSaga(sagaId: Long)
 }

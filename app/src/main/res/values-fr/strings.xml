@@ -1218,4 +1218,15 @@
     <string name="book_edit_change_cover_btn">Choisir une autre couverture</string>
     <string name="scanner_no_camera_fallback_btn">Rechercher ou saisir un ISBN sans caméra</string>
     <string name="scanner_open_app_settings_btn">Ouvrir les réglages de l’application</string>
+    <string name="health_section_wishlist_duplicates">Doublons liés à la Wishlist (%1$d)</string>
+    <string name="health_badge_wishlist">En Wishlist</string>
+    <string name="health_badge_owned">Possédé</string>
+    <string name="library_active_filters_prefix">Filtres actifs : %1$s</string>
+    <string name="library_sort_prefix">Tri : %1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">Tout ajouter à mes envies (%1$d)</string>
+    <string name="detail_offline_enrich_title">Fiche incomplète</string>
+    <string name="detail_offline_enrich_body">Complétez automatiquement le titre, l’auteur, le résumé et la couverture via l’ISBN ou l’ASIN.</string>
+    <string name="detail_offline_enrich_btn">Enrichir via l’ISBN</string>
+    <string name="detail_offline_enrich_offline_err">Connexion Internet requise pour enrichir cette fiche.</string>
+    <string name="detail_offline_enrich_success">Fiche mise à jour.</string>
 </resources>

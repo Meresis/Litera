@@ -223,6 +223,25 @@ fun BookDetailScreen(
                     }
                 }
 
+                if (currentBook.canEnrichFromIdentifier) {
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(stringResource(R.string.detail_offline_enrich_title), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.detail_offline_enrich_body), style = MaterialTheme.typography.bodyMedium)
+                            Button(
+                                onClick = viewModel::enrichIncompleteBookFromIdentifier,
+                                enabled = !isRefreshingMetadata
+                            ) {
+                                if (isRefreshingMetadata) {
+                                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                                    Spacer(Modifier.width(8.dp))
+                                }
+                                Text(stringResource(R.string.detail_offline_enrich_btn))
+                            }
+                        }
+                    }
+                }
+
                 // Statut & Note
                 Card(
                     shape = RoundedCornerShape(20.dp),

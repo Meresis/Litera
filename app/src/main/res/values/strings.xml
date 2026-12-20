@@ -1282,4 +1282,15 @@
     <string name="book_edit_change_cover_btn">Choose another cover</string>
     <string name="scanner_no_camera_fallback_btn">Search or enter an ISBN without a camera</string>
     <string name="scanner_open_app_settings_btn">Open app settings</string>
+    <string name="health_section_wishlist_duplicates">Wish list duplicates (%1$d)</string>
+    <string name="health_badge_wishlist">On wish list</string>
+    <string name="health_badge_owned">Owned</string>
+    <string name="library_active_filters_prefix">Active filters: %1$s</string>
+    <string name="library_sort_prefix">Sort: %1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">Add all to my wish list (%1$d)</string>
+    <string name="detail_offline_enrich_title">Incomplete book details</string>
+    <string name="detail_offline_enrich_body">Look up the title, author, summary and cover using the ISBN or ASIN.</string>
+    <string name="detail_offline_enrich_btn">Look up missing details</string>
+    <string name="detail_offline_enrich_offline_err">Connect to the internet to complete this entry.</string>
+    <string name="detail_offline_enrich_success">Book details updated.</string>
 </resources>

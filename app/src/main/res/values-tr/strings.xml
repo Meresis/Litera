@@ -1195,4 +1195,15 @@
     <string name="book_edit_change_cover_btn">Başka kapak seç</string>
     <string name="scanner_no_camera_fallback_btn">Kamerasız ara veya ISBN gir</string>
     <string name="scanner_open_app_settings_btn">Uygulama ayarlarını aç</string>
+    <string name="health_section_wishlist_duplicates">İstek listesi tekrarları (%1$d)</string>
+    <string name="health_badge_wishlist">İstek listesinde</string>
+    <string name="health_badge_owned">Kitaplıkta</string>
+    <string name="library_active_filters_prefix">Etkin filtreler: %1$s</string>
+    <string name="library_sort_prefix">Sıralama: %1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">Tümünü istek listeme ekle (%1$d)</string>
+    <string name="detail_offline_enrich_title">Eksik kitap bilgileri</string>
+    <string name="detail_offline_enrich_body">ISBN veya ASIN ile başlık, yazar, özet ve kapağı tamamlayın.</string>
+    <string name="detail_offline_enrich_btn">Bilgileri tamamla</string>
+    <string name="detail_offline_enrich_offline_err">Bilgileri tamamlamak için internet bağlantısı gerekiyor.</string>
+    <string name="detail_offline_enrich_success">Kitap bilgileri güncellendi.</string>
 </resources>

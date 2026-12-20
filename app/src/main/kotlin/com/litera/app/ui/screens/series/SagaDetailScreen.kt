@@ -143,7 +143,11 @@ class SagaDetailViewModel @Inject constructor(
                     b.readingStatus == ReadingStatus.WISHLIST &&
                         (b.sagaId == saga.id || b.seriesName?.let { SagaNameNormalizer.normalizeKey(it) == sagaKey } == true)
                 }
-                .mapNotNull { it.seriesVolume?.toInt() }
+                .mapNotNull { book ->
+                    book.seriesVolume?.let { value ->
+                        kotlin.math.round(value).toInt().takeIf { kotlin.math.abs(value - it) < 1e-6 }
+                    }
+                }
                 .toSet()
             SagaDetailUiState(
                 saga = saga,
@@ -217,6 +221,18 @@ class SagaDetailViewModel @Inject constructor(
                 )
             } finally {
                 _addingVolumes.update { it - volumeNumber }
+            }
+        }
+    }
+
+    fun addAllMissingToWishlist(numbers: List<Int>) {
+        val volumes = numbers.toSet()
+        _addingVolumes.update { active -> if (volumes.any { it in active }) return else active + volumes }
+        viewModelScope.launch {
+            try {
+                sagaRepository.addMissingVolumesToWishlist(sagaId, numbers)
+            } finally {
+                _addingVolumes.update { it - volumes }
             }
         }
     }
@@ -374,6 +390,15 @@ fun SagaDetailScreen(
                         text = stringResource(R.string.saga_missing_volumes_header, state.missingVolumes.size),
                         style = MaterialTheme.typography.titleMedium
                     )
+                    val pending = state.missingVolumes.filterNot { it in state.wishlistMissingVolumes }
+                    if (pending.size >= 2) {
+                        androidx.compose.material3.FilledTonalButton(
+                            onClick = { viewModel.addAllMissingToWishlist(pending) },
+                            enabled = state.addingWishlistVolumes.isEmpty()
+                        ) {
+                            Text(stringResource(R.string.saga_add_all_missing_wishlist_btn, pending.size))
+                        }
+                    }
                 }
                 items(state.missingVolumes, key = { "missing_$it" }) { missingVol ->
                     MissingVolumeCard(

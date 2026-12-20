@@ -1287,4 +1287,15 @@
     <string name="book_edit_change_cover_btn">اختيار غلاف آخر</string>
     <string name="scanner_no_camera_fallback_btn">البحث أو إدخال ISBN دون كاميرا</string>
     <string name="scanner_open_app_settings_btn">فتح إعدادات التطبيق</string>
+    <string name="health_section_wishlist_duplicates">تكرارات مرتبطة بالأمنيات (%1$d)</string>
+    <string name="health_badge_wishlist">في الأمنيات</string>
+    <string name="health_badge_owned">مملوك</string>
+    <string name="library_active_filters_prefix">الفلاتر النشطة: %1$s</string>
+    <string name="library_sort_prefix">الترتيب: %1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">إضافة الكل إلى أمنياتي (%1$d)</string>
+    <string name="detail_offline_enrich_title">بيانات غير مكتملة</string>
+    <string name="detail_offline_enrich_body">أكمل العنوان والمؤلف والملخص والغلاف تلقائيًا باستخدام ISBN أو ASIN.</string>
+    <string name="detail_offline_enrich_btn">إكمال البيانات</string>
+    <string name="detail_offline_enrich_offline_err">يلزم الاتصال بالإنترنت لإكمال البيانات.</string>
+    <string name="detail_offline_enrich_success">تم تحديث البيانات.</string>
 </resources>

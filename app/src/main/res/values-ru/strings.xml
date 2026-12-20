@@ -1241,4 +1241,15 @@
     <string name="book_edit_change_cover_btn">Выбрать другую обложку</string>
     <string name="scanner_no_camera_fallback_btn">Найти или ввести ISBN без камеры</string>
     <string name="scanner_open_app_settings_btn">Открыть настройки приложения</string>
+    <string name="health_section_wishlist_duplicates">Дубликаты в желаниях (%1$d)</string>
+    <string name="health_badge_wishlist">В желаниях</string>
+    <string name="health_badge_owned">В коллекции</string>
+    <string name="library_active_filters_prefix">Активные фильтры: %1$s</string>
+    <string name="library_sort_prefix">Сортировка: %1$s</string>
+    <string name="saga_add_all_missing_wishlist_btn">Добавить все в желания (%1$d)</string>
+    <string name="detail_offline_enrich_title">Неполная карточка</string>
+    <string name="detail_offline_enrich_body">Найдите название, автора, описание и обложку по ISBN или ASIN.</string>
+    <string name="detail_offline_enrich_btn">Дополнить карточку</string>
+    <string name="detail_offline_enrich_offline_err">Для дополнения карточки нужен интернет.</string>
+    <string name="detail_offline_enrich_success">Карточка обновлена.</string>
 </resources>

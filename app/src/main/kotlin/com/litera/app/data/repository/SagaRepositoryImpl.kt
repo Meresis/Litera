@@ -222,50 +222,66 @@ class SagaRepositoryImpl private constructor(
     private val wishlistAddMutex = Mutex()
 
     override suspend fun addMissingVolumeToWishlist(sagaId: Long, volumeNumber: Int): Book =
+        addMissingVolumesToWishlist(sagaId, listOf(volumeNumber)).single()
+
+    override suspend fun addMissingVolumesToWishlist(sagaId: Long, volumeNumbers: List<Int>): List<Book> =
         wishlistAddMutex.withLock {
+            if (volumeNumbers.isEmpty()) return@withLock emptyList()
+            val result = mutableListOf<Book>()
             var inserted = false
-            val result = runInTransaction {
+            runInTransaction {
                 val saga = sagaDao.getSagaById(sagaId)?.toDomain() ?: error("Saga introuvable")
                 val sagaKey = SagaNameNormalizer.normalizeKey(saga.name)
                 val existingBooks = bookDao.getAllBooksOnce().filter {
                     it.sagaId == sagaId || SagaNameNormalizer.normalizeKey(it.seriesName.orEmpty()) == sagaKey
                 }
-                existingBooks.firstOrNull {
-                    it.readingStatus == ReadingStatus.WISHLIST.name &&
-                        it.seriesVolume != null && kotlin.math.abs(it.seriesVolume - volumeNumber) < 1e-6
-                }?.let { return@runInTransaction it.toDomain() }
-
+                val wishes = existingBooks.mapNotNull { book ->
+                    if (book.readingStatus != ReadingStatus.WISHLIST.name) return@mapNotNull null
+                    val volume = book.seriesVolume ?: return@mapNotNull null
+                    val number = kotlin.math.round(volume).toInt()
+                    if (kotlin.math.abs(volume - number) < 1e-6) number to book else null
+                }.toMap()
                 val template = existingBooks.firstOrNull()?.toDomain()
-                val newBook = Book(
-                    title = appContext?.localizedContext()
-                        ?.getString(R.string.saga_missing_wishlist_title, saga.name, volumeNumber)
-                        ?: "${saga.name} — Tome $volumeNumber",
-                    authors = template?.authors.orEmpty(),
-                    publisher = template?.publisher,
-                    genres = template?.genres.orEmpty(),
-                    seriesName = saga.name,
-                    seriesVolume = volumeNumber.toDouble(),
-                    sagaId = saga.id,
-                    category = saga.mediaType,
-                    mediaType = if (saga.mediaType == BookCategory.AUDIOBOOK) MediaType.DIGITAL else MediaType.PHYSICAL,
-                    physicalFormat = when (saga.mediaType) {
-                        BookCategory.COMIC -> PhysicalFormat.BD_MANGA
-                        BookCategory.BOOK -> template?.physicalFormat ?: PhysicalFormat.BROCHE
-                        BookCategory.AUDIOBOOK -> null
-                    },
-                    digitalFormat = if (saga.mediaType == BookCategory.AUDIOBOOK) com.litera.app.domain.model.DigitalFormat.AUDIOBOOK else null,
-                    illustrator = template?.illustrator,
-                    colorist = template?.colorist,
-                    narrator = template?.narrator,
-                    readingStatus = ReadingStatus.WISHLIST
-                )
-                bookDao.upsert(newBook.toEntity())
-                inserted = true
-                newBook
-            } as Book
+                for (number in volumeNumbers.distinct()) {
+                    val existing = wishes[number]
+                    if (existing != null) {
+                        result += existing.toDomain()
+                    } else {
+                        val book = createWish(saga, template, number)
+                        bookDao.upsert(book.toEntity())
+                        inserted = true
+                        result += book
+                    }
+                }
+            }
             if (inserted) scheduleBackup()
             result
         }
+
+    private fun createWish(saga: Saga, template: Book?, volumeNumber: Int): Book =
+        Book(
+            title = appContext?.localizedContext()
+                ?.getString(R.string.saga_missing_wishlist_title, saga.name, volumeNumber)
+                ?: "${saga.name} — Tome $volumeNumber",
+            authors = template?.authors.orEmpty(),
+            publisher = template?.publisher,
+            genres = template?.genres.orEmpty(),
+            seriesName = saga.name,
+            seriesVolume = volumeNumber.toDouble(),
+            sagaId = saga.id,
+            category = saga.mediaType,
+            mediaType = if (saga.mediaType == BookCategory.AUDIOBOOK) MediaType.DIGITAL else MediaType.PHYSICAL,
+            physicalFormat = when (saga.mediaType) {
+                BookCategory.COMIC -> PhysicalFormat.BD_MANGA
+                BookCategory.BOOK -> template?.physicalFormat ?: PhysicalFormat.BROCHE
+                BookCategory.AUDIOBOOK -> null
+            },
+            digitalFormat = if (saga.mediaType == BookCategory.AUDIOBOOK) com.litera.app.domain.model.DigitalFormat.AUDIOBOOK else null,
+            illustrator = template?.illustrator,
+            colorist = template?.colorist,
+            narrator = template?.narrator,
+            readingStatus = ReadingStatus.WISHLIST
+        )
 
     override suspend fun deleteSaga(sagaId: Long) {
         runInTransaction {
