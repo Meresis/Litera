@@ -1167,4 +1167,10 @@
     <string name="restore_diff_empty_archive_warning">Litera arşivi geçerli ancak kitap içermiyor. Kitaplığınızı korumak için geri yükleme devre dışı.</string>
     <string name="restore_source_fallback_zip">Seçilen ZIP arşivi</string>
     <string name="settings_vm_import_zip_empty">Arşiv geçerli ama boş. Kitap aktarılmadı.</string>
+    <string name="stats_finance_spent_confirmed">Toplam harcama (onaylı)</string>
+    <string name="stats_finance_confirmed_count_sub">%1$d kayıtlı satın alma</string>
+    <string name="stats_finance_estimated_unconfirmed">Onaylanmamış tahminler: %1$s</string>
+    <string name="stats_finance_unknown_count_note">Fiyatı onaylanmamış %1$d kitap (toplama dahil değil)</string>
+    <string name="book_edit_price_estimated_hint">Tahmini fiyat. Ödediğiniz tutarı düzenleyin veya onaylayın.</string>
+    <string name="book_edit_confirm_price_btn">Ödenen fiyatı onayla</string>
 </resources>

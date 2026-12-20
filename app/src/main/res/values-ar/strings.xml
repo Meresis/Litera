@@ -1255,4 +1255,10 @@
     <string name="restore_diff_empty_archive_warning">أرشيف Litera صالح لكنه لا يحتوي على كتب. تم تعطيل الاستعادة لحماية مكتبتك.</string>
     <string name="restore_source_fallback_zip">أرشيف ZIP المحدد</string>
     <string name="settings_vm_import_zip_empty">الأرشيف صالح لكنه فارغ. لم تُستورد أي كتب.</string>
+    <string name="stats_finance_spent_confirmed">إجمالي الإنفاق المؤكد</string>
+    <string name="stats_finance_confirmed_count_sub">لعدد %1$d من المشتريات المسجلة</string>
+    <string name="stats_finance_estimated_unconfirmed">تقديرات غير مؤكدة: %1$s</string>
+    <string name="stats_finance_unknown_count_note">عدد الكتب دون سعر مؤكد: %1$d (خارج المجموع)</string>
+    <string name="book_edit_price_estimated_hint">السعر تقديري. عدّل المبلغ المدفوع أو أكّده.</string>
+    <string name="book_edit_confirm_price_btn">تأكيد السعر المدفوع</string>
 </resources>

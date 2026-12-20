@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.scanner
 
+import com.litera.app.domain.model.PurchasePriceSource
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -356,7 +357,8 @@ class ScannerViewModel @Inject constructor(
             dateStarted = if (status == ReadingStatus.READING) now else null,
             dateFinished = if (status == ReadingStatus.READ) now else null,
             publisherPrice = finalRetailPrice,
-            purchasePrice = if (status != ReadingStatus.WISHLIST) finalRetailPrice else null,
+            purchasePrice = null,
+            purchasePriceSource = PurchasePriceSource.UNKNOWN,
             category = resolvedCategory,
             illustrator = candidate.illustrator,
             colorist = candidate.colorist,
@@ -477,7 +479,8 @@ class ScannerViewModel @Inject constructor(
                 digitalFormat = if (resolvedCategory == BookCategory.AUDIOBOOK) DigitalFormat.AUDIOBOOK else null,
                 readingStatus = defaultStatus,
                 publisherPrice = batchRetailPrice,
-                purchasePrice = if (defaultStatus != ReadingStatus.WISHLIST) batchRetailPrice else null,
+                purchasePrice = null,
+                purchasePriceSource = PurchasePriceSource.UNKNOWN,
                 category = resolvedCategory,
                 illustrator = candidate?.illustrator,
                 colorist = candidate?.colorist,

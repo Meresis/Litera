@@ -1,5 +1,6 @@
 package com.litera.app.data.remote.kindle
 
+import com.litera.app.domain.model.PurchasePriceSource
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.DigitalFormat
@@ -185,6 +186,7 @@ object KindleSyncMapper {
 
         if (existing != null) {
             return existing.copy(
+                purchasePriceSource = existing.purchasePriceSource ?: PurchasePriceSource.UNKNOWN,
                 asin = existing.asin?.takeIf { it.isNotBlank() } ?: cleanAsin,
                 digitalFormat = existing.digitalFormat ?: defaultDigitalFormat,
                 platform = existing.platform?.takeIf { it.isNotBlank() } ?: PLATFORM_KINDLE,
@@ -229,6 +231,7 @@ object KindleSyncMapper {
             dateFinished = progress.dateFinished,
             publisherPrice = defaultRetail,
             purchasePrice = null,
+            purchasePriceSource = PurchasePriceSource.UNKNOWN,
             purchaseType = PurchaseType.NEW,
             category = BookCategory.BOOK,
             metadataLocked = true,

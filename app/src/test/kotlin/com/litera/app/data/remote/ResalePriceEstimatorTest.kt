@@ -169,7 +169,11 @@ class ResalePriceEstimatorTest {
         )
         val stats = LibraryAnalytics.computeStats(books)
         assertEquals(8.50 + 20.0 + 25.0, stats.totalPublisherValue, 0.01)
-        assertEquals(8.50 + 6.0 + 0.0, stats.totalPurchaseSpent, 0.01)
+        assertEquals(8.50 + 6.0 + 0.0, stats.totalPurchaseSpent + stats.estimatedAdditionalSpend, 0.01)
+        assertEquals(6.0, stats.totalPurchaseSpent, 0.01)
+        assertEquals(8.50, stats.estimatedAdditionalSpend, 0.01)
+        assertEquals(2, stats.confirmedPurchaseCount)
+        assertEquals(1, stats.unknownPurchasePriceCount)
         assertEquals((8.50 + 20.0 + 25.0) - (8.50 + 6.0), stats.totalSavings, 0.01)
     }
 

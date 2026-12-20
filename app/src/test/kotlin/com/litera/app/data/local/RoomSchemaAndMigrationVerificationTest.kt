@@ -11,19 +11,19 @@ class RoomSchemaAndMigrationVerificationTest {
 
     private fun locateSchemaFile(): File {
         val candidates = listOf(
-            File("schemas/com.litera.app.data.local.LiteraDatabase/9.json"),
-            File("app/schemas/com.litera.app.data.local.LiteraDatabase/9.json")
+            File("schemas/com.litera.app.data.local.LiteraDatabase/10.json"),
+            File("app/schemas/com.litera.app.data.local.LiteraDatabase/10.json")
         )
         return candidates.firstOrNull { it.isFile }
-            ?: error("Exported Room schema 9.json not found in ${candidates.map { it.absolutePath }}")
+            ?: error("Exported Room schema 10.json not found in ${candidates.map { it.absolutePath }}")
     }
 
     @Test
-    fun `exported room schema v9 exists and includes expected tables and columns`() {
+    fun `exported room schema v10 exists and includes expected tables and columns`() {
         val schemaFile = locateSchemaFile()
         val root = JsonParser.parseString(schemaFile.readText(Charsets.UTF_8)).asJsonObject
         val dbObj = root.getAsJsonObject("database")
-        assertEquals(9, dbObj.get("version").asInt)
+        assertEquals(10, dbObj.get("version").asInt)
 
         val entities = dbObj.getAsJsonArray("entities")
         val tableNames = entities.map { it.asJsonObject.get("tableName").asString }.toSet()
@@ -42,10 +42,11 @@ class RoomSchemaAndMigrationVerificationTest {
         assertTrue(columnNames.contains("kindleContentId"))
         assertTrue(columnNames.contains("sagaId"))
         assertTrue(columnNames.contains("bookCategory"))
+        assertTrue(columnNames.contains("purchasePriceSource"))
     }
 
     @Test
-    fun `database migrations form a contiguous chain from v1 to v9`() {
+    fun `database migrations form a contiguous chain from v1 to v10`() {
         val migrations = listOf(
             DatabaseModule.MIGRATION_1_2,
             DatabaseModule.MIGRATION_2_3,
@@ -54,7 +55,8 @@ class RoomSchemaAndMigrationVerificationTest {
             DatabaseModule.MIGRATION_5_6,
             DatabaseModule.MIGRATION_6_7,
             DatabaseModule.MIGRATION_7_8,
-            DatabaseModule.MIGRATION_8_9
+            DatabaseModule.MIGRATION_8_9,
+            DatabaseModule.MIGRATION_9_10
         )
         var expectedStart = 1
         for (migration in migrations) {
@@ -62,6 +64,6 @@ class RoomSchemaAndMigrationVerificationTest {
             assertEquals(expectedStart + 1, migration.endVersion)
             expectedStart = migration.endVersion
         }
-        assertEquals(9, expectedStart)
+        assertEquals(10, expectedStart)
     }
 }

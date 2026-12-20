@@ -194,6 +194,24 @@ object DatabaseModule {
         }
     }
 
+    val MIGRATION_9_10 = object : Migration(9, 10) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `books` ADD COLUMN `purchasePriceSource` TEXT")
+            db.execSQL("UPDATE `books` SET `physicalFormat` = NULL, `condition` = NULL WHERE `mediaType` = 'DIGITAL'")
+            db.execSQL("""
+                UPDATE books SET purchasePriceSource = CASE
+                    WHEN readingStatus = 'WISHLIST'
+                        OR (purchasePrice IS NULL AND purchaseType NOT IN ('GIFT', 'BORROWED')) THEN 'UNKNOWN'
+                    WHEN absItemId IS NOT NULL AND TRIM(absItemId) != '' AND purchaseType = 'NEW'
+                        AND purchasePrice IS NOT NULL
+                        AND ABS(purchasePrice - COALESCE(publisherPrice, 14.95)) < 0.001
+                        AND ABS(purchasePrice - 14.95) < 0.001 THEN 'ESTIMATED'
+                    ELSE 'CONFIRMED'
+                END
+            """.trimIndent())
+        }
+    }
+
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): LiteraDatabase {
@@ -210,7 +228,8 @@ object DatabaseModule {
                 MIGRATION_5_6,
                 MIGRATION_6_7,
                 MIGRATION_7_8,
-                MIGRATION_8_9
+                MIGRATION_8_9,
+                MIGRATION_9_10
             )
             .build()
     }

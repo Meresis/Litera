@@ -1,5 +1,7 @@
 package com.litera.app.data.local
 
+import com.litera.app.di.DatabaseModule
+import org.junit.Assert.*
 import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -37,6 +39,28 @@ class LiteraDatabaseMigrationTest {
             )
         }
         val validated = helper.runMigrationsAndValidate("litera-schema-v9-test", 9, true)
-        validated.close()
+        validated.use { db ->
+            db.execSQL("UPDATE books SET physicalFormat='BROCHE', condition='VERY_GOOD', purchasePrice=10")
+            db.execSQL("""
+                INSERT INTO books (id,title,authorsJson,genresJson,customTagsJson,mediaType,readingStatus,
+                    rating,dateAdded,purchaseType,isLent,palPriority,bookCategory,metadataLocked,
+                    absItemId,purchasePrice,physicalFormat,condition)
+                SELECT 'audio','Été','[]','[]','[]','DIGITAL','TO_READ',0,1,'NEW',0,0,'AUDIOBOOK',0,
+                    'abs1',14.95,'BROCHE','VERY_GOOD'
+            """.trimIndent())
+        }
+        helper.runMigrationsAndValidate("litera-schema-v9-test", 10, true, DatabaseModule.MIGRATION_9_10).use { db ->
+            db.query("SELECT purchasePriceSource, purchasePrice, physicalFormat, condition FROM books ORDER BY id").use {
+                assertTrue(it.moveToFirst())
+                assertEquals("ESTIMATED", it.getString(0))
+                assertEquals(14.95, it.getDouble(1), 0.001)
+                assertTrue(it.isNull(2) && it.isNull(3))
+                assertTrue(it.moveToNext())
+                assertEquals("CONFIRMED", it.getString(0))
+                assertEquals(10.0, it.getDouble(1), 0.001)
+                assertEquals("BROCHE", it.getString(2))
+                assertEquals("VERY_GOOD", it.getString(3))
+            }
+        }
     }
 }

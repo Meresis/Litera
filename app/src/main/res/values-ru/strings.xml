@@ -1211,4 +1211,10 @@
     <string name="restore_diff_empty_archive_warning">Архив Litera корректен, но не содержит книг. Восстановление отключено для защиты библиотеки.</string>
     <string name="restore_source_fallback_zip">Выбранный ZIP-архив</string>
     <string name="settings_vm_import_zip_empty">Архив корректен, но пуст. Книги не импортированы.</string>
+    <string name="stats_finance_spent_confirmed">Расходы (подтверждены)</string>
+    <string name="stats_finance_confirmed_count_sub">Учтено покупок: %1$d</string>
+    <string name="stats_finance_estimated_unconfirmed">Неподтверждённая оценка: %1$s</string>
+    <string name="stats_finance_unknown_count_note">Книг без подтверждённой цены: %1$d (не учтены)</string>
+    <string name="book_edit_price_estimated_hint">Цена рассчитана автоматически. Измените или подтвердите сумму покупки.</string>
+    <string name="book_edit_confirm_price_btn">Подтвердить цену покупки</string>
 </resources>

@@ -253,7 +253,22 @@ fun StatsScreen(
                                 fontFamily = LocalLiteraDisplayFont.current
                             )
                             FinanceRow(stringResource(R.string.stats_finance_retail), formattedFinance.publisher)
-                            FinanceRow(stringResource(R.string.stats_finance_spent), formattedFinance.spent)
+                            FinanceRow(stringResource(R.string.stats_finance_spent_confirmed), formattedFinance.spent)
+                            Text(
+                                stringResource(R.string.stats_finance_confirmed_count_sub, stats.confirmedPurchaseCount),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            val unconfirmed = stats.estimatedPurchasePriceCount + stats.unknownPurchasePriceCount
+                            if (unconfirmed > 0) {
+                                Text(stringResource(
+                                    R.string.stats_finance_estimated_unconfirmed,
+                                    LocaleFormatter.formatCurrency(stats.estimatedAdditionalSpend, activeLocale)
+                                ))
+                                Text(
+                                    stringResource(R.string.stats_finance_unknown_count_note, unconfirmed),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
                             FinanceRow(
                                 stringResource(R.string.stats_finance_savings),
                                 formattedFinance.savings,

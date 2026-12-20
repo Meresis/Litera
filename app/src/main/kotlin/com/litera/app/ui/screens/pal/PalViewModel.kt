@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.pal
 
+import com.litera.app.domain.model.PurchasePriceSource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.litera.app.domain.model.Book
@@ -394,6 +395,9 @@ class PalViewModel @Inject constructor(
                 } else null,
                 purchaseType = purchaseType,
                 purchasePrice = purchasePrice,
+                purchasePriceSource = if (purchasePrice != null || purchaseType == PurchaseType.GIFT ||
+                    purchaseType == PurchaseType.BORROWED
+                ) PurchasePriceSource.CONFIRMED else PurchasePriceSource.UNKNOWN,
                 dateAdded = System.currentTimeMillis()
             )
             if (mediaType == MediaType.PHYSICAL && updated.estimatedResalePrice == null) {

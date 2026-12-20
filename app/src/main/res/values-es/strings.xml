@@ -1189,4 +1189,10 @@
     <string name="restore_diff_empty_archive_warning">Este archivo de Litera es válido pero no contiene libros. Se ha desactivado la restauración para proteger tu biblioteca.</string>
     <string name="restore_source_fallback_zip">ZIP seleccionado</string>
     <string name="settings_vm_import_zip_empty">Archivo válido pero vacío. No se importaron libros.</string>
+    <string name="stats_finance_spent_confirmed">Total gastado (confirmado)</string>
+    <string name="stats_finance_confirmed_count_sub">Para %1$d compras registradas</string>
+    <string name="stats_finance_estimated_unconfirmed">Estimaciones sin confirmar: %1$s</string>
+    <string name="stats_finance_unknown_count_note">%1$d títulos sin precio confirmado (fuera del total)</string>
+    <string name="book_edit_price_estimated_hint">Precio estimado. Modifica o confirma el importe pagado.</string>
+    <string name="book_edit_confirm_price_btn">Confirmar precio pagado</string>
 </resources>

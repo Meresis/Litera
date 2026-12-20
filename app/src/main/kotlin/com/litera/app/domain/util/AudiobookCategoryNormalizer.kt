@@ -13,18 +13,15 @@ import com.litera.app.domain.model.MediaType
 object AudiobookCategoryNormalizer {
 
     fun normalize(book: Book): Book = when {
-        book.category == BookCategory.AUDIOBOOK &&
-            (book.mediaType != MediaType.DIGITAL || book.digitalFormat != DigitalFormat.AUDIOBOOK) ->
+        book.category == BookCategory.AUDIOBOOK || book.digitalFormat == DigitalFormat.AUDIOBOOK ->
             book.copy(
+                category = BookCategory.AUDIOBOOK,
                 mediaType = MediaType.DIGITAL,
                 digitalFormat = DigitalFormat.AUDIOBOOK,
                 physicalFormat = null,
                 condition = null
             )
-        book.category != BookCategory.AUDIOBOOK &&
-            book.mediaType == MediaType.DIGITAL &&
-            book.digitalFormat == DigitalFormat.AUDIOBOOK ->
-            book.copy(category = BookCategory.AUDIOBOOK)
+        book.mediaType == MediaType.DIGITAL -> book.copy(physicalFormat = null, condition = null)
         else -> book
     }
 }

@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [BookEntity::class, BookFtsEntity::class, SagaEntity::class],
-    version = 9,
+    version = 10,
     exportSchema = true
 )
 abstract class LiteraDatabase : RoomDatabase() {

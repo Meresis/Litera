@@ -1,5 +1,6 @@
 package com.litera.app.data.remote.audiobookshelf
 
+import com.litera.app.domain.model.PurchasePriceSource
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.DigitalFormat
@@ -242,8 +243,6 @@ object AudiobookshelfSyncMapper {
             title = finalTitle,
             publisher = item.publisher
         )
-        val preservedPurchasePrice = existing?.purchasePrice
-            ?: if (progressResolution.status == ReadingStatus.WISHLIST) null else defaultPublisherPrice
 
         val preservedLocation = existing?.location?.takeIf { it.isNotBlank() }
             ?: GenreShelfCatalog.suggestShelf(mergedGenres, BookCategory.AUDIOBOOK)
@@ -280,7 +279,8 @@ object AudiobookshelfSyncMapper {
             dateStarted = progressResolution.dateStarted,
             dateFinished = progressResolution.dateFinished,
             publisherPrice = defaultPublisherPrice,
-            purchasePrice = preservedPurchasePrice,
+            purchasePrice = existing?.purchasePrice,
+            purchasePriceSource = if (existing == null) PurchasePriceSource.UNKNOWN else existing.purchasePriceSource,
             purchaseType = existing?.purchaseType ?: PurchaseType.NEW,
             estimatedResalePrice = existing?.estimatedResalePrice,
             resalePriceLastUpdated = existing?.resalePriceLastUpdated,

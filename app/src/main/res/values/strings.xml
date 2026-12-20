@@ -1254,4 +1254,10 @@
     <string name="restore_diff_empty_archive_warning">This Litera archive is valid but contains no books. Restore is disabled to protect your library.</string>
     <string name="restore_source_fallback_zip">Selected ZIP archive</string>
     <string name="settings_vm_import_zip_empty">Valid but empty archive. No books imported.</string>
+    <string name="stats_finance_spent_confirmed">Total spent (confirmed)</string>
+    <string name="stats_finance_confirmed_count_sub">Based on %1$d recorded purchases</string>
+    <string name="stats_finance_estimated_unconfirmed">Unconfirmed estimates: %1$s</string>
+    <string name="stats_finance_unknown_count_note">%1$d titles without a confirmed price (excluded from total)</string>
+    <string name="book_edit_price_estimated_hint">Estimated price. Edit or confirm the amount you paid.</string>
+    <string name="book_edit_confirm_price_btn">Confirm price paid</string>
 </resources>

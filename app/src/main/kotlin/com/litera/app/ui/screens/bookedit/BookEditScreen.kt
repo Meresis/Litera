@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.bookedit
 
+import com.litera.app.domain.model.PurchasePriceSource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -650,7 +651,7 @@ fun BookEditScreen(
             val conditionPriceSummary = listOfNotNull(
                 if (state.mediaType == MediaType.PHYSICAL) state.condition.localizedLabel() else null,
                 state.location.takeIf { it.isNotBlank() }?.let { localizedShelf(it) },
-                paidVal?.let { stringResource(R.string.edit_paid_prefix, LocaleFormatter.formatCurrency(it, activeLocale)) }
+                paidVal?.takeUnless { state.purchasePriceSource == PurchasePriceSource.ESTIMATED }?.let { stringResource(R.string.edit_paid_prefix, LocaleFormatter.formatCurrency(it, activeLocale)) }
                     ?: retailVal?.let { stringResource(R.string.edit_retail_prefix, LocaleFormatter.formatCurrency(it, activeLocale)) }
             ).joinToString(" • ").ifBlank { stringResource(R.string.label_optional) }
             ExpandableFormSection(
@@ -676,16 +677,7 @@ fun BookEditScreen(
                     PurchaseType.entries.forEach { type ->
                         FilterChip(
                             selected = state.purchaseType == type,
-                            onClick = {
-                                viewModel.updateState {
-                                    val autoPaid = when (type) {
-                                        PurchaseType.GIFT, PurchaseType.BORROWED -> "0"
-                                        PurchaseType.NEW -> it.publisherPrice.ifBlank { it.purchasePrice }
-                                        PurchaseType.USED -> it.purchasePrice
-                                    }
-                                    it.copy(purchaseType = type, purchasePrice = autoPaid)
-                                }
-                            },
+                            onClick = { viewModel.setPurchaseType(type) },
                             label = { Text(type.localizedLabel()) }
                         )
                     }
@@ -693,7 +685,8 @@ fun BookEditScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = state.purchasePrice,
-                        onValueChange = { v -> viewModel.updateState { it.copy(purchasePrice = v) } },
+                        onValueChange = viewModel::setPurchasePrice,
+                        enabled = state.purchaseType != PurchaseType.GIFT && state.purchaseType != PurchaseType.BORROWED,
                         label = { Text(stringResource(R.string.pal_price_paid_label)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f)
@@ -719,6 +712,12 @@ fun BookEditScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f)
                     )
+                }
+                if (state.purchasePriceSource == PurchasePriceSource.ESTIMATED) {
+                    Text(stringResource(R.string.book_edit_price_estimated_hint), style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = { viewModel.setPurchasePrice(state.purchasePrice) }) {
+                        Text(stringResource(R.string.book_edit_confirm_price_btn))
+                    }
                 }
                 val retailWarningInfo = remember(
                     state.publisherPrice,

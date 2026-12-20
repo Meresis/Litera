@@ -1,5 +1,7 @@
 package com.litera.app.data.backup
 
+import com.litera.app.domain.util.AudiobookCategoryNormalizer
+import com.litera.app.domain.model.PurchasePriceSource
 import com.litera.app.domain.model.InvalidBackupArchiveException
 import com.litera.app.domain.model.InvalidBackupArchiveException.Reason
 import com.google.gson.JsonElement
@@ -29,12 +31,78 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
-data class LiteraBackupPayload(
-    val schemaVersion: Int = 2,
-    val exportedAt: Long = System.currentTimeMillis(),
-    val bookCount: Int = 0,
-    val books: List<Book> = emptyList(),
-    val sagas: List<Saga> = emptyList()
+private data class BackupPayloadJsonDto(
+    val schemaVersion: Int? = null,
+    val exportedAt: Long? = null,
+    val bookCount: Int? = null,
+    val books: List<BackupBookJsonDto>? = null,
+    val sagas: List<BackupSagaJsonDto>? = null
+)
+
+private data class BackupBookJsonDto(
+    val id: String? = null,
+    val isbn13: String? = null,
+    val isbn10: String? = null,
+    val asin: String? = null,
+    val title: String? = null,
+    val subtitle: String? = null,
+    val authors: List<String>? = null,
+    val publisher: String? = null,
+    val publishedYear: Int? = null,
+    val pageCount: Int? = null,
+    val language: String? = null,
+    val description: String? = null,
+    val coverUrl: String? = null,
+    val localCoverPath: String? = null,
+    val genres: List<String>? = null,
+    val seriesName: String? = null,
+    val seriesVolume: Double? = null,
+    val customTags: List<String>? = null,
+    val mediaType: String? = null,
+    val physicalFormat: String? = null,
+    val condition: String? = null,
+    val location: String? = null,
+    val digitalFormat: String? = null,
+    val platform: String? = null,
+    val readingStatus: String? = null,
+    val rating: Float? = null,
+    val personalNotes: String? = null,
+    val dateAdded: Long? = null,
+    val dateStarted: Long? = null,
+    val dateFinished: Long? = null,
+    val publisherPrice: Double? = null,
+    val purchasePrice: Double? = null,
+    val purchaseType: String? = null,
+    val estimatedResalePrice: Double? = null,
+    val resalePriceLastUpdated: Long? = null,
+    val isLent: Boolean? = null,
+    val lentTo: String? = null,
+    val lentDate: Long? = null,
+    val palPriority: Int? = null,
+    val category: String? = null,
+    val illustrator: String? = null,
+    val colorist: String? = null,
+    val narrator: String? = null,
+    val durationMinutes: Int? = null,
+    val audioSource: String? = null,
+    val sagaId: Long? = null,
+    val metadataLocked: Boolean? = null,
+    val absItemId: String? = null,
+    val progressPercent: Float? = null,
+    val lastAbsSyncAt: Long? = null,
+    val kindleSource: String? = null,
+    val kindleContentId: String? = null,
+    val purchasePriceSource: String? = null
+)
+
+private data class BackupSagaJsonDto(
+    val id: Long? = null,
+    val name: String? = null,
+    val mediaType: String? = null,
+    val totalExpectedVolumes: Int? = null,
+    val description: String? = null,
+    val coverUrl: String? = null,
+    val createdAt: Long? = null
 )
 
 data class LiteraBackupBundle(
@@ -44,8 +112,9 @@ data class LiteraBackupBundle(
 )
 
 object BackupSerializer {
-    private val gson: Gson = GsonBuilder().setPrettyPrinting().create()
-    private val compactGson: Gson = Gson()
+    private const val CURRENT_SCHEMA_VERSION = 3
+    private val prettyGson: Gson = GsonBuilder().serializeNulls().setPrettyPrinting().create()
+    private val compactGson: Gson = GsonBuilder().serializeNulls().create()
 
     private val csvHeaders = listOf(
         "id", "isbn13", "isbn10", "asin", "title", "subtitle", "authors", "publisher",
@@ -59,7 +128,139 @@ object BackupSerializer {
         "estimatedResalePrice", "resalePriceLastUpdated",
         "isLent", "lentTo", "lentDate", "palPriority",
         "absItemId", "progressPercent", "lastAbsSyncAt",
-        "kindleSource", "kindleContentId"
+        "kindleSource", "kindleContentId", "purchasePriceSource"
+    )
+
+    private fun BackupBookJsonDto.toDomain() = Book(
+        id = id ?: UUID.randomUUID().toString(),
+        isbn13 = isbn13,
+        isbn10 = isbn10,
+        asin = asin,
+        title = title ?: "",
+        subtitle = subtitle,
+        authors = authors ?: emptyList(),
+        publisher = publisher,
+        publishedYear = publishedYear,
+        pageCount = pageCount,
+        language = language,
+        description = description,
+        coverUrl = coverUrl,
+        localCoverPath = localCoverPath,
+        genres = genres ?: emptyList(),
+        seriesName = seriesName,
+        seriesVolume = seriesVolume,
+        customTags = customTags ?: emptyList(),
+        mediaType = enumOrDefault(mediaType, MediaType.PHYSICAL),
+        physicalFormat = physicalFormat?.let { enumOrNull<PhysicalFormat>(it) },
+        condition = condition?.let { enumOrNull<BookCondition>(it) },
+        location = location,
+        digitalFormat = digitalFormat?.let { enumOrNull<DigitalFormat>(it) },
+        platform = platform,
+        readingStatus = enumOrDefault(readingStatus, ReadingStatus.TO_READ),
+        rating = rating ?: 0f,
+        personalNotes = personalNotes,
+        dateAdded = dateAdded ?: System.currentTimeMillis(),
+        dateStarted = dateStarted,
+        dateFinished = dateFinished,
+        publisherPrice = publisherPrice,
+        purchasePrice = purchasePrice,
+        purchaseType = enumOrDefault(purchaseType, PurchaseType.NEW),
+        estimatedResalePrice = estimatedResalePrice,
+        resalePriceLastUpdated = resalePriceLastUpdated,
+        isLent = isLent ?: false,
+        lentTo = lentTo,
+        lentDate = lentDate,
+        palPriority = palPriority ?: 0,
+        category = enumOrDefault(category, BookCategory.BOOK),
+        illustrator = illustrator,
+        colorist = colorist,
+        narrator = narrator,
+        durationMinutes = durationMinutes,
+        audioSource = audioSource,
+        sagaId = sagaId,
+        metadataLocked = metadataLocked ?: false,
+        absItemId = absItemId,
+        progressPercent = progressPercent,
+        lastAbsSyncAt = lastAbsSyncAt,
+        kindleSource = kindleSource,
+        kindleContentId = kindleContentId,
+        purchasePriceSource = purchasePriceSource?.let { enumOrNull<PurchasePriceSource>(it) }
+    )
+
+    private fun toDto(value: Book) = BackupBookJsonDto(
+        id = value.id,
+        isbn13 = value.isbn13,
+        isbn10 = value.isbn10,
+        asin = value.asin,
+        title = value.title,
+        subtitle = value.subtitle,
+        authors = value.authors,
+        publisher = value.publisher,
+        publishedYear = value.publishedYear,
+        pageCount = value.pageCount,
+        language = value.language,
+        description = value.description,
+        coverUrl = value.coverUrl,
+        localCoverPath = value.localCoverPath,
+        genres = value.genres,
+        seriesName = value.seriesName,
+        seriesVolume = value.seriesVolume,
+        customTags = value.customTags,
+        mediaType = value.mediaType.name,
+        physicalFormat = value.physicalFormat?.name,
+        condition = value.condition?.name,
+        location = value.location,
+        digitalFormat = value.digitalFormat?.name,
+        platform = value.platform,
+        readingStatus = value.readingStatus.name,
+        rating = value.rating,
+        personalNotes = value.personalNotes,
+        dateAdded = value.dateAdded,
+        dateStarted = value.dateStarted,
+        dateFinished = value.dateFinished,
+        publisherPrice = value.publisherPrice,
+        purchasePrice = value.purchasePrice,
+        purchaseType = value.purchaseType.name,
+        estimatedResalePrice = value.estimatedResalePrice,
+        resalePriceLastUpdated = value.resalePriceLastUpdated,
+        isLent = value.isLent,
+        lentTo = value.lentTo,
+        lentDate = value.lentDate,
+        palPriority = value.palPriority,
+        category = value.category.name,
+        illustrator = value.illustrator,
+        colorist = value.colorist,
+        narrator = value.narrator,
+        durationMinutes = value.durationMinutes,
+        audioSource = value.audioSource,
+        sagaId = value.sagaId,
+        metadataLocked = value.metadataLocked,
+        absItemId = value.absItemId,
+        progressPercent = value.progressPercent,
+        lastAbsSyncAt = value.lastAbsSyncAt,
+        kindleSource = value.kindleSource,
+        kindleContentId = value.kindleContentId,
+        purchasePriceSource = value.purchasePriceSource?.name
+    )
+
+    private fun BackupSagaJsonDto.toDomain() = Saga(
+        id = id ?: 0L,
+        name = name ?: "",
+        mediaType = enumOrDefault(mediaType, BookCategory.BOOK),
+        totalExpectedVolumes = totalExpectedVolumes,
+        description = description,
+        coverUrl = coverUrl,
+        createdAt = createdAt ?: System.currentTimeMillis()
+    )
+
+    private fun toDto(value: Saga) = BackupSagaJsonDto(
+        id = value.id,
+        name = value.name,
+        mediaType = value.mediaType.name,
+        totalExpectedVolumes = value.totalExpectedVolumes,
+        description = value.description,
+        coverUrl = value.coverUrl,
+        createdAt = value.createdAt
     )
 
     fun toJson(
@@ -67,14 +268,14 @@ object BackupSerializer {
         pretty: Boolean = true,
         sagas: List<Saga> = emptyList()
     ): String {
-        val payload = LiteraBackupPayload(
-            schemaVersion = 2,
+        val payload = BackupPayloadJsonDto(
+            schemaVersion = CURRENT_SCHEMA_VERSION,
             exportedAt = System.currentTimeMillis(),
             bookCount = books.size,
-            books = books,
-            sagas = sagas
+            books = books.map(::toDto),
+            sagas = sagas.map(::toDto)
         )
-        return if (pretty) gson.toJson(payload) else compactGson.toJson(payload)
+        return if (pretty) prettyGson.toJson(payload) else compactGson.toJson(payload)
     }
 
     fun fromJsonBundle(json: String): LiteraBackupBundle = parseValidatedJsonBundle(json)
@@ -83,19 +284,17 @@ object BackupSerializer {
 
     private fun parseValidatedJsonBundle(json: String): LiteraBackupBundle = try {
         val root = requireNotNull(strictGson.fromJson(json, JsonElement::class.java))
-        if (root.isJsonArray) {
-            val books = gson.fromJson(root, Array<Book>::class.java)
-            LiteraBackupBundle(books.map(::normalizeImportedBook))
+        val payload = if (root.isJsonArray) {
+            BackupPayloadJsonDto(books = strictGson.fromJson(root, Array<BackupBookJsonDto>::class.java).toList())
         } else {
-            val obj = root.asJsonObject
-            require(obj.get("books")?.isJsonArray == true)
-            val payload = gson.fromJson(root, LiteraBackupPayload::class.java)
-            LiteraBackupBundle(
-                payload.books.map(::normalizeImportedBook),
-                payload.sagas.orEmpty().map(::normalizeImportedSaga),
-                obj.get("exportedAt")?.takeUnless { it.isJsonNull }?.asLong
-            )
+            require(root.asJsonObject.get("books")?.isJsonArray == true)
+            strictGson.fromJson(root, BackupPayloadJsonDto::class.java)
         }
+        LiteraBackupBundle(
+            requireNotNull(payload.books).map { normalizeImportedBook(it.toDomain()) },
+            payload.sagas.orEmpty().map { it.toDomain() },
+            payload.exportedAt
+        )
     } catch (e: RuntimeException) {
         throw InvalidBackupArchiveException(Reason.CORRUPTED_JSON, e)
     }
@@ -123,13 +322,7 @@ object BackupSerializer {
             rawCat == BookCategory.BOOK && inferred != BookCategory.BOOK -> inferred
             else -> rawCat
         }
-        return book.copy(category = finalCat)
-    }
-
-    @Suppress("USELESS_ELVIS", "SENSELESS_COMPARISON")
-    private fun normalizeImportedSaga(saga: Saga): Saga {
-        val rawMedia: BookCategory? = saga.mediaType
-        return saga.copy(mediaType = rawMedia ?: BookCategory.BOOK)
+        return AudiobookCategoryNormalizer.normalize(book.copy(category = finalCat))
     }
 
     fun toCsv(books: List<Book>): String {
@@ -186,7 +379,8 @@ object BackupSerializer {
                 book.progressPercent?.toString().orEmpty(),
                 book.lastAbsSyncAt?.toString().orEmpty(),
                 book.kindleSource.orEmpty(),
-                book.kindleContentId.orEmpty()
+                book.kindleContentId.orEmpty(),
+                book.purchasePriceSource?.name.orEmpty()
             )
             sb.append(row.joinToString(";") { escapeCsv(it) }).append("\r\n")
         }
@@ -206,6 +400,12 @@ object BackupSerializer {
 
         return rows.drop(1).mapNotNull { row ->
             val title = row.col("title") ?: return@mapNotNull null
+            val paid = row.col("purchasePrice")?.toDoubleOrNull()
+            val type = enumOrDefault(row.col("purchaseType"), PurchaseType.NEW)
+            val source = row.col("purchasePriceSource")?.let { enumOrNull<PurchasePriceSource>(it) }
+                ?: if (paid != null || type == PurchaseType.GIFT || type == PurchaseType.BORROWED) {
+                    PurchasePriceSource.CONFIRMED
+                } else PurchasePriceSource.UNKNOWN
             Book(
                 id = row.col("id") ?: UUID.randomUUID().toString(),
                 isbn13 = row.col("isbn13"),
@@ -239,8 +439,9 @@ object BackupSerializer {
                 dateStarted = row.col("dateStarted")?.toLongOrNull(),
                 dateFinished = row.col("dateFinished")?.toLongOrNull(),
                 publisherPrice = row.col("publisherPrice")?.toDoubleOrNull(),
-                purchasePrice = row.col("purchasePrice")?.toDoubleOrNull(),
-                purchaseType = enumOrDefault(row.col("purchaseType"), PurchaseType.NEW),
+                purchasePrice = paid,
+                purchasePriceSource = source,
+                purchaseType = type,
                 estimatedResalePrice = row.col("estimatedResalePrice")?.toDoubleOrNull(),
                 resalePriceLastUpdated = row.col("resalePriceLastUpdated")?.toLongOrNull(),
                 isLent = row.col("isLent")?.toBooleanStrictOrNull() ?: false,
@@ -271,7 +472,7 @@ object BackupSerializer {
                 lastAbsSyncAt = row.col("lastAbsSyncAt")?.toLongOrNull(),
                 kindleSource = row.col("kindleSource"),
                 kindleContentId = row.col("kindleContentId")
-            )
+            ).let(AudiobookCategoryNormalizer::normalize)
         }
     }
 

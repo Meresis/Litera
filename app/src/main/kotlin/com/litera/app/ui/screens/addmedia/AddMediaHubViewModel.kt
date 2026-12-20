@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.addmedia
 
+import com.litera.app.domain.model.PurchasePriceSource
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -381,7 +382,8 @@ class AddMediaHubViewModel @Inject constructor(
                     dateStarted = if (choice.readingStatus == ReadingStatus.READING) now else null,
                     dateFinished = if (choice.readingStatus == ReadingStatus.READ) now else null,
                     publisherPrice = hubRetailPrice,
-                    purchasePrice = if (choice.readingStatus != ReadingStatus.WISHLIST) hubRetailPrice else null,
+                    purchasePrice = null,
+                    purchasePriceSource = PurchasePriceSource.UNKNOWN,
                     category = choice.category,
                     illustrator = candidate.illustrator,
                     colorist = candidate.colorist,

@@ -32,11 +32,11 @@ object BookQueryBuilder {
             args.add(it.name)
         }
         filter.physicalFormat?.let {
-            sb.append("AND books.physicalFormat = ? ")
+            sb.append("AND books.mediaType = 'PHYSICAL' AND books.physicalFormat = ? ")
             args.add(it.name)
         }
         filter.digitalFormat?.let {
-            sb.append("AND books.digitalFormat = ? ")
+            sb.append("AND books.mediaType = 'DIGITAL' AND books.digitalFormat = ? ")
             args.add(it.name)
         }
         filter.genre?.takeIf { it.isNotBlank() }?.let { genre ->

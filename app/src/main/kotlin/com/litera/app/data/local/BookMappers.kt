@@ -1,5 +1,6 @@
 package com.litera.app.data.local
 
+import com.litera.app.domain.model.PurchasePriceSource
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.litera.app.domain.model.Book
@@ -60,6 +61,7 @@ object BookMappers {
             dateFinished = dateFinished,
             publisherPrice = publisherPrice,
             purchasePrice = purchasePrice,
+            purchasePriceSource = purchasePriceSource?.let { enumValueOrNull<PurchasePriceSource>(it) },
             purchaseType = enumValueOrDefault(purchaseType, PurchaseType.NEW),
             estimatedResalePrice = estimatedResalePrice,
             resalePriceLastUpdated = resalePriceLastUpdated,
@@ -104,8 +106,8 @@ object BookMappers {
             seriesVolume = seriesVolume,
             customTagsJson = encodeStringList(customTags.filter { it.isNotBlank() }),
             mediaType = mediaType.name,
-            physicalFormat = physicalFormat?.name,
-            condition = condition?.name,
+            physicalFormat = if (mediaType == MediaType.DIGITAL) null else physicalFormat?.name,
+            condition = if (mediaType == MediaType.DIGITAL) null else condition?.name,
             location = location?.takeIf { it.isNotBlank() },
             digitalFormat = digitalFormat?.name,
             platform = platform?.takeIf { it.isNotBlank() },
@@ -117,6 +119,7 @@ object BookMappers {
             dateFinished = dateFinished,
             publisherPrice = publisherPrice,
             purchasePrice = purchasePrice,
+            purchasePriceSource = purchasePriceSource?.name,
             purchaseType = purchaseType.name,
             estimatedResalePrice = estimatedResalePrice,
             resalePriceLastUpdated = resalePriceLastUpdated,

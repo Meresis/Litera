@@ -88,7 +88,8 @@ data class BookEntity(
     val progressPercent: Float? = null,
     val lastAbsSyncAt: Long? = null,
     val kindleSource: String? = null,
-    val kindleContentId: String? = null
+    val kindleContentId: String? = null,
+    val purchasePriceSource: String? = null
 )
 
 @Fts4(contentEntity = BookEntity::class)

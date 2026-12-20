@@ -1,5 +1,6 @@
 package com.litera.app.domain.util
 
+import com.litera.app.domain.model.PurchasePriceSource
 import com.litera.app.domain.model.Book
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.domain.model.CategoryStat
@@ -47,6 +48,11 @@ object LibraryAnalytics {
         var ratedCount = 0
         var totalPublisher = 0.0
         var totalSpent = 0.0
+        var confirmedRetailValue = 0.0
+        var confirmedCount = 0
+        var estimatedCount = 0
+        var unknownCount = 0
+        var estimatedSpend = 0.0
         var totalResale = 0.0
 
         val genreCounts = mutableMapOf<String, Int>()
@@ -93,13 +99,27 @@ object LibraryAnalytics {
 
             val pubPrice = book.publisherPrice?.takeIf { it > 0.0 }
                 ?: RetailPriceDefaults.defaultRetailPrice(book)
-            val paidPrice = book.purchasePrice ?: when (book.purchaseType) {
-                PurchaseType.GIFT, PurchaseType.BORROWED -> 0.0
-                PurchaseType.NEW -> pubPrice
-                PurchaseType.USED -> pubPrice * 0.5
-            }
             totalPublisher += pubPrice
-            totalSpent += paidPrice
+            val free = book.purchaseType == PurchaseType.GIFT || book.purchaseType == PurchaseType.BORROWED
+            when {
+                free -> {
+                    confirmedCount++
+                    confirmedRetailValue += pubPrice
+                }
+                book.purchasePrice == null || book.purchasePriceSource == PurchasePriceSource.UNKNOWN -> {
+                    unknownCount++
+                    estimatedSpend += if (book.purchaseType == PurchaseType.USED) pubPrice * 0.5 else pubPrice
+                }
+                book.purchasePriceSource == PurchasePriceSource.ESTIMATED -> {
+                    estimatedCount++
+                    estimatedSpend += book.purchasePrice
+                }
+                else -> {
+                    confirmedCount++
+                    confirmedRetailValue += pubPrice
+                    totalSpent += book.purchasePrice
+                }
+            }
             if (book.mediaType == MediaType.PHYSICAL) {
                 totalResale += (book.estimatedResalePrice ?: 0.0).coerceAtLeast(0.0)
             }
@@ -167,7 +187,7 @@ object LibraryAnalytics {
             if (audiobookCount > 0) add(CategoryStat("Livres audio", audiobookCount))
         }
 
-        val computedSavings = maxOf(0.0, totalPublisher - totalSpent)
+        val computedSavings = maxOf(0.0, confirmedRetailValue - totalSpent)
 
         return LibraryStats(
             totalBooks = ownedBooks.size,
@@ -182,6 +202,10 @@ object LibraryAnalytics {
             averageRating = if (ratedCount > 0) ratingSum / ratedCount else 0f,
             totalPublisherValue = totalPublisher,
             totalPurchaseSpent = totalSpent,
+            confirmedPurchaseCount = confirmedCount,
+            estimatedPurchasePriceCount = estimatedCount,
+            unknownPurchasePriceCount = unknownCount,
+            estimatedAdditionalSpend = estimatedSpend,
             totalSavings = computedSavings,
             totalEstimatedResale = totalResale,
             genreDistribution = topGenres,

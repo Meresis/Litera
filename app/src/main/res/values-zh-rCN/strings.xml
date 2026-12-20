@@ -1145,4 +1145,10 @@
     <string name="restore_diff_empty_archive_warning">此 Litera 压缩包有效，但不含图书。为保护书库，已禁用恢复功能。</string>
     <string name="restore_source_fallback_zip">所选 ZIP 压缩包</string>
     <string name="settings_vm_import_zip_empty">压缩包有效但为空，未导入图书。</string>
+    <string name="stats_finance_spent_confirmed">已确认总支出</string>
+    <string name="stats_finance_confirmed_count_sub">已记录 %1$d 笔购买</string>
+    <string name="stats_finance_estimated_unconfirmed">未确认的估算：%1$s</string>
+    <string name="stats_finance_unknown_count_note">%1$d 本书未确认实付价格（不计入总额）</string>
+    <string name="book_edit_price_estimated_hint">价格为自动估算。请修改或确认实付金额。</string>
+    <string name="book_edit_confirm_price_btn">确认实付价格</string>
 </resources>

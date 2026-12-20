@@ -58,6 +58,8 @@ enum class ReadingStatus(val label: String) {
     WISHLIST("Wishlist")
 }
 
+enum class PurchasePriceSource { CONFIRMED, ESTIMATED, UNKNOWN }
+
 enum class PurchaseType(val label: String) {
     NEW("Neuf"),
     USED("Occasion"),
@@ -117,7 +119,8 @@ data class Book(
     val progressPercent: Float? = null,
     val lastAbsSyncAt: Long? = null,
     val kindleSource: String? = null,
-    val kindleContentId: String? = null
+    val kindleContentId: String? = null,
+    val purchasePriceSource: PurchasePriceSource? = null
 ) {
     val primaryIsbn: String?
         get() = isbn13?.takeIf { it.isNotBlank() } ?: isbn10?.takeIf { it.isNotBlank() }

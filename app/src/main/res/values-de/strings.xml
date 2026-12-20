@@ -1167,4 +1167,10 @@
     <string name="restore_diff_empty_archive_warning">Das Litera-Archiv ist gültig, enthält aber keine Bücher. Die Wiederherstellung ist zum Schutz deiner Bibliothek deaktiviert.</string>
     <string name="restore_source_fallback_zip">Ausgewähltes ZIP-Archiv</string>
     <string name="settings_vm_import_zip_empty">Gültiges, leeres Archiv. Keine Bücher importiert.</string>
+    <string name="stats_finance_spent_confirmed">Ausgaben (bestätigt)</string>
+    <string name="stats_finance_confirmed_count_sub">Für %1$d erfasste Käufe</string>
+    <string name="stats_finance_estimated_unconfirmed">Unbestätigte Schätzungen: %1$s</string>
+    <string name="stats_finance_unknown_count_note">%1$d Titel ohne bestätigten Preis (nicht eingerechnet)</string>
+    <string name="book_edit_price_estimated_hint">Geschätzter Preis. Ändere oder bestätige den gezahlten Betrag.</string>
+    <string name="book_edit_confirm_price_btn">Kaufpreis bestätigen</string>
 </resources>

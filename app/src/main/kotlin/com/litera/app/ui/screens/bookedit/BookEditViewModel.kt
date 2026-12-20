@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.bookedit
 
+import com.litera.app.domain.model.PurchasePriceSource
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
@@ -97,6 +98,8 @@ data class BookEditUiState(
     val publisherPrice: String = "",
     val isPublisherPriceEstimated: Boolean = false,
     val purchasePrice: String = "",
+    val purchasePriceSource: PurchasePriceSource? = null,
+    val isPurchasePriceManuallyEdited: Boolean = false,
     val purchaseType: PurchaseType = PurchaseType.NEW,
     val estimatedResalePrice: String = "",
     val isLent: Boolean = false,
@@ -232,6 +235,36 @@ class BookEditViewModel @Inject constructor(
         checkDuplicates()
     }
 
+    fun setPurchasePrice(value: String) = updateState {
+        it.copy(
+            purchasePrice = value,
+            isPurchasePriceManuallyEdited = true,
+            purchasePriceSource = if (value.isBlank()) PurchasePriceSource.UNKNOWN else PurchasePriceSource.CONFIRMED
+        )
+    }
+
+    fun setPurchaseType(type: PurchaseType) = updateState { state ->
+        if (type == state.purchaseType) return@updateState state
+        val free = type == PurchaseType.GIFT || type == PurchaseType.BORROWED
+        val retail = state.publisherPrice.replace(',', '.').toDoubleOrNull()
+        val paid = when {
+            free -> "0"
+            state.isPurchasePriceManuallyEdited -> state.purchasePrice
+            retail == null -> ""
+            else -> RetailPriceDefaults.formatEuroInput(if (type == PurchaseType.USED) retail * 0.5 else retail)
+        }
+        state.copy(
+            purchaseType = type,
+            purchasePrice = paid,
+            isPurchasePriceManuallyEdited = !free && state.isPurchasePriceManuallyEdited,
+            purchasePriceSource = when {
+                paid.isBlank() -> PurchasePriceSource.UNKNOWN
+                free || state.isPurchasePriceManuallyEdited -> PurchasePriceSource.CONFIRMED
+                else -> PurchasePriceSource.ESTIMATED
+            }
+        )
+    }
+
     fun swapTitleAndSubtitle() {
         _uiState.update { state ->
             if (state.subtitle.isBlank()) state
@@ -299,11 +332,12 @@ class BookEditViewModel @Inject constructor(
             publisher = state.publisher
         )
         val formattedDefault = RetailPriceDefaults.formatEuroInput(formatDefault)
-        val shouldSyncPaid = state.purchaseType == PurchaseType.NEW &&
+        val shouldSyncPaid = !state.isPurchasePriceManuallyEdited && state.purchaseType == PurchaseType.NEW &&
             (state.purchasePrice.isBlank() || state.purchasePrice == state.publisherPrice)
         return state.copy(
             publisherPrice = formattedDefault,
             isPublisherPriceEstimated = true,
+            purchasePriceSource = if (shouldSyncPaid) PurchasePriceSource.ESTIMATED else state.purchasePriceSource,
             purchasePrice = if (shouldSyncPaid) formattedDefault else state.purchasePrice
         )
     }
@@ -544,7 +578,7 @@ class BookEditViewModel @Inject constructor(
             }
             val resolvedPurchaseText = if (
                 !state.isEditing &&
-                state.purchasePrice.isBlank() &&
+                !state.isPurchasePriceManuallyEdited && state.purchasePrice.isBlank() &&
                 resolvedRetailDouble != null
             ) {
                 when (state.purchaseType) {
@@ -598,6 +632,11 @@ class BookEditViewModel @Inject constructor(
                 publisherPrice = resolvedRetailText,
                 isPublisherPriceEstimated = resolvedIsEstimated,
                 purchasePrice = resolvedPurchaseText,
+                purchasePriceSource = when {
+                    state.purchaseType in listOf(PurchaseType.BORROWED, PurchaseType.GIFT) -> PurchasePriceSource.CONFIRMED
+                    resolvedPurchaseText != state.purchasePrice -> PurchasePriceSource.ESTIMATED
+                    else -> state.purchasePriceSource
+                },
                 metadataLocked = nextMetadataLocked,
                 searchResults = emptyList()
             )
@@ -780,13 +819,8 @@ class BookEditViewModel @Inject constructor(
                     title = state.title,
                     publisher = state.publisher
                 )
-            val resolvedPurchasePrice = state.purchasePrice.replace(',', '.').toDoubleOrNull()
-                ?: when {
-                    state.readingStatus == ReadingStatus.WISHLIST -> null
-                    state.purchaseType == PurchaseType.GIFT || state.purchaseType == PurchaseType.BORROWED -> 0.0
-                    state.purchaseType == PurchaseType.USED -> resolvedPublisherPrice * 0.5
-                    else -> resolvedPublisherPrice
-                }
+            val free = state.purchaseType == PurchaseType.GIFT || state.purchaseType == PurchaseType.BORROWED
+            val resolvedPurchasePrice = if (free) 0.0 else state.purchasePrice.replace(',', '.').toDoubleOrNull()
 
             var book = Book(
                 id = state.id,
@@ -822,6 +856,11 @@ class BookEditViewModel @Inject constructor(
                 dateFinished = finished,
                 publisherPrice = resolvedPublisherPrice,
                 purchasePrice = resolvedPurchasePrice,
+                purchasePriceSource = when {
+                    free -> PurchasePriceSource.CONFIRMED
+                    resolvedPurchasePrice == null -> PurchasePriceSource.UNKNOWN
+                    else -> state.purchasePriceSource ?: PurchasePriceSource.CONFIRMED
+                },
                 purchaseType = state.purchaseType,
                 estimatedResalePrice = state.estimatedResalePrice.replace(',', '.').toDoubleOrNull(),
                 resalePriceLastUpdated = if (state.estimatedResalePrice.isNotBlank()) now else null,
@@ -898,6 +937,9 @@ class BookEditViewModel @Inject constructor(
         personalNotes = personalNotes.orEmpty(),
         publisherPrice = publisherPrice?.toString().orEmpty(),
         purchasePrice = purchasePrice?.toString().orEmpty(),
+        purchasePriceSource = purchasePriceSource,
+        isPurchasePriceManuallyEdited = purchasePrice != null && purchasePriceSource != PurchasePriceSource.ESTIMATED &&
+            purchaseType != PurchaseType.GIFT && purchaseType != PurchaseType.BORROWED,
         purchaseType = purchaseType,
         estimatedResalePrice = estimatedResalePrice?.toString().orEmpty(),
         isLent = isLent,

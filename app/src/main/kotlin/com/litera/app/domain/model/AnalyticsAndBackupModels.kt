@@ -29,6 +29,10 @@ data class LibraryStats(
     val audiobookCount: Int = 0,
     val totalListeningMinutes: Int = 0,
     val mediaCategoryDistribution: List<CategoryStat> = emptyList(),
+    val confirmedPurchaseCount: Int = 0,
+    val estimatedPurchasePriceCount: Int = 0,
+    val unknownPurchasePriceCount: Int = 0,
+    val estimatedAdditionalSpend: Double = 0.0,
     val ratedCount: Int = 0
 )
 
