@@ -1,5 +1,7 @@
 package com.litera.app.data.local
 
+import com.litera.app.domain.model.BackupStatusCode
+import com.litera.app.domain.model.AbsSyncCounts
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -45,6 +47,11 @@ class PreferencesManager @Inject constructor(
         val USER_DRIVE_FOLDER_ID = stringPreferencesKey("user_drive_folder_id")
         val LAST_LOCAL_BACKUP_AT = longPreferencesKey("last_local_backup_at")
         val LAST_DRIVE_BACKUP_AT = longPreferencesKey("last_drive_backup_at")
+        val BACKUP_STATUS_CODE = stringPreferencesKey("backup_status_code")
+        val BACKUP_STATUS_BOOK_COUNT = intPreferencesKey("backup_status_book_count")
+        val BACKUP_STATUS_DELETED_COVERS = intPreferencesKey("backup_status_deleted_covers")
+        val BACKUP_STATUS_LAST_KNOWN_COUNT = intPreferencesKey("backup_status_last_known_count")
+        val BACKUP_STATUS_ERROR_DETAIL = stringPreferencesKey("backup_status_error_detail")
         val BACKUP_STATUS_MSG = stringPreferencesKey("backup_status_msg")
         val IS_SYNCING = booleanPreferencesKey("is_syncing")
         val DRIVE_SYNC_PENDING = booleanPreferencesKey("drive_sync_pending")
@@ -58,6 +65,12 @@ class PreferencesManager @Inject constructor(
         val ABS_SELECTED_LIBRARY_IDS = stringPreferencesKey("abs_selected_library_ids")
         val ABS_AVAILABLE_LIBRARIES = stringPreferencesKey("abs_available_libraries")
         val ABS_CONNECTED_USERNAME = stringPreferencesKey("abs_connected_username")
+        val ABS_LAST_SYNC_RECEIVED = intPreferencesKey("abs_last_sync_received")
+        val ABS_LAST_SYNC_SYNCED = intPreferencesKey("abs_last_sync_synced")
+        val ABS_LAST_SYNC_ADDED = intPreferencesKey("abs_last_sync_added")
+        val ABS_LAST_SYNC_UPDATED = intPreferencesKey("abs_last_sync_updated")
+        val ABS_LAST_SYNC_SKIPPED = intPreferencesKey("abs_last_sync_skipped")
+        val ABS_LAST_SYNC_SKIPPED_MISSING_TITLE = intPreferencesKey("abs_last_sync_skipped_missing_title")
         val ABS_LAST_SYNC_AT = longPreferencesKey("abs_last_sync_at")
         val ABS_LAST_SYNC_SUMMARY = stringPreferencesKey("abs_last_sync_summary")
         val KINDLE_LAST_SYNC_AT = longPreferencesKey("kindle_last_sync_at")
@@ -98,7 +111,14 @@ class PreferencesManager @Inject constructor(
             availableLibraries = libraries,
             connectedUsername = prefs[Keys.ABS_CONNECTED_USERNAME],
             lastSyncAt = prefs[Keys.ABS_LAST_SYNC_AT],
-            lastSyncSummary = prefs[Keys.ABS_LAST_SYNC_SUMMARY]
+            lastSyncSummary = prefs[Keys.ABS_LAST_SYNC_SUMMARY],
+            lastSyncCounts = prefs[Keys.ABS_LAST_SYNC_RECEIVED]?.let { received ->
+                AbsSyncCounts(
+                    received, prefs[Keys.ABS_LAST_SYNC_SYNCED] ?: 0,
+                    prefs[Keys.ABS_LAST_SYNC_ADDED] ?: 0, prefs[Keys.ABS_LAST_SYNC_UPDATED] ?: 0,
+                    prefs[Keys.ABS_LAST_SYNC_SKIPPED] ?: 0, prefs[Keys.ABS_LAST_SYNC_SKIPPED_MISSING_TITLE] ?: 0
+                )
+            }
         )
     }
 
@@ -152,6 +172,11 @@ class PreferencesManager @Inject constructor(
             userDriveFolderId = prefs[Keys.USER_DRIVE_FOLDER_ID],
             lastLocalBackupAt = prefs[Keys.LAST_LOCAL_BACKUP_AT],
             lastDriveBackupAt = prefs[Keys.LAST_DRIVE_BACKUP_AT],
+            statusCode = BackupStatusCode.entries.firstOrNull { it.name == prefs[Keys.BACKUP_STATUS_CODE] },
+            bookCount = prefs[Keys.BACKUP_STATUS_BOOK_COUNT] ?: 0,
+            deletedCovers = prefs[Keys.BACKUP_STATUS_DELETED_COVERS] ?: 0,
+            lastKnownCount = prefs[Keys.BACKUP_STATUS_LAST_KNOWN_COUNT] ?: 0,
+            errorDetail = prefs[Keys.BACKUP_STATUS_ERROR_DETAIL],
             lastStatusMessage = prefs[Keys.BACKUP_STATUS_MSG] ?: "",
             isSyncing = prefs[Keys.IS_SYNCING] ?: false,
             isDriveSyncPending = prefs[Keys.DRIVE_SYNC_PENDING] ?: false,
@@ -267,11 +292,27 @@ class PreferencesManager @Inject constructor(
         isSyncing: Boolean,
         message: String? = null,
         localAt: Long? = null,
-        driveAt: Long? = null
+        driveAt: Long? = null,
+        code: BackupStatusCode? = null,
+        bookCount: Int = 0,
+        deletedCovers: Int = 0,
+        lastKnownCount: Int = 0,
+        errorDetail: String? = null
     ) {
         context.literaDataStore.edit { prefs ->
             prefs[Keys.IS_SYNCING] = isSyncing
-            if (message != null) prefs[Keys.BACKUP_STATUS_MSG] = message
+            if (code != null) {
+                prefs.remove(Keys.BACKUP_STATUS_MSG)
+                prefs[Keys.BACKUP_STATUS_CODE] = code.name
+                prefs[Keys.BACKUP_STATUS_BOOK_COUNT] = bookCount
+                prefs[Keys.BACKUP_STATUS_DELETED_COVERS] = deletedCovers
+                prefs[Keys.BACKUP_STATUS_LAST_KNOWN_COUNT] = lastKnownCount
+                if (errorDetail == null) prefs.remove(Keys.BACKUP_STATUS_ERROR_DETAIL)
+                else prefs[Keys.BACKUP_STATUS_ERROR_DETAIL] = errorDetail
+            } else if (message != null) {
+                prefs.remove(Keys.BACKUP_STATUS_CODE)
+                prefs[Keys.BACKUP_STATUS_MSG] = message
+            }
             if (localAt != null) prefs[Keys.LAST_LOCAL_BACKUP_AT] = localAt
             if (driveAt != null) prefs[Keys.LAST_DRIVE_BACKUP_AT] = driveAt
         }
@@ -322,10 +363,16 @@ class PreferencesManager @Inject constructor(
         context.literaDataStore.edit { it[Keys.ABS_SELECTED_LIBRARY_IDS] = gson.toJson(selectedIds) }
     }
 
-    suspend fun updateAbsLastSync(syncedAt: Long, summary: String) {
+    suspend fun updateAbsLastSync(syncedAt: Long, counts: AbsSyncCounts) {
         context.literaDataStore.edit { prefs ->
             prefs[Keys.ABS_LAST_SYNC_AT] = syncedAt
-            prefs[Keys.ABS_LAST_SYNC_SUMMARY] = summary
+            prefs.remove(Keys.ABS_LAST_SYNC_SUMMARY)
+            prefs[Keys.ABS_LAST_SYNC_RECEIVED] = counts.received
+            prefs[Keys.ABS_LAST_SYNC_SYNCED] = counts.synced
+            prefs[Keys.ABS_LAST_SYNC_ADDED] = counts.added
+            prefs[Keys.ABS_LAST_SYNC_UPDATED] = counts.updated
+            prefs[Keys.ABS_LAST_SYNC_SKIPPED] = counts.skipped
+            prefs[Keys.ABS_LAST_SYNC_SKIPPED_MISSING_TITLE] = counts.missingTitle
         }
     }
 

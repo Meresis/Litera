@@ -1173,4 +1173,21 @@
     <string name="stats_finance_unknown_count_note">%1$d Titel ohne bestätigten Preis (nicht eingerechnet)</string>
     <string name="book_edit_price_estimated_hint">Geschätzter Preis. Ändere oder bestätige den gezahlten Betrag.</string>
     <string name="book_edit_confirm_price_btn">Kaufpreis bestätigen</string>
+    <string name="add_media_offline_title">Offline</string>
+    <string name="add_media_offline_body">Versuche es später erneut oder speichere den Eintrag und ergänze die Details später.</string>
+    <string name="add_media_retry_btn">Erneut versuchen</string>
+    <string name="add_media_save_offline_btn">Offline speichern</string>
+    <string name="auth_err_play_services_unavailable">Google Play-Dienste nicht verfügbar. Bitte aktivieren oder aktualisieren.</string>
+    <string name="abs_err_connection_refused">Server unerreichbar. Prüfe Adresse und Port.</string>
+    <string name="abs_err_network_io">Netzwerkfehler. Prüfe die Verbindung.</string>
+    <string name="abs_account_configured_user">Eingerichtetes Konto: %1$s</string>
+    <string name="abs_sync_summary_with_skipped">%1$d empfangen • %2$d verarbeitet (%3$d neu, %4$d aktualisiert) • %5$d übersprungen (%6$d ohne Titel)</string>
+    <string name="library_empty_wishlist_hint">Deine Wünsche findest du unter Kaufen.</string>
+    <string name="library_empty_open_wishlist_btn">Wunschliste (%1$d)</string>
+    <string name="pal_empty_explainer">Dein Lesestapel enthält eigene Bücher. Wünsche findest du unter Kaufen.</string>
+    <string name="pal_empty_open_wishlist_btn">Wunschliste (%1$d)</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="one">%1$d von %2$d Buch</item>
+        <item quantity="other">%1$d von %2$d Büchern</item>
+    </plurals>
 </resources>

@@ -47,18 +47,33 @@ object AudiobookshelfJsonParser {
     fun parseLibraryItemsPage(json: String): AbsLibraryItemsPage {
         val root = JsonParser.parseString(json).asJsonObject
         val arr = root.arrayOrNull("results") ?: JsonArray()
-        val items = arr.mapNotNull { it.asObjOrNull()?.let(::parseLibraryItem) }
+        val skipped = mutableListOf<AbsSkippedItem>()
+        val items = arr.mapNotNull { element ->
+            val obj = element.asObjOrNull()
+            val item = obj?.let(::parseLibraryItem)
+            if (item == null) {
+                val id = obj?.stringOrNull("id")?.takeIf { it.isNotBlank() }
+                val reason = when {
+                    id == null -> AbsSkipReason.MISSING_ID
+                    obj.objOrNull("media")?.objOrNull("metadata") == null -> AbsSkipReason.MISSING_MEDIA_METADATA
+                    else -> AbsSkipReason.MISSING_TITLE
+                }
+                skipped += AbsSkippedItem(id, reason)
+            }
+            item
+        }
         return AbsLibraryItemsPage(
             results = items,
             total = root.intOrNull("total") ?: items.size,
             limit = root.intOrNull("limit") ?: 100,
             page = root.intOrNull("page") ?: 0,
-            rawResultsCount = arr.size()
+            rawResultsCount = arr.size(),
+            skippedItems = skipped
         )
     }
 
     private fun parseLibraryItem(obj: JsonObject): AbsLibraryItem? {
-        val id = obj.stringOrNull("id") ?: return null
+        val id = obj.stringOrNull("id")?.takeIf { it.isNotBlank() } ?: return null
         val libraryId = obj.stringOrNull("libraryId")
         val media = obj.objOrNull("media") ?: return null
         val meta = media.objOrNull("metadata") ?: return null

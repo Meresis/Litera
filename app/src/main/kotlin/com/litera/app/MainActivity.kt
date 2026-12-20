@@ -140,7 +140,7 @@ private fun LiteraAppShell(
 ) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = backStackEntry?.destination?.route
+    val currentRoute = backStackEntry?.destination?.route?.substringBefore('?')
     val showMainChrome = currentRoute in TopTab.entries.map { it.route }
     val showFab = currentRoute == TopTab.LIBRARY.route || currentRoute == TopTab.PAL.route
     var isFabExpanded by remember { mutableStateOf(true) }
@@ -177,7 +177,15 @@ private fun LiteraAppShell(
                                     Icon(tab.icon, contentDescription = tabLabel)
                                 }
                             },
-                            label = { Text(tabLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = {
+                                val density = androidx.compose.ui.platform.LocalDensity.current
+                                androidx.compose.runtime.CompositionLocalProvider(
+                                    androidx.compose.ui.platform.LocalDensity provides
+                                        androidx.compose.ui.unit.Density(density.density, density.fontScale.coerceAtMost(1.20f))
+                                ) {
+                                    Text(tabLabel, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+                                }
+                            },
                             colors = NavigationBarItemDefaults.colors(
                                 indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
                                 selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -228,6 +236,7 @@ private fun LiteraAppShell(
                 }
                 composable(TopTab.LIBRARY.route) {
                     LibraryScreen(
+                        onOpenWishlist = { navController.navigate("pal?tab=wishlist") },
                         onOpenBook = { bookId -> navController.navigate("book_detail/$bookId") },
                         onOpenManualAdd = {
                             navController.navigate("add_media?defaultStatus=${ReadingStatus.TO_READ.name}")
@@ -238,8 +247,12 @@ private fun LiteraAppShell(
                         onScrollingDownChanged = { scrollingDown -> isFabExpanded = !scrollingDown }
                     )
                 }
-                composable(TopTab.PAL.route) {
+                composable(
+                    "pal?tab={tab}",
+                    arguments = listOf(navArgument("tab") { type = NavType.StringType; defaultValue = "to_read" })
+                ) { entry ->
                     PalScreen(
+                        initialTab = entry.arguments?.getString("tab") ?: "to_read",
                         onOpenBook = { bookId -> navController.navigate("book_detail/$bookId") },
                         onScanWishlist = {
                             navController.navigate("scanner?defaultStatus=${ReadingStatus.WISHLIST.name}")

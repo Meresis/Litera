@@ -1,5 +1,11 @@
 package com.litera.app.ui.theme
 
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
@@ -312,6 +318,20 @@ fun LiteraTheme(
         ThemeMode.SYSTEM -> if (colorTheme == AppColorTheme.ANTHRACITE_AMBER) true else isSystemInDarkTheme()
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
+    }
+
+    val view = LocalView.current
+    if (!view.isInEditMode) SideEffect {
+        val activity = generateSequence(view.context) { (it as? android.content.ContextWrapper)?.baseContext }
+            .filterIsInstance<ComponentActivity>().firstOrNull() ?: return@SideEffect
+        val transparent = android.graphics.Color.TRANSPARENT
+        val style = if (darkTheme) SystemBarStyle.dark(transparent)
+            else SystemBarStyle.light(transparent, transparent)
+        activity.enableEdgeToEdge(style, style)
+        WindowCompat.getInsetsController(activity.window, view).apply {
+            isAppearanceLightStatusBars = !darkTheme
+            isAppearanceLightNavigationBars = !darkTheme
+        }
     }
 
     val colorScheme = colorSchemeFor(colorTheme = colorTheme, darkTheme = darkTheme)

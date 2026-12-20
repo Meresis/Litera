@@ -1,5 +1,6 @@
 package com.litera.app.data.remote.audiobookshelf
 
+import com.litera.app.domain.model.AbsSyncCounts
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -43,7 +44,7 @@ class AudiobookshelfSyncManager private constructor(
     private val isNetworkAvailableProvider: () -> Boolean,
     private val readConfig: suspend () -> AudiobookshelfConfig,
     private val saveConnectionInfo: suspend (String, String?, List<AudiobookshelfLibrary>, Set<String>) -> Unit,
-    private val saveLastSync: suspend (Long, String) -> Unit,
+    private val saveLastSync: suspend (Long, String, AbsSyncCounts) -> Unit,
     private val triggerDriveAndLocalBackup: () -> Unit,
     private val appContext: Context? = null
 ) {
@@ -68,7 +69,7 @@ class AudiobookshelfSyncManager private constructor(
         saveConnectionInfo = { url, username, libs, selectedIds ->
             preferencesManager.setAbsConnectionInfo(url, username, libs, selectedIds)
         },
-        saveLastSync = { at, summary -> preferencesManager.updateAbsLastSync(at, summary) },
+        saveLastSync = { at, _, counts -> preferencesManager.updateAbsLastSync(at, counts) },
         triggerDriveAndLocalBackup = { backupScheduler.scheduleIncrementalBackup() },
         appContext = context
     )
@@ -96,7 +97,7 @@ class AudiobookshelfSyncManager private constructor(
             isNetworkAvailableProvider = isNetworkAvailable,
             readConfig = configProvider,
             saveConnectionInfo = saveConnectionInfo,
-            saveLastSync = saveLastSync,
+            saveLastSync = { at, text, _ -> saveLastSync(at, text) },
             triggerDriveAndLocalBackup = onBackup
         )
 
@@ -215,7 +216,7 @@ class AudiobookshelfSyncManager private constructor(
                     error(str(R.string.abs_sync_no_book_libs, "Aucune bibliothèque de livres audio trouvée sur ce serveur Audiobookshelf."))
                 }
 
-                val collectedItems = linkedMapOf<String, AbsLibraryItem>()
+                val collection = AbsPageCollection()
                 for (libraryId in targetLibraryIds) {
                     var page = 0
                     while (true) {
@@ -226,9 +227,7 @@ class AudiobookshelfSyncManager private constructor(
                             page = page,
                             limit = ITEMS_PAGE_LIMIT
                         )
-                        pageResp.results.forEach { item ->
-                            collectedItems[item.id] = item
-                        }
+                        collection.add(pageResp)
                         val fetchedCount = (page + 1) * pageResp.limit
                         if (pageResp.rawResultsCount == 0 || fetchedCount >= pageResp.total || pageResp.rawResultsCount < pageResp.limit) {
                             break
@@ -237,7 +236,7 @@ class AudiobookshelfSyncManager private constructor(
                     }
                 }
 
-                val itemsList = collectedItems.values.toList()
+                val itemsList = collection.items.values.toList()
                 val totalCount = itemsList.size
                 val syncingMsg = appContext?.localizedContext()?.resources?.getQuantityString(
                     R.plurals.abs_syncing_books,
@@ -370,8 +369,9 @@ class AudiobookshelfSyncManager private constructor(
                     triggerDriveAndLocalBackup()
                 }
 
-                val summary = buildSummaryText(totalCount, addedCount, updatedCount)
-                saveLastSync(now, summary)
+                val counts = collection.counts(addedCount, updatedCount)
+                val summary = buildSummaryText(totalCount, addedCount, updatedCount, counts)
+                saveLastSync(now, summary, counts)
                 _syncState.value = AudiobookshelfSyncState(
                     isSyncing = false,
                     progressMessage = summary,
@@ -386,7 +386,11 @@ class AudiobookshelfSyncManager private constructor(
                         updatedCount = updatedCount,
                         coversDownloaded = coversDownloaded,
                         syncedAt = now,
-                        summaryText = summary
+                        summaryText = summary,
+                        receivedCount = counts.received,
+                        skippedCount = counts.skipped,
+                        skippedMissingTitleCount = counts.missingTitle,
+                        skippedMalformedCount = counts.skipped - counts.missingTitle
                     )
                 )
             } catch (ce: CancellationException) {
@@ -403,14 +407,39 @@ class AudiobookshelfSyncManager private constructor(
         }
     }
 
-    private fun buildSummaryText(total: Int, added: Int, updated: Int): String {
+    private fun buildSummaryText(total: Int, added: Int, updated: Int, counts: AbsSyncCounts): String {
         val ctx = appContext?.localizedContext()
         if (ctx != null) {
+            if (counts.skipped > 0) return ctx.getString(
+                R.string.abs_sync_summary_with_skipped, counts.received, total, added, updated,
+                counts.skipped, counts.missingTitle
+            )
             return ctx.getString(R.string.abs_sync_summary_text, total, added, updated)
         }
         val totalLabel = if (total > 1) "livres synchronisés" else "livre synchronisé"
         val addedLabel = if (added > 1) "ajoutés" else "ajouté"
         val updatedLabel = "mis à jour"
         return "$total $totalLabel • $added $addedLabel • $updated $updatedLabel"
+    }
+}
+
+internal class AbsPageCollection {
+    val items = linkedMapOf<String, AbsLibraryItem>()
+    private val rejected = mutableMapOf<String, AbsSkipReason>()
+    private var missingIds = 0
+
+    fun add(page: AbsLibraryItemsPage) {
+        page.results.forEach { items[it.id] = it }
+        page.skippedItems.forEach {
+            if (it.rawId == null) missingIds++ else rejected[it.rawId] = it.reason
+        }
+    }
+
+    fun counts(added: Int, updated: Int): AbsSyncCounts {
+        // A valid copy on another page wins over an incomplete one.
+        val skipped = rejected.filterKeys { it !in items }.values
+        val ignored = skipped.size + missingIds
+        return AbsSyncCounts(items.size + ignored, items.size, added, updated, ignored,
+            skipped.count { it == AbsSkipReason.MISSING_TITLE })
     }
 }

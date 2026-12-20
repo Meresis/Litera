@@ -130,6 +130,7 @@ import com.litera.app.ui.theme.LocalLiteraExtraColors
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PalScreen(
+    initialTab: String = "to_read",
     onOpenBook: (String) -> Unit,
     onScanWishlist: () -> Unit,
     onManualAddWishlist: () -> Unit,
@@ -146,7 +147,9 @@ fun PalScreen(
     val availableShelves by viewModel.availableShelves.collectAsStateWithLifecycle()
     val availableSagas by viewModel.availableSagas.collectAsStateWithLifecycle()
 
-    var selectedTab by remember { mutableIntStateOf(0) } // 0 = À lire, 1 = À acheter
+    var selectedTab by androidx.compose.runtime.saveable.rememberSaveable(initialTab) {
+        mutableIntStateOf(if (initialTab == "wishlist") 1 else 0)
+    } // 0 = À lire, 1 = À acheter
     var showSortMenu by remember { mutableStateOf(false) }
     var showAdvancedSheet by remember { mutableStateOf(false) }
     var showAuthorSheet by remember { mutableStateOf(false) }
@@ -357,10 +360,18 @@ fun PalScreen(
                             if (filterState.hasActiveFilters) R.string.pal_empty_filtered_title else R.string.pal_empty_title
                         ),
                         body = stringResource(
-                            if (filterState.hasActiveFilters) R.string.pal_empty_filtered_body else R.string.pal_empty_body
+                            when {
+                                filterState.hasActiveFilters -> R.string.pal_empty_filtered_body
+                                unfilteredWishlistCount > 0 -> R.string.pal_empty_explainer
+                                else -> R.string.pal_empty_body
+                            }
                         ),
-                        ctaLabel = if (filterState.hasActiveFilters) stringResource(R.string.action_reset_filters) else null,
-                        onCtaClick = if (filterState.hasActiveFilters) viewModel::resetFilters else null
+                        ctaLabel = when {
+                            filterState.hasActiveFilters -> stringResource(R.string.action_reset_filters)
+                            unfilteredWishlistCount > 0 -> stringResource(R.string.pal_empty_open_wishlist_btn, unfilteredWishlistCount)
+                            else -> null
+                        },
+                        onCtaClick = if (filterState.hasActiveFilters) viewModel::resetFilters else ({ selectedTab = 1 })
                     )
                 } else {
                     LazyColumn(
@@ -1527,6 +1538,7 @@ private fun PalEmptyState(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center

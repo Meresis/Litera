@@ -1151,4 +1151,20 @@
     <string name="stats_finance_unknown_count_note">購入額が未確定の本は %1$d 冊（合計から除外）</string>
     <string name="book_edit_price_estimated_hint">自動推定価格です。実際の支払額に変更するか確定してください。</string>
     <string name="book_edit_confirm_price_btn">支払額を確定</string>
+    <string name="add_media_offline_title">オフラインです</string>
+    <string name="add_media_offline_body">接続後に再試行するか、入力内容を保存して後で補完できます。</string>
+    <string name="add_media_retry_btn">再試行</string>
+    <string name="add_media_save_offline_btn">オフラインで保存</string>
+    <string name="auth_err_play_services_unavailable">Google Play 開発者サービスが利用できません。有効にするか更新してください。</string>
+    <string name="abs_err_connection_refused">接続できません。アドレスとポートを確認してください。</string>
+    <string name="abs_err_network_io">ネットワークエラーです。接続を確認してください。</string>
+    <string name="abs_account_configured_user">設定済みアカウント：%1$s</string>
+    <string name="abs_sync_summary_with_skipped">受信 %1$d 件 • 処理 %2$d 件（追加 %3$d、更新 %4$d）• 除外 %5$d 件（タイトルなし %6$d）</string>
+    <string name="library_empty_wishlist_hint">欲しい本は「購入予定」にあります。</string>
+    <string name="library_empty_open_wishlist_btn">欲しい本を表示（%1$d）</string>
+    <string name="pal_empty_explainer">積読には所有する本が表示されます。欲しい本は「購入予定」にあります。</string>
+    <string name="pal_empty_open_wishlist_btn">欲しい本を表示（%1$d）</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="other">%2$d 冊中 %1$d 冊</item>
+    </plurals>
 </resources>

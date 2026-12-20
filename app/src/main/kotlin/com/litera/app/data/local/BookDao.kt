@@ -14,6 +14,9 @@ import kotlinx.coroutines.flow.Flow
 interface BookDao {
 
     @RawQuery(observedEntities = [BookEntity::class])
+    fun observeBooksCount(query: SupportSQLiteQuery): Flow<Int>
+
+    @RawQuery(observedEntities = [BookEntity::class])
     fun getBooksPaged(query: SupportSQLiteQuery): PagingSource<Int, BookEntity>
 
     @Query("SELECT * FROM books ORDER BY dateAdded DESC")

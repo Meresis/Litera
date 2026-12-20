@@ -51,6 +51,14 @@ class LibraryViewModel @Inject constructor(
     val viewMode: StateFlow<LibraryViewMode> = preferencesManager.viewMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), LibraryViewMode.GRID)
 
+    val wishlistCount: StateFlow<Int> = bookRepository.observeWishlistBookCount()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+    val filteredCount: StateFlow<Int> = _filter.debounce(150)
+        .flatMapLatest(bookRepository::observeFilteredBookCount)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
     val totalCount: StateFlow<Int> = bookRepository.observeOwnedBookCount()
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)

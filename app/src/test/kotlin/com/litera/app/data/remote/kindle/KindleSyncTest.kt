@@ -1021,6 +1021,8 @@ class KindleSyncTest {
     private class InMemoryBookDao : BookDao {
         private val map = linkedMapOf<String, BookEntity>()
         private val flow = MutableStateFlow<List<BookEntity>>(emptyList())
+        override fun observeBooksCount(query: SupportSQLiteQuery): Flow<Int> =
+            error("Raw SQL requires Room")
         override fun getBooksPaged(query: SupportSQLiteQuery): PagingSource<Int, BookEntity> = throw UnsupportedOperationException()
         override fun observeAllBooks(): Flow<List<BookEntity>> = flow
         override suspend fun getAllBooksOnce(): List<BookEntity> = map.values.toList()

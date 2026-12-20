@@ -107,6 +107,11 @@ class AudiobookshelfSyncTest {
         """.trimIndent()
         val page = AudiobookshelfJsonParser.parseLibraryItemsPage(itemsJson)
         assertEquals(1, page.results.size)
+        val invalid = AudiobookshelfJsonParser.parseLibraryItemsPage(
+            """{"results":[null,{"id":"a"},{"id":"b","media":{"metadata":{}}}]}"""
+        )
+        assertEquals(3, invalid.rawResultsCount)
+        assertEquals(AbsSkipReason.entries.toList(), invalid.skippedItems.map { it.reason })
         val item = page.results.first()
         assertEquals("Dune", item.title)
         assertEquals(listOf("Frank Herbert"), item.authors)
@@ -306,6 +311,8 @@ class AudiobookshelfSyncTest {
 
             val result = manager.sync(isAutoLaunch = false).getOrThrow()
             assertEquals(2, result.totalSynced)
+            assertEquals(2, result.receivedCount)
+            assertEquals(0, result.skippedCount)
             assertEquals(1, result.updatedCount)
             assertEquals(1, result.addedCount)
             assertEquals(1, result.coversDownloaded)
@@ -422,6 +429,8 @@ class AudiobookshelfSyncTest {
     private class InMemoryBookDao : BookDao {
         private val map = linkedMapOf<String, BookEntity>()
         private val flow = MutableStateFlow<List<BookEntity>>(emptyList())
+        override fun observeBooksCount(query: SupportSQLiteQuery): Flow<Int> =
+            error("Raw SQL requires Room")
         override fun getBooksPaged(query: SupportSQLiteQuery): PagingSource<Int, BookEntity> = throw UnsupportedOperationException()
         override fun observeAllBooks(): Flow<List<BookEntity>> = flow
         override suspend fun getAllBooksOnce(): List<BookEntity> = map.values.toList()

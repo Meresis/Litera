@@ -1,5 +1,8 @@
 package com.litera.app.ui.screens.addmedia
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.text.style.TextAlign
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -219,7 +222,7 @@ fun AddMediaHubScreen(
                 )
 
                 Spacer(modifier = Modifier.height(6.dp))
-                FlowRow(
+                if (!state.isOfflineError) FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -243,7 +246,23 @@ fun AddMediaHubScreen(
 
             // Détection URL Amazon / ISBN / ASIN collé directement
             val parsed = state.parsedIdentifier
-            if (parsed.isAmazonUrl || parsed.isbn13 != null || parsed.isbn10 != null || parsed.asin != null) {
+            if (state.isOfflineError) {
+                item {
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(stringResource(R.string.add_media_offline_title), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.add_media_offline_body))
+                            Button(onClick = viewModel::retryLastLookup, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.add_media_retry_btn))
+                            }
+                            OutlinedButton(
+                                onClick = { viewModel.prepareOfflineEdit(onOpenManualEdit) },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text(stringResource(R.string.add_media_save_offline_btn)) }
+                        }
+                    }
+                }
+            } else if (parsed.isAmazonUrl || parsed.isbn13 != null || parsed.isbn10 != null || parsed.asin != null) {
                 item {
                     Card(
                         shape = RoundedCornerShape(18.dp),
@@ -265,25 +284,25 @@ fun AddMediaHubScreen(
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            MediaButtons { buttonModifier ->
                                 Button(
                                     onClick = viewModel::fetchDirectIdentifier,
                                     enabled = !state.isSearching,
                                     shape = RoundedCornerShape(50),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = buttonModifier
                                 ) {
                                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text(stringResource(R.string.add_media_auto_import), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(stringResource(R.string.add_media_auto_import), maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
                                 }
                                 OutlinedButton(
                                     onClick = { openAmazonInApp(state.query.trim()) },
                                     shape = RoundedCornerShape(50),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = buttonModifier
                                 ) {
                                     Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text(stringResource(R.string.add_media_open_amazon), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(stringResource(R.string.add_media_open_amazon), maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                         }
@@ -333,7 +352,7 @@ fun AddMediaHubScreen(
                         }
                     )
                 }
-            } else if (state.hasSearchedOnce && !state.isSearching && state.query.trim().length >= 2) {
+            } else if (!state.isOfflineError && state.hasSearchedOnce && !state.isSearching && state.query.trim().length >= 2) {
                 item {
                     Card(
                         shape = RoundedCornerShape(18.dp),
@@ -350,15 +369,15 @@ fun AddMediaHubScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium
                             )
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            MediaButtons { buttonModifier ->
                                 Button(
                                     onClick = { openAmazonInApp(state.query.trim()) },
                                     shape = RoundedCornerShape(50),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = buttonModifier
                                 ) {
                                     Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text(stringResource(R.string.add_media_see_on_amazon), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(stringResource(R.string.add_media_see_on_amazon), maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
                                 }
                                 OutlinedButton(
                                     onClick = {
@@ -366,9 +385,9 @@ fun AddMediaHubScreen(
                                         onOpenManualEdit(state.selectedCategory, defMedia, state.defaultReadingStatus)
                                     },
                                     shape = RoundedCornerShape(50),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = buttonModifier
                                 ) {
-                                    Text(stringResource(R.string.add_media_manual_entry), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(stringResource(R.string.add_media_manual_entry), maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                         }
@@ -385,7 +404,7 @@ fun AddMediaHubScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(6.dp))
-                MediaSpecificActionsBlock(
+                if (!state.isOfflineError) MediaSpecificActionsBlock(
                     category = state.selectedCategory,
                     currentQuery = state.query.trim(),
                     onScan = { onOpenScanner(state.selectedCategory, state.defaultReadingStatus) },
@@ -529,7 +548,7 @@ private fun MediaSelectorCard(
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 },
-                maxLines = 1,
+                maxLines = 2, textAlign = TextAlign.Center,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -779,6 +798,21 @@ private fun ActionCardRow(
                         modifier = Modifier.size(18.dp)
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MediaButtons(content: @Composable (Modifier) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth < 420.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.1f) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                content(Modifier.fillMaxWidth().heightIn(min = 44.dp))
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                content(Modifier.weight(1f).heightIn(min = 44.dp))
             }
         }
     }

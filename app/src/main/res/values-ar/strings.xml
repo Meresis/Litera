@@ -1261,4 +1261,25 @@
     <string name="stats_finance_unknown_count_note">عدد الكتب دون سعر مؤكد: %1$d (خارج المجموع)</string>
     <string name="book_edit_price_estimated_hint">السعر تقديري. عدّل المبلغ المدفوع أو أكّده.</string>
     <string name="book_edit_confirm_price_btn">تأكيد السعر المدفوع</string>
+    <string name="add_media_offline_title">لا يوجد اتصال</string>
+    <string name="add_media_offline_body">أعد المحاولة عند الاتصال أو احفظ البيانات لإكمالها لاحقًا.</string>
+    <string name="add_media_retry_btn">إعادة المحاولة</string>
+    <string name="add_media_save_offline_btn">حفظ دون اتصال</string>
+    <string name="auth_err_play_services_unavailable">خدمات Google Play غير متاحة. فعّلها أو حدّثها.</string>
+    <string name="abs_err_connection_refused">يتعذر الوصول إلى الخادم. تحقق من العنوان والمنفذ.</string>
+    <string name="abs_err_network_io">خطأ في الشبكة. تحقق من الاتصال.</string>
+    <string name="abs_account_configured_user">الحساب المُعدّ: %1$s</string>
+    <string name="abs_sync_summary_with_skipped">المستلم: %1$d • المعالج: %2$d (إضافة: %3$d، تحديث: %4$d) • المتجاهل: %5$d (بلا عنوان: %6$d)</string>
+    <string name="library_empty_wishlist_hint">تجد أمنياتك في تبويب الكتب المراد شراؤها.</string>
+    <string name="library_empty_open_wishlist_btn">عرض أمنياتي (%1$d)</string>
+    <string name="pal_empty_explainer">قائمة القراءة للكتب التي تملكها. تجد أمنياتك في تبويب الكتب المراد شراؤها.</string>
+    <string name="pal_empty_open_wishlist_btn">عرض أمنياتي (%1$d)</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="zero">%1$d من أصل %2$d كتاب</item>
+        <item quantity="one">%1$d من أصل %2$d كتاب</item>
+        <item quantity="two">%1$d من أصل %2$d كتابين</item>
+        <item quantity="few">%1$d من أصل %2$d كتب</item>
+        <item quantity="many">%1$d من أصل %2$d كتابًا</item>
+        <item quantity="other">%1$d من أصل %2$d كتاب</item>
+    </plurals>
 </resources>

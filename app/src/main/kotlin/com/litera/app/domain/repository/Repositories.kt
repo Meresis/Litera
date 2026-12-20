@@ -20,6 +20,9 @@ interface BookRepository {
     fun observeAllBooks(): Flow<List<Book>>
     fun observeOwnedBooks(): Flow<List<Book>> =
         observeAllBooks().map { list -> list.filter { it.readingStatus != ReadingStatus.WISHLIST } }
+    fun observeWishlistBookCount(): Flow<Int> =
+        observeAllBooks().map { books -> books.count { it.readingStatus == ReadingStatus.WISHLIST } }
+    fun observeFilteredBookCount(filter: BookFilter): Flow<Int>
     fun observeOwnedBookCount(): Flow<Int> =
         observeOwnedBooks().map { it.size }
     fun observeAvailableOwnedYears(): Flow<List<Int>> =

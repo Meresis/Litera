@@ -8,6 +8,13 @@ import kotlinx.coroutines.TimeoutCancellationException
 
 object GoogleAuthErrorFormatter {
 
+    internal fun playServicesError(code: Int?, message: String?) =
+        code in listOf(17, 16, 3, 2) || message?.contains("SERVICE_INVALID") == true ||
+            message?.contains("SERVICE_MISSING") == true
+
+    internal fun playServicesMessage(code: Int?, message: String?, text: (Int) -> String): String? =
+        if (playServicesError(code, message)) text(R.string.auth_err_play_services_unavailable) else null
+
     fun formatThrowable(
         context: Context,
         throwable: Throwable,
@@ -22,6 +29,7 @@ object GoogleAuthErrorFormatter {
             return formatStatusCode(ctx, apiEx.statusCode, apiEx.localizedMessage, sha1Hint)
         }
         val msg = throwable.localizedMessage?.takeIf { it.isNotBlank() } ?: throwable.javaClass.simpleName
+        if (playServicesError(null, msg)) return ctx.getString(R.string.auth_err_play_services_unavailable)
         return ctx.getString(R.string.auth_err_generic, msg)
     }
 
@@ -32,6 +40,7 @@ object GoogleAuthErrorFormatter {
         sha1Hint: String = ""
     ): String {
         val ctx = context.localizedContext()
+        playServicesMessage(statusCode, rawMessage, ctx::getString)?.let { return it }
         val codeName = CommonStatusCodes.getStatusCodeString(statusCode)
         val shaSuffix = if (sha1Hint.isNotBlank()) " (package com.litera.app • SHA-1 $sha1Hint)" else ""
         return when (statusCode) {
@@ -64,6 +73,7 @@ object GoogleAuthErrorFormatter {
         rawMessage: String? = null,
         sha1Hint: String = ""
     ): String {
+        if (playServicesError(statusCode, rawMessage)) return CommonStatusCodes.getStatusCodeString(statusCode)
         val codeName = CommonStatusCodes.getStatusCodeString(statusCode)
         val shaSuffix = if (sha1Hint.isNotBlank()) " (package com.litera.app • SHA-1 $sha1Hint)" else ""
         return when (statusCode) {

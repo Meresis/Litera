@@ -1,5 +1,6 @@
 package com.litera.app.data.backup
 
+import com.litera.app.domain.model.BackupStatusCode
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -57,7 +58,7 @@ class BackupWorker @AssistedInject constructor(
             val updatedMasterModified: String?
         ) : DriveSyncOutcome()
 
-        data class BlockedConflict(val message: String) : DriveSyncOutcome()
+        data class BlockedConflict(val code: BackupStatusCode, val previous: Int = 0) : DriveSyncOutcome()
     }
 
     override suspend fun getForegroundInfo(): ForegroundInfo {
@@ -90,7 +91,6 @@ class BackupWorker @AssistedInject constructor(
     }
 
     override suspend fun doWork(): Result {
-        val ctx = applicationContext.localizedContext()
         return try {
             val isAppOpen = inputData.getBoolean(KEY_IS_APP_OPEN, false)
             val forceOverwrite = inputData.getBoolean(KEY_FORCE_OVERWRITE, false)
@@ -106,7 +106,7 @@ class BackupWorker @AssistedInject constructor(
 
             preferencesManager.updateBackupProgress(
                 isSyncing = true,
-                message = ctx.getString(R.string.worker_backup_running)
+                code = BackupStatusCode.RUNNING
             )
 
             val json = BackupSerializer.toJson(books, pretty = false, sagas = sagas)
@@ -127,7 +127,7 @@ class BackupWorker @AssistedInject constructor(
                 preferencesManager.updateDriveSyncMetadata(isPending = false)
                 preferencesManager.updateBackupProgress(
                     isSyncing = false,
-                    message = ctx.getString(R.string.worker_backup_local_only, books.size),
+                    code = BackupStatusCode.LOCAL_ONLY, bookCount = books.size,
                     localAt = now
                 )
                 return Result.success()
@@ -135,13 +135,13 @@ class BackupWorker @AssistedInject constructor(
 
             var token = driveAuthManager.getValidAccessTokenSilently()
             if (token != null) {
-                var syncResult = syncToGoogleDrive(token, json, timestamp, books, forceOverwrite, ctx)
+                var syncResult = syncToGoogleDrive(token, json, timestamp, books, forceOverwrite)
                 val firstErr = syncResult.exceptionOrNull()
                 if (firstErr is HttpException && firstErr.code() == 401) {
                     driveAuthManager.invalidateCachedToken()
                     token = driveAuthManager.getValidAccessTokenSilently()
                     if (token != null) {
-                        syncResult = syncToGoogleDrive(token, json, timestamp, books, forceOverwrite, ctx)
+                        syncResult = syncToGoogleDrive(token, json, timestamp, books, forceOverwrite)
                     }
                 }
                 syncResult.fold(
@@ -154,22 +154,11 @@ class BackupWorker @AssistedInject constructor(
                                     isPending = false,
                                     clearConflict = true
                                 )
-                                val deletedSuffix = if (outcome.coverSummary.deletedCount > 0) {
-                                    ctx.resources.getQuantityString(
-                                        R.plurals.deleted_covers_suffix,
-                                        outcome.coverSummary.deletedCount,
-                                        outcome.coverSummary.deletedCount
-                                    )
-                                } else {
-                                    ""
-                                }
                                 preferencesManager.updateBackupProgress(
                                     isSyncing = false,
-                                    message = ctx.getString(
-                                        R.string.worker_backup_drive_ok,
-                                        books.size,
-                                        deletedSuffix
-                                    ),
+                                    code = BackupStatusCode.DRIVE_OK,
+                                    bookCount = books.size,
+                                    deletedCovers = outcome.coverSummary.deletedCount,
                                     localAt = now,
                                     driveAt = now
                                 )
@@ -177,22 +166,21 @@ class BackupWorker @AssistedInject constructor(
                             is DriveSyncOutcome.BlockedConflict -> {
                                 preferencesManager.updateDriveSyncMetadata(
                                     isPending = false,
-                                    conflictMessage = outcome.message
+                                    conflictMessage = outcome.code.name
                                 )
                                 preferencesManager.updateBackupProgress(
                                     isSyncing = false,
-                                    message = outcome.message,
+                                    code = outcome.code, bookCount = books.size, lastKnownCount = outcome.previous,
                                     localAt = now
                                 )
                             }
                         }
                     },
                     onFailure = { t ->
-                        val err = t.localizedMessage ?: ctx.getString(R.string.worker_backup_drive_error_fallback)
                         preferencesManager.updateDriveSyncMetadata(isPending = true)
                         preferencesManager.updateBackupProgress(
                             isSyncing = false,
-                            message = ctx.getString(R.string.worker_backup_drive_pending, books.size, err),
+                            code = BackupStatusCode.DRIVE_PENDING_ERROR, bookCount = books.size, errorDetail = t.localizedMessage,
                             localAt = now
                         )
                         if (isTransientDriveFailure(t)) {
@@ -208,11 +196,8 @@ class BackupWorker @AssistedInject constructor(
                 preferencesManager.updateDriveSyncMetadata(isPending = true)
                 preferencesManager.updateBackupProgress(
                     isSyncing = false,
-                    message = ctx.getString(
-                        R.string.worker_backup_drive_pending,
-                        books.size,
-                        ctx.getString(R.string.drive_session_expired)
-                    ),
+                    code = BackupStatusCode.DRIVE_PENDING_SESSION_EXPIRED,
+                    bookCount = books.size,
                     localAt = now
                 )
             }
@@ -222,10 +207,7 @@ class BackupWorker @AssistedInject constructor(
         } catch (t: Throwable) {
             preferencesManager.updateBackupProgress(
                 isSyncing = false,
-                message = ctx.getString(
-                    R.string.worker_backup_error,
-                    t.localizedMessage ?: ctx.getString(R.string.error_unknown)
-                )
+                code = BackupStatusCode.WORKER_ERROR, errorDetail = t.localizedMessage
             )
             Result.retry()
         }
@@ -237,7 +219,6 @@ class BackupWorker @AssistedInject constructor(
         timestamp: String,
         books: List<Book>,
         forceOverwrite: Boolean,
-        ctx: Context
     ): kotlin.Result<DriveSyncOutcome> {
         return try {
             val auth = "Bearer $accessToken"
@@ -276,18 +257,14 @@ class BackupWorker @AssistedInject constructor(
                     MasterOverwriteDecision.BLOCK_REMOTE_MODIFIED -> {
                         return kotlin.Result.success(
                             DriveSyncOutcome.BlockedConflict(
-                                ctx.getString(R.string.worker_backup_drive_conflict)
+                                BackupStatusCode.DRIVE_CONFLICT_REMOTE
                             )
                         )
                     }
                     MasterOverwriteDecision.BLOCK_UNEXPECTED_DROP -> {
                         return kotlin.Result.success(
                             DriveSyncOutcome.BlockedConflict(
-                                ctx.getString(
-                                    R.string.worker_backup_drive_drop_guard,
-                                    books.size,
-                                    meta.lastKnownBookCount
-                                )
+                                BackupStatusCode.DRIVE_DROP_GUARD, meta.lastKnownBookCount
                             )
                         )
                     }

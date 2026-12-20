@@ -82,6 +82,12 @@ class BookRepositoryImpl private constructor(
         }
     }
 
+    override fun observeWishlistBookCount(): Flow<Int> =
+        projectionDao?.observeWishlistBookCount() ?: super.observeWishlistBookCount()
+
+    override fun observeFilteredBookCount(filter: BookFilter): Flow<Int> =
+        bookDao.observeBooksCount(BookQueryBuilder.buildCount(filter))
+
     override fun observeOwnedBookCount(): Flow<Int> {
         return projectionDao?.observeOwnedBookCount() ?: super.observeOwnedBookCount()
     }

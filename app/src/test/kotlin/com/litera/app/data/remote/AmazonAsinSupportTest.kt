@@ -199,6 +199,8 @@ class AmazonAsinSupportTest {
         private val store = initial.associateBy { it.id }.toMutableMap()
         private val flow = MutableStateFlow(store.values.toList())
 
+        override fun observeBooksCount(query: SupportSQLiteQuery): Flow<Int> =
+            error("Raw SQL requires Room")
         override fun getBooksPaged(query: SupportSQLiteQuery): PagingSource<Int, BookEntity> {
             throw UnsupportedOperationException()
         }

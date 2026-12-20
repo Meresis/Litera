@@ -1,5 +1,8 @@
 package com.litera.app.ui.screens.onboarding
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -110,6 +113,21 @@ fun OnboardingScreen(
     }
 
     Scaffold(
+        bottomBar = {
+            if (state.initResult?.hasExistingBackup != true) {
+                TextButton(
+                    modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
+                    onClick = { viewModel.finishOnboarding(onFinished) },
+                    enabled = !state.isConnecting && !state.isRestoring
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_skip_to_library),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        },
         containerColor = MaterialTheme.colorScheme.surface
     ) { innerPadding ->
         Column(
@@ -286,7 +304,7 @@ fun OnboardingScreen(
                             enabled = !state.isRestoring,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(48.dp)
+                                .heightIn(min = 48.dp)
                         ) {
                             if (state.isRestoring) {
                                 CircularProgressIndicator(
@@ -299,7 +317,7 @@ fun OnboardingScreen(
                             } else {
                                 Icon(Icons.Rounded.CloudDownload, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(stringResource(R.string.onboarding_restore_cta), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.onboarding_restore_cta), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                         }
                         OutlinedButton(
@@ -307,7 +325,7 @@ fun OnboardingScreen(
                             enabled = !state.isRestoring,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(stringResource(R.string.onboarding_start_empty), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.onboarding_start_empty), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -324,24 +342,24 @@ fun OnboardingScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Text(stringResource(R.string.onboarding_start_library), style = MaterialTheme.typography.titleSmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OnboardingButtons { buttonModifier ->
                             OutlinedButton(
                                 onClick = { viewModel.finishOnboarding(onScanFirstIsbn) },
                                 enabled = !state.isConnecting && !state.isRestoring,
-                                modifier = Modifier.weight(1f)
+                                modifier = buttonModifier
                             ) {
                                 Icon(Icons.Rounded.QrCodeScanner, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(stringResource(R.string.onboarding_scan_isbn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.onboarding_scan_isbn), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                             OutlinedButton(
                                 onClick = { csvImportLauncher.launch(arrayOf("text/*", "application/*")) },
                                 enabled = !state.isConnecting && !state.isRestoring,
-                                modifier = Modifier.weight(1f)
+                                modifier = buttonModifier
                             ) {
                                 Icon(Icons.Rounded.FileUpload, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(stringResource(R.string.onboarding_import_csv), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.onboarding_import_csv), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                         }
 
@@ -351,7 +369,7 @@ fun OnboardingScreen(
                             shape = RoundedCornerShape(50),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(48.dp)
+                                .heightIn(min = 48.dp)
                         ) {
                             if (state.isConnecting || state.isRestoring) {
                                 CircularProgressIndicator(
@@ -368,7 +386,7 @@ fun OnboardingScreen(
                             } else {
                                 Text(
                                     stringResource(R.string.onboarding_connect_drive),
-                                    maxLines = 1,
+                                    textAlign = TextAlign.Center, maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
@@ -376,16 +394,22 @@ fun OnboardingScreen(
                     }
                 }
 
-                TextButton(
-                    onClick = { viewModel.finishOnboarding(onFinished) },
-                    enabled = !state.isConnecting && !state.isRestoring
-                ) {
-                    Text(
-                        text = stringResource(R.string.onboarding_skip_to_library),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+
+            }
+        }
+    }
+}
+
+@Composable
+private fun OnboardingButtons(content: @Composable (Modifier) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth < 400.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                content(Modifier.fillMaxWidth().heightIn(min = 48.dp))
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                content(Modifier.weight(1f).heightIn(min = 48.dp))
             }
         }
     }

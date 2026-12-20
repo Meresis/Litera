@@ -163,6 +163,8 @@ class Lot1GenreShelfAndSagaFixTest {
 
     private class InMemoryBookDao : BookDao {
         private val map = linkedMapOf<String, BookEntity>()
+        override fun observeBooksCount(query: SupportSQLiteQuery): Flow<Int> =
+            error("Raw SQL requires Room")
         override fun getBooksPaged(query: SupportSQLiteQuery): PagingSource<Int, BookEntity> = throw UnsupportedOperationException()
         override fun observeAllBooks(): Flow<List<BookEntity>> = MutableStateFlow(map.values.toList())
         override suspend fun getAllBooksOnce(): List<BookEntity> = map.values.toList()

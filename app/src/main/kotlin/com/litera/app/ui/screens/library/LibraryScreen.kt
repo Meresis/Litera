@@ -127,6 +127,7 @@ import com.litera.app.ui.theme.LocalLiteraDisplayFont
 fun LibraryScreen(
     onOpenBook: (String) -> Unit,
     onOpenManualAdd: () -> Unit,
+    onOpenWishlist: () -> Unit,
     onOpenScanner: () -> Unit = {},
     onScrollingDownChanged: (Boolean) -> Unit = {},
     viewModel: LibraryViewModel = hiltViewModel()
@@ -134,6 +135,8 @@ fun LibraryScreen(
     val filter by viewModel.filter.collectAsStateWithLifecycle()
     val sort by viewModel.sort.collectAsStateWithLifecycle()
     val viewMode by viewModel.viewMode.collectAsStateWithLifecycle()
+    val wishlistCount by viewModel.wishlistCount.collectAsStateWithLifecycle()
+    val filteredCount by viewModel.filteredCount.collectAsStateWithLifecycle()
     val totalCount by viewModel.totalCount.collectAsStateWithLifecycle()
     val availableGenres by viewModel.availableGenres.collectAsStateWithLifecycle()
     val availableShelves by viewModel.availableShelves.collectAsStateWithLifecycle()
@@ -189,7 +192,9 @@ fun LibraryScreen(
                     subtitle = stringResource(
                         R.string.library_subtitle,
                         stringResource(R.string.nav_library),
-                        pluralStringResource(R.plurals.book_count, totalCount, totalCount)
+                        if (filter.hasActiveCriteria()) pluralStringResource(
+                            R.plurals.book_count_filtered_of_total, totalCount, filteredCount, totalCount
+                        ) else pluralStringResource(R.plurals.book_count, totalCount, totalCount)
                     ),
                     scrollBehavior = scrollBehavior,
                     actions = {
@@ -344,6 +349,8 @@ fun LibraryScreen(
                     val hasAnyFilter = filter != BookFilter()
                     EmptyLibraryState(
                         hasQueryOrFilter = hasAnyFilter,
+                        wishlistCount = wishlistCount,
+                        onOpenWishlist = onOpenWishlist,
                         onResetFilters = {
                             viewModel.updateQuery("")
                             viewModel.resetFilters()
@@ -839,6 +846,7 @@ private fun LibraryErrorState(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -894,12 +902,15 @@ private fun LibraryAppendErrorBanner(onRetry: () -> Unit) {
 @Composable
 private fun EmptyLibraryState(
     hasQueryOrFilter: Boolean,
+    wishlistCount: Int,
+    onOpenWishlist: () -> Unit,
     onResetFilters: () -> Unit,
     onManualAdd: () -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -935,6 +946,13 @@ private fun EmptyLibraryState(
         } else {
             Button(onClick = onManualAdd) {
                 Text(stringResource(R.string.library_add_first_book))
+            }
+            if (wishlistCount > 0) {
+                Spacer(Modifier.height(12.dp))
+                Text(stringResource(R.string.library_empty_wishlist_hint), textAlign = TextAlign.Center)
+                androidx.compose.material3.FilledTonalButton(onClick = onOpenWishlist) {
+                    Text(stringResource(R.string.library_empty_open_wishlist_btn, wishlistCount))
+                }
             }
         }
     }

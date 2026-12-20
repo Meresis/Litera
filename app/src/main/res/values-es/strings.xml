@@ -1195,4 +1195,22 @@
     <string name="stats_finance_unknown_count_note">%1$d títulos sin precio confirmado (fuera del total)</string>
     <string name="book_edit_price_estimated_hint">Precio estimado. Modifica o confirma el importe pagado.</string>
     <string name="book_edit_confirm_price_btn">Confirmar precio pagado</string>
+    <string name="add_media_offline_title">Sin conexión</string>
+    <string name="add_media_offline_body">Vuelve a intentarlo con conexión o guarda la ficha para completarla más tarde.</string>
+    <string name="add_media_retry_btn">Reintentar</string>
+    <string name="add_media_save_offline_btn">Guardar sin conexión</string>
+    <string name="auth_err_play_services_unavailable">Servicios de Google Play no disponibles. Actívalos o actualízalos.</string>
+    <string name="abs_err_connection_refused">Servidor inaccesible. Comprueba la dirección y el puerto.</string>
+    <string name="abs_err_network_io">Error de red. Comprueba la conexión.</string>
+    <string name="abs_account_configured_user">Cuenta configurada: %1$s</string>
+    <string name="abs_sync_summary_with_skipped">%1$d recibidos • %2$d procesados (%3$d nuevos, %4$d actualizados) • %5$d omitidos (%6$d sin título)</string>
+    <string name="library_empty_wishlist_hint">Tus deseos están en la pestaña Por comprar.</string>
+    <string name="library_empty_open_wishlist_btn">Ver mis deseos (%1$d)</string>
+    <string name="pal_empty_explainer">Por leer incluye libros que ya tienes. Tus deseos están en Por comprar.</string>
+    <string name="pal_empty_open_wishlist_btn">Ver mis deseos (%1$d)</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="one">%1$d de %2$d libro</item>
+        <item quantity="many">%1$d de %2$d libros</item>
+        <item quantity="other">%1$d de %2$d libros</item>
+    </plurals>
 </resources>

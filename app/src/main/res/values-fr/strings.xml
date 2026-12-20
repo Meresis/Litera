@@ -1195,4 +1195,22 @@
     <string name="stats_finance_unknown_count_note">%1$d titres sans prix payé saisi (exclus du total confirmé)</string>
     <string name="book_edit_price_estimated_hint">Prix estimé automatiquement — modifiez-le ou confirmez le montant réellement payé.</string>
     <string name="book_edit_confirm_price_btn">Confirmer ce prix payé</string>
+    <string name="add_media_offline_title">Hors ligne</string>
+    <string name="add_media_offline_body">Réessayez une fois connecté ou enregistrez votre saisie pour compléter la fiche plus tard.</string>
+    <string name="add_media_retry_btn">Réessayer</string>
+    <string name="add_media_save_offline_btn">Enregistrer hors ligne</string>
+    <string name="auth_err_play_services_unavailable">Services Google Play indisponibles. Activez-les ou mettez-les à jour puis réessayez.</string>
+    <string name="abs_err_connection_refused">Serveur inaccessible. Vérifiez son adresse et son port.</string>
+    <string name="abs_err_network_io">Erreur réseau. Vérifiez votre connexion.</string>
+    <string name="abs_account_configured_user">Compte configuré : %1$s</string>
+    <string name="abs_sync_summary_with_skipped">%1$d reçus • %2$d traités (%3$d ajoutés, %4$d mis à jour) • %5$d ignoré(s) (%6$d titre(s) manquant(s))</string>
+    <string name="library_empty_wishlist_hint">Vos envies se trouvent dans l’onglet À acheter de la PAL.</string>
+    <string name="library_empty_open_wishlist_btn">Voir mes envies (%1$d)</string>
+    <string name="pal_empty_explainer">La pile à lire (PAL) regroupe les livres que vous possédez. Vos envies sont dans À acheter.</string>
+    <string name="pal_empty_open_wishlist_btn">Voir mes envies (%1$d)</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="one">%1$d sur %2$d livre</item>
+        <item quantity="many">%1$d sur %2$d livres</item>
+        <item quantity="other">%1$d sur %2$d livres</item>
+    </plurals>
 </resources>

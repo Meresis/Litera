@@ -1217,4 +1217,23 @@
     <string name="stats_finance_unknown_count_note">Книг без подтверждённой цены: %1$d (не учтены)</string>
     <string name="book_edit_price_estimated_hint">Цена рассчитана автоматически. Измените или подтвердите сумму покупки.</string>
     <string name="book_edit_confirm_price_btn">Подтвердить цену покупки</string>
+    <string name="add_media_offline_title">Нет подключения</string>
+    <string name="add_media_offline_body">Повторите попытку при подключении или сохраните запись и дополните её позже.</string>
+    <string name="add_media_retry_btn">Повторить</string>
+    <string name="add_media_save_offline_btn">Сохранить офлайн</string>
+    <string name="auth_err_play_services_unavailable">Сервисы Google Play недоступны. Включите или обновите их.</string>
+    <string name="abs_err_connection_refused">Сервер недоступен. Проверьте адрес и порт.</string>
+    <string name="abs_err_network_io">Ошибка сети. Проверьте подключение.</string>
+    <string name="abs_account_configured_user">Настроенный аккаунт: %1$s</string>
+    <string name="abs_sync_summary_with_skipped">Получено: %1$d • обработано: %2$d (добавлено: %3$d, обновлено: %4$d) • пропущено: %5$d (без названия: %6$d)</string>
+    <string name="library_empty_wishlist_hint">Список желаний находится на вкладке «Купить».</string>
+    <string name="library_empty_open_wishlist_btn">Мои желания (%1$d)</string>
+    <string name="pal_empty_explainer">В списке чтения уже купленные книги. Желания находятся на вкладке «Купить».</string>
+    <string name="pal_empty_open_wishlist_btn">Мои желания (%1$d)</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="one">%1$d из %2$d книги</item>
+        <item quantity="few">%1$d из %2$d книг</item>
+        <item quantity="many">%1$d из %2$d книг</item>
+        <item quantity="other">%1$d из %2$d книги</item>
+    </plurals>
 </resources>

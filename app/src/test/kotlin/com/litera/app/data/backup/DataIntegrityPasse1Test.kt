@@ -436,6 +436,8 @@ class DataIntegrityPasse1Test {
         private val flow = MutableStateFlow<List<BookEntity>>(emptyList())
         var failOnUpsertAll = false
 
+        override fun observeBooksCount(query: SupportSQLiteQuery): Flow<Int> =
+            error("Raw SQL requires Room")
         override fun getBooksPaged(query: SupportSQLiteQuery): PagingSource<Int, BookEntity> = throw UnsupportedOperationException()
         override fun observeAllBooks(): Flow<List<BookEntity>> = flow
         override suspend fun getAllBooksOnce(): List<BookEntity> = map.values.toList()

@@ -10,6 +10,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GoogleAuthErrorFormatterTest {
+    @Test fun unavailableServicesNeverExposeRawMessage() {
+        for (code in listOf(17, 16, 3, 2)) {
+            val text = GoogleAuthErrorFormatter.formatStatusCode(code, "Auth.Api.Identity ConnectionResult{SERVICE_INVALID}")
+            assertTrue(text.isNotBlank() && "Auth.Api.Identity" !in text && "ConnectionResult{" !in text)
+        }
+        assertTrue(GoogleAuthErrorFormatter.playServicesError(null, "SERVICE_MISSING"))
+    }
+
 
     @Test
     fun `formats developer error 10 with package and sha1 hint`() {

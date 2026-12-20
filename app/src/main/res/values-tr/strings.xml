@@ -1173,4 +1173,21 @@
     <string name="stats_finance_unknown_count_note">Fiyatı onaylanmamış %1$d kitap (toplama dahil değil)</string>
     <string name="book_edit_price_estimated_hint">Tahmini fiyat. Ödediğiniz tutarı düzenleyin veya onaylayın.</string>
     <string name="book_edit_confirm_price_btn">Ödenen fiyatı onayla</string>
+    <string name="add_media_offline_title">Çevrimdışı</string>
+    <string name="add_media_offline_body">Bağlanınca tekrar deneyin veya kaydı şimdi kaydedip sonra tamamlayın.</string>
+    <string name="add_media_retry_btn">Tekrar dene</string>
+    <string name="add_media_save_offline_btn">Çevrimdışı kaydet</string>
+    <string name="auth_err_play_services_unavailable">Google Play hizmetleri kullanılamıyor. Etkinleştirin veya güncelleyin.</string>
+    <string name="abs_err_connection_refused">Sunucuya ulaşılamıyor. Adresi ve bağlantı noktasını kontrol edin.</string>
+    <string name="abs_err_network_io">Ağ hatası. Bağlantıyı kontrol edin.</string>
+    <string name="abs_account_configured_user">Yapılandırılan hesap: %1$s</string>
+    <string name="abs_sync_summary_with_skipped">%1$d alındı • %2$d işlendi (%3$d eklendi, %4$d güncellendi) • %5$d atlandı (%6$d başlıksız)</string>
+    <string name="library_empty_wishlist_hint">İstekleriniz Satın alınacaklar sekmesinde.</string>
+    <string name="library_empty_open_wishlist_btn">İsteklerimi gör (%1$d)</string>
+    <string name="pal_empty_explainer">Okunacaklar sahip olduğunuz kitaplardır. İstekleriniz Satın alınacaklar sekmesinde.</string>
+    <string name="pal_empty_open_wishlist_btn">İsteklerimi gör (%1$d)</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="one">%2$d kitaptan %1$d tanesi</item>
+        <item quantity="other">%2$d kitaptan %1$d tanesi</item>
+    </plurals>
 </resources>

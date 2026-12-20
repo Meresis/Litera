@@ -1,5 +1,7 @@
 package com.litera.app.ui.screens.addmedia
 
+import com.litera.app.domain.util.NetworkConnectivityChecker
+import kotlinx.coroutines.ensureActive
 import com.litera.app.domain.model.PurchasePriceSource
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
@@ -43,6 +45,7 @@ data class AddMediaHubUiState(
     val selectedCategory: BookCategory = BookCategory.BOOK,
     val query: String = "",
     val includeAmazon: Boolean = true,
+    val isOfflineError: Boolean = false,
     val isSearching: Boolean = false,
     val hasSearchedOnce: Boolean = false,
     val isEnrichingSelection: Boolean = false,
@@ -60,16 +63,18 @@ data class AddMediaHubUiState(
 
 @HiltViewModel
 class AddMediaHubViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @ApplicationContext private val appContext: dagger.Lazy<Context>,
     savedStateHandle: SavedStateHandle,
     private val bookRepository: BookRepository,
     private val sagaRepository: SagaRepository,
     private val metadataRepository: MetadataRepository,
     private val resalePriceEstimator: ResalePriceEstimator,
-    private val coverDownloadManager: CoverDownloadManager,
+    private val coverDownloadManager: dagger.Lazy<CoverDownloadManager>,
+    private val connectivityChecker: NetworkConnectivityChecker,
     private val pendingCandidateHolder: PendingBookCandidateHolder
 ) : ViewModel() {
 
+    private val context get() = appContext.get()
     private val initialStatus: ReadingStatus = savedStateHandle.get<String>("defaultStatus")
         ?.let { raw -> ReadingStatus.entries.firstOrNull { it.name == raw } }
         ?: ReadingStatus.TO_READ
@@ -98,7 +103,7 @@ class AddMediaHubViewModel @Inject constructor(
     }
 
     fun onQueryChanged(newQuery: String) {
-        _uiState.update { it.copy(query = newQuery, statusMessage = null) }
+        _uiState.update { it.copy(query = newQuery, statusMessage = null, isOfflineError = false) }
         val trimmed = newQuery.trim()
         if (trimmed.length < 2) {
             liveSearchJob?.cancel()
@@ -122,6 +127,40 @@ class AddMediaHubViewModel @Inject constructor(
         }
     }
 
+    private fun reportOffline(): Boolean {
+        if (connectivityChecker.isOnline()) return false
+        _uiState.update {
+            it.copy(isOfflineError = true, isSearching = false, hasSearchedOnce = true,
+                suggestions = emptyList(), statusMessage = null)
+        }
+        return true
+    }
+
+    fun retryLastLookup() {
+        val parsed = uiState.value.parsedIdentifier
+        if (parsed.isbn13 != null || parsed.isbn10 != null || parsed.asin != null) fetchDirectIdentifier()
+        else triggerImmediateSearch()
+    }
+
+    fun buildOfflineManualCandidate(): MetadataSearchCandidate? {
+        val state = uiState.value
+        val parsed = state.parsedIdentifier
+        val title = parsed.isbn13 ?: parsed.isbn10 ?: parsed.asin ?: state.query.trim().ifBlank { return null }
+        return MetadataSearchCandidate(
+            source = context.localizedContext().getString(R.string.add_media_offline_title),
+            title = title, isbn13 = parsed.isbn13, isbn10 = parsed.isbn10, asin = parsed.asin,
+            bookCategory = state.selectedCategory,
+            mediaType = if (state.selectedCategory == BookCategory.AUDIOBOOK || parsed.asin != null)
+                MediaType.DIGITAL else MediaType.PHYSICAL
+        )
+    }
+
+    fun prepareOfflineEdit(open: (BookCategory, MediaType, ReadingStatus) -> Unit) {
+        val candidate = buildOfflineManualCandidate() ?: return
+        pendingCandidateHolder.set(candidate)
+        open(uiState.value.selectedCategory, requireNotNull(candidate.mediaType), uiState.value.defaultReadingStatus)
+    }
+
     fun triggerImmediateSearch() {
         val trimmed = _uiState.value.query.trim()
         if (trimmed.length < 2) return
@@ -132,13 +171,16 @@ class AddMediaHubViewModel @Inject constructor(
         val raw = _uiState.value.query.trim()
         if (raw.isEmpty()) return
         liveSearchJob?.cancel()
-        viewModelScope.launch {
-            _uiState.update { it.copy(isSearching = true, statusMessage = null) }
+        liveSearchJob = viewModelScope.launch {
+            if (reportOffline()) return@launch
+            _uiState.update { it.copy(isSearching = true, isOfflineError = false, statusMessage = null) }
             try {
                 val hit = metadataRepository.fetchByIsbn(
                     rawIsbn = raw,
                     preferredCategory = _uiState.value.selectedCategory
                 )
+                ensureActive()
+                if (hit == null && reportOffline()) return@launch
                 _uiState.update { it.copy(isSearching = false, hasSearchedOnce = true) }
                 if (hit != null) {
                     presentCandidateOrDuplicate(hit)
@@ -150,6 +192,8 @@ class AddMediaHubViewModel @Inject constructor(
             } catch (ce: CancellationException) {
                 throw ce
             } catch (_: Throwable) {
+                ensureActive()
+                if (reportOffline()) return@launch
                 _uiState.update {
                     it.copy(
                         isSearching = false,
@@ -167,13 +211,16 @@ class AddMediaHubViewModel @Inject constructor(
             if (debounceMs > 0L) delay(debounceMs)
             val category = _uiState.value.selectedCategory
             val includeAmazon = _uiState.value.includeAmazon
-            _uiState.update { it.copy(isSearching = true, statusMessage = null) }
+            if (reportOffline()) return@launch
+            _uiState.update { it.copy(isSearching = true, isOfflineError = false, statusMessage = null) }
             try {
                 val results = metadataRepository.searchByQuery(
                     query = query,
                     includeAmazon = includeAmazon,
                     preferredCategory = category
                 )
+                ensureActive()
+                if (results.isEmpty() && reportOffline()) return@launch
                 _uiState.update {
                     it.copy(
                         isSearching = false,
@@ -184,6 +231,8 @@ class AddMediaHubViewModel @Inject constructor(
             } catch (ce: CancellationException) {
                 throw ce
             } catch (_: Throwable) {
+                ensureActive()
+                if (reportOffline()) return@launch
                 _uiState.update {
                     it.copy(
                         isSearching = false,
@@ -307,7 +356,7 @@ class AddMediaHubViewModel @Inject constructor(
                 val isbn13 = candidate.isbn13
                 val isbn10 = candidate.isbn10 ?: isbn13?.let { IsbnUtils.isbn13ToIsbn10(it) }
 
-                val resolvedCover = coverDownloadManager.downloadAndSaveCover(
+                val resolvedCover = coverDownloadManager.get().downloadAndSaveCover(
                     bookId = bookId,
                     primaryUrl = candidate.coverUrl,
                     fallbackUrls = candidate.fallbackCoverUrls,

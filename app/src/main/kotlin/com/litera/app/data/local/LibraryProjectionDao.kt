@@ -7,6 +7,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface LibraryProjectionDao {
 
+    @Query("SELECT COUNT(*) FROM books WHERE readingStatus = 'WISHLIST'")
+    fun observeWishlistBookCount(): Flow<Int>
+
     @Query("SELECT COUNT(*) FROM books WHERE readingStatus != 'WISHLIST'")
     fun observeOwnedBookCount(): Flow<Int>
 

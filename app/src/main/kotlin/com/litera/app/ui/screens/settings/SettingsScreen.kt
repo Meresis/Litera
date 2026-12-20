@@ -1,5 +1,6 @@
 package com.litera.app.ui.screens.settings
 
+import com.litera.app.domain.model.BackupStatusCode
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -528,21 +529,22 @@ fun SettingsScreen(
                     AnimatedVisibility(visible = advancedConnectorsExpanded) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                            val absSubtitle = when {
-                                absSyncState.isSyncing -> absSyncState.progressMessage
-                                    ?: stringResource(R.string.settings_syncing_progress)
-                                isAbsConfigured && !absConfig.lastSyncSummary.isNullOrBlank() ->
-                                    stringResource(R.string.settings_abs_connected_summary, absConfig.lastSyncSummary!!)
-                                isAbsConfigured && !absConfig.connectedUsername.isNullOrBlank() ->
-                                    stringResource(R.string.settings_abs_connected_user, absConfig.connectedUsername!!)
-                                isAbsConfigured -> stringResource(R.string.settings_abs_configured)
-                                else -> stringResource(R.string.settings_abs_not_configured)
-                            }
+                            val absSubtitle = if (!isAbsConfigured) stringResource(R.string.settings_abs_not_configured)
+                            else listOfNotNull(
+                                absConfig.connectedUsername?.let { stringResource(R.string.abs_account_configured_user, it) }
+                                    ?: stringResource(R.string.settings_abs_configured),
+                                if (absSyncState.isSyncing) stringResource(R.string.settings_syncing_progress)
+                                else absSyncState.lastError,
+                                absConfig.lastSyncAt?.let {
+                                    stringResource(R.string.abs_last_sync_at, LocaleFormatter.formatDateTime(it, activeLocale))
+                                },
+                                absSummary(absConfig)
+                            ).joinToString("\n")
                             SettingsAccountRow(
                                 icon = Icons.Rounded.Headphones,
                                 title = "Audiobookshelf",
                                 subtitle = absSubtitle,
-                                isConnected = isAbsConfigured,
+                                isConnected = isAbsConfigured && absSyncState.lastError == null,
                                 onClick = { showAbsSheet = true }
                             )
                         }
@@ -1160,7 +1162,7 @@ private fun SettingsAccountRow(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -1168,7 +1170,7 @@ private fun SettingsAccountRow(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
+                maxLines = if (subtitle.contains('\n')) Int.MAX_VALUE else 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -1268,7 +1270,7 @@ private fun GoogleDriveBottomSheet(
             }
 
             Text(
-                text = backupStatus.lastStatusMessage.ifBlank { stringResource(R.string.backup_ready) },
+                text = backupStatusText(backupStatus),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium
             )
@@ -1340,7 +1342,9 @@ private fun GoogleDriveBottomSheet(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = conflictMsg,
+                            text = if (backupStatus.statusCode == BackupStatusCode.DRIVE_DROP_GUARD ||
+                                backupStatus.statusCode == BackupStatusCode.DRIVE_CONFLICT_REMOTE
+                            ) backupStatusText(backupStatus) else conflictMsg,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -1420,7 +1424,7 @@ private fun AudiobookshelfBottomSheet(
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Audiobookshelf", style = MaterialTheme.typography.titleMedium)
                     val subtitle = config.connectedUsername?.let {
-                        stringResource(R.string.abs_sheet_connected_user, it)
+                        stringResource(R.string.abs_account_configured_user, it)
                     } ?: stringResource(R.string.abs_sheet_sub)
                     Text(
                         text = subtitle,
@@ -1507,7 +1511,7 @@ private fun AudiobookshelfBottomSheet(
                 }
             }
 
-            connectionFeedback?.let { (ok, message) ->
+            connectionFeedback?.takeUnless { it.first && syncState.lastError != null }?.let { (ok, message) ->
                 Card(
                     colors = CardDefaults.cardColors(
                         containerColor = if (ok) {
@@ -1608,7 +1612,7 @@ private fun AudiobookshelfBottomSheet(
 
             if (config.lastSyncAt != null || !config.lastSyncSummary.isNullOrBlank()) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    config.lastSyncSummary?.let { summary ->
+                    absSummary(config)?.let { summary ->
                         Text(
                             text = summary,
                             style = MaterialTheme.typography.bodySmall,
@@ -2134,4 +2138,43 @@ private fun formatBackupLabel(
         val formatted = LocaleFormatter.formatIsoTimestampLocal(it, locale) ?: it
         context.getString(R.string.drive_backup_at, formatted)
     } ?: backup.name
+}
+
+@Composable
+private fun absSummary(config: AudiobookshelfConfig): String? {
+    val c = config.lastSyncCounts ?: return config.lastSyncSummary
+    return if (c.skipped > 0) stringResource(
+        R.string.abs_sync_summary_with_skipped, c.received, c.synced, c.added, c.updated, c.skipped, c.missingTitle
+    ) else stringResource(R.string.abs_sync_summary_text, c.synced, c.added, c.updated)
+}
+
+internal inline fun formatBackupStatus(
+    info: BackupStatusInfo,
+    deletedSuffix: String,
+    text: (Int, Array<out Any>) -> String
+): String = when (info.statusCode) {
+    null -> info.lastStatusMessage.ifBlank { text(R.string.backup_ready, emptyArray()) }
+    BackupStatusCode.READY -> text(R.string.backup_ready, emptyArray())
+    BackupStatusCode.RUNNING -> text(R.string.worker_backup_running, emptyArray())
+    BackupStatusCode.LOCAL_ONLY -> text(R.string.worker_backup_local_only, arrayOf(info.bookCount))
+    BackupStatusCode.DRIVE_OK -> text(R.string.worker_backup_drive_ok, arrayOf(info.bookCount, deletedSuffix))
+    BackupStatusCode.DRIVE_CONFLICT_REMOTE -> text(R.string.worker_backup_drive_conflict, emptyArray())
+    BackupStatusCode.DRIVE_DROP_GUARD ->
+        text(R.string.worker_backup_drive_drop_guard, arrayOf(info.bookCount, info.lastKnownCount))
+    BackupStatusCode.DRIVE_PENDING_ERROR, BackupStatusCode.DRIVE_PENDING_SESSION_EXPIRED -> {
+        val detail = if (info.statusCode == BackupStatusCode.DRIVE_PENDING_SESSION_EXPIRED)
+            text(R.string.drive_session_expired, emptyArray())
+        else info.errorDetail ?: text(R.string.worker_backup_drive_error_fallback, emptyArray())
+        text(R.string.worker_backup_drive_pending, arrayOf(info.bookCount, detail))
+    }
+    BackupStatusCode.WORKER_ERROR ->
+        text(R.string.worker_backup_error, arrayOf(info.errorDetail ?: text(R.string.error_unknown, emptyArray())))
+}
+
+@Composable
+private fun backupStatusText(info: BackupStatusInfo): String {
+    val suffix = if (info.deletedCovers > 0)
+        pluralStringResource(R.plurals.deleted_covers_suffix, info.deletedCovers, info.deletedCovers)
+    else ""
+    return formatBackupStatus(info, suffix) { id, args -> stringResource(id, *args) }
 }

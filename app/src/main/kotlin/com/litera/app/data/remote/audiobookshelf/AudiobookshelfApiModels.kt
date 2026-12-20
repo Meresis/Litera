@@ -36,10 +36,15 @@ data class AbsLibraryItem(
     val hasCover: Boolean = false
 )
 
+enum class AbsSkipReason { MISSING_ID, MISSING_MEDIA_METADATA, MISSING_TITLE }
+
+data class AbsSkippedItem(val rawId: String?, val reason: AbsSkipReason)
+
 data class AbsLibraryItemsPage(
     val results: List<AbsLibraryItem> = emptyList(),
     val total: Int = 0,
     val limit: Int = 100,
     val page: Int = 0,
-    val rawResultsCount: Int = results.size
+    val rawResultsCount: Int = results.size,
+    val skippedItems: List<AbsSkippedItem> = emptyList()
 )

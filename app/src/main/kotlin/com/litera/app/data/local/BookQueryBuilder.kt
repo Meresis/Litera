@@ -7,20 +7,23 @@ import com.litera.app.domain.model.BookSort
 
 object BookQueryBuilder {
 
-    fun build(filter: BookFilter, sort: BookSort): SupportSQLiteQuery {
+    fun build(filter: BookFilter, sort: BookSort): SupportSQLiteQuery = query(filter, sort)
+
+    fun buildCount(filter: BookFilter): SupportSQLiteQuery = query(filter, null)
+
+    private fun query(filter: BookFilter, sort: BookSort?): SupportSQLiteQuery {
         val args = mutableListOf<Any>()
-        val sb = StringBuilder()
+        val sb = StringBuilder(if (sort == null) "SELECT COUNT(*) FROM books " else "SELECT books.* FROM books ")
 
         val ftsMatch = buildFtsQuery(filter.query)
         if (ftsMatch != null) {
             sb.append(
-                "SELECT books.* FROM books " +
-                    "JOIN books_fts ON books.rowid = books_fts.docid " +
+                "JOIN books_fts ON books.rowid = books_fts.docid " +
                     "WHERE books_fts MATCH ? "
             )
             args.add(ftsMatch)
         } else {
-            sb.append("SELECT books.* FROM books WHERE 1=1 ")
+            sb.append("WHERE 1=1 ")
         }
 
         filter.bookCategory?.let {
@@ -71,6 +74,7 @@ object BookQueryBuilder {
         }
 
         val orderClause = when (sort) {
+            null -> ""
             BookSort.DATE_ADDED_DESC -> "ORDER BY books.dateAdded DESC, books.id ASC"
             BookSort.TITLE_ASC -> "ORDER BY books.title COLLATE NOCASE ASC, books.id ASC"
             BookSort.AUTHOR_ASC -> "ORDER BY books.authorsJson COLLATE NOCASE ASC, books.title COLLATE NOCASE ASC, books.id ASC"

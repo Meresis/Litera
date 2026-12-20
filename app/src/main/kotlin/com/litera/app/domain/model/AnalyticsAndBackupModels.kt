@@ -113,6 +113,11 @@ data class MetadataSearchCandidate(
     val seriesTotalVolumes: Int? = null
 )
 
+enum class BackupStatusCode {
+    READY, RUNNING, LOCAL_ONLY, DRIVE_OK, DRIVE_CONFLICT_REMOTE, DRIVE_DROP_GUARD,
+    DRIVE_PENDING_ERROR, DRIVE_PENDING_SESSION_EXPIRED, WORKER_ERROR
+}
+
 data class BackupStatusInfo(
     val isDriveConnected: Boolean = false,
     val connectedEmail: String? = null,
@@ -122,7 +127,12 @@ data class BackupStatusInfo(
     val lastStatusMessage: String = "",
     val isSyncing: Boolean = false,
     val isDriveSyncPending: Boolean = false,
-    val driveConflictMessage: String? = null
+    val driveConflictMessage: String? = null,
+    val statusCode: BackupStatusCode? = null,
+    val bookCount: Int = 0,
+    val deletedCovers: Int = 0,
+    val lastKnownCount: Int = 0,
+    val errorDetail: String? = null
 )
 
 data class DriveBackupFileInfo(

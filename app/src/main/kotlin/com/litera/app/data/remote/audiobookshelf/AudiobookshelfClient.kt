@@ -126,7 +126,7 @@ class OkHttpAudiobookshelfClient @Inject constructor(
                             in 500..599 -> ctx.getString(R.string.abs_err_server, response.code)
                             else -> ctx.getString(R.string.abs_err_unexpected, response.code)
                         }
-                        throw IOException(msg)
+                        throw HttpStatusError(msg)
                     }
                     body
                 }
@@ -146,10 +146,15 @@ class OkHttpAudiobookshelfClient @Inject constructor(
         return clean
     }
 
+    private class HttpStatusError(message: String) : IOException(message)
+
     private fun wrapIoException(e: IOException, ctx: Context): IOException = when (e) {
         is UnknownHostException -> IOException(ctx.getString(R.string.abs_err_unknown_host), e)
         is SocketTimeoutException -> IOException(ctx.getString(R.string.abs_err_timeout), e)
         is SSLException -> IOException(ctx.getString(R.string.abs_err_ssl), e)
-        else -> e
+        is HttpStatusError -> e
+        is java.net.ConnectException, is java.net.NoRouteToHostException ->
+            IOException(ctx.getString(R.string.abs_err_connection_refused), e)
+        else -> IOException(ctx.getString(R.string.abs_err_network_io), e)
     }
 }

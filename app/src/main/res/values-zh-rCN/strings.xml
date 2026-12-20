@@ -1151,4 +1151,20 @@
     <string name="stats_finance_unknown_count_note">%1$d 本书未确认实付价格（不计入总额）</string>
     <string name="book_edit_price_estimated_hint">价格为自动估算。请修改或确认实付金额。</string>
     <string name="book_edit_confirm_price_btn">确认实付价格</string>
+    <string name="add_media_offline_title">当前离线</string>
+    <string name="add_media_offline_body">联网后重试，或先保存再补全信息。</string>
+    <string name="add_media_retry_btn">重试</string>
+    <string name="add_media_save_offline_btn">离线保存</string>
+    <string name="auth_err_play_services_unavailable">Google Play 服务不可用，请启用或更新。</string>
+    <string name="abs_err_connection_refused">无法连接服务器，请检查地址和端口。</string>
+    <string name="abs_err_network_io">网络错误，请检查连接。</string>
+    <string name="abs_account_configured_user">已配置账号：%1$s</string>
+    <string name="abs_sync_summary_with_skipped">收到 %1$d 项 • 处理 %2$d 项（新增 %3$d，更新 %4$d）• 跳过 %5$d 项（%6$d 项缺少标题）</string>
+    <string name="library_empty_wishlist_hint">心愿单在“待购”标签页中。</string>
+    <string name="library_empty_open_wishlist_btn">查看心愿单（%1$d）</string>
+    <string name="pal_empty_explainer">待读列表显示已拥有的书籍。请在“待购”中查看心愿单。</string>
+    <string name="pal_empty_open_wishlist_btn">查看心愿单（%1$d）</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="other">%1$d 本，共 %2$d 本</item>
+    </plurals>
 </resources>

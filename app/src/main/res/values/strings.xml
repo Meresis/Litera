@@ -1260,4 +1260,21 @@
     <string name="stats_finance_unknown_count_note">%1$d titles without a confirmed price (excluded from total)</string>
     <string name="book_edit_price_estimated_hint">Estimated price. Edit or confirm the amount you paid.</string>
     <string name="book_edit_confirm_price_btn">Confirm price paid</string>
+    <string name="add_media_offline_title">You’re offline</string>
+    <string name="add_media_offline_body">Retry when connected or save your entry now and fill in the details later.</string>
+    <string name="add_media_retry_btn">Retry</string>
+    <string name="add_media_save_offline_btn">Save offline</string>
+    <string name="auth_err_play_services_unavailable">Google Play services are unavailable. Enable or update them and try again.</string>
+    <string name="abs_err_connection_refused">Cannot reach the server. Check the address and port.</string>
+    <string name="abs_err_network_io">Network error. Check your connection.</string>
+    <string name="abs_account_configured_user">Configured account: %1$s</string>
+    <string name="abs_sync_summary_with_skipped">%1$d received • %2$d processed (%3$d added, %4$d updated) • %5$d skipped (%6$d missing a title)</string>
+    <string name="library_empty_wishlist_hint">Your wish list is in the To buy tab.</string>
+    <string name="library_empty_open_wishlist_btn">View wish list (%1$d)</string>
+    <string name="pal_empty_explainer">To read holds books you own. Find your wishes under To buy.</string>
+    <string name="pal_empty_open_wishlist_btn">View wish list (%1$d)</string>
+    <plurals name="book_count_filtered_of_total">
+        <item quantity="one">%1$d of %2$d book</item>
+        <item quantity="other">%1$d of %2$d books</item>
+    </plurals>
 </resources>

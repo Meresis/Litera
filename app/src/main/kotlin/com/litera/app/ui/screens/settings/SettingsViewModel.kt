@@ -970,6 +970,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun syncAudiobookshelfNow() {
+        _absConnectionFeedback.value = null
         val cleanUrl = PreferencesManager.normalizeServerUrl(_absServerUrlInput.value)
         val rawKey = _absApiKeyInput.value.trim()
         viewModelScope.launch {

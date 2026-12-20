@@ -565,6 +565,8 @@ class V5UiAndAnalyticsTest {
 
     private class FakeBookRepository(initial: List<Book>) : BookRepository {
         private val flow = MutableStateFlow(initial)
+        override fun observeFilteredBookCount(filter: BookFilter): Flow<Int> =
+            error("Raw SQL requires Room")
         override fun getPagedBooks(filter: com.litera.app.domain.model.BookFilter, sort: com.litera.app.domain.model.BookSort) =
             throw UnsupportedOperationException()
         override fun observeAllBooks(): Flow<List<Book>> = flow
