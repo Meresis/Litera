@@ -62,5 +62,16 @@ class LiteraDatabaseMigrationTest {
                 assertEquals("VERY_GOOD", it.getString(3))
             }
         }
+        helper.runMigrationsAndValidate("litera-schema-v9-test", 11, true, DatabaseModule.MIGRATION_10_11).use { db ->
+            fun matches(term: String) = db.query(
+                "SELECT docid FROM books_fts WHERE books_fts MATCH ?", arrayOf(term)
+            ).use { it.count }
+            assertEquals(1, matches("ete*"))
+            db.execSQL("UPDATE books SET title='Cœur', searchNormalized='coeur' WHERE id='audio'")
+            assertEquals(0, matches("ete*"))
+            assertEquals(1, matches("coeur*"))
+            db.execSQL("DELETE FROM books WHERE id='audio'")
+            assertEquals(0, matches("coeur*"))
+        }
     }
 }

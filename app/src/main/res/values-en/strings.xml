@@ -1190,4 +1190,9 @@
         <item quantity="one">%1$d of %2$d book</item>
         <item quantity="other">%1$d of %2$d books</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">Cover suggested by title without ISBN. Check the edition.</string>
+    <string name="book_edit_cover_modified_hint">Title or author changed. Update the cover?</string>
+    <string name="book_edit_change_cover_btn">Choose another cover</string>
+    <string name="scanner_no_camera_fallback_btn">Search or enter an ISBN without a camera</string>
+    <string name="scanner_open_app_settings_btn">Open app settings</string>
 </resources>

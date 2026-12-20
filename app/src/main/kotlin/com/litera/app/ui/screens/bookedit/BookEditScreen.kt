@@ -255,6 +255,17 @@ fun BookEditScreen(
                         }
                     }
 
+                    if (state.coverModifiedHint || state.isAutoTitleOnlyCover) {
+                        Text(
+                            stringResource(if (state.coverModifiedHint) R.string.book_edit_cover_modified_hint
+                                else R.string.book_edit_cover_auto_title_warning),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        TextButton(onClick = { showCoverSheet = true }) {
+                            Text(stringResource(R.string.book_edit_change_cover_btn))
+                        }
+                    }
+
                     // Barre compacte d'import (ISBN/ASIN, Recherche, Amazon Web)
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

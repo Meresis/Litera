@@ -1,5 +1,10 @@
 package com.litera.app.data.remote
 
+import kotlinx.coroutines.suspendCancellableCoroutine
+import java.io.IOException
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.Response
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import com.litera.app.domain.model.BookCategory
@@ -47,6 +52,14 @@ class MetadataCascadeRepositoryImpl @Inject constructor(
             .connectTimeout(6, TimeUnit.SECONDS)
             .readTimeout(8, TimeUnit.SECONDS)
             .followRedirects(true)
+            .build()
+    }
+
+    private val sudocClient by lazy {
+        shortClient.newBuilder()
+            .connectTimeout(3, TimeUnit.SECONDS)
+            .readTimeout(4, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(false)
             .build()
     }
 
@@ -176,10 +189,20 @@ class MetadataCascadeRepositoryImpl @Inject constructor(
             comicDeferred.await(),
             googleDeferred.await(),
             itunesDeferred.await(),
-            sudocDeferred.await(),
             openLibDeferred.await()
         ).toMutableList()
         var merged = mergeCandidates(baseList, isbn13, isbn10, asin)
+        if (merged != null && merged.title.isNotBlank() && merged.authors.isNotEmpty() &&
+            !merged.description.isNullOrBlank() && !merged.coverUrl.isNullOrBlank()
+        ) {
+            sudocDeferred.cancel()
+        } else {
+            val sudoc = sudocDeferred.await()
+            if (sudoc != null) {
+                baseList.add(sudoc)
+                merged = mergeCandidates(baseList, isbn13, isbn10, asin)
+            }
+        }
 
         // Fallback Amazon.fr si aucune source classique n'a répondu ou si résumé/couverture manquant
         if (merged == null || merged.description.isNullOrBlank() || merged.coverUrl.isNullOrBlank()) {
@@ -792,13 +815,35 @@ class MetadataCascadeRepositoryImpl @Inject constructor(
         return BnfXmlParser.parseDublinCore(dcXml, isbn13)
     }
 
+    // Cancel the underlying socket too. Cancelling an async wrapping execute() would still
+    // leave the parent coroutine waiting for the blocking read to finish.
+    private suspend fun sudocString(url: String): String? = suspendCancellableCoroutine { continuation ->
+        val call = sudocClient.newCall(Request.Builder().url(url).build())
+        continuation.invokeOnCancellation { call.cancel() }
+        call.enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                continuation.resumeWith(Result.failure(e))
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                continuation.resumeWith(runCatching {
+                    response.use { if (it.isSuccessful) it.body?.string() else null }
+                })
+            }
+        })
+    }
+
     private suspend fun fetchSudocByIsbn(isbn13: String, isbn10: String?): MetadataSearchCandidate? {
-        val isbnsToTry = listOfNotNull(isbn13, isbn10).distinct()
-        for (isbn in isbnsToTry) {
-            val json = fetchString("https://www.sudoc.fr/services/isbn2ppn/$isbn&format=text/json") ?: continue
-            val ppn = parseSudocPpn(json) ?: continue
-            val xml = fetchString("https://www.sudoc.fr/$ppn.xml") ?: continue
-            BnfXmlParser.parseUnimarc(xml, isbn13, sourceName = "Sudoc")?.let { return it }
+        try {
+            for (isbn in listOfNotNull(isbn13, isbn10).distinct()) {
+                val json = sudocString("https://www.sudoc.fr/services/isbn2ppn/$isbn&format=text/json") ?: continue
+                val ppn = parseSudocPpn(json) ?: continue
+                val xml = sudocString("https://www.sudoc.fr/$ppn.xml") ?: continue
+                BnfXmlParser.parseUnimarc(xml, isbn13, sourceName = "Sudoc")?.let { return it }
+            }
+        } catch (_: IOException) {
+            // Both identifiers use the same host. Do not retry a failing connection.
+            return null
         }
         return null
     }

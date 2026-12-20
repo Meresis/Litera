@@ -69,6 +69,8 @@ data class BookEditUiState(
     val fallbackCoverUrls: List<String> = emptyList(),
     val bnfArk: String? = null,
     val localCoverPath: String? = null,
+    val isAutoTitleOnlyCover: Boolean = false,
+    val coverModifiedHint: Boolean = false,
     val isSearchingCovers: Boolean = false,
     val hasSearchedCovers: Boolean = false,
     val coverProposals: List<CoverProposal> = emptyList(),
@@ -120,6 +122,18 @@ data class BookEditUiState(
     val kindleSource: String? = null,
     val kindleContentId: String? = null
 )
+
+internal fun BookEditUiState.withCoverHint(previous: BookEditUiState): BookEditUiState {
+    if (previous.title == title && previous.authorsText == authorsText) return this
+    return copy(
+        coverModifiedHint = !localCoverPath.isNullOrBlank(),
+        coverProposals = emptyList(),
+        hasSearchedCovers = false
+    )
+}
+
+internal fun BookEditUiState.hasOnlyTitle() = title.isNotBlank() && authorsText.isBlank() &&
+    isbn.isBlank() && isbn10.isBlank() && asin.isBlank()
 
 @HiltViewModel
 class BookEditViewModel @Inject constructor(
@@ -231,7 +245,7 @@ class BookEditViewModel @Inject constructor(
     }
 
     fun updateState(transform: (BookEditUiState) -> BookEditUiState) {
-        _uiState.update(transform)
+        _uiState.update { previous -> transform(previous).withCoverHint(previous) }
         checkDuplicates()
     }
 
@@ -268,7 +282,7 @@ class BookEditViewModel @Inject constructor(
     fun swapTitleAndSubtitle() {
         _uiState.update { state ->
             if (state.subtitle.isBlank()) state
-            else state.copy(title = state.subtitle.trim(), subtitle = state.title.trim())
+            else state.copy(title = state.subtitle.trim(), subtitle = state.title.trim()).withCoverHint(state)
         }
         checkDuplicates()
     }
@@ -665,6 +679,8 @@ class BookEditViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         localCoverPath = resolved.localPath,
+                        isAutoTitleOnlyCover = state.hasOnlyTitle(),
+                        coverModifiedHint = it.title != state.title || it.authorsText != state.authorsText,
                         coverUrl = resolved.sourceUrl
                     )
                 }
@@ -695,7 +711,7 @@ class BookEditViewModel @Inject constructor(
         viewModelScope.launch {
             val savedPath = coverResolver.downloadAndSaveSpecificUrl(state.id, proposal.url)
             if (savedPath != null) {
-                _uiState.update { it.copy(localCoverPath = savedPath, coverUrl = proposal.url) }
+                _uiState.update { it.copy(isAutoTitleOnlyCover = false, coverModifiedHint = false, localCoverPath = savedPath, coverUrl = proposal.url) }
             }
         }
     }
@@ -704,13 +720,13 @@ class BookEditViewModel @Inject constructor(
         viewModelScope.launch {
             val savedPath = coverResolver.importCoverFromUri(_uiState.value.id, uri)
             if (savedPath != null) {
-                _uiState.update { it.copy(localCoverPath = savedPath) }
+                _uiState.update { it.copy(isAutoTitleOnlyCover = false, coverModifiedHint = false, localCoverPath = savedPath) }
             }
         }
     }
 
     fun setCapturedCoverPath(path: String) {
-        _uiState.update { it.copy(localCoverPath = path) }
+        _uiState.update { it.copy(isAutoTitleOnlyCover = false, coverModifiedHint = false, localCoverPath = path) }
     }
 
     private fun checkDuplicates() {
@@ -767,6 +783,13 @@ class BookEditViewModel @Inject constructor(
             }
             val localCover = state.localCoverPath?.takeIf { File(it).exists() } ?: resolvedCover?.localPath
             val finalCoverUrl = resolvedCover?.sourceUrl ?: state.coverUrl
+            if (resolvedCover != null) {
+                _uiState.update { it.copy(
+                    localCoverPath = localCover,
+                    coverUrl = finalCoverUrl,
+                    isAutoTitleOnlyCover = state.hasOnlyTitle()
+                ) }
+            }
 
             val rawSeriesInput = state.seriesName.trim()
             val cleanEditedSeries = rawSeriesInput
@@ -913,6 +936,8 @@ class BookEditViewModel @Inject constructor(
         description = description.orEmpty(),
         coverUrl = coverUrl,
         localCoverPath = localCoverPath,
+        isAutoTitleOnlyCover = !localCoverPath.isNullOrBlank() && !coverUrl.isNullOrBlank() &&
+            primaryIdentifier.isNullOrBlank() && authors.isEmpty(),
         genresText = genres.joinToString(", "),
         seriesName = seriesName.orEmpty(),
         seriesVolume = seriesVolume?.toString().orEmpty(),

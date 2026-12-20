@@ -1167,4 +1167,9 @@
     <plurals name="book_count_filtered_of_total">
         <item quantity="other">%2$d 冊中 %1$d 冊</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">ISBN なしで書名から提案した表紙です。版をご確認ください。</string>
+    <string name="book_edit_cover_modified_hint">書名または著者が変更されました。表紙を更新しますか？</string>
+    <string name="book_edit_change_cover_btn">別の表紙を選ぶ</string>
+    <string name="scanner_no_camera_fallback_btn">カメラを使わずに検索または ISBN を入力</string>
+    <string name="scanner_open_app_settings_btn">アプリの設定を開く</string>
 </resources>

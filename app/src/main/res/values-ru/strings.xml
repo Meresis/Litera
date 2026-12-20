@@ -1236,4 +1236,9 @@
         <item quantity="many">%1$d из %2$d книг</item>
         <item quantity="other">%1$d из %2$d книги</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">Обложка подобрана по названию без ISBN. Проверьте издание.</string>
+    <string name="book_edit_cover_modified_hint">Название или автор изменены. Обновить обложку?</string>
+    <string name="book_edit_change_cover_btn">Выбрать другую обложку</string>
+    <string name="scanner_no_camera_fallback_btn">Найти или ввести ISBN без камеры</string>
+    <string name="scanner_open_app_settings_btn">Открыть настройки приложения</string>
 </resources>

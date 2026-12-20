@@ -1190,4 +1190,9 @@
         <item quantity="one">%1$d von %2$d Buch</item>
         <item quantity="other">%1$d von %2$d Büchern</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">Cover anhand des Titels ohne ISBN vorgeschlagen. Ausgabe prüfen.</string>
+    <string name="book_edit_cover_modified_hint">Titel oder Autor geändert. Cover aktualisieren?</string>
+    <string name="book_edit_change_cover_btn">Anderes Cover wählen</string>
+    <string name="scanner_no_camera_fallback_btn">Ohne Kamera suchen oder ISBN eingeben</string>
+    <string name="scanner_open_app_settings_btn">App-Einstellungen öffnen</string>
 </resources>

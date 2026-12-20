@@ -1,5 +1,6 @@
 package com.litera.app.data.local
 
+import com.litera.app.domain.util.SearchTextNormalizer
 import com.litera.app.domain.model.PurchasePriceSource
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -87,6 +88,11 @@ object BookMappers {
 
     fun Book.toEntity(): BookEntity {
         return BookEntity(
+            searchNormalized = SearchTextNormalizer.buildBookSearchIndex(
+                title, subtitle, authors.joinToString(" "), seriesName, publisher,
+                GenreShelfCatalog.normalizeGenreList(genres).joinToString(" "), customTags.joinToString(" "),
+                illustrator, colorist, narrator, description, personalNotes, isbn13, isbn10, asin
+            ),
             id = id,
             isbn13 = isbn13?.takeIf { it.isNotBlank() },
             isbn10 = isbn10?.takeIf { it.isNotBlank() },

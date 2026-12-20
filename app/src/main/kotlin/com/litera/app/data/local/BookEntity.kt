@@ -1,5 +1,7 @@
 package com.litera.app.data.local
 
+import androidx.room.FtsOptions
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Fts4
@@ -89,10 +91,11 @@ data class BookEntity(
     val lastAbsSyncAt: Long? = null,
     val kindleSource: String? = null,
     val kindleContentId: String? = null,
-    val purchasePriceSource: String? = null
+    val purchasePriceSource: String? = null,
+    @ColumnInfo(defaultValue = "''") val searchNormalized: String = ""
 )
 
-@Fts4(contentEntity = BookEntity::class)
+@Fts4(contentEntity = BookEntity::class, tokenizer = FtsOptions.TOKENIZER_UNICODE61)
 @Entity(tableName = "books_fts")
 data class BookFtsEntity(
     val title: String,
@@ -109,5 +112,6 @@ data class BookFtsEntity(
     val customTagsJson: String,
     val illustrator: String?,
     val colorist: String?,
-    val narrator: String?
+    val narrator: String?,
+    val searchNormalized: String
 )

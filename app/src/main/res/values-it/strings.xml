@@ -1213,4 +1213,9 @@
         <item quantity="many">%1$d di %2$d libri</item>
         <item quantity="other">%1$d di %2$d libri</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">Copertina suggerita dal titolo senza ISBN. Verifica l’edizione.</string>
+    <string name="book_edit_cover_modified_hint">Titolo o autore modificato. Aggiornare la copertina?</string>
+    <string name="book_edit_change_cover_btn">Scegli un’altra copertina</string>
+    <string name="scanner_no_camera_fallback_btn">Cerca o inserisci ISBN senza fotocamera</string>
+    <string name="scanner_open_app_settings_btn">Apri impostazioni dell’app</string>
 </resources>

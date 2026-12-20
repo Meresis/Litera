@@ -1167,4 +1167,9 @@
     <plurals name="book_count_filtered_of_total">
         <item quantity="other">%1$d 本，共 %2$d 本</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">仅根据书名推荐封面，未使用 ISBN。请核对版本。</string>
+    <string name="book_edit_cover_modified_hint">书名或作者已更改。更新封面？</string>
+    <string name="book_edit_change_cover_btn">选择其他封面</string>
+    <string name="scanner_no_camera_fallback_btn">不用相机搜索或输入 ISBN</string>
+    <string name="scanner_open_app_settings_btn">打开应用设置</string>
 </resources>

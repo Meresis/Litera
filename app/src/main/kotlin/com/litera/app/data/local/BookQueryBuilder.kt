@@ -1,5 +1,6 @@
 package com.litera.app.data.local
 
+import com.litera.app.domain.util.SearchTextNormalizer
 import androidx.sqlite.db.SimpleSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteQuery
 import com.litera.app.domain.model.BookFilter
@@ -91,7 +92,7 @@ object BookQueryBuilder {
     internal fun buildFtsQuery(rawQuery: String): String? {
         val tokens = rawQuery.trim()
             .split(Regex("\\s+"))
-            .map { token -> token.replace(Regex("[^\\p{L}\\p{N}]"), "") }
+            .flatMap { SearchTextNormalizer.normalizeToken(it).split(' ') }
             .filter { it.isNotBlank() }
         if (tokens.isEmpty()) return null
         return tokens.joinToString(" ") { "$it*" }

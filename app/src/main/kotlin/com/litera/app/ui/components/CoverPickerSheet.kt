@@ -61,6 +61,9 @@ fun CoverPickerSheet(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (proposals.isEmpty() && !isSearchingProposals) onSearchProposals()
+    }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var pendingCameraFile by remember { mutableStateOf<File?>(null) }
 

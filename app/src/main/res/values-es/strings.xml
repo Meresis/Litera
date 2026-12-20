@@ -1213,4 +1213,9 @@
         <item quantity="many">%1$d de %2$d libros</item>
         <item quantity="other">%1$d de %2$d libros</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">Portada sugerida por título sin ISBN. Comprueba la edición.</string>
+    <string name="book_edit_cover_modified_hint">Título o autor modificado. ¿Actualizar portada?</string>
+    <string name="book_edit_change_cover_btn">Elegir otra portada</string>
+    <string name="scanner_no_camera_fallback_btn">Buscar o introducir ISBN sin cámara</string>
+    <string name="scanner_open_app_settings_btn">Abrir ajustes de la aplicación</string>
 </resources>

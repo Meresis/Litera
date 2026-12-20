@@ -1,5 +1,7 @@
 package com.litera.app.ui.screens.scanner
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import android.Manifest
 import android.content.pm.PackageManager
 import android.media.AudioManager
@@ -113,14 +115,25 @@ fun ScannerScreen(
         )
     }
 
+    val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
+        .filterIsInstance<android.app.Activity>().firstOrNull()
+    var denied by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit, lifecycleOwner = lifecycleOwner) {
+        hasCameraPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+            PackageManager.PERMISSION_GRANTED
+        if (hasCameraPermission) denied = false
+        onPauseOrDispose { }
+    }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         hasCameraPermission = granted
+        denied = !granted
     }
 
     LaunchedEffect(Unit) {
-        if (!hasCameraPermission) {
+        if (!hasCameraPermission && !denied) {
             permissionLauncher.launch(Manifest.permission.CAMERA)
         }
     }
@@ -176,7 +189,8 @@ fun ScannerScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(32.dp),
+                    .padding(horizontal = 24.dp, vertical = 90.dp)
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -195,6 +209,19 @@ fun ScannerScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) {
                     Text(stringResource(R.string.scanner_permission_cta))
+                }
+                if (denied && activity != null &&
+                    !activity.shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
+                ) {
+                    Button(onClick = {
+                        context.startActivity(android.content.Intent(
+                            android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.fromParts("package", context.packageName, null)
+                        ))
+                    }) { Text(stringResource(R.string.scanner_open_app_settings_btn)) }
+                }
+                Button(onClick = { showSearchDialog = true }) {
+                    Text(stringResource(R.string.scanner_no_camera_fallback_btn), textAlign = TextAlign.Center)
                 }
             }
         }
@@ -279,7 +306,7 @@ fun ScannerScreen(
         }
 
         // Panneau inférieur : file Rafale + 3 raccourcis directs
-        Column(
+        if (hasCameraPermission) Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)

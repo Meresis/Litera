@@ -1,5 +1,6 @@
 package com.litera.app.di
 
+import com.litera.app.domain.util.SearchTextNormalizer
 import android.content.Context
 import androidx.room.Room
 import androidx.room.migration.Migration
@@ -212,6 +213,50 @@ object DatabaseModule {
         }
     }
 
+    // Keep Room's table-name substitution and trigger literals aligned with 11.json.
+    private const val TABLE_NAME = "books_fts"
+    internal val fts11Statements = listOf(
+        "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`title` TEXT NOT NULL, `subtitle` TEXT, `authorsJson` TEXT NOT NULL, `seriesName` TEXT, `isbn13` TEXT, `isbn10` TEXT, `asin` TEXT, `description` TEXT, `personalNotes` TEXT, `publisher` TEXT, `genresJson` TEXT NOT NULL, `customTagsJson` TEXT NOT NULL, `illustrator` TEXT, `colorist` TEXT, `narrator` TEXT, `searchNormalized` TEXT NOT NULL, tokenize=unicode61, content=`books`)",
+        "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_books_fts_BEFORE_UPDATE BEFORE UPDATE ON `books` BEGIN DELETE FROM `books_fts` WHERE `docid`=OLD.`rowid`; END",
+        "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_books_fts_BEFORE_DELETE BEFORE DELETE ON `books` BEGIN DELETE FROM `books_fts` WHERE `docid`=OLD.`rowid`; END",
+        "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_books_fts_AFTER_UPDATE AFTER UPDATE ON `books` BEGIN INSERT INTO `books_fts`(`docid`, `title`, `subtitle`, `authorsJson`, `seriesName`, `isbn13`, `isbn10`, `asin`, `description`, `personalNotes`, `publisher`, `genresJson`, `customTagsJson`, `illustrator`, `colorist`, `narrator`, `searchNormalized`) VALUES (NEW.`rowid`, NEW.`title`, NEW.`subtitle`, NEW.`authorsJson`, NEW.`seriesName`, NEW.`isbn13`, NEW.`isbn10`, NEW.`asin`, NEW.`description`, NEW.`personalNotes`, NEW.`publisher`, NEW.`genresJson`, NEW.`customTagsJson`, NEW.`illustrator`, NEW.`colorist`, NEW.`narrator`, NEW.`searchNormalized`); END",
+        "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_books_fts_AFTER_INSERT AFTER INSERT ON `books` BEGIN INSERT INTO `books_fts`(`docid`, `title`, `subtitle`, `authorsJson`, `seriesName`, `isbn13`, `isbn10`, `asin`, `description`, `personalNotes`, `publisher`, `genresJson`, `customTagsJson`, `illustrator`, `colorist`, `narrator`, `searchNormalized`) VALUES (NEW.`rowid`, NEW.`title`, NEW.`subtitle`, NEW.`authorsJson`, NEW.`seriesName`, NEW.`isbn13`, NEW.`isbn10`, NEW.`asin`, NEW.`description`, NEW.`personalNotes`, NEW.`publisher`, NEW.`genresJson`, NEW.`customTagsJson`, NEW.`illustrator`, NEW.`colorist`, NEW.`narrator`, NEW.`searchNormalized`); END"
+    )
+
+    val MIGRATION_10_11 = object : Migration(10, 11) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            for (event in listOf("BEFORE_UPDATE", "BEFORE_DELETE", "AFTER_UPDATE", "AFTER_INSERT")) {
+                db.execSQL("DROP TRIGGER IF EXISTS room_fts_content_sync_books_fts_$event")
+            }
+            db.execSQL("DROP TABLE IF EXISTS `books_fts`")
+            db.execSQL("ALTER TABLE `books` ADD COLUMN `searchNormalized` TEXT NOT NULL DEFAULT ''")
+
+            val select = """
+                SELECT id, title, subtitle, authorsJson, seriesName, publisher, genresJson, customTagsJson,
+                       illustrator, colorist, narrator, description, personalNotes, isbn13, isbn10, asin
+                FROM books ORDER BY rowid
+            """.trimIndent()
+            db.compileStatement("UPDATE books SET searchNormalized = ? WHERE id = ?").use { update ->
+                db.query(select).use { cursor ->
+                    fun list(index: Int) = BookMappers.decodeStringList(cursor.getString(index)).joinToString(" ")
+                    while (cursor.moveToNext()) {
+                        val index = SearchTextNormalizer.buildBookSearchIndex(
+                            cursor.getString(1), cursor.getString(2), list(3), cursor.getString(4),
+                            cursor.getString(5), list(6), list(7), cursor.getString(8), cursor.getString(9),
+                            cursor.getString(10), cursor.getString(11), cursor.getString(12), cursor.getString(13),
+                            cursor.getString(14), cursor.getString(15)
+                        )
+                        update.bindString(1, index)
+                        update.bindString(2, cursor.getString(0))
+                        update.executeUpdateDelete()
+                    }
+                }
+            }
+            fts11Statements.forEach { db.execSQL(it) }
+            db.execSQL("INSERT INTO `books_fts`(`books_fts`) VALUES('rebuild')")
+        }
+    }
+
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): LiteraDatabase {
@@ -229,7 +274,8 @@ object DatabaseModule {
                 MIGRATION_6_7,
                 MIGRATION_7_8,
                 MIGRATION_8_9,
-                MIGRATION_9_10
+                MIGRATION_9_10,
+                MIGRATION_10_11
             )
             .build()
     }

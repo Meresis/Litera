@@ -1190,4 +1190,9 @@
         <item quantity="one">%2$d kitaptan %1$d tanesi</item>
         <item quantity="other">%2$d kitaptan %1$d tanesi</item>
     </plurals>
+    <string name="book_edit_cover_auto_title_warning">Kapak ISBN olmadan başlığa göre önerildi. Baskıyı kontrol edin.</string>
+    <string name="book_edit_cover_modified_hint">Başlık veya yazar değişti. Kapak güncellensin mi?</string>
+    <string name="book_edit_change_cover_btn">Başka kapak seç</string>
+    <string name="scanner_no_camera_fallback_btn">Kamerasız ara veya ISBN gir</string>
+    <string name="scanner_open_app_settings_btn">Uygulama ayarlarını aç</string>
 </resources>

@@ -11,25 +11,32 @@ class RoomSchemaAndMigrationVerificationTest {
 
     private fun locateSchemaFile(): File {
         val candidates = listOf(
-            File("schemas/com.litera.app.data.local.LiteraDatabase/10.json"),
-            File("app/schemas/com.litera.app.data.local.LiteraDatabase/10.json")
+            File("schemas/com.litera.app.data.local.LiteraDatabase/11.json"),
+            File("app/schemas/com.litera.app.data.local.LiteraDatabase/11.json")
         )
         return candidates.firstOrNull { it.isFile }
-            ?: error("Exported Room schema 10.json not found in ${candidates.map { it.absolutePath }}")
+            ?: error("Exported Room schema 11.json not found in ${candidates.map { it.absolutePath }}")
     }
 
     @Test
-    fun `exported room schema v10 exists and includes expected tables and columns`() {
+    fun `exported room schema v11 exists and includes expected tables and columns`() {
         val schemaFile = locateSchemaFile()
         val root = JsonParser.parseString(schemaFile.readText(Charsets.UTF_8)).asJsonObject
         val dbObj = root.getAsJsonObject("database")
-        assertEquals(10, dbObj.get("version").asInt)
+        assertEquals(11, dbObj.get("version").asInt)
 
         val entities = dbObj.getAsJsonArray("entities")
         val tableNames = entities.map { it.asJsonObject.get("tableName").asString }.toSet()
         assertTrue(tableNames.contains("books"))
         assertTrue(tableNames.contains("sagas"))
         assertTrue(tableNames.contains("books_fts"))
+
+        val fts = entities.first { it.asJsonObject.get("tableName").asString == "books_fts" }.asJsonObject
+        val ddl = fts.get("createSql").asString.replace("\${TABLE_NAME}", "books_fts")
+        val triggers = fts.getAsJsonArray("contentSyncTriggers").map { it.asString }
+        assertEquals(4, triggers.size)
+        assertTrue(ddl.contains("tokenize=unicode61"))
+        assertEquals(listOf(ddl) + triggers, DatabaseModule.fts11Statements)
 
         val booksEntity = entities.first { it.asJsonObject.get("tableName").asString == "books" }.asJsonObject
         val columnNames = booksEntity.getAsJsonArray("fields")
@@ -42,11 +49,12 @@ class RoomSchemaAndMigrationVerificationTest {
         assertTrue(columnNames.contains("kindleContentId"))
         assertTrue(columnNames.contains("sagaId"))
         assertTrue(columnNames.contains("bookCategory"))
+        assertTrue(columnNames.contains("searchNormalized"))
         assertTrue(columnNames.contains("purchasePriceSource"))
     }
 
     @Test
-    fun `database migrations form a contiguous chain from v1 to v10`() {
+    fun `database migrations form a contiguous chain from v1 to v11`() {
         val migrations = listOf(
             DatabaseModule.MIGRATION_1_2,
             DatabaseModule.MIGRATION_2_3,
@@ -56,7 +64,8 @@ class RoomSchemaAndMigrationVerificationTest {
             DatabaseModule.MIGRATION_6_7,
             DatabaseModule.MIGRATION_7_8,
             DatabaseModule.MIGRATION_8_9,
-            DatabaseModule.MIGRATION_9_10
+            DatabaseModule.MIGRATION_9_10,
+            DatabaseModule.MIGRATION_10_11
         )
         var expectedStart = 1
         for (migration in migrations) {
@@ -64,6 +73,6 @@ class RoomSchemaAndMigrationVerificationTest {
             assertEquals(expectedStart + 1, migration.endVersion)
             expectedStart = migration.endVersion
         }
-        assertEquals(10, expectedStart)
+        assertEquals(11, expectedStart)
     }
 }
