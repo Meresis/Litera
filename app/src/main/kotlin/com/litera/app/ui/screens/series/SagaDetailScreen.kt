@@ -1,5 +1,7 @@
 package com.litera.app.ui.screens.series
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -104,6 +106,7 @@ data class SagaDetailUiState(
     val saga: Saga? = null,
     val books: List<Book> = emptyList(),
     val missingVolumes: List<Int> = emptyList(),
+    val addingWishlistVolumes: Set<Int> = emptySet(),
     val wishlistMissingVolumes: Set<Int> = emptySet(),
     val availableOtherBooks: List<Book> = emptyList(),
     val readCount: Int = 0
@@ -122,6 +125,7 @@ class SagaDetailViewModel @Inject constructor(
     private val _feedback = MutableSharedFlow<String>()
     val feedback: SharedFlow<String> = _feedback
 
+    private val _addingVolumes = MutableStateFlow(emptySet<Int>())
     val uiState: StateFlow<SagaDetailUiState> = combine(
         sagaRepository.observeSagaById(sagaId),
         bookRepository.observeAllBooks()
@@ -154,6 +158,7 @@ class SagaDetailViewModel @Inject constructor(
         }
     }
         .flowOn(Dispatchers.Default)
+        .combine(_addingVolumes) { state, adding -> state.copy(addingWishlistVolumes = adding) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SagaDetailUiState())
 
     fun updateSaga(
@@ -203,11 +208,16 @@ class SagaDetailViewModel @Inject constructor(
     }
 
     fun addMissingToWishlist(volumeNumber: Int) {
+        _addingVolumes.update { if (volumeNumber in it) return else it + volumeNumber }
         viewModelScope.launch {
-            val added = sagaRepository.addMissingVolumeToWishlist(sagaId, volumeNumber)
-            _feedback.emit(
-                context.localizedContext().getString(R.string.saga_missing_added_wishlist_feedback, added.title)
-            )
+            try {
+                val added = sagaRepository.addMissingVolumeToWishlist(sagaId, volumeNumber)
+                _feedback.emit(
+                    context.localizedContext().getString(R.string.saga_missing_added_wishlist_feedback, added.title)
+                )
+            } finally {
+                _addingVolumes.update { it - volumeNumber }
+            }
         }
     }
 
@@ -368,6 +378,7 @@ fun SagaDetailScreen(
                 items(state.missingVolumes, key = { "missing_$it" }) { missingVol ->
                     MissingVolumeCard(
                         volumeNumber = missingVol,
+                        isAdding = missingVol in state.addingWishlistVolumes,
                         alreadyInWishlist = missingVol in state.wishlistMissingVolumes,
                         onAddWishlist = { viewModel.addMissingToWishlist(missingVol) }
                     )
@@ -493,6 +504,7 @@ private fun SagaVolumeCard(
 @Composable
 private fun MissingVolumeCard(
     volumeNumber: Int,
+    isAdding: Boolean,
     alreadyInWishlist: Boolean,
     onAddWishlist: () -> Unit
 ) {
@@ -526,10 +538,11 @@ private fun MissingVolumeCard(
             }
             OutlinedButton(
                 onClick = onAddWishlist,
-                enabled = !alreadyInWishlist,
+                enabled = !alreadyInWishlist && !isAdding,
                 shape = RoundedCornerShape(50)
             ) {
-                Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(16.dp))
+                if (isAdding) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                else Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     stringResource(if (alreadyInWishlist) R.string.saga_in_wishlist_btn else R.string.saga_wishlist_btn),

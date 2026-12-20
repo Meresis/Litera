@@ -1157,4 +1157,14 @@
         <item>Bibliotheks-Check: dauerhaftes Ignorieren von vermeintlichen Duplikaten mit Wiederherstellungsoption</item>
         <item>Audiobookshelf: Bereinigung roher Dateinamen-Trennzeichen (_ und --) bei importierten Titeln</item>
     </string-array>
+    <string name="restore_err_empty_file">Diese Datei ist leer (0 Byte).</string>
+    <string name="restore_err_not_a_zip">Diese Datei ist kein gültiges ZIP-Archiv.</string>
+    <string name="restore_err_missing_manifest">Ungültiges ZIP-Archiv. litera_backup.json fehlt.</string>
+    <string name="restore_err_corrupted_json">Die Sicherungsdaten sind beschädigt oder unlesbar.</string>
+    <string name="restore_err_oversized_archive">Das Archiv überschreitet die zulässige Größe.</string>
+    <string name="restore_diff_file_meta">Datei: %1$s • %2$s</string>
+    <string name="restore_diff_exported_at">Sicherung erstellt am %1$s</string>
+    <string name="restore_diff_empty_archive_warning">Das Litera-Archiv ist gültig, enthält aber keine Bücher. Die Wiederherstellung ist zum Schutz deiner Bibliothek deaktiviert.</string>
+    <string name="restore_source_fallback_zip">Ausgewähltes ZIP-Archiv</string>
+    <string name="settings_vm_import_zip_empty">Gültiges, leeres Archiv. Keine Bücher importiert.</string>
 </resources>

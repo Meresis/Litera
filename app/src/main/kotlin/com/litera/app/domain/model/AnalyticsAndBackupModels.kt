@@ -1,5 +1,10 @@
 package com.litera.app.domain.model
 
+class InvalidBackupArchiveException(val reason: Reason, cause: Throwable? = null) :
+    java.io.IOException(reason.name, cause) {
+    enum class Reason { EMPTY_FILE, NOT_A_ZIP, MISSING_MANIFEST, CORRUPTED_JSON, OVERSIZED_ARCHIVE }
+}
+
 data class LibraryStats(
     val totalBooks: Int = 0,
     val physicalCount: Int = 0,

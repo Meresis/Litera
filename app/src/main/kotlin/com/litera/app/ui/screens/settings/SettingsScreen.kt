@@ -269,8 +269,7 @@ fun SettingsScreen(
         ActivityResultContracts.OpenDocument()
     ) { uri ->
         uri?.let {
-            val label = it.lastPathSegment?.substringAfterLast('/')?.takeIf { seg -> seg.isNotBlank() } ?: "backup.zip"
-            viewModel.requestZipRestorePreview(it, label)
+            viewModel.requestZipRestorePreview(it)
         }
     }
 
@@ -958,6 +957,20 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
+                    val dateFormat = java.text.DateFormat.getDateTimeInstance(
+                        java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
+                        androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+                    )
+                    val size = preview.sourceSizeBytes?.let { android.text.format.Formatter.formatFileSize(context, it) }
+                    val date = preview.sourceLastModifiedAt?.let { dateFormat.format(java.util.Date(it)) }
+                    if (size != null && date != null) Text(stringResource(R.string.restore_diff_file_meta, size, date))
+                    else (size ?: date)?.let { Text(it) }
+                    preview.archiveExportedAt?.let {
+                        Text(stringResource(R.string.restore_diff_exported_at, dateFormat.format(java.util.Date(it))))
+                    }
+                    if (preview.isEmptyArchive) {
+                        Text(stringResource(R.string.restore_diff_empty_archive_warning), color = MaterialTheme.colorScheme.error)
+                    }
                     Text(
                         text = stringResource(
                             R.string.restore_diff_counts,
@@ -1016,7 +1029,7 @@ fun SettingsScreen(
                 }
             },
             confirmButton = {
-                Button(onClick = viewModel::confirmPendingRestore) {
+                Button(enabled = !preview.isEmptyArchive, onClick = viewModel::confirmPendingRestore) {
                     Text(stringResource(R.string.restore_diff_confirm_btn))
                 }
             },

@@ -1135,4 +1135,14 @@
         <item>书库健康：支持持久忽略误报的重复条目并提供恢复入口</item>
         <item>Audiobookshelf：自动清理导入标题中的原始分隔符（_ 与 --）</item>
     </string-array>
+    <string name="restore_err_empty_file">文件为空（0 字节）。</string>
+    <string name="restore_err_not_a_zip">此文件不是有效的 ZIP 压缩包。</string>
+    <string name="restore_err_missing_manifest">ZIP 无效，缺少 litera_backup.json。</string>
+    <string name="restore_err_corrupted_json">备份数据已损坏或无法读取。</string>
+    <string name="restore_err_oversized_archive">压缩包大小超过安全限制。</string>
+    <string name="restore_diff_file_meta">文件：%1$s • %2$s</string>
+    <string name="restore_diff_exported_at">备份创建时间：%1$s</string>
+    <string name="restore_diff_empty_archive_warning">此 Litera 压缩包有效，但不含图书。为保护书库，已禁用恢复功能。</string>
+    <string name="restore_source_fallback_zip">所选 ZIP 压缩包</string>
+    <string name="settings_vm_import_zip_empty">压缩包有效但为空，未导入图书。</string>
 </resources>

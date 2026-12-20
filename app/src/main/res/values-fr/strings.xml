@@ -1179,4 +1179,14 @@
         <item>Santé du catalogue : option persistante pour ignorer les faux doublons (ex. traductions différentes) avec réinitialisation possible</item>
         <item>Audiobookshelf : nettoyage des séparateurs bruts (_ et --) dans les titres importés</item>
     </string-array>
+    <string name="restore_err_empty_file">Ce fichier est vide (0 octet).</string>
+    <string name="restore_err_not_a_zip">Ce fichier n’est pas une archive ZIP valide.</string>
+    <string name="restore_err_missing_manifest">Archive ZIP invalide : le fichier litera_backup.json est introuvable.</string>
+    <string name="restore_err_corrupted_json">Les données de la sauvegarde sont corrompues ou illisibles.</string>
+    <string name="restore_err_oversized_archive">Cette archive dépasse la taille maximale autorisée par sécurité.</string>
+    <string name="restore_diff_file_meta">Fichier : %1$s • %2$s</string>
+    <string name="restore_diff_exported_at">Sauvegarde créée le : %1$s</string>
+    <string name="restore_diff_empty_archive_warning">Cette archive Litera est valide mais ne contient aucun livre. La restauration est désactivée pour protéger votre bibliothèque.</string>
+    <string name="restore_source_fallback_zip">Archive ZIP sélectionnée</string>
+    <string name="settings_vm_import_zip_empty">Archive valide mais vide : aucun livre importé.</string>
 </resources>

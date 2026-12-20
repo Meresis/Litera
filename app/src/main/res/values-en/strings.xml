@@ -1157,4 +1157,14 @@
         <item>Library Health: added persistent Ignore action for false-positive duplicate groups with restore option</item>
         <item>Audiobookshelf: cleaned raw filename separators (_ and --) in imported titles</item>
     </string-array>
+    <string name="restore_err_empty_file">This file is empty (0 bytes).</string>
+    <string name="restore_err_not_a_zip">This file is not a valid ZIP archive.</string>
+    <string name="restore_err_missing_manifest">Invalid ZIP archive. Missing litera_backup.json.</string>
+    <string name="restore_err_corrupted_json">Backup data is corrupted or unreadable.</string>
+    <string name="restore_err_oversized_archive">This archive exceeds the safe size limit.</string>
+    <string name="restore_diff_file_meta">File: %1$s • %2$s</string>
+    <string name="restore_diff_exported_at">Backup created on %1$s</string>
+    <string name="restore_diff_empty_archive_warning">This Litera archive is valid but contains no books. Restore is disabled to protect your library.</string>
+    <string name="restore_source_fallback_zip">Selected ZIP archive</string>
+    <string name="settings_vm_import_zip_empty">Valid but empty archive. No books imported.</string>
 </resources>

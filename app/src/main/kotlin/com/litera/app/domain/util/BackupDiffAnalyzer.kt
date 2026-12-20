@@ -13,8 +13,13 @@ data class BackupRestorePreview(
     val removedCount: Int,
     val incomingSagaCount: Int,
     val sampleAddedTitles: List<String> = emptyList(),
-    val sampleRemovedTitles: List<String> = emptyList()
-)
+    val sampleRemovedTitles: List<String> = emptyList(),
+    val sourceSizeBytes: Long? = null,
+    val sourceLastModifiedAt: Long? = null,
+    val archiveExportedAt: Long? = null
+) {
+    val isEmptyArchive get() = incomingBookCount == 0 && incomingSagaCount == 0
+}
 
 object BackupDiffAnalyzer {
 

@@ -1,5 +1,8 @@
 package com.litera.app.ui.screens.settings
 
+import com.litera.app.domain.util.DocumentUriMetadataResolver
+import com.litera.app.domain.model.InvalidBackupArchiveException
+import com.litera.app.domain.model.InvalidBackupArchiveException.Reason
 import android.app.Activity
 import android.app.PendingIntent
 import android.content.Context
@@ -668,15 +671,30 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun requestZipRestorePreview(uri: Uri, displayName: String) {
+    private fun archiveError(err: Throwable): String? {
+        val reason = (err as? InvalidBackupArchiveException)?.reason ?: return null
+        return loc().getString(when (reason) {
+            Reason.EMPTY_FILE -> R.string.restore_err_empty_file
+            Reason.NOT_A_ZIP -> R.string.restore_err_not_a_zip
+            Reason.MISSING_MANIFEST -> R.string.restore_err_missing_manifest
+            Reason.CORRUPTED_JSON -> R.string.restore_err_corrupted_json
+            Reason.OVERSIZED_ARCHIVE -> R.string.restore_err_oversized_archive
+        })
+    }
+
+    fun requestZipRestorePreview(uri: Uri) {
         if (_isPreparingRestorePreview.value) return
         viewModelScope.launch {
             _isPreparingRestorePreview.value = true
             val lCtx = loc()
             val result = withContext(Dispatchers.IO) {
                 runCatching {
+                    val file = DocumentUriMetadataResolver.resolve(context, uri, lCtx.getString(R.string.restore_source_fallback_zip))
                     context.contentResolver.openInputStream(uri)?.use { input ->
-                        backupRepository.previewZipRestore(input, displayName).getOrThrow()
+                        backupRepository.previewZipRestore(input, file.displayName).getOrThrow().copy(
+                            sourceSizeBytes = file.sizeBytes,
+                            sourceLastModifiedAt = file.lastModifiedAt
+                        )
                     } ?: error(lCtx.getString(R.string.settings_vm_read_zip_error))
                 }
             }
@@ -690,7 +708,7 @@ class SettingsViewModel @Inject constructor(
                 },
                 onFailure = { err ->
                     _feedbackMessage.emit(
-                        lCtx.getString(
+                        archiveError(err) ?: lCtx.getString(
                             R.string.settings_vm_import_zip_err,
                             err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
                         )
@@ -706,6 +724,7 @@ class SettingsViewModel @Inject constructor(
 
     fun confirmPendingRestore() {
         val pending = _restorePreviewState.value ?: return
+        if (pending.preview.isEmptyArchive) return
         _restorePreviewState.value = null
         when (val t = pending.target) {
             is PendingRestoreTarget.Drive -> restoreFromDriveBackup(t.backupFileId)
@@ -758,20 +777,22 @@ class SettingsViewModel @Inject constructor(
     fun importJsonFromUri(uri: Uri) {
         viewModelScope.launch {
             val lCtx = loc()
-            val res = withContext(Dispatchers.IO) {
-                runCatching {
+            val (file, res) = withContext(Dispatchers.IO) {
+                DocumentUriMetadataResolver.resolve(context, uri, "") to runCatching {
                     val json = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
                         ?: error(lCtx.getString(R.string.settings_vm_read_file_error))
+                    if (json.isEmpty()) throw InvalidBackupArchiveException(Reason.EMPTY_FILE)
                     backupRepository.importJson(json)
                 }
             }
             _feedbackMessage.emit(
                 res.fold(
                     onSuccess = { count ->
-                        lCtx.resources.getQuantityString(R.plurals.import_json_success, count, count)
+                        listOf(file.displayName, lCtx.resources.getQuantityString(R.plurals.import_json_success, count, count))
+                            .filter { it.isNotBlank() }.joinToString(" • ")
                     },
                     onFailure = { err ->
-                        lCtx.getString(
+                        archiveError(err) ?: lCtx.getString(
                             R.string.settings_vm_import_json_err,
                             err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
                         )
@@ -808,8 +829,8 @@ class SettingsViewModel @Inject constructor(
     fun importCsvFromUri(uri: Uri) {
         viewModelScope.launch {
             val lCtx = loc()
-            val res = withContext(Dispatchers.IO) {
-                runCatching {
+            val (file, res) = withContext(Dispatchers.IO) {
+                DocumentUriMetadataResolver.resolve(context, uri, "") to runCatching {
                     val csv = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
                         ?: error(lCtx.getString(R.string.settings_vm_read_file_error))
                     backupRepository.importCsv(csv)
@@ -818,7 +839,8 @@ class SettingsViewModel @Inject constructor(
             _feedbackMessage.emit(
                 res.fold(
                     onSuccess = { count ->
-                        lCtx.resources.getQuantityString(R.plurals.import_csv_success, count, count)
+                        listOf(file.displayName, lCtx.resources.getQuantityString(R.plurals.import_csv_success, count, count))
+                            .filter { it.isNotBlank() }.joinToString(" • ")
                     },
                     onFailure = { err ->
                         lCtx.getString(
@@ -867,10 +889,11 @@ class SettingsViewModel @Inject constructor(
             _feedbackMessage.emit(
                 res.fold(
                     onSuccess = { count ->
-                        lCtx.resources.getQuantityString(R.plurals.import_zip_success, count, count)
+                        if (count == 0) lCtx.getString(R.string.settings_vm_import_zip_empty)
+                        else lCtx.resources.getQuantityString(R.plurals.import_zip_success, count, count)
                     },
                     onFailure = { err ->
-                        lCtx.getString(
+                        archiveError(err) ?: lCtx.getString(
                             R.string.settings_vm_import_zip_err,
                             err.localizedMessage ?: lCtx.getString(R.string.error_unknown)
                         )

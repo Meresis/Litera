@@ -1,5 +1,7 @@
 package com.litera.app.data.repository
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import android.content.Context
 import androidx.room.withTransaction
 import com.litera.app.R
@@ -217,41 +219,53 @@ class SagaRepositoryImpl private constructor(
         scheduleBackup()
     }
 
-    override suspend fun addMissingVolumeToWishlist(sagaId: Long, volumeNumber: Int): Book {
-        val saga = sagaDao.getSagaById(sagaId)?.toDomain()
-            ?: error("Saga introuvable")
-        val existingBooks = bookDao.getAllBooksOnce()
-            .filter { it.sagaId == sagaId || SagaNameNormalizer.normalizeKey(it.seriesName.orEmpty()) == SagaNameNormalizer.normalizeKey(saga.name) }
-            .map { it.toDomain() }
-        val template = existingBooks.firstOrNull()
+    private val wishlistAddMutex = Mutex()
 
-        val newBook = Book(
-            title = appContext?.localizedContext()
-                ?.getString(R.string.saga_missing_wishlist_title, saga.name, volumeNumber)
-                ?: "${saga.name} — Tome $volumeNumber",
-            authors = template?.authors.orEmpty(),
-            publisher = template?.publisher,
-            genres = template?.genres.orEmpty(),
-            seriesName = saga.name,
-            seriesVolume = volumeNumber.toDouble(),
-            sagaId = saga.id,
-            category = saga.mediaType,
-            mediaType = if (saga.mediaType == BookCategory.AUDIOBOOK) MediaType.DIGITAL else MediaType.PHYSICAL,
-            physicalFormat = when (saga.mediaType) {
-                BookCategory.COMIC -> PhysicalFormat.BD_MANGA
-                BookCategory.BOOK -> template?.physicalFormat ?: PhysicalFormat.BROCHE
-                BookCategory.AUDIOBOOK -> null
-            },
-            digitalFormat = if (saga.mediaType == BookCategory.AUDIOBOOK) com.litera.app.domain.model.DigitalFormat.AUDIOBOOK else null,
-            illustrator = template?.illustrator,
-            colorist = template?.colorist,
-            narrator = template?.narrator,
-            readingStatus = ReadingStatus.WISHLIST
-        )
-        bookDao.upsert(newBook.toEntity())
-        scheduleBackup()
-        return newBook
-    }
+    override suspend fun addMissingVolumeToWishlist(sagaId: Long, volumeNumber: Int): Book =
+        wishlistAddMutex.withLock {
+            var inserted = false
+            val result = runInTransaction {
+                val saga = sagaDao.getSagaById(sagaId)?.toDomain() ?: error("Saga introuvable")
+                val sagaKey = SagaNameNormalizer.normalizeKey(saga.name)
+                val existingBooks = bookDao.getAllBooksOnce().filter {
+                    it.sagaId == sagaId || SagaNameNormalizer.normalizeKey(it.seriesName.orEmpty()) == sagaKey
+                }
+                existingBooks.firstOrNull {
+                    it.readingStatus == ReadingStatus.WISHLIST.name &&
+                        it.seriesVolume != null && kotlin.math.abs(it.seriesVolume - volumeNumber) < 1e-6
+                }?.let { return@runInTransaction it.toDomain() }
+
+                val template = existingBooks.firstOrNull()?.toDomain()
+                val newBook = Book(
+                    title = appContext?.localizedContext()
+                        ?.getString(R.string.saga_missing_wishlist_title, saga.name, volumeNumber)
+                        ?: "${saga.name} — Tome $volumeNumber",
+                    authors = template?.authors.orEmpty(),
+                    publisher = template?.publisher,
+                    genres = template?.genres.orEmpty(),
+                    seriesName = saga.name,
+                    seriesVolume = volumeNumber.toDouble(),
+                    sagaId = saga.id,
+                    category = saga.mediaType,
+                    mediaType = if (saga.mediaType == BookCategory.AUDIOBOOK) MediaType.DIGITAL else MediaType.PHYSICAL,
+                    physicalFormat = when (saga.mediaType) {
+                        BookCategory.COMIC -> PhysicalFormat.BD_MANGA
+                        BookCategory.BOOK -> template?.physicalFormat ?: PhysicalFormat.BROCHE
+                        BookCategory.AUDIOBOOK -> null
+                    },
+                    digitalFormat = if (saga.mediaType == BookCategory.AUDIOBOOK) com.litera.app.domain.model.DigitalFormat.AUDIOBOOK else null,
+                    illustrator = template?.illustrator,
+                    colorist = template?.colorist,
+                    narrator = template?.narrator,
+                    readingStatus = ReadingStatus.WISHLIST
+                )
+                bookDao.upsert(newBook.toEntity())
+                inserted = true
+                newBook
+            } as Book
+            if (inserted) scheduleBackup()
+            result
+        }
 
     override suspend fun deleteSaga(sagaId: Long) {
         runInTransaction {

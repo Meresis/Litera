@@ -1245,4 +1245,14 @@
         <item>صحة الفهرس: إضافة خيار دائم لتجاهل المكررات غير الصحيحة مع إمكانية الاستعادة</item>
         <item>Audiobookshelf: تنظيف الفواصل الخام (_ و --) من العناوين المستوردة</item>
     </string-array>
+    <string name="restore_err_empty_file">الملف فارغ (0 بايت).</string>
+    <string name="restore_err_not_a_zip">الملف ليس أرشيف ZIP صالحًا.</string>
+    <string name="restore_err_missing_manifest">أرشيف ZIP غير صالح. لم يتم العثور على litera_backup.json.</string>
+    <string name="restore_err_corrupted_json">بيانات النسخة الاحتياطية تالفة أو غير مقروءة.</string>
+    <string name="restore_err_oversized_archive">يتجاوز الأرشيف الحد الآمن للحجم.</string>
+    <string name="restore_diff_file_meta">الملف: %1$s • %2$s</string>
+    <string name="restore_diff_exported_at">تاريخ إنشاء النسخة: %1$s</string>
+    <string name="restore_diff_empty_archive_warning">أرشيف Litera صالح لكنه لا يحتوي على كتب. تم تعطيل الاستعادة لحماية مكتبتك.</string>
+    <string name="restore_source_fallback_zip">أرشيف ZIP المحدد</string>
+    <string name="settings_vm_import_zip_empty">الأرشيف صالح لكنه فارغ. لم تُستورد أي كتب.</string>
 </resources>

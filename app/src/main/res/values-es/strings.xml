@@ -1179,4 +1179,14 @@
         <item>Salud del catálogo: opción persistente para ignorar falsos duplicados con restauración</item>
         <item>Audiobookshelf: limpieza de separadores sin formato (_ y --) en títulos importados</item>
     </string-array>
+    <string name="restore_err_empty_file">El archivo está vacío (0 bytes).</string>
+    <string name="restore_err_not_a_zip">El archivo no es un ZIP válido.</string>
+    <string name="restore_err_missing_manifest">ZIP no válido. Falta litera_backup.json.</string>
+    <string name="restore_err_corrupted_json">Los datos de la copia están dañados o son ilegibles.</string>
+    <string name="restore_err_oversized_archive">El archivo supera el límite de tamaño seguro.</string>
+    <string name="restore_diff_file_meta">Archivo: %1$s • %2$s</string>
+    <string name="restore_diff_exported_at">Copia creada el %1$s</string>
+    <string name="restore_diff_empty_archive_warning">Este archivo de Litera es válido pero no contiene libros. Se ha desactivado la restauración para proteger tu biblioteca.</string>
+    <string name="restore_source_fallback_zip">ZIP seleccionado</string>
+    <string name="settings_vm_import_zip_empty">Archivo válido pero vacío. No se importaron libros.</string>
 </resources>

@@ -1201,4 +1201,14 @@
         <item>Здоровье каталога: сохраняемое скрытие ложных дубликатов с возможностью восстановления</item>
         <item>Audiobookshelf: очистка лишних разделителей (_ и --) в импортированных названиях</item>
     </string-array>
+    <string name="restore_err_empty_file">Файл пуст (0 байт).</string>
+    <string name="restore_err_not_a_zip">Это не ZIP-архив.</string>
+    <string name="restore_err_missing_manifest">Некорректный ZIP-архив. Нет файла litera_backup.json.</string>
+    <string name="restore_err_corrupted_json">Данные копии повреждены или не читаются.</string>
+    <string name="restore_err_oversized_archive">Размер архива превышает безопасный предел.</string>
+    <string name="restore_diff_file_meta">Файл: %1$s • %2$s</string>
+    <string name="restore_diff_exported_at">Копия создана %1$s</string>
+    <string name="restore_diff_empty_archive_warning">Архив Litera корректен, но не содержит книг. Восстановление отключено для защиты библиотеки.</string>
+    <string name="restore_source_fallback_zip">Выбранный ZIP-архив</string>
+    <string name="settings_vm_import_zip_empty">Архив корректен, но пуст. Книги не импортированы.</string>
 </resources>

@@ -146,7 +146,7 @@ class BackupRepositoryImpl @Inject constructor(
                     incomingSagaCount = bundle.sagas.size,
                     sourceLabel = sourceLabel,
                     replaceExisting = false
-                )
+                ).copy(archiveExportedAt = bundle.exportedAt)
             }
         }
     }

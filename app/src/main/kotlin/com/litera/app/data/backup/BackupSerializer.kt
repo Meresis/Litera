@@ -1,5 +1,10 @@
 package com.litera.app.data.backup
 
+import com.litera.app.domain.model.InvalidBackupArchiveException
+import com.litera.app.domain.model.InvalidBackupArchiveException.Reason
+import com.google.gson.JsonElement
+import com.google.gson.Strictness
+import java.io.PushbackInputStream
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.litera.app.domain.model.Book
@@ -34,7 +39,8 @@ data class LiteraBackupPayload(
 
 data class LiteraBackupBundle(
     val books: List<Book>,
-    val sagas: List<Saga> = emptyList()
+    val sagas: List<Saga> = emptyList(),
+    val exportedAt: Long? = null
 )
 
 object BackupSerializer {
@@ -71,17 +77,27 @@ object BackupSerializer {
         return if (pretty) gson.toJson(payload) else compactGson.toJson(payload)
     }
 
-    fun fromJsonBundle(json: String): LiteraBackupBundle {
-        val trimmed = json.trim()
-        if (trimmed.isEmpty()) return LiteraBackupBundle(emptyList(), emptyList())
-        if (trimmed.startsWith("[")) {
-            val rawBooks = gson.fromJson(trimmed, Array<Book>::class.java)?.toList().orEmpty()
-            return LiteraBackupBundle(books = rawBooks.map { normalizeImportedBook(it) }, sagas = emptyList())
+    fun fromJsonBundle(json: String): LiteraBackupBundle = parseValidatedJsonBundle(json)
+
+    private val strictGson = GsonBuilder().setStrictness(Strictness.STRICT).create()
+
+    private fun parseValidatedJsonBundle(json: String): LiteraBackupBundle = try {
+        val root = requireNotNull(strictGson.fromJson(json, JsonElement::class.java))
+        if (root.isJsonArray) {
+            val books = gson.fromJson(root, Array<Book>::class.java)
+            LiteraBackupBundle(books.map(::normalizeImportedBook))
+        } else {
+            val obj = root.asJsonObject
+            require(obj.get("books")?.isJsonArray == true)
+            val payload = gson.fromJson(root, LiteraBackupPayload::class.java)
+            LiteraBackupBundle(
+                payload.books.map(::normalizeImportedBook),
+                payload.sagas.orEmpty().map(::normalizeImportedSaga),
+                obj.get("exportedAt")?.takeUnless { it.isJsonNull }?.asLong
+            )
         }
-        val payload = gson.fromJson(trimmed, LiteraBackupPayload::class.java)
-        val books = payload?.books.orEmpty().map { normalizeImportedBook(it) }
-        val sagas = payload?.sagas.orEmpty().map { normalizeImportedSaga(it) }
-        return LiteraBackupBundle(books = books, sagas = sagas)
+    } catch (e: RuntimeException) {
+        throw InvalidBackupArchiveException(Reason.CORRUPTED_JSON, e)
     }
 
     fun fromJson(json: String): List<Book> = fromJsonBundle(json).books
@@ -281,21 +297,62 @@ object BackupSerializer {
         }
     }
 
-    fun readZipJsonOnly(inputStream: InputStream): LiteraBackupBundle {
-        val maxJsonBytes = 32L * 1024L * 1024L
-        var jsonContent: String? = null
-        ZipInputStream(BufferedInputStream(inputStream)).use { zip ->
-            var entry = zip.nextEntry
-            while (entry != null) {
-                if (!entry.isDirectory && entry.name == "litera_backup.json") {
-                    jsonContent = readStreamBounded(zip, maxJsonBytes).toString(StandardCharsets.UTF_8)
-                    break
+    fun readZipJsonOnly(inputStream: InputStream): LiteraBackupBundle = readValidatedZip(inputStream)
+
+    internal fun openValidatedZipStream(inputStream: InputStream): ZipInputStream {
+        val stream = PushbackInputStream(BufferedInputStream(inputStream), 4)
+        val header = ByteArray(4)
+        var size = 0
+        while (size < header.size) {
+            val next = stream.read()
+            if (next == -1) break
+            header[size++] = next.toByte()
+        }
+        when {
+            size == 0 -> throw InvalidBackupArchiveException(Reason.EMPTY_FILE)
+            header.contentEquals(byteArrayOf(80, 75, 5, 6)) ->
+                throw InvalidBackupArchiveException(Reason.MISSING_MANIFEST)
+            !header.contentEquals(byteArrayOf(80, 75, 3, 4)) ->
+                throw InvalidBackupArchiveException(Reason.NOT_A_ZIP)
+        }
+        stream.unread(header)
+        return ZipInputStream(stream)
+    }
+
+    // Preview and restore enforce the same limits, even for entries after the manifest.
+    private fun readValidatedZip(
+        input: InputStream,
+        stageCover: (String) -> File? = { null }
+    ): LiteraBackupBundle = try {
+        input.use {
+            openValidatedZipStream(input).use { zip ->
+                var manifest: String? = null
+                var count = 0
+                var bytes = 0L
+                while (true) {
+                    val entry = zip.nextEntry ?: break
+                    if (++count > 10000) throw InvalidBackupArchiveException(Reason.OVERSIZED_ARCHIVE)
+                    if (entry.name == "litera_backup.json") {
+                        if (manifest != null) throw InvalidBackupArchiveException(Reason.CORRUPTED_JSON)
+                        manifest = readStreamBounded(zip, 32L * 1024 * 1024).toString(StandardCharsets.UTF_8)
+                    } else {
+                        val name = File(entry.name).name
+                        val target = if (entry.name.startsWith("covers/") && !entry.isDirectory &&
+                            name.isNotBlank() && name != "." && name != ".."
+                        ) stageCover(name) else null
+                        bytes += copyStreamBounded(zip, target, 25L * 1024 * 1024)
+                        if (bytes > 250L * 1024 * 1024) throw InvalidBackupArchiveException(Reason.OVERSIZED_ARCHIVE)
+                    }
+                    zip.closeEntry()
                 }
-                zip.closeEntry()
-                entry = zip.nextEntry
+                if (count == 0) throw InvalidBackupArchiveException(Reason.NOT_A_ZIP)
+                parseValidatedJsonBundle(manifest ?: throw InvalidBackupArchiveException(Reason.MISSING_MANIFEST))
             }
         }
-        return jsonContent?.let { fromJsonBundle(it) } ?: LiteraBackupBundle(emptyList(), emptyList())
+    } catch (e: java.util.zip.ZipException) {
+        throw InvalidBackupArchiveException(Reason.NOT_A_ZIP, e)
+    } catch (e: java.io.EOFException) {
+        throw InvalidBackupArchiveException(Reason.NOT_A_ZIP, e)
     }
 
     fun readZipArchive(inputStream: InputStream, coversDir: File): List<Book> =
@@ -307,45 +364,12 @@ object BackupSerializer {
             coversDir.parentFile ?: coversDir,
             ".litera_zip_staging_${UUID.randomUUID()}"
         ).apply { mkdirs() }
-        var jsonContent: String? = null
         val stagedFiles = mutableMapOf<String, File>()
-        var totalCoverBytes = 0L
-        val maxEntryBytes = 25L * 1024L * 1024L
-        val maxTotalBytes = 250L * 1024L * 1024L
-        val maxJsonBytes = 32L * 1024L * 1024L
-
         try {
-            ZipInputStream(BufferedInputStream(inputStream)).use { zip ->
-                var entry = zip.nextEntry
-                while (entry != null) {
-                    if (!entry.isDirectory) {
-                        when {
-                            entry.name == "litera_backup.json" -> {
-                                jsonContent = readStreamBounded(zip, maxJsonBytes).toString(StandardCharsets.UTF_8)
-                            }
-                            entry.name.startsWith("covers/") -> {
-                                val fileName = File(entry.name).name
-                                if (fileName.isNotBlank()) {
-                                    val stagedTarget = File(stagingDir, fileName)
-                                    val copied = copyStreamBounded(zip, stagedTarget, maxEntryBytes)
-                                    totalCoverBytes += copied
-                                    if (totalCoverBytes > maxTotalBytes) {
-                                        throw IllegalStateException("Archive ZIP trop volumineuse (> 250 Mo)")
-                                    }
-                                    stagedFiles[fileName] = stagedTarget
-                                }
-                            }
-                        }
-                    }
-                    zip.closeEntry()
-                    entry = zip.nextEntry
-                }
+            val bundle = readValidatedZip(inputStream) { name ->
+                stagedFiles.getOrPut(name) { File(stagingDir, name) }
             }
-
-            val bundle = jsonContent?.let { fromJsonBundle(it) } ?: LiteraBackupBundle(emptyList(), emptyList())
-            if (bundle.books.isEmpty()) {
-                return LiteraBackupBundle(emptyList(), emptyList())
-            }
+            if (bundle.books.isEmpty()) return bundle
 
             val restoredCoverMap = mutableMapOf<String, String>()
             for ((fileName, stagedFile) in stagedFiles) {
@@ -394,25 +418,25 @@ object BackupSerializer {
             if (read == -1) break
             total += read
             if (total > maxBytes) {
-                throw IllegalStateException("Contenu JSON ZIP trop volumineux")
+                throw InvalidBackupArchiveException(Reason.OVERSIZED_ARCHIVE)
             }
             out.write(buffer, 0, read)
         }
         return out.toByteArray()
     }
 
-    private fun copyStreamBounded(input: InputStream, target: File, maxBytes: Long): Long {
+    private fun copyStreamBounded(input: InputStream, target: File?, maxBytes: Long): Long {
         val buffer = ByteArray(16 * 1024)
         var total = 0L
-        target.outputStream().use { out ->
+        target?.outputStream().use { out ->
             while (true) {
                 val read = input.read(buffer)
                 if (read == -1) break
                 total += read
                 if (total > maxBytes) {
-                    throw IllegalStateException("Entrée ZIP trop volumineuse")
+                    throw InvalidBackupArchiveException(Reason.OVERSIZED_ARCHIVE)
                 }
-                out.write(buffer, 0, read)
+                out?.write(buffer, 0, read)
             }
         }
         return total

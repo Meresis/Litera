@@ -1135,4 +1135,14 @@
         <item>ライブラリ診断：誤検出の重複を永続的に無視し、後から復元可能に</item>
         <item>Audiobookshelf：取り込みタイトルに含まれる生の区切り文字（_・--）を自動整形</item>
     </string-array>
+    <string name="restore_err_empty_file">ファイルは空です（0 バイト）。</string>
+    <string name="restore_err_not_a_zip">有効な ZIP ファイルではありません。</string>
+    <string name="restore_err_missing_manifest">ZIP が無効です。litera_backup.json が見つかりません。</string>
+    <string name="restore_err_corrupted_json">バックアップが破損しているか読み取れません。</string>
+    <string name="restore_err_oversized_archive">安全なサイズの上限を超えています。</string>
+    <string name="restore_diff_file_meta">ファイル：%1$s • %2$s</string>
+    <string name="restore_diff_exported_at">バックアップ作成日時：%1$s</string>
+    <string name="restore_diff_empty_archive_warning">有効な Litera アーカイブですが、本がありません。ライブラリ保護のため復元は無効です。</string>
+    <string name="restore_source_fallback_zip">選択した ZIP ファイル</string>
+    <string name="settings_vm_import_zip_empty">有効ですが空のため、本は取り込まれませんでした。</string>
 </resources>
