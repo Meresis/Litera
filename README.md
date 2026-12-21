@@ -1,5 +1,7 @@
 # Litera
 
+Pour reprendre le développement, consulter la [passation entre contributeurs et assistants IA](PASSATION.md) et les [règles du projet](AGENTS.md).
+
 Application Android hors-ligne d'abord (*Offline-First*) pour gérer votre bibliothèque personnelle : **Romans**, **Bandes Dessinées / Comics / Manga** et **Livres Audio**, avec suivi de Pile à Lire (PAL), Wishlist, Sagas & Étagères, statistiques patrimoniales et synchronisations multi-appareils.
 
 ## Fonctionnalités principales

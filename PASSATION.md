@@ -1,0 +1,87 @@
+# Litera · Passation entre contributeurs et assistants IA
+
+Ce fichier partage l’état du travail entre les personnes qui développent Litera et leurs outils, notamment Antigravity, Codex et Claude. Il peut être lu directement dans GitHub ou dans une copie locale du dépôt.
+
+## Reprendre le travail
+
+1. Lire la demande actuelle et [AGENTS.md](AGENTS.md). Les observations ci-dessous décrivent une session passée. Elles ne donnent aucune autorisation de publication.
+2. Vérifier la branche et les modifications locales avec `git status --short --branch` et `git log -8 --oneline`. Comparer les commits disponibles avec la référence applicative ci-dessous. En cas d’écart, vérifier les changements intervenus avant de reprendre une correction.
+3. Choisir avec la demande en cours le périmètre à traiter. Si plusieurs personnes interviennent, indiquer ici le responsable, la branche et les fichiers concernés avant de travailler en parallèle.
+4. En fin de session, mettre à jour l’état courant et ajouter une entrée au journal avec les résultats réellement observés. Conserver les points ouverts jusqu’à vérification. Ne copier ni secrets, ni données personnelles, ni chemins propres à une machine.
+
+## État au 21 décembre 2026
+
+| Repère | État vérifié |
+| --- | --- |
+| Code testé | `babbca8` sur `main`, après la base `00bc97a` |
+| Application | Litera `5.15` (73), `com.litera.app`, Room 11, Kotlin, Compose et Hilt |
+| Livraison | Les cinq lots sont commités localement. Version et signature inchangées. Aucun push ni publication pendant cette session. |
+| Prochaine étape proposée | Traiter les anomalies reproductibles ci-dessous, puis refaire les contrôles concernés et les essais sur appareil physique. |
+
+### Anomalies à reproduire
+
+| Priorité proposée | Parcours et résultat observé | Critère de validation |
+| --- | --- | --- |
+| Haute | Une seule envie et aucun livre possédé. Depuis Biblio, toucher « Voir mes envies (1) », puis l’onglet Biblio. La PAL reste affichée, même après redémarrage du processus. Retour Android fonctionne. Le trajet ordinaire Biblio → PAL → Biblio fonctionne aussi. | Les deux chemins permettent de revenir d’un appui sur Biblio. Examiner la navigation vers `pal?tab=wishlist` et la restauration de la pile dans [MainActivity.kt](app/src/main/kotlin/com/litera/app/MainActivity.kt). |
+| Haute | Refuser deux fois la caméra. Le bouton d’autorisation reste sans effet et le lien vers les réglages apparaît seulement après avoir quitté puis rouvert le scanner. La saisie sans caméra reste disponible. | Proposer les réglages dès le refus permanent et actualiser la prévisualisation après autorisation. Voir [ScannerScreen.kt](app/src/main/kotlin/com/litera/app/ui/screens/scanner/ScannerScreen.kt). |
+| Moyenne | Au premier lancement, « Importer un CSV » permet de choisir un faux ZIP de 16 octets puis termine l’accueil avec zéro livre, sans erreur visible. Le parcours ZIP des réglages le rejette correctement. | Refuser un fichier non CSV ou illisible avec un message localisé et permettre un nouvel essai. Tester aussi le CSV valide. Voir [OnboardingViewModel.kt](app/src/main/kotlin/com/litera/app/ui/screens/onboarding/OnboardingViewModel.kt). |
+| Moyenne | Android clair, navigation à trois boutons, thème Anthracite ou palette par défaut en mode Sombre. Les icônes de statut sont claires mais les trois boutons Android restent gris foncé sur fond sombre. | Contrôler séparément les deux barres système dans les deux thèmes, puis en navigation gestuelle. |
+| Moyenne | À 360 dp et 160 %, des libellés de navigation, de modes d’affichage et de formats sont abrégés en français et en arabe. Les descriptions d’accessibilité des trois types de média restent en français en arabe. | Vérifier les libellés, les actions principales et les descriptions accessibles en français et en arabe, avec TalkBack si disponible. |
+
+## Journal
+
+### 20 et 21 décembre 2026 · Codex · Cinq lots et contrôle sur émulateur
+
+| Commit | Contenu |
+| --- | --- |
+| `863fd1b` | Déduplication des souhaits, validation des ZIP, métadonnées des fichiers |
+| `a779309` | Sauvegardes, provenance des prix et dépenses confirmées, migration 9 → 10 |
+| `d2f4393` | Mode hors ligne, Audiobookshelf, localisation et ergonomie |
+| `8f7272e` | Recherche FTS4 et migration 10 → 11, Sudoc, couvertures, clavier et caméra |
+| `babbca8` | Doublons de souhaits, filtres, ajout groupé et enrichissement ISBN |
+
+**Validation initiale des cinq lots** — Build debug réussi, 175 tests unitaires réussis, Lint sans erreur avec 207 avertissements. Le contrôle complémentaire sur Android 15 (API 35, 720 × 1600, densité 320) a réussi le test instrumenté [LiteraDatabaseMigrationTest](app/src/androidTest/kotlin/com/litera/app/data/local/LiteraDatabaseMigrationTest.kt) de Room 9 → 10 → 11, y compris les mises à jour et suppressions FTS.
+
+**Scénarios vérifiés sur émulateur**
+
+- CSV de 1 200 livres, export ZIP puis restauration sur base vide. L’aperçu indique le nom, la taille et la date. Les 400 entrées numériques gardent leur format physique et leur état à null. L’archive séparée de 1 202 fiches conserve `BROCHE` et `VERY_GOOD` pour les deux exemplaires du tome 11 de Cycle 001 QA.
+- Sur 900 livres possédés, le filtre BD affiche 300 résultats, la vue enregistrée retrouve ces 300 livres et la recherche `ete` retrouve uniquement le titre commençant par « Été ». Le filtre Broché renvoie zéro sur ce CSV sans format physique renseigné.
+- Serveur Audiobookshelf simulé, deux pages de 100 et 1 éléments. Sur 101 reçus, 100 sont traités et un titre vide est ignoré. Nouvelle synchronisation sans doublon. Résumé et statut de sauvegarde locale vérifiés en arabe puis en français, Drive déconnecté.
+- Avec 900 achats à 10 €, 100 livres audio sans prix et un ajout rapide ISBN sans prix, les dépenses confirmées valent 9 000,00 €. Les 101 estimations séparées valent 1 502,60 € sur ce jeu de données.
+- En mode avion, l’ISBN `9782070360024` reste dans le formulaire. Après reconnexion et action manuelle, la fiche affiche *L’Étranger* d’Albert Camus avec résumé et couverture. La modification du titre propose deux couvertures et permet d’en choisir une.
+- Les deux raccourcis « Voir mes envies (1) » ouvrent la bonne section. Le centre de santé distingue les doublons internes et croisés. Avec les tomes 1 et 5 possédés et le 3 déjà souhaité, deux appuis sur l’ajout groupé ne créent que les tomes 2 et 4, chacun une fois.
+- La scène virtuelle CameraX s’affiche. Les rafales de touches Entrée et Entrée du pavé numérique simulées par ADB laissent le champ de recherche dans l’écran d’ajout.
+
+**Reste à mesurer sur téléphone** — Temps de démarrage et lecture d’un véritable code-barres par CameraX, gestion d’un clavier Bluetooth physique et contraste des barres selon le constructeur. Le serveur Audiobookshelf de test était local. Aucune connexion à un compte Drive réel.
+
+## Vérifications pour la prochaine session
+
+Avec JDK 17 et le SDK Android du projet, depuis la racine sous PowerShell, exécuter chaque commande adaptée à la tâche et vérifier `$LASTEXITCODE` après chacune.
+
+```powershell
+git status --short --branch
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --rerun-tasks
+.\gradlew.bat :app:assembleDebugAndroidTest
+adb devices -l
+```
+
+Pour rejouer la migration, sélectionner explicitement un émulateur de test dans `$serial`. Les deux APK debug partagent le nom de paquet de l’application installée. Utiliser une instance dédiée sans bibliothèque personnelle.
+
+```powershell
+adb -s $serial install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s $serial install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb -s $serial shell am instrument -w -r com.litera.app.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Vérifier le résultat JUnit dans la sortie. Préserver les schémas Room historiques et les tests d’intégrité, de migration et de traduction. Pour une livraison demandée, suivre le calcul de version, le changelog multilingue, la signature et la distribution décrits dans [AGENTS.md](AGENTS.md).
+
+## Modèle à copier dans le journal
+
+### AAAA-MM-JJ · Responsable ou outil · Sujet
+
+- **Demande et périmètre** — objectif et exclusions.
+- **État Git** — branche, base, commits, fichiers encore en cours et éventuelle PR.
+- **Décisions** — changements, raisons, effet sur les données et la compatibilité.
+- **Vérifications** — environnement, commandes, résultats mesurés et tests non exécutés.
+- **Suite** — anomalies, étapes pour les reproduire, action suivante et responsable éventuel.
+- **Livraison** — version, publication effective ou en attente et lien si disponible.
