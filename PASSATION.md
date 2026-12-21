@@ -13,9 +13,9 @@ Ce fichier partage l’état du travail entre les personnes qui développent Lit
 
 | Repère | État vérifié |
 | --- | --- |
-| Code testé | `babbca8` sur `main`, après la base `00bc97a` |
+| Code testé | `49f9a10` sur `main` pour les palettes, après les cinq lots testés à `babbca8` |
 | Application | Litera `5.15` (73), `com.litera.app`, Room 11, Kotlin, Compose et Hilt |
-| Livraison | Les cinq lots sont commités localement. Version et signature inchangées. Aucun push ni publication pendant cette session. |
+| Livraison | Les cinq lots et les nouvelles palettes sont commités localement. Version et signature inchangées. Aucun push ni publication pendant cette session. |
 | Prochaine étape proposée | Traiter les anomalies reproductibles ci-dessous, puis refaire les contrôles concernés et les essais sur appareil physique. |
 
 ### Anomalies à reproduire
@@ -25,10 +25,17 @@ Ce fichier partage l’état du travail entre les personnes qui développent Lit
 | Haute | Une seule envie et aucun livre possédé. Depuis Biblio, toucher « Voir mes envies (1) », puis l’onglet Biblio. La PAL reste affichée, même après redémarrage du processus. Retour Android fonctionne. Le trajet ordinaire Biblio → PAL → Biblio fonctionne aussi. | Les deux chemins permettent de revenir d’un appui sur Biblio. Examiner la navigation vers `pal?tab=wishlist` et la restauration de la pile dans [MainActivity.kt](app/src/main/kotlin/com/litera/app/MainActivity.kt). |
 | Haute | Refuser deux fois la caméra. Le bouton d’autorisation reste sans effet et le lien vers les réglages apparaît seulement après avoir quitté puis rouvert le scanner. La saisie sans caméra reste disponible. | Proposer les réglages dès le refus permanent et actualiser la prévisualisation après autorisation. Voir [ScannerScreen.kt](app/src/main/kotlin/com/litera/app/ui/screens/scanner/ScannerScreen.kt). |
 | Moyenne | Au premier lancement, « Importer un CSV » permet de choisir un faux ZIP de 16 octets puis termine l’accueil avec zéro livre, sans erreur visible. Le parcours ZIP des réglages le rejette correctement. | Refuser un fichier non CSV ou illisible avec un message localisé et permettre un nouvel essai. Tester aussi le CSV valide. Voir [OnboardingViewModel.kt](app/src/main/kotlin/com/litera/app/ui/screens/onboarding/OnboardingViewModel.kt). |
-| Moyenne | Android clair, navigation à trois boutons, thème Anthracite ou palette par défaut en mode Sombre. Les icônes de statut sont claires mais les trois boutons Android restent gris foncé sur fond sombre. | Contrôler séparément les deux barres système dans les deux thèmes, puis en navigation gestuelle. |
-| Moyenne | À 360 dp et 160 %, des libellés de navigation, de modes d’affichage et de formats sont abrégés en français et en arabe. Les descriptions d’accessibilité des trois types de média restent en français en arabe. | Vérifier les libellés, les actions principales et les descriptions accessibles en français et en arabe, avec TalkBack si disponible. |
+| Moyenne | À 360 dp et 160 %, des libellés de navigation et de formats sont abrégés en français et en arabe. Les descriptions d’accessibilité des trois types de média restent en français en arabe. | Vérifier les libellés, les actions principales et les descriptions accessibles en français et en arabe, avec TalkBack si disponible. |
 
 ## Journal
+
+### 21 décembre 2026 · Codex · Palettes de lecture
+
+- **Commit** — `49f9a10`. Papier, Forêt, Océan et Iris dans l’accueil et les réglages. Les identifiants existants restent stables. En mode Système, les quatre nouveaux thèmes suivent Android et Anthracite conserve son mode sombre par défaut.
+- **Implémentation** — [ReadingPalettes.kt](app/src/main/kotlin/com/litera/app/ui/theme/ReadingPalettes.kt) définit les couleurs Material 3. [Theme.kt](app/src/main/kotlin/com/litera/app/ui/theme/Theme.kt) partage le choix du mode entre les aperçus et l’application. Les modes passent en liste verticale au-delà de 120 % de taille de police.
+- **Tests** — `:app:assembleDebug`, `:app:testDebugUnitTest` et `:app:lintDebug` réussis. 177 tests réussis, aucun ignoré, 0 erreur Lint et 207 avertissements. Le test de contraste des nouvelles palettes vérifie 44 couples de couleurs par variante, soit 352 contrôles au seuil de 4,5 pour 1.
+- **Émulateur Android 15** — Huit variantes vérifiées sur un catalogue de 900 livres possédés. Persistance d’Iris au redémarrage, bascule système avec Océan, sélection en français et en arabe à 160 %. Les trois boutons système retrouvent un fond contrasté quand Litera est sombre sur Android clair. La navigation gestuelle reste transparente. À confirmer sur appareil physique.
+- **Prochaine livraison** — Dans les 12 fichiers de ressources, intégrer les éléments de `changelog_unreleased` au journal de la version retenue avec les cinq lots, puis retirer le bloc de prévisualisation correspondant dans `SettingsScreen.kt` si la liste est vide. Cette section « En développement » est visible uniquement en debug. Aucun numéro de release attribué.
 
 ### 20 et 21 décembre 2026 · Codex · Cinq lots et contrôle sur émulateur
 
