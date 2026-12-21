@@ -39,7 +39,6 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import androidx.compose.runtime.SideEffect
 import androidx.compose.material3.RadioButton
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -1086,16 +1085,6 @@ fun SettingsScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    if (BuildConfig.DEBUG) {
-                        Text(
-                            text = stringResource(R.string.changelog_unreleased_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        stringArrayResource(R.array.changelog_unreleased).forEach { line ->
-                            Text("• $line", style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
                     changelogEntries.forEach { entry ->
                         Text(
                             text = stringResource(R.string.changelog_entry_header, entry.version, entry.date),

@@ -209,9 +209,13 @@
     <string name="color_theme_ocean_sub">深い青、ターコイズ、コーラル</string>
     <string name="color_theme_iris">アイリス</string>
     <string name="color_theme_iris_sub">すみれ色、ラベンダー、プラム</string>
-    <string name="changelog_unreleased_title">開発中</string>
-    <string-array name="changelog_unreleased">
+    <string-array name="changelog_v6_0">
         <item>ライトモードとダークモードに対応した「紙」「森」「海」「アイリス」の4つの配色を追加しました。</item>
+        <item>アクセント記号を省略しても本を検索できます。絞り込み結果の件数も表示されます。</item>
+        <item>オフラインで ISBN を保存し、再接続後に書誌情報を補完して表紙を選べます。</item>
+        <item>ほしい本の重複を確認し、シリーズの未所持の巻をまとめて追加できます。</item>
+        <item>統計では確定した購入額と推定額を分けて表示します。インポートと ZIP からの復元時のチェックを強化しました。</item>
+        <item>Audiobookshelf は大規模なライブラリをページ単位で同期し、処理した本とスキップした本の件数を表示します。</item>
     </string-array>
     <string name="font_style_default">デフォルト</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>

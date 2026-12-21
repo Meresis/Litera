@@ -253,9 +253,13 @@
     <string name="color_theme_ocean_sub">Bleu profond, lagon et corail</string>
     <string name="color_theme_iris">Iris</string>
     <string name="color_theme_iris_sub">Violet, lavande et prune</string>
-    <string name="changelog_unreleased_title">En développement</string>
-    <string-array name="changelog_unreleased">
+    <string-array name="changelog_v6_0">
         <item>Quatre nouvelles palettes en mode clair et sombre : Papier, Forêt, Océan et Iris.</item>
+        <item>Retrouvez vos livres même sans accents grâce à la recherche améliorée. Les filtres indiquent combien de titres correspondent.</item>
+        <item>Enregistrez un ISBN hors ligne, puis complétez la fiche et choisissez une couverture après reconnexion.</item>
+        <item>Repérez les doublons dans vos envies et ajoutez en une fois les tomes manquants d’une saga.</item>
+        <item>Les statistiques distinguent les achats confirmés des estimations. Les imports et restaurations ZIP sont mieux contrôlés.</item>
+        <item>Audiobookshelf synchronise les grandes bibliothèques par pages et détaille les titres traités ou ignorés.</item>
     </string-array>
     <string name="font_style_default">Par défaut</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>

@@ -4,7 +4,7 @@ Ce fichier partage l’état du travail entre les personnes qui développent Lit
 
 ## Reprendre le travail
 
-1. Lire la demande actuelle et [AGENTS.md](AGENTS.md). Les observations ci-dessous décrivent une session passée. Elles ne donnent aucune autorisation de publication.
+1. Lire la demande actuelle et [AGENTS.md](AGENTS.md). Le propriétaire demande de livrer systématiquement chaque développement applicatif terminé, sauf consigne contraire. Suivre la procédure jusqu’à la publication et à la vérification de l’APK sur GitHub Releases.
 2. Vérifier la branche et les modifications locales avec `git status --short --branch` et `git log -8 --oneline`. Comparer les commits disponibles avec la référence applicative ci-dessous. En cas d’écart, vérifier les changements intervenus avant de reprendre une correction.
 3. Choisir avec la demande en cours le périmètre à traiter. Si plusieurs personnes interviennent, indiquer ici le responsable, la branche et les fichiers concernés avant de travailler en parallèle.
 4. En fin de session, mettre à jour l’état courant et ajouter une entrée au journal avec les résultats réellement observés. Conserver les points ouverts jusqu’à vérification. Ne copier ni secrets, ni données personnelles, ni chemins propres à une machine.
@@ -13,9 +13,9 @@ Ce fichier partage l’état du travail entre les personnes qui développent Lit
 
 | Repère | État vérifié |
 | --- | --- |
-| Code testé | `49f9a10` sur `main` pour les palettes, après les cinq lots testés à `babbca8` |
-| Application | Litera `5.15` (73), `com.litera.app`, Room 11, Kotlin, Compose et Hilt |
-| Livraison | Les cinq lots et les nouvelles palettes sont commités localement. Version et signature inchangées. Aucun push ni publication pendant cette session. |
+| Code testé | Cinq lots à `babbca8` et palettes à `49f9a10`, regroupés pour la v6.0 |
+| Application | Litera `6.0` (74), `com.litera.app`, Room 11, Kotlin, Compose et Hilt |
+| Livraison | [Litera v6.0](https://github.com/Meresis/Litera/releases/tag/v6.0) · `Litera_v6.0.apk` · la dernière release GitHub fait foi pour les mises à jour |
 | Prochaine étape proposée | Traiter les anomalies reproductibles ci-dessous, puis refaire les contrôles concernés et les essais sur appareil physique. |
 
 ### Anomalies à reproduire
@@ -29,13 +29,20 @@ Ce fichier partage l’état du travail entre les personnes qui développent Lit
 
 ## Journal
 
+### 21 décembre 2026 · Codex · Livraison v6.0
+
+- **Calcul de version** — Aucun déclencheur automatique. Quatre lots de correctifs (+4), ajustements visuels (+1), évolutions du centre de santé, des sagas et des fiches (+6), schéma Room avec migrations (+2). Score total de 13 points, version majeure de 5.15 (73) à 6.0 (74).
+- **Validation** — 177 tests réussis, aucun ignoré. Compilation des tests instrumentés réussie. Lint affiche 0 erreur et 208 avertissements, sans alerte de traduction ou RTL. Signatures v2 et v3 vérifiées avec le même certificat que la v5.15.
+- **Mise à niveau** — Sur Android 15, installation de la v6.0 par-dessus la v5.15 de GitHub sur émulateur. Les 900 livres et 300 souhaits restent visibles. La recherche `ete` retrouve le titre « Été » sans réimport. La version 6.0 et son journal sont visibles dans les réglages.
+- **Reprise** — [Le script PowerShell](scripts/Build-LiteraRelease.ps1) exécute la compilation et les contrôles locaux. La publication sur GitHub reste une étape à effectuer par l’assistant chargé du développement, conformément à [AGENTS.md](AGENTS.md). Les clés de signature restent sur la machine de livraison.
+
 ### 21 décembre 2026 · Codex · Palettes de lecture
 
 - **Commit** — `49f9a10`. Papier, Forêt, Océan et Iris dans l’accueil et les réglages. Les identifiants existants restent stables. En mode Système, les quatre nouveaux thèmes suivent Android et Anthracite conserve son mode sombre par défaut.
 - **Implémentation** — [ReadingPalettes.kt](app/src/main/kotlin/com/litera/app/ui/theme/ReadingPalettes.kt) définit les couleurs Material 3. [Theme.kt](app/src/main/kotlin/com/litera/app/ui/theme/Theme.kt) partage le choix du mode entre les aperçus et l’application. Les modes passent en liste verticale au-delà de 120 % de taille de police.
 - **Tests** — `:app:assembleDebug`, `:app:testDebugUnitTest` et `:app:lintDebug` réussis. 177 tests réussis, aucun ignoré, 0 erreur Lint et 207 avertissements. Le test de contraste des nouvelles palettes vérifie 44 couples de couleurs par variante, soit 352 contrôles au seuil de 4,5 pour 1.
 - **Émulateur Android 15** — Huit variantes vérifiées sur un catalogue de 900 livres possédés. Persistance d’Iris au redémarrage, bascule système avec Océan, sélection en français et en arabe à 160 %. Les trois boutons système retrouvent un fond contrasté quand Litera est sombre sur Android clair. La navigation gestuelle reste transparente. À confirmer sur appareil physique.
-- **Prochaine livraison** — Dans les 12 fichiers de ressources, intégrer les éléments de `changelog_unreleased` au journal de la version retenue avec les cinq lots, puis retirer le bloc de prévisualisation correspondant dans `SettingsScreen.kt` si la liste est vide. Cette section « En développement » est visible uniquement en debug. Aucun numéro de release attribué.
+- **Journal** — La note des palettes a été intégrée aux douze ressources `changelog_v6_0` avec les cinq lots. Le bloc de prévisualisation debug a été retiré.
 
 ### 20 et 21 décembre 2026 · Codex · Cinq lots et contrôle sur émulateur
 
@@ -80,7 +87,7 @@ adb -s $serial install -r app/build/outputs/apk/androidTest/debug/app-debug-andr
 adb -s $serial shell am instrument -w -r com.litera.app.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-Vérifier le résultat JUnit dans la sortie. Préserver les schémas Room historiques et les tests d’intégrité, de migration et de traduction. Pour une livraison demandée, suivre le calcul de version, le changelog multilingue, la signature et la distribution décrits dans [AGENTS.md](AGENTS.md).
+Vérifier le résultat JUnit dans la sortie. Préserver les schémas Room historiques et les tests d’intégrité, de migration et de traduction. En fin de développement, suivre le calcul de version, le changelog multilingue, la signature et la distribution décrits dans [AGENTS.md](AGENTS.md).
 
 ## Modèle à copier dans le journal
 

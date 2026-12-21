@@ -231,9 +231,13 @@
     <string name="color_theme_ocean_sub">Tiefblau, Türkis und Koralle</string>
     <string name="color_theme_iris">Iris</string>
     <string name="color_theme_iris_sub">Violett, Lavendel und Pflaume</string>
-    <string name="changelog_unreleased_title">In Entwicklung</string>
-    <string-array name="changelog_unreleased">
+    <string-array name="changelog_v6_0">
         <item>Vier neue Farbpaletten für den hellen und dunklen Modus: Papier, Wald, Ozean und Iris.</item>
+        <item>Finde Bücher auch ohne Akzente. Filter zeigen die Anzahl der Treffer an.</item>
+        <item>Speichere eine ISBN offline. Ergänze die Buchdaten und wähle ein Cover, sobald du wieder online bist.</item>
+        <item>Erkenne doppelte Einträge auf deiner Wunschliste und füge fehlende Bände einer Reihe auf einmal hinzu.</item>
+        <item>Die Statistik trennt bestätigte Käufe von Schätzungen. Importe und ZIP-Wiederherstellungen werden genauer geprüft.</item>
+        <item>Audiobookshelf synchronisiert große Bibliotheken seitenweise und zeigt verarbeitete und übersprungene Titel an.</item>
     </string-array>
     <string name="font_style_default">Standard</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>

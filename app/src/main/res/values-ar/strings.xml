@@ -319,9 +319,13 @@
     <string name="color_theme_ocean_sub">أزرق عميق وفيروزي ومرجاني</string>
     <string name="color_theme_iris">سوسن</string>
     <string name="color_theme_iris_sub">بنفسجي وخزامي وأرجواني</string>
-    <string name="changelog_unreleased_title">قيد التطوير</string>
-    <string-array name="changelog_unreleased">
+    <string-array name="changelog_v6_0">
         <item>أربع لوحات ألوان جديدة للوضعين الفاتح والداكن: ورق وغابة ومحيط وسوسن.</item>
+        <item>ابحث عن الكتب حتى بدون كتابة علامات النبر. تعرض عوامل التصفية عدد العناوين المطابقة.</item>
+        <item>احفظ رقم ISBN دون اتصال، ثم أكمل بيانات الكتاب واختر الغلاف عند عودة الاتصال.</item>
+        <item>اكتشف الكتب المكررة في قائمة أمنياتك وأضف الأجزاء الناقصة من السلسلة دفعة واحدة.</item>
+        <item>تفصل الإحصائيات بين المشتريات المؤكدة والتقديرات. أضفنا عمليات تحقق عند الاستيراد والاستعادة من ملفات ZIP.</item>
+        <item>يزامن Audiobookshelf المكتبات الكبيرة على دفعات ويعرض عدد العناوين التي تمت معالجتها أو تخطيها.</item>
     </string-array>
     <string name="font_style_default">الافتراضي</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>

@@ -1,5 +1,15 @@
 # Règles du Projet Litera
 
+## Consigne permanente de fin de développement
+
+À la demande du propriétaire, **chaque développement applicatif terminé et validé inclut la publication d’une mise à jour sur GitHub Releases**, sans redemander confirmation. Sauf consigne contraire pour la session, aller jusqu’à la vérification du téléchargement. Une série de lots livrés ensemble donne lieu à une seule release. Une discussion, une vérification seule ou une modification purement documentaire ne déclenche pas de nouvelle version.
+
+1. Lire [PASSATION.md](PASSATION.md) et comparer les changements à la dernière release publiée sur `Meresis/Litera`. Appliquer les sections 1 et 2 ci-dessous. Préparer le journal dans les 12 ressources et ajouter sa référence datée en tête de `changelogDefinitions` dans `LocalizedStrings.kt`.
+2. Depuis la racine du dépôt avec JDK 17 et le SDK Android, exécuter `./scripts/Build-LiteraRelease.ps1` sous PowerShell. Le script construit et contrôle la livraison locale. Son option `-VerifyOnly` sert uniquement à contrôler les sorties d’une compilation complète qui vient de réussir. Corriger tout échec avant de poursuivre. Ne jamais substituer une clé ou un APK debug.
+3. Mettre à jour la passation. Contrôler le diff, committer uniquement les sources et documents concernés, puis pousser sur `origin main` sans forcer. Exclure les secrets, clés, APK et fichiers de travail locaux. Confirmer que le commit poussé correspond au code testé.
+4. Publier le tag de version sur ce commit avec l’APK signé et les notes françaises. Vérifier la dernière release, le tag, le nom du fichier et le SHA-256 de l’APK téléchargé par rapport à la copie locale. Si la publication est interrompue, examiner d’abord le tag et les fichiers existants avant de reprendre. Ne pas écraser une release existante.
+5. Communiquer le calcul de version, les résultats des contrôles, le lien GitHub et le lien direct de l’APK. Si une étape reste bloquée, indiquer précisément où et conserver les résultats déjà vérifiés.
+
 ## 1. Algorithme strict de décision de versionning (`app/build.gradle.kts`)
 Avant toute modification de version dans `app/build.gradle.kts`, exécuter **obligatoirement** cet algorithme de décision :
 
@@ -37,4 +47,4 @@ Additionner les points correspondant aux changements réellement effectués dans
 ## 3. Invariants de build & distribution
 - **Signature constante obligatoire :** Signer chaque build release avec le keystore fixe `app/keystore/litera_release.jks` via `keystore.properties` (ne jamais modifier l'alias ni la clé pour préserver les mises à jour OTA sans perte de données).
 - **Changelog multilingue obligatoire (11 langues) :** À chaque future mise à jour / release, la nouvelle entrée du changelog (ressources in-app dans `res/values*/strings.xml`) doit **obligatoirement** être traduite dans les **11 langues** supportées (`fr`, `en`, `de`, `es`, `pt`, `it`, `ru`, `zh-rCN`, `ja`, `tr`, `ar`, plus le fallback `values/`) avant toute compilation.
-- **Export, Git & GitHub Releases :** Exporter l'APK sous `dist/Litera_v<versionName>.apk` (`exportVersionedApk`), committer et pousser les sources sur `origin main`, puis publier l'APK signé sur le dépôt **`Meresis/Litera`** via `gh release create v<versionName> dist/Litera_v<versionName>.apk --title "Litera v<versionName>" --notes "<changelog>"` (sans téléversement redondant sur Google Drive).
+- **Export, Git & GitHub Releases :** Exporter l'APK sous `dist/Litera_v<versionName>.apk` (`exportVersionedApk`), committer et pousser les sources sur `origin main`, puis publier l'APK signé via `gh release create v<versionName> dist/Litera_v<versionName>.apk --repo Meresis/Litera --target <SHA-du-commit> --title "Litera v<versionName>" --notes-file <notes-fr.md> --latest`. Aucun téléversement redondant sur Google Drive.

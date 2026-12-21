@@ -257,9 +257,13 @@
     <string name="color_theme_ocean_sub">Deep blue, turquoise and coral</string>
     <string name="color_theme_iris">Iris</string>
     <string name="color_theme_iris_sub">Violet, lavender and plum</string>
-    <string name="changelog_unreleased_title">In development</string>
-    <string-array name="changelog_unreleased">
+    <string-array name="changelog_v6_0">
         <item>Four new palettes for light and dark modes: Paper, Forest, Ocean and Iris.</item>
+        <item>Find books even without typing accents. Filters show how many titles match.</item>
+        <item>Save an ISBN offline, then complete the book details and choose a cover when you reconnect.</item>
+        <item>Find duplicates in your wishlist and add missing volumes of a series in one go.</item>
+        <item>Statistics separate confirmed purchases from estimates. Imports and ZIP restores have additional checks.</item>
+        <item>Audiobookshelf syncs large libraries in pages and reports processed and skipped titles.</item>
     </string-array>
 
     <string name="font_style_default">Default</string>

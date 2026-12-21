@@ -485,6 +485,7 @@ private data class ChangelogVersionDef(
 )
 
 private val changelogDefinitions = listOf(
+    ChangelogVersionDef("v6.0", "2026-12-21", R.array.changelog_v6_0),
     ChangelogVersionDef("v5.15", "2026-12-18", R.array.changelog_v5_15),
     ChangelogVersionDef("v5.14", "2026-12-18", R.array.changelog_v5_14),
     ChangelogVersionDef("v5.13", "2026-12-17", R.array.changelog_v5_13),
