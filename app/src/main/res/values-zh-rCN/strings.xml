@@ -201,6 +201,18 @@
     <string name="color_theme_masculine_sub">海军蓝、钢灰与干邑棕</string>
     <string name="color_theme_anthracite">炭黑金</string>
     <string name="color_theme_anthracite_sub">深炭黑与暖琥珀</string>
+    <string name="color_theme_paper">纸张</string>
+    <string name="color_theme_paper_sub">象牙白、棕褐色和陶土红</string>
+    <string name="color_theme_forest">森林</string>
+    <string name="color_theme_forest_sub">松绿、鼠尾草绿和赭黄</string>
+    <string name="color_theme_ocean">海洋</string>
+    <string name="color_theme_ocean_sub">深蓝、青绿和珊瑚红</string>
+    <string name="color_theme_iris">鸢尾</string>
+    <string name="color_theme_iris_sub">紫罗兰、薰衣草紫和梅紫</string>
+    <string name="changelog_unreleased_title">开发中</string>
+    <string-array name="changelog_unreleased">
+        <item>新增纸张、森林、海洋和鸢尾四种配色，均支持浅色和深色模式。</item>
+    </string-array>
     <string name="font_style_default">默认</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">现代</string>
@@ -779,7 +791,7 @@
     <string name="import_export_json">完整 JSON</string>
     <string name="import_export_csv">CSV（Excel / Sheets）</string>
     <string name="import_export_zip">ZIP 归档（含封面）</string>
-    <string name="color_theme_sheet_desc">自定义 Litera 配色方案。“炭黑金”将深炭黑画布与暖琥珀点缀融为一体。</string>
+    <string name="color_theme_sheet_desc">选择配色，即可在整个应用中查看效果。</string>
     <string name="font_style_sheet_desc">选择用于标题与阅读卡片的排版字体。</string>
     <string name="changelog_dialog_title">Litera 更新日志</string>
     <string name="changelog_entry_header">%1$s（%2$s）</string>

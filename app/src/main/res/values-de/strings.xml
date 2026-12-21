@@ -223,6 +223,18 @@
     <string name="color_theme_masculine_sub">Marineblau, Stahl &amp; Cognac</string>
     <string name="color_theme_anthracite">Anthrazit</string>
     <string name="color_theme_anthracite_sub">Tiefes Anthrazit &amp; warmes Bernstein</string>
+    <string name="color_theme_paper">Papier</string>
+    <string name="color_theme_paper_sub">Elfenbein, Sepia und Terrakotta</string>
+    <string name="color_theme_forest">Wald</string>
+    <string name="color_theme_forest_sub">Tannengrün, Salbei und Ocker</string>
+    <string name="color_theme_ocean">Ozean</string>
+    <string name="color_theme_ocean_sub">Tiefblau, Türkis und Koralle</string>
+    <string name="color_theme_iris">Iris</string>
+    <string name="color_theme_iris_sub">Violett, Lavendel und Pflaume</string>
+    <string name="changelog_unreleased_title">In Entwicklung</string>
+    <string-array name="changelog_unreleased">
+        <item>Vier neue Farbpaletten für den hellen und dunklen Modus: Papier, Wald, Ozean und Iris.</item>
+    </string-array>
     <string name="font_style_default">Standard</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">Modern</string>
@@ -801,7 +813,7 @@
     <string name="import_export_json">Vollständiges JSON</string>
     <string name="import_export_csv">CSV (Excel / Sheets)</string>
     <string name="import_export_zip">ZIP-Archiv (+ Cover)</string>
-    <string name="color_theme_sheet_desc">Passen Sie die Farbpalette von Litera an. Anthrazit kombiniert einen dunklen Kohle-Hintergrund mit warmen Bernsteintönen.</string>
+    <string name="color_theme_sheet_desc">Wähle eine Farbpalette aus, um sie in der ganzen App zu sehen.</string>
     <string name="font_style_sheet_desc">Wählen Sie die Typografie für Titel und Lesekarten.</string>
     <string name="changelog_dialog_title">Neuerungen in Litera</string>
     <string name="changelog_entry_header">%1$s (%2$s)</string>

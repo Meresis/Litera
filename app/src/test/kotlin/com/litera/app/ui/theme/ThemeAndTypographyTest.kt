@@ -1,8 +1,11 @@
 package com.litera.app.ui.theme
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontFamily
 import com.litera.app.domain.model.AppColorTheme
 import com.litera.app.domain.model.AppFontStyle
+import com.litera.app.domain.model.ThemeMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -11,14 +14,18 @@ import org.junit.Test
 class ThemeAndTypographyTest {
 
     @Test
-    fun `color themes expose Défaut first plus Neutre, Bleu Nuit and Anthracite with distinct palettes`() {
+    fun `existing theme identifiers stay in order and all eight palettes are distinct`() {
         assertEquals("Défaut", AppColorTheme.DEFAULT.label)
         assertEquals(
             listOf(
                 AppColorTheme.DEFAULT,
                 AppColorTheme.NEUTRAL,
                 AppColorTheme.MASCULINE,
-                AppColorTheme.ANTHRACITE_AMBER
+                AppColorTheme.ANTHRACITE_AMBER,
+                AppColorTheme.PAPER,
+                AppColorTheme.FOREST,
+                AppColorTheme.OCEAN,
+                AppColorTheme.IRIS
             ),
             AppColorTheme.entries
         )
@@ -26,8 +33,8 @@ class ThemeAndTypographyTest {
         val lightSchemes = AppColorTheme.entries.map { colorSchemeFor(it, darkTheme = false) }
         val darkSchemes = AppColorTheme.entries.map { colorSchemeFor(it, darkTheme = true) }
 
-        assertEquals(4, lightSchemes.map { it.primary }.distinct().size)
-        assertEquals(4, darkSchemes.map { it.primary }.distinct().size)
+        assertEquals(8, lightSchemes.map { it.primary }.distinct().size)
+        assertEquals(8, darkSchemes.map { it.primary }.distinct().size)
 
         val defaultLight = colorSchemeFor(AppColorTheme.DEFAULT, darkTheme = false)
         assertEquals(LiteraLightPrimary, defaultLight.primary)
@@ -43,7 +50,52 @@ class ThemeAndTypographyTest {
         assertNotEquals(LiteraLightPrimary, masculineLight.primary)
 
         AppColorTheme.entries.forEach { theme ->
-            assertEquals(3, previewSwatchesFor(theme).size)
+            for (dark in listOf(false, true)) {
+                val scheme = colorSchemeFor(theme, dark)
+                assertEquals(listOf(scheme.primary, scheme.secondary, scheme.tertiary), previewSwatchesFor(theme, dark))
+            }
+        }
+    }
+
+    @Test
+    fun `explicit mode wins and system mode keeps the Anthracite exception`() {
+        for (theme in AppColorTheme.entries) {
+            for (systemDark in listOf(false, true)) {
+                assertEquals(false, theme.usesDarkColors(ThemeMode.LIGHT, systemDark))
+                assertEquals(true, theme.usesDarkColors(ThemeMode.DARK, systemDark))
+                assertEquals(systemDark || theme == AppColorTheme.ANTHRACITE_AMBER,
+                    theme.usesDarkColors(ThemeMode.SYSTEM, systemDark))
+            }
+        }
+    }
+
+    @Test
+    fun `reading palettes preserve text contrast in both modes`() {
+        val palettes = listOf(AppColorTheme.PAPER, AppColorTheme.FOREST, AppColorTheme.OCEAN, AppColorTheme.IRIS)
+        for (theme in palettes) for (dark in listOf(false, true)) {
+            fun checkContrast(foreground: Color, background: Color) {
+                val a = foreground.luminance()
+                val b = background.luminance()
+                val ratio = (maxOf(a, b) + 0.05f) / (minOf(a, b) + 0.05f)
+                assertTrue("$theme dark=$dark $foreground on $background contrast $ratio", ratio >= 4.5f)
+            }
+            with(colorSchemeFor(theme, dark)) {
+                checkContrast(onPrimary, primary)
+                checkContrast(onSecondary, secondary)
+                checkContrast(onTertiary, tertiary)
+                checkContrast(onPrimaryContainer, primaryContainer)
+                checkContrast(onSecondaryContainer, secondaryContainer)
+                checkContrast(onTertiaryContainer, tertiaryContainer)
+                checkContrast(onSurfaceVariant, primaryContainer)
+                checkContrast(inverseOnSurface, inverseSurface)
+                checkContrast(inversePrimary, inverseSurface)
+                for (bg in listOf(surface, surfaceVariant, surfaceContainerLowest, surfaceContainerLow,
+                    surfaceContainer, surfaceContainerHigh, surfaceContainerHighest)) {
+                    for (fg in listOf(onSurface, onSurfaceVariant, primary, secondary, tertiary)) {
+                        checkContrast(fg, bg)
+                    }
+                }
+            }
         }
     }
 

@@ -267,6 +267,18 @@
     <string name="color_theme_masculine_sub">Тёмно-синий, стальной и коньячный</string>
     <string name="color_theme_anthracite">Антрацит</string>
     <string name="color_theme_anthracite_sub">Угольно-тёмная и тёплый янтарь</string>
+    <string name="color_theme_paper">Бумага</string>
+    <string name="color_theme_paper_sub">Слоновая кость, сепия и терракота</string>
+    <string name="color_theme_forest">Лес</string>
+    <string name="color_theme_forest_sub">Хвоя, шалфей и охра</string>
+    <string name="color_theme_ocean">Океан</string>
+    <string name="color_theme_ocean_sub">Глубокий синий, бирюза и коралл</string>
+    <string name="color_theme_iris">Ирис</string>
+    <string name="color_theme_iris_sub">Фиолетовый, лавандовый и сливовый</string>
+    <string name="changelog_unreleased_title">В разработке</string>
+    <string-array name="changelog_unreleased">
+        <item>Четыре новые палитры для светлого и тёмного режимов: Бумага, Лес, Океан и Ирис.</item>
+    </string-array>
     <string name="font_style_default">По умолчанию</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">Современный</string>
@@ -845,7 +857,7 @@
     <string name="import_export_json">Полный JSON</string>
     <string name="import_export_csv">CSV (Excel / Таблицы)</string>
     <string name="import_export_zip">ZIP-архив (+ обложки)</string>
-    <string name="color_theme_sheet_desc">Настройте палитру Litera. «Антрацит» сочетает угольно-тёмный фон с тёплыми янтарными акцентами.</string>
+    <string name="color_theme_sheet_desc">Выберите палитру, чтобы увидеть её во всём приложении.</string>
     <string name="font_style_sheet_desc">Выберите типографику для заголовков и карточек книг.</string>
     <string name="changelog_dialog_title">Что нового в Litera</string>
     <string name="changelog_entry_header">%1$s (%2$s)</string>

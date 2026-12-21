@@ -245,6 +245,18 @@
     <string name="color_theme_masculine_sub">Azul-marinho, aço e conhaque</string>
     <string name="color_theme_anthracite">Antracite</string>
     <string name="color_theme_anthracite_sub">Carvão escuro e âmbar quente</string>
+    <string name="color_theme_paper">Papel</string>
+    <string name="color_theme_paper_sub">Marfim, sépia e terracota</string>
+    <string name="color_theme_forest">Floresta</string>
+    <string name="color_theme_forest_sub">Verde-pinho, sálvia e ocre</string>
+    <string name="color_theme_ocean">Oceano</string>
+    <string name="color_theme_ocean_sub">Azul profundo, turquesa e coral</string>
+    <string name="color_theme_iris">Íris</string>
+    <string name="color_theme_iris_sub">Violeta, lavanda e ameixa</string>
+    <string name="changelog_unreleased_title">Em desenvolvimento</string>
+    <string-array name="changelog_unreleased">
+        <item>Quatro novas paletas para os modos claro e escuro: Papel, Floresta, Oceano e Íris.</item>
+    </string-array>
     <string name="font_style_default">Predefinido</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">Moderno</string>
@@ -823,7 +835,7 @@
     <string name="import_export_json">JSON completo</string>
     <string name="import_export_csv">CSV (Excel / Sheets)</string>
     <string name="import_export_zip">Arquivo ZIP (+ capas)</string>
-    <string name="color_theme_sheet_desc">Personalize a paleta da Litera. Antracite combina um fundo carvão escuro com detalhes em âmbar quente.</string>
+    <string name="color_theme_sheet_desc">Escolha uma paleta para ver como fica em todo o Litera.</string>
     <string name="font_style_sheet_desc">Escolha a tipografia usada nos títulos e nos cartões de leitura.</string>
     <string name="changelog_dialog_title">Novidades na Litera</string>
     <string name="changelog_entry_header">%1$s (%2$s)</string>

@@ -268,13 +268,21 @@ fun colorSchemeFor(colorTheme: AppColorTheme, darkTheme: Boolean): ColorScheme =
     AppColorTheme.NEUTRAL -> if (darkTheme) NeutralDarkColors else NeutralLightColors
     AppColorTheme.MASCULINE -> if (darkTheme) MasculineDarkColors else MasculineLightColors
     AppColorTheme.ANTHRACITE_AMBER -> if (darkTheme) AnthraciteDarkColors else AnthraciteLightColors
+    AppColorTheme.PAPER -> PaperPalette.colors(darkTheme)
+    AppColorTheme.FOREST -> ForestPalette.colors(darkTheme)
+    AppColorTheme.OCEAN -> OceanPalette.colors(darkTheme)
+    AppColorTheme.IRIS -> IrisPalette.colors(darkTheme)
 }
 
-fun previewSwatchesFor(colorTheme: AppColorTheme): List<Color> = when (colorTheme) {
-    AppColorTheme.DEFAULT -> listOf(LiteraLightPrimary, LiteraLightSecondary, LiteraLightBackground)
-    AppColorTheme.NEUTRAL -> listOf(NeutralLightPrimary, NeutralLightSecondary, NeutralLightBackground)
-    AppColorTheme.MASCULINE -> listOf(MasculineLightPrimary, MasculineLightTertiary, MasculineDarkBackground)
-    AppColorTheme.ANTHRACITE_AMBER -> listOf(AnthraciteDarkPrimary, AnthraciteDarkSecondary, AnthraciteDarkBackground)
+internal fun AppColorTheme.usesDarkColors(mode: ThemeMode, systemDark: Boolean): Boolean = when (mode) {
+    ThemeMode.SYSTEM -> this == AppColorTheme.ANTHRACITE_AMBER || systemDark
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+}
+
+fun previewSwatchesFor(colorTheme: AppColorTheme, darkTheme: Boolean): List<Color> {
+    val colors = colorSchemeFor(colorTheme, darkTheme)
+    return listOf(colors.primary, colors.secondary, colors.tertiary)
 }
 
 private fun extraColorsFor(colorTheme: AppColorTheme, darkTheme: Boolean): LiteraExtraColors {
@@ -283,6 +291,8 @@ private fun extraColorsFor(colorTheme: AppColorTheme, darkTheme: Boolean): Liter
         AppColorTheme.NEUTRAL -> Color(0xFFD4A74A)
         AppColorTheme.MASCULINE -> Color(0xFFD99B4E)
         AppColorTheme.ANTHRACITE_AMBER -> AnthraciteDarkPrimary
+        AppColorTheme.PAPER, AppColorTheme.FOREST, AppColorTheme.OCEAN, AppColorTheme.IRIS ->
+            if (darkTheme) Color(0xFFFFCF70) else Color(0xFF815300)
     }
     return LiteraExtraColors(
         starColor = starColor,
@@ -314,11 +324,8 @@ fun LiteraTheme(
     fontStyle: AppFontStyle = AppFontStyle.MODERN,
     content: @Composable () -> Unit
 ) {
-    val darkTheme = when (themeMode) {
-        ThemeMode.SYSTEM -> if (colorTheme == AppColorTheme.ANTHRACITE_AMBER) true else isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
+    val systemDark = isSystemInDarkTheme()
+    val darkTheme = colorTheme.usesDarkColors(themeMode, systemDark)
 
     val view = LocalView.current
     if (!view.isInEditMode) SideEffect {
@@ -327,10 +334,15 @@ fun LiteraTheme(
         val transparent = android.graphics.Color.TRANSPARENT
         val style = if (darkTheme) SystemBarStyle.dark(transparent)
             else SystemBarStyle.light(transparent, transparent)
-        activity.enableEdgeToEdge(style, style)
+        // Some three-button navigation bars keep the OS icon tint even in a forced app mode.
+        // Let Android supply its contrast scrim in that case, keeping gestures transparent.
+        val navigation = if (systemDark == darkTheme) style else SystemBarStyle.auto(
+            lightScrim = 0xE6FFFFFF.toInt(), darkScrim = 0xCC101014.toInt()
+        )
+        activity.enableEdgeToEdge(style, navigation)
         WindowCompat.getInsetsController(activity.window, view).apply {
             isAppearanceLightStatusBars = !darkTheme
-            isAppearanceLightNavigationBars = !darkTheme
+            isAppearanceLightNavigationBars = !systemDark
         }
     }
 

@@ -10,7 +10,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,6 +66,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.litera.app.BuildConfig
 import com.litera.app.R
 import com.litera.app.domain.model.AppColorTheme
+import com.litera.app.domain.model.ThemeMode
+import com.litera.app.ui.theme.usesDarkColors
+import com.litera.app.ui.theme.colorSchemeFor
+import androidx.compose.ui.platform.LocalDensity
 import com.litera.app.domain.model.BookCategory
 import com.litera.app.ui.i18n.localizedLabel
 import com.litera.app.ui.i18n.localizedShortLabel
@@ -203,49 +210,50 @@ fun OnboardingScreen(
                     }
 
                     Text(stringResource(R.string.onboarding_theme_title), style = MaterialTheme.typography.titleSmall)
+                    val systemDark = isSystemInDarkTheme()
                     FlowRow(
+                        modifier = Modifier.selectableGroup(),
+                        maxItemsInEachRow = if (LocalDensity.current.fontScale > 1.25f) 1 else 2,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         AppColorTheme.entries.forEach { theme ->
                             val isSelected = selectedTheme == theme
-                            val swatches = previewSwatchesFor(theme)
+                            val dark = theme.usesDarkColors(ThemeMode.SYSTEM, systemDark)
+                            val preview = colorSchemeFor(theme, dark)
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
-                                color = if (isSelected) {
-                                    MaterialTheme.colorScheme.secondaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceContainerHigh
-                                },
+                                color = if (isSelected) preview.secondaryContainer else preview.surface,
                                 border = if (isSelected) {
-                                    BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
-                                } else null,
-                                modifier = Modifier.clickable { viewModel.selectColorTheme(theme) }
+                                    BorderStroke(1.5.dp, preview.primary)
+                                } else BorderStroke(1.dp, preview.outlineVariant),
+                                modifier = Modifier.weight(1f).selectable(isSelected, role = Role.RadioButton) {
+                                    viewModel.selectColorTheme(theme)
+                                }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                    modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 10.dp, vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy((-4).dp)) {
-                                        swatches.take(2).forEach { swatch ->
+                                    if (isSelected) {
+                                        Icon(Icons.Rounded.Check, null, Modifier.size(20.dp),
+                                            tint = preview.onSecondaryContainer)
+                                    } else Row(horizontalArrangement = Arrangement.spacedBy((-4).dp)) {
+                                        previewSwatchesFor(theme, dark).take(2).forEach { swatch ->
                                             Box(
                                                 modifier = Modifier
                                                     .size(14.dp)
                                                     .clip(CircleShape)
                                                     .background(swatch)
-                                                    .border(1.dp, MaterialTheme.colorScheme.surface, CircleShape)
+                                                    .border(1.dp, preview.surface, CircleShape)
                                             )
                                         }
                                     }
                                     Text(
                                         text = theme.localizedLabel(),
                                         style = MaterialTheme.typography.labelMedium,
-                                        color = if (isSelected) {
-                                            MaterialTheme.colorScheme.onSecondaryContainer
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurface
-                                        }
+                                        color = if (isSelected) preview.onSecondaryContainer else preview.onSurface
                                     )
                                 }
                             }

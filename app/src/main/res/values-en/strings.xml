@@ -223,6 +223,18 @@
     <string name="color_theme_masculine_sub">Navy blue, steel &amp; cognac</string>
     <string name="color_theme_anthracite">Anthracite</string>
     <string name="color_theme_anthracite_sub">Charcoal dark &amp; warm amber</string>
+    <string name="color_theme_paper">Paper</string>
+    <string name="color_theme_paper_sub">Ivory, sepia and terracotta</string>
+    <string name="color_theme_forest">Forest</string>
+    <string name="color_theme_forest_sub">Pine, sage and ochre</string>
+    <string name="color_theme_ocean">Ocean</string>
+    <string name="color_theme_ocean_sub">Deep blue, turquoise and coral</string>
+    <string name="color_theme_iris">Iris</string>
+    <string name="color_theme_iris_sub">Violet, lavender and plum</string>
+    <string name="changelog_unreleased_title">In development</string>
+    <string-array name="changelog_unreleased">
+        <item>Four new palettes for light and dark modes: Paper, Forest, Ocean and Iris.</item>
+    </string-array>
     <string name="font_style_default">Default</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">Modern</string>
@@ -801,7 +813,7 @@
     <string name="import_export_json">Full JSON</string>
     <string name="import_export_csv">CSV (Excel / Sheets)</string>
     <string name="import_export_zip">ZIP Archive (+ covers)</string>
-    <string name="color_theme_sheet_desc">Customize Litera\'s palette. Anthracite pairs a charcoal dark canvas with warm amber accents.</string>
+    <string name="color_theme_sheet_desc">Choose a palette to preview it throughout Litera.</string>
     <string name="font_style_sheet_desc">Choose the typography used for titles and reading cards.</string>
     <string name="changelog_dialog_title">What\'s New in Litera</string>
     <string name="changelog_entry_header">%1$s (%2$s)</string>

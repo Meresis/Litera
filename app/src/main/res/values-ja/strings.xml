@@ -201,6 +201,18 @@
     <string name="color_theme_masculine_sub">ネイビー、スチール &amp; コニャック</string>
     <string name="color_theme_anthracite">アンスラサイト</string>
     <string name="color_theme_anthracite_sub">チャコールダーク &amp; ウォームアンバー</string>
+    <string name="color_theme_paper">紙</string>
+    <string name="color_theme_paper_sub">アイボリー、セピア、テラコッタ</string>
+    <string name="color_theme_forest">森</string>
+    <string name="color_theme_forest_sub">松葉色、セージ、黄土色</string>
+    <string name="color_theme_ocean">海</string>
+    <string name="color_theme_ocean_sub">深い青、ターコイズ、コーラル</string>
+    <string name="color_theme_iris">アイリス</string>
+    <string name="color_theme_iris_sub">すみれ色、ラベンダー、プラム</string>
+    <string name="changelog_unreleased_title">開発中</string>
+    <string-array name="changelog_unreleased">
+        <item>ライトモードとダークモードに対応した「紙」「森」「海」「アイリス」の4つの配色を追加しました。</item>
+    </string-array>
     <string name="font_style_default">デフォルト</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">モダン</string>
@@ -779,7 +791,7 @@
     <string name="import_export_json">完全 JSON</string>
     <string name="import_export_csv">CSV（Excel / スプレッドシート）</string>
     <string name="import_export_zip">ZIP アーカイブ（表紙画像含む）</string>
-    <string name="color_theme_sheet_desc">Litera のカラーパレットを変更します。「アンスラサイト」はチャコールダークの背景に温かみのあるアンバーを合わせています。</string>
+    <string name="color_theme_sheet_desc">配色を選ぶとアプリ全体に反映されます。</string>
     <string name="font_style_sheet_desc">タイトルや読書カードに使用する書体を選択します。</string>
     <string name="changelog_dialog_title">Litera の新機能</string>
     <string name="changelog_entry_header">%1$s（%2$s）</string>

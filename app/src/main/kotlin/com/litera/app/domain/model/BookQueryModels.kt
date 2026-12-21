@@ -56,7 +56,11 @@ enum class AppColorTheme(val label: String, val subtitle: String) {
     DEFAULT("Défaut", "Rose poudré & sauge éditorial"),
     NEUTRAL("Neutre", "Ardoise douce & lin minéral"),
     MASCULINE("Bleu Nuit", "Bleu marine, acier & cognac"),
-    ANTHRACITE_AMBER("Anthracite", "Charbon anthracite & jaune orangé")
+    ANTHRACITE_AMBER("Anthracite", "Charbon anthracite & jaune orangé"),
+    PAPER("Papier", "Ivoire, sépia et terre cuite"),
+    FOREST("Forêt", "Vert pin, sauge et ocre"),
+    OCEAN("Océan", "Bleu profond, lagon et corail"),
+    IRIS("Iris", "Violet, lavande et prune")
 }
 
 enum class AppFontStyle(val label: String, val subtitle: String) {

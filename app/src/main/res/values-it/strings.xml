@@ -245,6 +245,18 @@
     <string name="color_theme_masculine_sub">Blu navy, acciaio e cognac</string>
     <string name="color_theme_anthracite">Antracite</string>
     <string name="color_theme_anthracite_sub">Grigio antracite e ambra calda</string>
+    <string name="color_theme_paper">Carta</string>
+    <string name="color_theme_paper_sub">Avorio, seppia e terracotta</string>
+    <string name="color_theme_forest">Foresta</string>
+    <string name="color_theme_forest_sub">Verde pino, salvia e ocra</string>
+    <string name="color_theme_ocean">Oceano</string>
+    <string name="color_theme_ocean_sub">Blu intenso, turchese e corallo</string>
+    <string name="color_theme_iris">Iris</string>
+    <string name="color_theme_iris_sub">Viola, lavanda e prugna</string>
+    <string name="changelog_unreleased_title">In sviluppo</string>
+    <string-array name="changelog_unreleased">
+        <item>Quattro nuove tavolozze per le modalità chiara e scura: Carta, Foresta, Oceano e Iris.</item>
+    </string-array>
     <string name="font_style_default">Predefinito</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">Moderno</string>
@@ -823,7 +835,7 @@
     <string name="import_export_json">JSON completo</string>
     <string name="import_export_csv">CSV (Excel / Sheets)</string>
     <string name="import_export_zip">Archivio ZIP (+ copertine)</string>
-    <string name="color_theme_sheet_desc">Personalizza la palette di Litera. Antracite abbina una tela scura color carbone ad accenti ambra caldi.</string>
+    <string name="color_theme_sheet_desc">Scegli una tavolozza per vedere come appare in tutta l’app.</string>
     <string name="font_style_sheet_desc">Scegli i caratteri usati per titoli e schede di lettura.</string>
     <string name="changelog_dialog_title">Novità in Litera</string>
     <string name="changelog_entry_header">%1$s (%2$s)</string>

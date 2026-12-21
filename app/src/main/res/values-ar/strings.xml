@@ -311,6 +311,18 @@
     <string name="color_theme_masculine_sub">كحلي وفولاذي وكونياك</string>
     <string name="color_theme_anthracite">أنثراسيت</string>
     <string name="color_theme_anthracite_sub">فحمي داكن ولمسات كهرمانية دافئة</string>
+    <string name="color_theme_paper">ورق</string>
+    <string name="color_theme_paper_sub">عاجي وبني داكن وطيني</string>
+    <string name="color_theme_forest">غابة</string>
+    <string name="color_theme_forest_sub">أخضر صنوبري وأخضر المريمية وأصفر ترابي</string>
+    <string name="color_theme_ocean">محيط</string>
+    <string name="color_theme_ocean_sub">أزرق عميق وفيروزي ومرجاني</string>
+    <string name="color_theme_iris">سوسن</string>
+    <string name="color_theme_iris_sub">بنفسجي وخزامي وأرجواني</string>
+    <string name="changelog_unreleased_title">قيد التطوير</string>
+    <string-array name="changelog_unreleased">
+        <item>أربع لوحات ألوان جديدة للوضعين الفاتح والداكن: ورق وغابة ومحيط وسوسن.</item>
+    </string-array>
     <string name="font_style_default">الافتراضي</string>
     <string name="font_style_default_sub">Playfair Display + Plus Jakarta Sans</string>
     <string name="font_style_modern">عصري</string>
@@ -889,7 +901,7 @@
     <string name="import_export_json">JSON كامل</string>
     <string name="import_export_csv">CSV (Excel / الجداول)</string>
     <string name="import_export_zip">أرشيف ZIP (+ الأغلفة)</string>
-    <string name="color_theme_sheet_desc">خصّص لوحة ألوان Litera. يجمع مظهر «أنثراسيت» بين الخلفية الفحمية الداكنة واللمسات الكهرمانية الدافئة.</string>
+    <string name="color_theme_sheet_desc">اختر لوحة ألوان لمعاينة تأثيرها في التطبيق بأكمله.</string>
     <string name="font_style_sheet_desc">اختر نمط الخط المستخدم للعناوين وبطاقات القراءة.</string>
     <string name="changelog_dialog_title">ما الجديد في Litera</string>
     <string name="changelog_entry_header">%1$s (%2$s)</string>

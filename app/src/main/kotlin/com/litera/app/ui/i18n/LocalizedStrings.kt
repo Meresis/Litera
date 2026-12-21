@@ -249,6 +249,10 @@ fun AppColorTheme.labelRes(): Int = when (this) {
     AppColorTheme.NEUTRAL -> R.string.color_theme_neutral
     AppColorTheme.MASCULINE -> R.string.color_theme_masculine
     AppColorTheme.ANTHRACITE_AMBER -> R.string.color_theme_anthracite
+    AppColorTheme.PAPER -> R.string.color_theme_paper
+    AppColorTheme.FOREST -> R.string.color_theme_forest
+    AppColorTheme.OCEAN -> R.string.color_theme_ocean
+    AppColorTheme.IRIS -> R.string.color_theme_iris
 }
 
 @StringRes
@@ -257,6 +261,10 @@ fun AppColorTheme.subtitleRes(): Int = when (this) {
     AppColorTheme.NEUTRAL -> R.string.color_theme_neutral_sub
     AppColorTheme.MASCULINE -> R.string.color_theme_masculine_sub
     AppColorTheme.ANTHRACITE_AMBER -> R.string.color_theme_anthracite_sub
+    AppColorTheme.PAPER -> R.string.color_theme_paper_sub
+    AppColorTheme.FOREST -> R.string.color_theme_forest_sub
+    AppColorTheme.OCEAN -> R.string.color_theme_ocean_sub
+    AppColorTheme.IRIS -> R.string.color_theme_iris_sub
 }
 
 @Composable

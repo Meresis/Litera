@@ -29,6 +29,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
+import androidx.compose.runtime.SideEffect
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -137,6 +148,8 @@ import com.litera.app.ui.i18n.localizedLabel
 import com.litera.app.ui.i18n.localizedSubtitle
 import com.litera.app.ui.theme.fontPairFor
 import com.litera.app.ui.theme.previewSwatchesFor
+import com.litera.app.ui.theme.colorSchemeFor
+import com.litera.app.ui.theme.usesDarkColors
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -418,7 +431,23 @@ fun SettingsScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(stringResource(R.string.settings_display_mode), style = MaterialTheme.typography.titleSmall)
-                            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            if (LocalDensity.current.fontScale > 1.2f) {
+                                Column(Modifier.fillMaxWidth().selectableGroup()) {
+                                    ThemeMode.entries.forEach { mode ->
+                                        val selected = themeMode == mode
+                                        Row(
+                                            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                                .selectable(selected, role = Role.RadioButton) {
+                                                    viewModel.setThemeMode(mode)
+                                                },
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            RadioButton(selected, onClick = null)
+                                            Text(mode.localizedLabel(), Modifier.padding(start = 12.dp))
+                                        }
+                                    }
+                                }
+                            } else SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                                 ThemeMode.entries.forEachIndexed { idx, mode ->
                                     SegmentedButton(
                                         selected = themeMode == mode,
@@ -441,7 +470,7 @@ fun SettingsScreen(
 
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
-                    val activeSwatches = previewSwatchesFor(colorTheme)
+                    val activeSwatches = previewSwatchesFor(colorTheme, colorTheme.usesDarkColors(themeMode, isSystemInDarkTheme()))
                     SettingsActionRow(
                         icon = Icons.Rounded.Palette,
                         title = stringResource(R.string.settings_color_theme),
@@ -805,6 +834,7 @@ fun SettingsScreen(
     if (showColorThemeSheet) {
         ColorThemeBottomSheet(
             selected = colorTheme,
+            mode = themeMode,
             onSelect = { chosen ->
                 viewModel.setColorTheme(chosen)
             },
@@ -1056,6 +1086,16 @@ fun SettingsScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    if (BuildConfig.DEBUG) {
+                        Text(
+                            text = stringResource(R.string.changelog_unreleased_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        stringArrayResource(R.array.changelog_unreleased).forEach { line ->
+                            Text("• $line", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
                     changelogEntries.forEach { entry ->
                         Text(
                             text = stringResource(R.string.changelog_entry_header, entry.version, entry.date),
@@ -1817,6 +1857,7 @@ private fun ImportExportBottomSheet(
 @Composable
 private fun ColorThemeBottomSheet(
     selected: AppColorTheme,
+    mode: ThemeMode,
     onSelect: (AppColorTheme) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -1826,9 +1867,18 @@ private fun ColorThemeBottomSheet(
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface
     ) {
+        val systemDark = isSystemInDarkTheme()
+        val view = LocalView.current
+        val darkSheet = selected.usesDarkColors(mode, systemDark)
+        SideEffect {
+            val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkSheet
+        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .selectableGroup()
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -1840,23 +1890,22 @@ private fun ColorThemeBottomSheet(
             )
             AppColorTheme.entries.forEach { option ->
                 val isSelected = option == selected
-                val swatches = previewSwatchesFor(option)
+                val dark = option.usesDarkColors(mode, systemDark)
+                val preview = colorSchemeFor(option, dark)
+                val swatches = previewSwatchesFor(option, dark)
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     border = BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                        color = if (isSelected) preview.primary else preview.outlineVariant
                     ),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
-                        }
+                        containerColor = if (isSelected) preview.primaryContainer else preview.surface,
+                        contentColor = if (isSelected) preview.onPrimaryContainer else preview.onSurface
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onSelect(option) }
+                        .selectable(isSelected, role = Role.RadioButton) { onSelect(option) }
                 ) {
                     Row(
                         modifier = Modifier
@@ -1872,7 +1921,7 @@ private fun ColorThemeBottomSheet(
                                         .size(22.dp)
                                         .clip(CircleShape)
                                         .background(color)
-                                        .border(1.5.dp, MaterialTheme.colorScheme.surface, CircleShape)
+                                        .border(1.5.dp, preview.surface, CircleShape)
                                 )
                             }
                         }
@@ -1885,14 +1934,14 @@ private fun ColorThemeBottomSheet(
                             Text(
                                 text = option.localizedSubtitle(),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = preview.onSurfaceVariant
                             )
                         }
                         if (isSelected) {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = stringResource(R.string.label_selected),
-                                tint = MaterialTheme.colorScheme.primary
+                                contentDescription = null,
+                                tint = preview.primary
                             )
                         }
                     }
